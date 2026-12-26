@@ -1069,7 +1069,27 @@ fn with_squares(mut rs: Vec<Rule>, mut squares: Vec<Piece>, by_look: bool) -> Ve
         }
     }
     // a short piece in line with nothing is a rule of its own
-    rs.extend(squares.into_iter().filter(|q| q.own).filter_map(|q| Rule::of(q.at, q.look)));
+    let mut dots: Vec<Rule> = Vec::new();
+    let mut cut: Vec<Piece> = Vec::new();
+    for q in squares.into_iter().filter(|q| q.own) {
+        match Rule::of(q.at, q.look) {
+            Some(dot) => dots.push(dot),
+            None => cut.push(q),
+        }
+    }
+    // the last dot of an underline, cut where its text ends, may be too short to be a rule in one of the layouts and not in
+    // the other: it ends the dot before it, by the gap that `join` lets between two pieces
+    for Piece { at: q, look, .. } in cut {
+        let (c, t) = ((q.y0 + q.y1) / 2.0, q.y1 - q.y0);
+        let before = |l: &&mut Rule| {
+            let row = !l.vertical && (l.c - c).abs() <= 0.11 && (l.t - t).abs() <= 0.06 && (!by_look || l.paint == look);
+            row && q.x0 > l.b && q.x0 <= l.b + 0.5 + 2.0 * t && q.x1 - q.x0 <= l.b - l.a
+        };
+        if let Some(l) = dots.iter_mut().find(before) {
+            l.b = q.x1;
+        }
+    }
+    rs.extend(dots);
     into_corners(&mut rs, by_look);
     rs
 }
@@ -1231,6 +1251,21 @@ mod tests {
         let side = |c, a, b| Rule { vertical: true, c, ..flat(a, b) };
         let rules = vec![side(529.6, 219.0, 251.0), side(529.65, 91.5, 107.0), side(529.65, 107.0, 123.5)];
         assert_eq!(join(rules, true).iter().map(|r| (r.a, r.b)).collect::<Vec<_>>(), [(91.5, 123.5), (219.0, 251.0)]);
+    }
+
+    #[test]
+    fn the_cut_dot_at_the_end_of_an_underline_is_part_of_it() {
+        let dot = |x0: f64, x1: f64| Piece { at: Rect { x0, y0: 216.02, x1, y1: 216.86 }, look: None, own: true };
+        let ends = |last: Piece| {
+            let whole =
+                join(with_squares(Vec::new(), vec![dot(217.61, 219.05), dot(220.49, 221.93), dot(223.37, 224.81), last], true), true);
+            assert_eq!((whole.len(), whole[0].a), (1, 217.61));
+            whole[0].b
+        };
+        // a little less and a little more than one and a half times its height
+        assert_eq!((ends(dot(226.25, 227.45)), ends(dot(226.25, 227.52))), (227.45, 227.52));
+        // too far
+        assert_eq!(ends(dot(229.13, 230.33)), 224.81);
     }
 
     #[test]

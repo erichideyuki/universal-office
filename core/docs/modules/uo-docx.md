@@ -2743,8 +2743,10 @@ Measured in Word (corpus rc-vml, wrapextent, vmlpath, hrind):
 
 - **Geometry** (`read/vml_path.rs`): the `path` of a `v:shape`, or of the `v:shapetype` it names, with its formulas, `adj`,
   `coordsize` and `coordorigin`, becomes numeric paths (`ShapeStyle.vml`). The types are kept per read (`ReadCtx::vml_type`):
-  Word writes each one once, before its first shape. A shape whose type is nowhere in the document is still a rectangle (Word knows
-  the built-in numbers: vmlpath/vp-type-missing). A path that is the whole box stays `rect`. `v:roundrect` keeps its `arcsize`.
+  Word writes each one once, before its first shape. A shape whose type is nowhere in the document has the built-in geometry of
+  the number in the name of the type (`_x0000_t13`) or in `o:spt`: the preset of `uo_drawingml::msospt`, with the `adj` of the
+  shape; the brackets and braces (85 to 88, 185, 186) have no fill of their own (vmlpath/vp-type-missing, vp-types-missing; the can
+  and the document flowchart shape, 22 and 114, are close to the presets but have other bounds in Word). A path that is the whole box stays `rect`. `v:roundrect` keeps its `arcsize`.
   The shapes of a document read at most 16 Mi characters of the geometry of their types (`MAX_VML_GEOMETRY`); after that they are
   rectangles.
 - **Text distance**: 9 pt on each side without `mso-wrap-distance-left/-right`. `DrawingAnchor.vml_extent` is how far the outline

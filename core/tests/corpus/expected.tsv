@@ -184,7 +184,7 @@ playback/ppt/pb-transicoes-variantes	seen=1
 playback/probes	documents=6
 playback/probes/bg-probe	boxes=1 boxes-by=30 frames=4 parts=24 parts-by=20.02 starts=5 starts-by=10
 playback/probes/calib	frames=1 moves=3 seen=1
-sheet/cells	documents=15 in-part=4
+sheet/cells	documents=18 in-part=4
 sheet/cells/cell-borders	p1:edge-look=0.25 p1:edges=1.22
 sheet/cells/cell-borders-grid	p1:edge-look=1.86 p1:edges=1.03
 sheet/cells/cell-bw	p1:edge-look=5.81 p1:edges=0.01
@@ -448,6 +448,7 @@ word/endnotes	documents=16
 word/enspace	documents=6 in-part=2
 word/enspace/es-calibri	end=2.07 end-n=2 end-sum=4.13
 word/fallback	documents=70
+word/fallruns	documents=10
 word/fecompress	documents=39 in-part=14
 word/fehangcomp	documents=1
 word/fejust	documents=15
@@ -546,7 +547,7 @@ word/kern	documents=5
 word/kernlig	documents=4 in-part=4
 word/kernrun	documents=1
 word/kinsoku	documents=10
-word/lab	documents=87 in-part=27
+word/lab	documents=87 in-part=28
 word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
 word/lab/A-a9-mergefield-5en	dy=11
 word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
@@ -585,7 +586,7 @@ word/pbdrshadow	documents=2
 word/pbfit	documents=8
 word/pbmark	documents=12
 word/pichidden	documents=4
-word/position	documents=35
+word/position	documents=53
 word/presetfill	documents=16
 word/rc-draw	documents=15 in-part=1
 word/rc-draw/dw-shadow	lost=4.68
@@ -634,8 +635,9 @@ word/tabwrap	documents=4
 word/tallwrap	documents=8
 word/tbinset	documents=7
 word/tblbdmin	documents=3
-word/tblbdrs	documents=30
+word/tblbdrs	documents=33
 word/tblbdrs/gaps-other	boxes=21.49 lost=427.98
+word/tblbeside	documents=44
 word/tblfloat	documents=18
 word/tblfoot	documents=3
 word/tblhdr2	documents=2
@@ -660,7 +662,7 @@ word/tdhalfpx	documents=6
 word/tdsweep	documents=4
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
-word/textrules	documents=46
+word/textrules	documents=49
 word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
 word/tocdots/tocdots-font-Cambria	leaders=1
@@ -677,7 +679,6 @@ word/txbxvert	documents=8
 word/txgeom	documents=19
 word/txrect	documents=5
 word/ulstyles	documents=17
-word/ulstyles/ul-dotted	rules=2.52
 word/ulstyles/ul-wavyHeavy	rules=10.32
 word/vcfloat	documents=57
 word/vertalign	documents=3
@@ -687,15 +688,15 @@ word/vmea	documents=9 in-part=9
 word/vmetrics	documents=18 in-part=13
 word/vmexact	documents=7
 word/vmlhr	documents=10
-word/vmlpath	documents=13
+word/vmlpath	documents=14
 word/vmorder	documents=6
-word/vmpages	documents=8
+word/vmpages	documents=20
 word/vmshd	documents=4
 word/vmsplit	documents=4
 word/w7c-keeptall	documents=64
 word/w7c-nosettings	documents=25
 word/w7c-refbm	documents=10
-word/w7c-txbxcell	documents=22
+word/w7c-txbxcell	documents=35
 word/wc-c1	documents=11
 word/wc-c1v	documents=1
 word/wc-c2	documents=17
@@ -706,7 +707,7 @@ word/wc-fields	documents=20
 word/wc-fields22	documents=16
 word/wc-floatflow	documents=27
 word/wc-fltanchor	documents=7
-word/wc-fonts_sys	documents=113 in-part=60
+word/wc-fonts_sys	documents=113 in-part=63
 word/wc-fonts_sys/c5-bahnschrift	lost=18
 word/wc-fonts_sys/c5-bahnschrift_light	lost=18
 word/wc-formula25	documents=2

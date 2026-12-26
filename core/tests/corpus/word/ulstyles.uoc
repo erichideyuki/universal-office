@@ -1087,7 +1087,6 @@ o path 208.97 216.02 211.13 216.86
 o path 227.45 215.18 229.61 216.5
 
 === ul-dotted
-@ why harness: the gap of the pattern is as wide as the one that joins two pieces of a rule, so the pieces are cut in other places
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

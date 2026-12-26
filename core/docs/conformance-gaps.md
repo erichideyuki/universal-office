@@ -14,7 +14,6 @@ the line and the `@ why`.
 - Wavy borders (w:val wave, doubleWave) are pictures in Word, and lines of another form in ours: tblbdrs/gaps-other.
 - Of a SmartArt without a node and with an empty drawing part, Word lays out three empty nodes from the layout
   definition: dgmspace/dgm-empty-189. Real files carry the drawing part, which is what we draw.
-- The built-in geometry of a VML shape whose v:shapetype is not in the document: vmlpath/vp-type-missing.
 - Word rasterizes the shadow of a shape, and with it its text, as pictures; the comparison finds no partner for them:
   rc-draw/dw-shadow.
 - Words that are in none of the measured lists of `core/tools/hyphen/word-points` are divided at another point than by
@@ -32,6 +31,8 @@ the line and the `@ why`.
   leader dot over the rounded widths of Caladea (tocdots/tocdots-font-Cambria, equal with Cambria), metafile
   text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
   hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures).
+- The bounds of a heavy wavy underline: Word cuts the line into pieces of 75 pt whose crests are up to 0.36 pt apart in height, and
+  only the bounds of each piece are in the record, not its curve: ulstyles/ul-wavyHeavy (0.2 pt).
 - The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it
   in this file each time, and in none of 28 others with the same field (textrules/tr-field-en, tr-field-en-cal: one run or
   several, other fields, other fonts), so no rule was found.

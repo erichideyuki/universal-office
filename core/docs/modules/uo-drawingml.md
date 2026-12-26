@@ -1191,3 +1191,8 @@ Only those two presets have arcs that do not begin and end at whole quarters in 
 TS's. Declared in `tests/preset_parity.rs` (`office_arcs`), `tests/raster_parity.rs` and uo-render's `g_picture.rs`. Slides and
 Sheet draw their clouds with the same rule (`office_preset_path`); `preset_path`, the drawing of 0.9 that only its replays use,
 keeps the arcs of the TS.
+
+## msospt at the root of the crate (2026-12-26)
+
+The table of the built-in shape numbers (`msospt`) is no longer inside `odraw` (feature `legacy`): uo-docx also needs it for a VML
+shape whose `v:shapetype` is not in the document. `odraw::msospt` is a re-export; `raw_adjust` still needs `legacy`.
