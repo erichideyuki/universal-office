@@ -115,6 +115,8 @@ pub(super) fn spread(cs: &ChartSpace) -> Cow<'_, ChartSpace> {
         for g in cs.groups.iter_mut().filter(|g| on_axis(g)) {
             for s in &mut g.series {
                 whole &= s.values.iter().all(Option::is_some) || g.kind == GroupKind::Bar;
+                // a line goes through every point of a unit (`slides/charts/dates`); the last one is its value
+                s.before = before(&s.values, &to, n);
                 s.values = place(&s.values, &to, n);
                 s.pt_fmts = s.pt_fmts.as_ref().map(|f| place(f, &to, n));
                 s.cats = None;
@@ -145,6 +147,22 @@ fn place<T: Clone>(of: &[Option<T>], to: &[usize], n: usize) -> Vec<Option<T>> {
     out
 }
 
+/// The points that [`place`] leaves out: their places and values, in order.
+fn before(of: &[Option<f64>], to: &[usize], n: usize) -> Vec<(usize, f64)> {
+    let mut later = vec![false; n];
+    let mut out = Vec::new();
+    for (v, k) in of.iter().zip(to).rev() {
+        if let (Some(v), Some(taken)) = (v, later.get_mut(*k)) {
+            if *taken {
+                out.push((*k, *v));
+            }
+            *taken = true;
+        }
+    }
+    out.reverse();
+    out
+}
+
 fn rename<T>(of: PointMap<T>, moved: &impl Fn(f64) -> Option<f64>) -> PointMap<T> {
     let entries = of.entries.into_iter().filter_map(|(k, v)| Some((JsNumKey::new(moved(k.value())?), v)));
     PointMap { entries: entries.collect() }
@@ -164,5 +182,7 @@ mod tests {
         assert_eq!(Unit::choose(None, &[43_831.0, 44_196.0]), Unit::Years);
         assert_eq!(Unit::choose(None, &[45_292.0, 45_294.0, 45_400.0]), Unit::Days);
         assert_eq!(place(&[Some(1), Some(2), None], &[0, 3, 1], 4), [Some(1), None, None, Some(2)]);
+        // two dates of 2020: the first one is not the value of the year, but the line begins there
+        assert_eq!(before(&[Some(2.0), Some(3.0), None, Some(4.0)], &[0, 0, 0, 1], 2), [(0, 2.0)]);
     }
 }

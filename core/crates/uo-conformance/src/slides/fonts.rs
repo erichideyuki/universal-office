@@ -215,6 +215,12 @@ fn signs() -> Widths {
     Widths { font: "SegoeUISymbol".into(), em: signs.zip(EM).collect(), syllables: Vec::new(), kern: Vec::new() }
 }
 
+/// The advances of Cambria Math for the signs PowerPoint draws as emoji pictures in the room of its glyphs.
+fn math_signs() -> Widths {
+    let em = [('⌨', 1288), ('↗', 652), ('▶', 835)];
+    Widths { font: "CambriaMath".into(), em: em.into_iter().collect(), syllables: Vec::new(), kern: Vec::new() }
+}
+
 /// The advance of nearly every glyph of Segoe UI Emoji, and of no sign of a text font.
 pub const EMOJI: i16 = 1373;
 
@@ -229,7 +235,11 @@ fn emoji() -> Widths {
     // the signs that are emoji without a selector: only that the font has them counts, their room is the one of the text
     em.extend(('\u{a0}'..='\u{1f2ff}').filter(|c| uo_dml_render::text::emoji::is_emoji(*c)).map(|c| (c, EMOJI)));
     em.extend(('\u{1f1e6}'..='\u{1f1ff}').zip(FLAGS));
-    Widths { font: "SegoeUIEmoji".into(), em, syllables: Vec::new(), kern: Vec::new() }
+    em.insert(uo_dml_render::text::emoji::KEYCAP, 0);
+    em.insert('\u{200d}', 0);
+    // the emoji of a family are one glyph, narrower than the others (`slides/text/emoji`)
+    let family = "👨\u{200d}👩\u{200d}👧\u{200d}👦".to_owned();
+    Widths { font: "SegoeUIEmoji".into(), em, syllables: vec![(family, 1247)], kern: Vec::new() }
 }
 
 /// The characters of a font and their glyphs.
@@ -237,7 +247,7 @@ type Map = Arc<Vec<(u32, u16)>>;
 
 /// The open fonts, for every document.
 pub struct Open {
-    signs: Widths,
+    signs: [Widths; 2],
     set: FaceSet,
     emoji: Widths,
     /// the character maps of the ones a stand-in was made of, by the address of the file
@@ -258,7 +268,7 @@ impl Open {
             let bytes: Arc<[u8]> = std::fs::read(path).unwrap().into();
             set.insert(family, false, false, Arc::new(Face::parse(bytes, &FontLimits::NATIVE).unwrap()));
         }
-        Open { set, emoji: emoji(), signs: signs(), maps: Mutex::default() }
+        Open { set, emoji: emoji(), signs: [signs(), math_signs()], maps: Mutex::default() }
     }
 
     /// A source that only tells which fonts are asked for.
@@ -281,8 +291,10 @@ impl Open {
             have.entry(family(&w.font)).or_default()[usize::from(style(&w.font))] = Some(w);
         }
         // (next to the record's own of that font)
-        if let Some(free) = have.entry(family(&self.signs.font)).or_default().iter_mut().find(|h| h.is_none()) {
-            *free = Some(&self.signs);
+        for signs in &self.signs {
+            if let Some(free) = have.entry(family(&signs.font)).or_default().iter_mut().find(|h| h.is_none()) {
+                *free = Some(signs);
+            }
         }
         let all = |have: &[Option<&Widths>; 4], i: usize| {
             let mut near = [i, i ^ 2, i ^ 1, i ^ 3].into_iter().filter_map(|k| have[k]);
@@ -296,6 +308,21 @@ impl Open {
             }
             Some(w)
         };
+        // what the PDF does not tell of two fonts: Times New Roman has a sign its twin has not, which is a picture there; and Arabic
+        // written from the left has the ligature of Arial under another name
+        let plain = |font: &str, em: &[(char, i16)]| Widths {
+            font: font.into(),
+            em: em.iter().copied().collect(),
+            syllables: Vec::new(),
+            kern: Vec::new(),
+        };
+        let more =
+            [plain("TimesNewRomanPSMT", &[('ℹ', 327)]), plain("ArialMT", &[('\u{fefc}', 601), ('\u{fee0}', 207), ('\u{fe8e}', 229)])];
+        for w in &more {
+            if let Some(free) = have.get_mut(&family(&w.font)).and_then(|h| h.iter_mut().find(|h| h.is_none())) {
+                *free = Some(w);
+            }
+        }
         let have = have.into_iter().map(|(name, h)| (name, std::array::from_fn(|i| all(&h, i)))).collect();
         Fonts {
             open: self,
@@ -447,6 +474,10 @@ fn stand_in(base: &Face, map: &Map, v: Option<&Vertical>, twin: bool, w: &Widths
     let units = |w: i16| ((i32::from(w) * 2048 + 500).div_euclid(1000)) as u16;
     let em = |ch: char| w.em.get(&if ch == ' ' || ch == '\u{a0}' { '\u{2423}' } else { ch });
     let mut map: BTreeMap<u32, u16> = map.iter().copied().collect();
+    if family(&w.font) == "calibri" {
+        // the twin has a sign that Calibri has not
+        map.remove(&u32::from('☀'));
+    }
     // what the syllables are made of counts as there, so that the font is asked for them; and a Thai vowel that the shaper
     // takes apart
     let parts = w
@@ -460,6 +491,12 @@ fn stand_in(base: &Face, map: &Map, v: Option<&Vertical>, twin: bool, w: &Widths
     for (letters, marks) in [('\u{e01}'..='\u{e30}', '\u{e31}'..='\u{e4e}'), ('\u{e81}'..='\u{eb0}', '\u{eb1}'..='\u{ece}')] {
         if w.em.keys().any(|c| letters.contains(c)) {
             marks.filter(|c| is_mark(*c)).for_each(|c| _ = new.entry(c).or_insert(0));
+        }
+    }
+    // a ligature of lam and alef is made of forms that were never drawn
+    for (ligature, forms) in [('\u{fefb}', ['\u{fedf}', '\u{fe8e}']), ('\u{fefc}', ['\u{fee0}', '\u{fe8e}'])] {
+        if w.em.contains_key(&ligature) {
+            forms.into_iter().for_each(|c| _ = new.entry(c).or_insert(207));
         }
     }
     new.retain(|c, _| !map.contains_key(&u32::from(*c)));

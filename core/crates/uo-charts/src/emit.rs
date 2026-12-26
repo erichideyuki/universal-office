@@ -229,7 +229,8 @@ pub trait Canvas {
     fn fill_rect(&mut self, x: f64, y: f64, w: f64, h: f64);
     fn stroke_rect(&mut self, x: f64, y: f64, w: f64, h: f64);
     /// plain `fillText(text, x, y)` under the current state (no fit, no kerning change)
-    fn fill_text(&mut self, text: &str, x: f64, y: f64);
+    /// (`kern`: with the pair kerning of the font)
+    fn fill_text(&mut self, text: &str, x: f64, y: f64, kern: bool);
     /// `drawImage(img, x, y, w, h)` of a chart drawing picture (render.ts:474)
     fn draw_image(&mut self, media: u32, x: f64, y: f64, w: f64, h: f64);
 }

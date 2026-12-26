@@ -32,8 +32,26 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         let t = self.text(&[cat_ax.map_or(&empty, |a| &a.tx_pr)]);
         let lh = self.line_h(&t);
         let office = !self.rules().ts_layout;
-        // (Office: the line of the labels, their distance from the circle and 5.7 pt)
-        let rad = max(4.0, min(outer.w, outer.h) / 2.0 - if office { 1.256 * lh + 5.7 * self.s } else { lh * 1.8 });
+        // Office (`radar-labels`, `radar-wide`): a label may be as wide as a quarter of the plot area; the circle leaves room for one
+        // line above and for the widest line beside it
+        let mut lines: Vec<Vec<String>> = Vec::new();
+        let mut widest: f64 = 0.0;
+        let shown = !cat_ax.is_some_and(|a| a.deleted);
+        if office && shown {
+            for c in cats.iter().take(n) {
+                lines.push(self.label_lines(c, &t, (outer.w - 22.0 * self.s) / 4.0));
+            }
+            for l in lines.iter().flatten() {
+                widest = max(widest, self.measure(l, &t));
+            }
+        }
+        let (asc, desc) = if office { self.font_ad(&t) } else { (0.0, 0.0) };
+        let first = min(outer.w, outer.h) / 2.0 - lh - 0.3355 * asc - 5.74 * self.s;
+        let rad = if office {
+            max(4.0, min(first, if widest > 0.0 { outer.w / 2.0 - widest - lh / 4.0 - 8.0 * self.s } else { first }))
+        } else {
+            max(4.0, min(outer.w, outer.h) / 2.0 - lh * 1.8)
+        };
         let cx = outer.x + outer.w / 2.0;
         let cy = outer.y + outer.h / 2.0;
         let mut lo = f64::INFINITY;
@@ -57,7 +75,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         };
         let max_div = if office {
             let vt = self.text(&[ax.map_or(&empty, |a| &a.tx_pr)]);
-            max(1.0, min(10.0, floor(rad / (1.28 * vt.sz * self.s))))
+            // half of the frame, seven sixths of a line for each step (1.161 to 1.170 by 96 charts in four fonts: `radar-labels`,
+            // `radar-wide`, `radar-hold`, `radar-cut`)
+            max(1.0, min(10.0, floor(min(outer.w, outer.h) / 2.0 / (7.0 / 6.0 * (self.line_h(&vt) + self.lead(&vt))))))
         } else {
             8.0
         };
@@ -101,8 +121,12 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             }
             let d = self.default_line();
             let spoke = match cat_ax {
-                // the lines from the middle are the gridlines of the categories
-                Some(ca) if office && ca.major_grid.is_none() => None,
+                // the lines from the middle are the line of the value axis, an automatic one only with the gridlines of the
+                // categories (`radar-spokes`)
+                Some(ca) if office => match ax {
+                    Some(a) if !a.deleted && (ca.major_grid.is_some() || a.sp.line.is_some()) => merge_line(Some(&d), a.sp.line.as_deref()),
+                    _ => None,
+                },
                 Some(ca) => merge_line(Some(&d), ca.major_grid.as_ref().and_then(|m| m.line.as_deref()).or(ca.sp.line.as_deref())),
                 None => Some(self.default_line()),
             };
@@ -117,19 +141,31 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 self.cv.stroke();
                 self.cv.line_dash(&[]);
             }
-            if !cat_ax.is_some_and(|a| a.deleted) {
+            if shown {
                 for i in 0..n {
                     let a = ang(i as f64);
+                    if office {
+                        // at 1.041 of the radius: over and under the circle by its line, at the sides by its middle
+                        let line: Vec<&str> = lines.get(i).map(|l| l.iter().map(String::as_str).collect()).unwrap_or_default();
+                        let more = (line.len() as f64 - 1.0) * (lh + self.lead(&t)) / 2.0;
+                        let mut wide: f64 = 0.0;
+                        for l in &line {
+                            wide = max(wide, self.measure(l, &t));
+                        }
+                        let (x, y, mid) = (cx + cos(a) * rad * 1.041, cy + sin(a) * rad * 1.041, self.axis_middle(&t));
+                        let (x, y) = if abs(cos(a)) >= 0.3 {
+                            (x + if cos(a) > 0.0 { wide } else { -wide } / 2.0, y)
+                        } else if sin(a) < 0.0 {
+                            (x, y - more - mid - desc - 0.48 * lh + 0.486 * t.sz * self.s)
+                        } else {
+                            (x, y + more + asc - mid)
+                        };
+                        self.draw_lines_at(&line, &t, (x, y), TextAlign::Center, 0.0, Some(mid));
+                        continue;
+                    }
                     let x = cx + cos(a) * (rad + lh * 0.9);
                     let y = cy + sin(a) * (rad + lh * 0.9);
                     let label = cats.get(i).map_or("", String::as_str);
-                    let (x, y) = if office {
-                        let far = rad + 0.256 * lh + 0.35 * self.s;
-                        let over = if abs(cos(a)) < 0.3 { lh / 2.0 } else { 0.0 };
-                        (cx + cos(a) * far, cy + sin(a) * far + if sin(a) < 0.0 { -over - 0.6 * self.s } else { over })
-                    } else {
-                        (x, y)
-                    };
                     let align = if abs(cos(a)) < 0.3 {
                         TextAlign::Center
                     } else if cos(a) > 0.0 {
@@ -137,8 +173,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     } else {
                         TextAlign::Right
                     };
-                    let below = if office { Some(self.axis_middle(&t)) } else { None };
-                    self.draw_lines_at(&[label], &t, (x, y), align, 0.0, below);
+                    self.draw_lines_at(&[label], &t, (x, y), align, 0.0, None);
                 }
             }
             if let Some(ax) = ax
@@ -147,9 +182,10 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             {
                 let vt = self.text(&[&ax.tx_pr]);
                 let fmt = pick_fmt(ax.num_fmt.as_ref(), units(g.series.first().and_then(|s| s.fmt.as_ref())));
+                // (two digits from the middle)
+                let left = if office { 2.0 * self.measure("0", &vt) } else { 4.0 * self.s };
                 for v in tick_values(&sc, None) {
                     let txt = self.format_text(v, fmt);
-                    let left = if office { 0.89 * self.line_h(&vt) - 0.24 * self.s } else { 4.0 * self.s };
                     let below = if office { Some(self.middle(&vt)) } else { None };
                     self.draw_lines_at(&[&txt], &vt, (cx - left, cy - radf(v)), TextAlign::Right, 0.0, below);
                 }
@@ -186,13 +222,11 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 self.cv.stroke();
                 self.cv.line_dash(&[]);
             }
-            if g.radar_style.as_deref() == Some("marker") {
+            // (a series may ask for them in the other style: `samples/showcase_animado`)
+            let own = s.marker.as_deref().and_then(|m| m.symbol.as_deref()).is_some_and(|m| m != "none");
+            if g.radar_style.as_deref() == Some("marker") || (office && own && !filled) {
                 for (i, v) in s.values.iter().enumerate() {
-                    if let Some(mut m) = self.marker_of(g, sref, i64::try_from(i).unwrap_or(i64::MAX)) {
-                        if office && s.marker.as_deref().is_none_or(|m| m.size.is_none()) {
-                            // an automatic marker is larger here than in the legend (`slides/charts/radar`)
-                            m.size = 8.9;
-                        }
+                    if let Some(m) = self.marker_of(g, sref, i64::try_from(i).unwrap_or(i64::MAX)) {
                         let a = ang(i as f64);
                         let rr = radf(v.unwrap_or(0.0));
                         self.paint_marker(&m, cx + cos(a) * rr, cy + sin(a) * rr, sref, None)?;

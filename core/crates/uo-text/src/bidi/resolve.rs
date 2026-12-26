@@ -423,8 +423,8 @@ fn isolating_run_sequence(
             }
         }
     }
-    // W6, W7
-    let mut strong = sos;
+    // W6, W7 (PowerPoint: a number that starts a text in a right-to-left language is not one of the words of the paragraph)
+    let mut strong = if by_language && lang(0) == Some(true) { R } else { sos };
     // the letters before were left to right: a number (Some(true)) or not
     let mut left: Option<bool> = None;
     for k in 0..m {

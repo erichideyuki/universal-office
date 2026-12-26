@@ -107,7 +107,7 @@ l 222.02 = 328.99 = ZzNaoNaTabelaWMwmiIl10OHxg
 === sub-georgia-theme
 @ needs-font Georgia, Verdana
 --- word/fontTable.xml = sub-arial
---- word/theme/theme1.xml < @theme1.xml-2
+--- word/theme/theme1.xml < @theme1.xml-3
 @@ 1 2
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="T">

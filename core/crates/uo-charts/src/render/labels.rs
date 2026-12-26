@@ -238,7 +238,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     ws.push(self.measure(l, &t));
                 }
                 let tw = max_n(&ws) + key + key_gap;
-                let th = lines.len() as f64 * self.line_h(&t);
+                // (Office puts the text at the foot of its box: the line gap of the font is above it, `line-labels2`)
+                let lead = self.lead(&t);
+                let th = lines.len() as f64 * (self.line_h(&t) + lead);
                 // (Office: the text starts 4.5 pt above a bar, 6.2 pt beside it, 8.5 pt from a point)
                 let ts = self.rules().ts_layout;
                 let gap = if ts || g.kind != GroupKind::Bar {
@@ -328,7 +330,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                         self.cv.fill_rect(kr.x, kr.y, kr.w, kr.h);
                     }
                 }
-                self.draw_lines(&lines, &t, x + (key + key_gap) / 2.0, y, TextAlign::Center, 0.0);
+                self.draw_lines(&lines, &t, x + (key + key_gap) / 2.0, y + lead / 2.0, TextAlign::Center, 0.0);
             }
         }
         Ok(())

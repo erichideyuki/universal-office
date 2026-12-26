@@ -302,6 +302,7 @@ impl<'h> Parser<'h> {
         {
             out.sz = Some(pi(sz) / 100.0);
         }
+        out.kern = rpr.attr("kern").map(|k| pi(k) / 100.0).filter(|k| k.is_finite());
         let flag = |v: &str| v == "1" || v == "true";
         if let Some(b) = rpr.attr("b") {
             out.b = Some(flag(b));
@@ -614,6 +615,7 @@ impl<'h> Parser<'h> {
             trendlines: Vec::new(),
             box_opts: None,
             err_bars: Vec::new(),
+            before: Vec::new(),
         };
         let xy = kind == GroupKind::Scatter || kind == GroupKind::Bubble;
         let val = self.nums(first(Some(ser), if xy { "c:yVal" } else { "c:val" }));

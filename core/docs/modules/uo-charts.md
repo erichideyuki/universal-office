@@ -158,7 +158,7 @@ Every measurement `render.ts` asks (two kinds, one capability):
   `cur + word` candidates whose prefix depends on the previous break, so a label of n lines may need n rounds. Rule
   CH-1 (to confirm on the captures): on the first miss inside `wrap`, also ask every trimmed contiguous token span of
   that paragraph when it has ≤ 32 tokens (≤ 528 strings), which settles the wrap in one round; past that, rounds.
-  The cap stays `MAX_ROUNDS` (8) unless the captures show more; measured round counts go into this record.
+  The cap stays `MAX_ROUNDS` (8 then) unless the captures show more; measured round counts go into this record.
 - **Server/PDF**: the same answers from `uo-fonts` (widths: advances + kerning of the whole string, as B3's
   measurer; font box: hhea/OS/2 ascent + descent × px / upem).
 
@@ -589,7 +589,7 @@ and the axes' methods are skipped until C-4.
 | without | 102 | 1,068 | 12 | 13 | 2 | 1 | 2 | **11** | 10,010 |
 
 The rule costs +15 % questions and bounds the rounds by 2 for this scope (the second round is the legend box `wrap` of a manual legend that is only reached once the first widths are
-known: a data dependency, not a wrap chain). `MAX_ROUNDS` 8 holds. Axes labels (C-4) are the next place to re-measure.
+known: a data dependency, not a wrap chain). 8 rounds hold. Axes labels (C-4) are the next place to re-measure.
 
 ### Memory
 
@@ -662,7 +662,9 @@ the evaluation by the platform `powf` fixed 6 of the 23 and broke chart 0471's o
 
 With the axes in, one paint asks about 220 distinct (font, text) keys on average (every category label, every value label per plot width, the `'Hg'` font box); the rule costs +3.2 % of the
 questions and keeps the rounds at 4 (13 without it: the label widths decide rotation, wrap and skip, which change the labels asked in the next layout pass of `plotRect`). The rounds
-that remain are data dependencies (plot width, band, wrap candidates), not wrap chains. `MAX_ROUNDS` 8 holds with the rule.
+that remain are data dependencies (plot width, band, wrap candidates), not wrap chains. 8 rounds hold with the rule. The labels broken or cut
+inside of a word (2026-12) add up the widths of their letters (`letter_widths`), 2 or 3 rounds whatever their length: a search by the
+width of longer and longer beginnings took one round for each and went past the cap, which leaves the slide blank.
 
 ### Memory and robustness
 
@@ -971,20 +973,25 @@ wave 5 used, for the replays only. `asc`, `desc` = ascent and descent of the fon
 | Title | text 7.5 from the top, the box L + 3 from 6 on; broken at 3/4 of the width; the title of an axis takes L + 9. Excel: 0.25 higher, 0.75 less below, 2.8 to the left (it measures the text rounded: 1.5 to 3.4) |
 | Automatic title | as the `cs:title` of the style part (regular, 18.62 pt, 595959), else as before |
 | Legend | rows of 0.99 L + 6; key 0.45 L, text after 0.675 L − 0.35; with a line in it every key is 19.2 wide and the text starts at 21.24; an entry takes 1.2 × text + 1.08 L (29.5 − 0.082 L with lines); at a side: text + 0.9 L + 6 (30 with lines), a third of the frame at most, longer names are broken; too wide below: a table of the fewest rows. A series whose line is `noFill` has no line key |
-| Steps of a value axis | {1, 2, 5} × 10^k, at most 10. A vertical one: (length − 10.35 pt) ÷ 0.9925 of the line of its font with its gap (`density-font`: 90 charts, five fonts; Aptos 8 to 18 pt). A horizontal one: (frame without the side legend − 28 pt) ÷ (the digits of the largest value, 6 at least, and 1.35 more, in the width of a 0) (`density-label`: 70 charts); the labels may touch. The width of the frame counts, not the one of the plot area. Minimum = maximum: an axis 1 long; a main unit of 0: marks at the ends only. Radar axes have other steps (not explained) |
+| Steps of a value axis | {1, 2, 5} × 10^k, at most 10. A vertical one: (length − 10.35 pt) ÷ 0.9925 of the line of its font with its gap (`density-font`: 90 charts, five fonts; Aptos 8 to 18 pt); the length is the one with a single line of categories (turned ones: 0.9 L, a fit: 6 of 60 charts of `holdout/cut-hold*` have a step less than ours), not the one that is left (`cat-cut`). A horizontal one: (frame without the side legend − 22 pt, or the plot area set by hand) ÷ (1.25 × the digits of the largest value, 6 at least, in the width of a 0) (`density-label`, `density-few`, `density-man2`: 200 charts). When, in the end, two marks are nearer than the digits of the largest mark, every other one is left out and the scale stays (0 and 4 M of 0…6 M). Minimum = maximum: an axis 1 long; a main unit of 0: marks at the ends only. Radar: min(W, H)/2 ÷ (7/6 of the line with its gap): 96 charts, `radar-labels`, `radar-wide`, `holdout/radar-*` |
+| Turned labels of the categories | a line, w sin + L cos, takes half of the first height of the plot area at most (the frame − 2 × max(11, 5 + L/2)). A longer one is cut after a word (or in the first one) and ends with `…`, which must fit but is not counted afterwards: the room, the left margin and the end of the text are the ones of the letters that stay. The first label (the last, turned the other way) starts 11 from the frame: left = 11 + w cos − (W − 10)/2n. In steps of 45° (`cat-cut`, `cat-cut2`: 60 charts of −15° to 60°) |
+| Kerning | none, but in the rich text of titles, unless its `kern` is 0 or a larger size (`kerning`; Arial, Calibri, Aptos; the `kern` of `c:txPr` does nothing). Excel kerns everything |
+| Lines of a text | the line gap of the font lies between two lines, over a data label and over the title of an axis (`line-labels2`, `kerning`) |
 | Title | its line has the external leading of the font above it (`ChartHost::line_gap`: Arial 0.033 em, Times 0.042) |
 | Markers | an automatic one has the automatic colour, not that of the line; in a legend 0.6 em at most, in whole points; a label is as much farther from a point as half the marker is larger than one of 5 |
 | Labels of a pie | the box of a label (its text, 3.1 pt at the sides, 1.65 above and below) stays inside the chart (`pie-labels4`) |
 | Dates | the points of a date axis stand on the days, months or years between them (`render/dates.rs`; not past 20,000 units, nor 1,000,000 points in all its series); the built-in date codes follow the locale ("mmm-yy" → "mmm/yy") |
 | Lines | the first line of the theme for axes and gridlines, three times that for the lines of the series, the first one for the border of markers; no rounding to px on paper. No gridline under the line of the other axis (Excel: only when that one is of categories) |
 | Markers | the size is in pt; automatic: 6 for points, 8.9 in a radar chart (7 in its legend) |
-| Pie labels | in the end of the slice: the box of the text (3.1 and 1.65 around it) 3.6 from the edge; `bestFit`: its far corner 1.2 from the edge; outside: the text turns around the pie. Whole per cents add up to 100. Category and per cent: two lines |
+| Pie labels | a fifth of the width of the chart less 5.93 at most (`pie-wrap`, `holdout/pie-hold`: 5.87 to 5.99), broken at spaces, after hyphens, else in a word; half of its height less 2.8 at most (2.65 to 3.0), and then the last line ends with `…`, which has to fit (`holdout/pie-cut`). In the end of the slice: the box of the text (3.1 and 1.85 around it) R/30 from the edge; outside: the box turns around a circle of 1.05 R, beside it at the sides; within atan(1/3) of the top and the bottom it goes from one side to the other (`pie-angle`, `pie-round`); `bestFit`: its far corner 1.2 from the edge. Whole per cents add up to 100. Category and per cent: two lines |
 | `c:dPt` | one with a shape of its own takes no line of the series |
-| Radar | radius H/2 − (1.256 L + 5.7); no slack above the largest value; each side of the grid is its own line; the spokes are the gridlines of the categories |
+| Radar | radius min(H/2 − L − 0.3355 asc − 5.74, W/2 − the widest line of a label − L/4 − 8); a label is a quarter of (W − 22) wide at most, broken as the one of a pie, and stands at 1.041 R: by its middle at the sides, over and under the circle by its line (`radar-labels`, `radar-wide`); the numbers end two digits left of the middle; no slack above the largest value; each side of the grid is its own line; the spokes are the line of the value axis, an automatic one only with the gridlines of the categories (`radar-spokes`); markers of 9 when nothing says their size, and in the other style when a series has a symbol |
+| Two points in one unit of a date axis | the line goes through both, the last one is the value (`dates`) |
 
-Not matched: PowerPoint draws labels turned by 45° as outlines without text, so the corpus has no text to compare them with
-(`cat-long`, `dates`, `density-v*`); the
-words of a radar chart that do not fit beside it are broken (`radar`); x, star and plus markers are strokes of their own.
+Not matched: the height a label of a radar has: PowerPoint cuts it earlier than half of the chart, by the number of the categories and the
+height (`holdout/radar-cut`: 1 to 5 lines; for five categories about 0.28 H less a line). Where `bestFit` puts the label of a pie (`pie-labels`, `mixed2`); a label turned by 90 degrees in the file is broken into
+lines, not cut. PowerPoint draws labels turned by 45° as outlines without text: the suite compares their place (`cat-long`, `dates`,
+`density-v*`).
 
 ## BIFF8 charts (`uo_charts::biff`, wave 5)
 

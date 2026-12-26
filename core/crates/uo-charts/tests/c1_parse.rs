@@ -678,7 +678,7 @@ fn trendlines_legends_blanks_and_floors() {
 #[test]
 fn text_props_rules() {
     let tx = xml(
-        "<c:chartSpace><c:txPr><a:bodyPr rot=\"-60000\" vert=\"horz\"/><a:p><a:pPr><a:defRPr sz=\"12a\" b=\"false\" i=\"1\" u=\"none\"><a:latin typeface=\"+mj-lt\"/></a:defRPr></a:pPr></a:p></c:txPr></c:chartSpace>",
+        "<c:chartSpace><c:txPr><a:bodyPr rot=\"-60000\" vert=\"horz\"/><a:p><a:pPr><a:defRPr sz=\"12a\" b=\"false\" i=\"1\" u=\"none\" kern=\"1200\"><a:latin typeface=\"+mj-lt\"/></a:defRPr></a:pPr></a:p></c:txPr></c:chartSpace>",
     );
     let p = parsed(&tx, &Host::default()).tx_pr;
     // "12a" is not digits only: no size; +mj-lt with no major font: no face; vert=horz dropped
@@ -693,7 +693,8 @@ fn text_props_rules() {
             alpha: None,
             font: None,
             rot: Some(-1.0),
-            vert: None
+            vert: None,
+            kern: Some(12.0)
         }
     );
 }

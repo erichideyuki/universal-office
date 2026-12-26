@@ -303,7 +303,8 @@ the font generation. `Canon::layout` (feature `canon`) prints a result as the TS
   kerning, or the current state without the capability; the plain measurer always the current state (`Kerning::Current`).
 - A pass with misses counts each missing answer as 0 and goes on, so one pass collects them all; while any A1 advance is
   missing only the A1 questions are returned (the advances decide the breaks that decide the A2/A3 strings), then the rest.
-  Measured over the replays: at most **6 rounds** (b3a), 2 on the samples; `MAX_ROUNDS = 8`.
+  Measured over the replays: at most **6 rounds** (b3a), 2 on the samples; with the rules of PowerPoint 8 (b3a/0005 and 0075, 2026-12), so
+  `MAX_ROUNDS` is 16: a slide past it is not drawn at all.
 - Caps (M5): 65,536 answers or 8 MiB per table (an insert past either clears the table first; the TS clears per paint, so
   no value depends on it); `set_generation` (a `FontFace` loaded) empties it.
 
@@ -970,18 +971,31 @@ the preset shapes themselves are in `uo-drawingml.md`.
   radial gradient; `rotWithShape="0"` stays with the page (and is not mirrored).
 - **Lines on paper** (`SlidesRules::on_paper`, set by the PDF and by the Sheet print): no width of at least one px; 0.14 pt is
   the least PowerPoint draws. The dashes are the ones of the format (dash 4:3, long 8:3, dot 1:3, `sys*` with gaps of 1);
-  `a:custDash` is read; round and square ends are part of the dashes.
+  `a:custDash` is read.
 - **Lines PowerPoint fills** (`shape.rs` `line_area`): a gradient or a pattern on a line (over the box and half the line more),
   a compound line (thirds, sixths), and every line with arrowheads, dashes included. One path with nonzero winding.
-- **Arrowheads:** 2, 3 or 5 times the line, which counts as 2 pt at least; the open `arrow` 2.5, 3.5 and 5; the notch of
-  `stealth` at 0.58; the line ends inside its head.
+- **Arrowheads:** 2, 3 or 5 times the line, which counts as 2 pt at least; the notch of `stealth` at 0.58; the line ends 5/6 into a
+  triangle. The open `arrow`: two strokes of the line with a sharp tip and round ends, 2, 3 or 4.5 widths back and 1.25, 1.75 or 2.5
+  to the side from where they meet; the line ends there (`arrow-sizes`, `arrow-thin`, `arrow-caps`).
+- **Joints** (`LineJoint`): what the line says, else its style (`lnRef`), else round, and pointed in 31 presets (`POINTED` in `read.rs`:
+  the 187 presets were asked twice, in two sizes; `joins`).
+- **Dashes with ends:** round ones are part of the dash (a dot has no length left and is a circle); a square one adds nothing to a dash,
+  only to the ends of the line (`holdout/caps-hold`). On a closed shape the dashes of a filled line start with the side that closes it; an ellipse starts on
+  the left (`lines`, `arrow-caps`).
+- **The shadow of a shape** is one picture of the shape with its line; nothing of it is under an opaque shape that has a line (it shows
+  through a gradient that is transparent somewhere, `holdout/shadow-hold`); a shape
+  without a fill has the shadow of its line. In the PDF it is as large as PowerPoint's: the blur radius + 0.18 on the left and above,
+  0.94 of it + 0.04 on the right and below (`shadow-lab`, `shadow-line`).
+- **`a:scrgbClr` beyond 0…100 %** counts in `tint`, `shade` and the channel modifiers; the others begin with the colour cut
+  (`color-over`, `color-over2`; `uo_drawingml::office_color_mods`).
 - **Pictures:** the outline goes around the picture (its middle is half its width outside, with pointed joints), and a shape
   that reaches out of its box (a callout) has the picture over all it covers.
 - **Metafiles on a page** (`metafile::rasterize_for`, `Gx::thin`): a pen without a width is 0.14 pt too (Excel, an EMF), or one
   unit of the window of a WMF (PowerPoint), not one px of the screen.
 - **3-D models:** the picture of an `am3d:model3d` is a square of `viewportSz` around the middle of its frame.
-- Not matched: where the dashes of a compound line start on a closed shape (`b1a/0061`, `b1a/0175`); the shadows, glows and soft
-  edges PowerPoint turns into pictures of its own (`ppt/showcase_animado`), which only their box is compared with.
+- Not matched: the dashes of a compound line on an ellipse and a heart, up to 2 pt further along (`lines`); the shadows of a half transparent
+  shape with a line, of an enlarged and a turned one (`shadow-line`), of a text (`shadow-lab2`); glows and soft edges, which PowerPoint
+  turns into pictures of its own.
 
 ## The text body as PowerPoint lays it out (2026-12, conformance corpus `slides/text`)
 
@@ -1000,7 +1014,7 @@ the preset shapes themselves are in `uo-drawingml.md`.
   without characters has the size of the break that ends it, an empty paragraph without `endParaRPr` that of the paragraph
   before.
 - **Alignment.** `justLow` and `thaiDist` are `just`; `dist` spreads every character of the line, from the first that is no space,
-  after the last tab; lines with Hebrew or Arabic only spread their words, and one word is centred. The decimal tab puts its
+  after the last tab, once its spaces have grown by a quarter of the size; lines with a complex script only spread their words, and one word is centred. The decimal tab puts its
   place behind the whole part of the first number: its digits and the thousands sign of the run's language (a comma, a period or
   neither: 100 languages, `slides/text/decimal-tab*`); before any digit, at the first period or comma that is not that sign. `defTabSz="0"` is no tab stop.
 - **Font alignment** (`fontAlgn` t, ctr, b): each run by itself against the top, the middle or the foot of a single line.
@@ -1018,7 +1032,10 @@ the preset shapes themselves are in `uo-drawingml.md`.
 - **Breaking.** `latinLnBrk="1"` breaks Latin words anywhere; a soft hyphen shows at the break; a line does not break at a
   non-breaking hyphen. One sign at the end of a line hangs past the margin: in Japanese 、。，．., ; in Chinese every closing sign (`hanging`),
   unless another one is before or after it; in Korean the last sign of a word before a space. What may not start a line of Chinese
-  is `NO_START_ZH` (`slides/text/hanging*`).
+  is `NO_START_ZH` (`slides/text/hanging*`). A sign that hangs has no room: a centred line moves so that the sign ends at the margin,
+  and the lines after it move along; a justified line is filled without it.
+- **Raised and lowered text** has the exact widths of its letters, not rounded to 1/8 pt one by one as the rest, unless an autofit scales
+  the body; its spacing is reduced with it.
 - **Kerning.** None for the fonts that only have it in GPOS (Carlito, Caladea, Georgia...).
 
 Highlights, underlines and strikethroughs (`text/marks.rs`) are boxes of the line, not of the glyphs: the underline's place and
@@ -1040,11 +1057,48 @@ they are whole. `a:lnTlToBr` and `a:lnBlToTr` go from corner to corner of all th
 Gradients: `a:tileRect` is the box the colours are laid over, `a:fillToRect` stays a place of the shape: the radial presets of
 PowerPoint's gallery that start at a corner (`slides/draw/gradients-tile`). A tile smaller than the shape is not repeated here.
 
-Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; the space of stacked text is 3 dots less than a letter, an
-approximation; the digits of a run in Hindi, Bengali, Tamil or Thai are drawn in the font of that script by PowerPoint and in the latin
-one here; a run marked as Chinese lays Hebrew letters left to right, and one marked as Hebrew the Han right to left (`bidi-language`); text on a path
-(`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF. In a right-to-left paragraph both draw
-"1)" with the mirrored bracket; PowerPoint's PDF also names it so in its text, ours keeps the character of the number.
+### The language of a run (2026-12, `LangKind`; `slides/text/lang-*`, `thai-*`, `justify-asian`, `decimal-tab*`)
+
+The same texts were asked of PowerPoint in runs of 14 languages, the digits and the signs in up to 100. A run without `lang` has the one
+of its level. What the language decides:
+
+| | a line may break | order | drawn in the complex-script font |
+|---|---|---|---|
+| Chinese, Japanese | beside every Han, kana, Hangul and circled sign | everything from the left, Hebrew and Arabic letter by letter | what is in that script |
+| Korean | at spaces and dashes only; Thai as below | the same | the same |
+| Thai, Hindi, Bengali, Tamil... | as English | as English | their letters, the digits, and the signs that are not before a Latin letter |
+| Hebrew, Arabic, Persian, Urdu | as English | every letter but the Latin ones from the right, Han too; Arabic digits are AN | the same, and the last signs of the run |
+| Georgian, Armenian, Amharic, Tigrinya, Vietnamese | as English | as English | the whole run is in the font the theme has for the script |
+| the others | beside Han, kana, Hangul; Thai as below | as English | what is in that script |
+
+- **Thai** breaks between words (`uo_text::thai`), between a Thai and a Latin letter both ways, and from a digit or a closing bracket to
+  Thai; not from Thai to a digit or an opening bracket.
+- **The end of a paragraph** in a run of a complex-script language has the line of that script's font.
+- **Signs** (`asian_sign`): `§ ¨ ° ± ´ × ÷` and the quotes are drawn with the East Asian font in an East Asian run, as the ambiguous
+  symbols; box drawing is not. Which sign comes from Cambria Math, Segoe UI Symbol, MS Gothic or Arial when the font lacks it was read
+  for some 900 signs (`fallback.rs`).
+- What a piece says of its direction (`PlacedRun::mark`: U+202D, U+202E) is not in its text, only in the text of the display list, before
+  every word of a justified line too: a mark is no letter that spacing goes to, that an animation by letters counts or that a link has.
+- **Justified East Asian text** (`algn="just"` only, not `thaiDist` or `justLow`): the spaces of the line take up to a quarter of the
+  size each, all its letters share the rest.
+- **Hangul** is in no Japanese or Chinese font: it is drawn, and its line measured, with Malgun Gothic.
+- **Decimal tab** in Hebrew and Arabic counts the space after the number.
+- A closing bracket that ends a pair opened before Latin letters turns those letters around in a Hebrew or an Arabic run
+  (`turn_brackets`); the pieces it holds for around a tab, and beside a quote, were not explained (`slides/text/lang-hebrew`).
+
+**Numbers of a list** are drawn in pieces: no kerning between them, only the letters of a Thai number 1.4 times the size, and in a
+right-to-left paragraph the pieces from the right with their brackets mirrored. A bullet or a number is part of the link of the run it
+stands before (`RunLink::bullet`).
+
+**Emoji.** The room of a sequence (a keycap, a family, a flag) is that of its one glyph, asked of the emoji font by shaping.
+
+**Waves** (`Pen::Wave`): a wavy underline of a thickness of t dots (1/600 in) is a line of 1 dot between crests 2t-1 dots
+high; a heavy one a line of t/2 dots, crests 2t less that; a double one two of t-1. Only whole waves, the first from the top.
+
+Not followed: text on a path (`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF; the space of stacked
+text is 3 dots less than a letter, an approximation; a simplified Chinese sign that MS Gothic or Malgun Gothic lacks comes from another font
+with another line, for the layout does not know the signs of a font (`slides/text/breaks`, `hanging3`); the widths of Aptos in
+PowerPoint's layout are not those of its file (at 13.5 pt an `a` is 0.11 pt narrower and a space 0.06 wider: `samples/stress-advanced`).
 
 ### What a long or a hostile slide costs (review, 2026-12-25; `uo-pptx/tests/hostile_draw.rs`)
 

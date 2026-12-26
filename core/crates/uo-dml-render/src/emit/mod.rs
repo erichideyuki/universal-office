@@ -71,7 +71,7 @@ pub struct ChartFrame {
 }
 
 /// A hyperlinked text run of the list (side data: the list itself carries no links, it is the canvas calls). One per
-/// `TextRun` written for a placed run with a `hyperlink` (a whole run or a unit piece; bullets never).
+/// `TextRun` written for a placed run with a `hyperlink` (a whole run or a unit piece), and for its bullet.
 #[derive(Clone, PartialEq, Debug)]
 pub struct RunLink {
     /// the index of the run in `list.runs` (the `SItem::Text` operand)
@@ -86,6 +86,8 @@ pub struct RunLink {
     /// transform): `x` = the run's `x`, top = baseline − 0.9 × size px, `w` = the laid width (`r.w × scale`, or the unit
     /// piece's measured width), `h` = 1.2 × size px. A painter maps it through its current transform when it draws the run.
     pub rect: [f64; 4],
+    /// the bullet or the number of a paragraph whose first run has the link: PowerPoint links it too, in a rectangle of its own
+    pub bullet: bool,
 }
 
 /// A shape box that takes the click (0.9.4 `coversLinks`): a shape with a fill (a transparent one too), a picture, a table or a

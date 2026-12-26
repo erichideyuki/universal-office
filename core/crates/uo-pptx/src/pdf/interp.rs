@@ -382,7 +382,7 @@ impl<'w> Interp<'_, 'w> {
                 SItem::FillText(t) => {
                     if let Some(units) = span_of(&list.texts, &t.text) {
                         let text = String::from_utf16_lossy(units);
-                        self.fill_text(&text, t.x, t.y);
+                        self.fill_text(&text, (t.x, t.y), t.kern);
                     }
                 }
                 SItem::TextAlign(a) => self.t.cur.align = *a,

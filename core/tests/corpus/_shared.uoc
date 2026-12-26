@@ -771,12 +771,16 @@ uo-corpus 1
 </p:defaultTextStyle>
 </p:presentation>
 
-=== presentation.xml-2
+=== presentation.xml-10
 --- part < presentation.xml-1
 @@ 1 1
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
 @@ 7 1
 <p:sldId id="256" r:id="rS1"/>
+<p:sldId id="257" r:id="rS2"/>
+<p:sldId id="258" r:id="rS3"/>
+<p:sldId id="259" r:id="rS4"/>
+<p:sldId id="260" r:id="rS5"/>
 @@ 13 1
 <a:defRPr lang="pt-BR"/>
 @@ 25 0
@@ -805,6 +809,10 @@ uo-corpus 1
 @+ 16 8
 </a:lvl9pPr>
 
+=== presentation.xml-2
+--- part < presentation.xml-10
+@@ 8 4
+
 === presentation.xml-3
 --- part < presentation.xml-1
 @@ 9 1
@@ -829,6 +837,14 @@ uo-corpus 1
 --- part < presentation.xml-6
 @@ 9 1
 <p:sldSz cx="9144000" cy="5143500"/>
+
+=== presentation.xml-8
+--- part < presentation.xml-10
+@@ 9 3
+
+=== presentation.xml-9
+--- part < presentation.xml-10
+@@ 10 2
 
 === presentation.xml.rels-1
 --- part
@@ -868,6 +884,22 @@ uo-corpus 1
 <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>
 <Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>
 <Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+
+=== presentation.xml.rels-5
+--- part < presentation.xml.rels-3
+@@ 9 0
+<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+
+=== presentation.xml.rels-6
+--- part < presentation.xml.rels-5
+@@ 10 0
+<Relationship Id="rS3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
+
+=== presentation.xml.rels-7
+--- part < presentation.xml.rels-6
+@@ 11 0
+<Relationship Id="rS4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide4.xml"/>
+<Relationship Id="rS5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide5.xml"/>
 
 === settings.xml-1
 --- part
@@ -1331,8 +1363,8 @@ uo-corpus 1
 <p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="1878542212"/>
 
 === slideLayout11.xml.rels-1
---- part < presentation.xml.rels-3
-@@ 3 6
+--- part < presentation.xml.rels-6
+@@ 3 8
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
 
 === slideLayout2.xml-1
@@ -2813,6 +2845,13 @@ uo-corpus 1
 <a:latin typeface="Aptos Narrow" panose="02110004020202020204"/>
 @@ 105 1
 <a:font script="Thai" typeface="Tahoma"/>
+
+=== theme1.xml-3
+--- part < theme1.xml-1
+@@ 44 1
+<a:latin typeface="Liberation Sans" panose="02110004020202020204"/>
+@@ 96 1
+<a:latin typeface="Liberation Sans" panose="02110004020202020204"/>
 
 === viewProps.xml-1
 --- part

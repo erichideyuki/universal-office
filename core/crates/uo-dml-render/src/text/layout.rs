@@ -21,8 +21,9 @@ use uo_jsnum::text::{is_js_space, trim_end};
 use crate::color::CssColor;
 use crate::model::{Fill, ImageRef, OuterShadow, Paragraph, PatternFill, Run, RunExtras, TableCell, TextBody};
 use crate::symbol::{is_symbol_font, symbol_text};
+use crate::text::fallback::{LangKind, font_stretches, latin_letter};
 use crate::text::measure::{MFont, MeasureReq, MeasureTable, Measurer, Meter, NeedMeasures};
-use uo_text::bidi::{BaseDirection, BidiParagraph, BidiRules, BidiScratch, Level, RunSpan, line_levels, resolve_str, visual_to_logical};
+use uo_text::bidi::{BaseDirection, BidiParagraph, BidiRules, BidiScratch, Level, RunSpan, line_levels, resolve_utf16, visual_to_logical};
 
 /// EMU per point (`model.ts`).
 const EMU_PER_POINT: f64 = 12700.0;
@@ -87,6 +88,21 @@ pub struct PlacedRun {
     /// The text is drawn right to left (an odd bidi level of its paragraph; front D, `!SlidesRules::ts_no_bidi`): one level
     /// only, so the painter draws it with an RTL base direction and the PDF shapes it right to left.
     pub rtl: bool,
+    /// The mark the painters get before the text where they would order its letters otherwise ([`direction_mark`]).
+    pub mark: Option<char>,
+}
+
+impl PlacedRun {
+    /// What the painters get of the run, or of a `piece` of it: the text (UTF-16) after its [`Self::mark`].
+    #[must_use]
+    pub fn drawn(&self, piece: Option<&[u16]>) -> Vec<u16> {
+        let mut units: Vec<u16> = self.mark.map(|c| c.encode_utf16(&mut [0; 2]).to_vec()).unwrap_or_default();
+        match piece {
+            Some(u) => units.extend_from_slice(u),
+            None => units.extend(self.text.encode_utf16()),
+        }
+        units
+    }
 }
 
 /// How the lines of a body run: `bodyPr vert` as the layout sees it (`vert` and `vert270` are turned horizontal text).
@@ -120,6 +136,21 @@ pub struct PlacedBullet {
     pub image: Option<ImageRef>,
     /// The bullet of a right-to-left paragraph: its text is ordered with an RTL base (PowerPoint draws "1." as ".1",
     /// "1)" as "(1", "a." as ".a": UAX #9 with an RTL paragraph level).
+    pub rtl: bool,
+    /// A number in the pieces it is drawn in (`!SlidesRules::ts_text`; empty: the text as it is).
+    pub parts: Vec<BulletPart>,
+    /// The address of the first run of the paragraph, which the bullet has too (`!SlidesRules::ts_links`).
+    pub link: Option<Box<str>>,
+}
+
+/// A piece of the number of a list, as it reads from the left.
+#[derive(Clone, PartialEq, Debug)]
+pub struct BulletPart {
+    pub text: String,
+    /// From the start of the bullet, EMU.
+    pub x: f64,
+    pub size_pt: f64,
+    /// Letters written right to left, in their logical order.
     pub rtl: bool,
 }
 
@@ -328,6 +359,10 @@ struct DRun<'a> {
     /// the size is this part of `sz` (superscript, small capitals), taken after the autofit has rounded `sz`
     /// (`!SlidesRules::ts_text`; else `sz` has it)
     part: f64,
+    /// what the language of the run makes of the text (`!SlidesRules::ts_text`; else [`LangKind::Plain`])
+    kind: LangKind,
+    /// the stretch is drawn with the complex-script font of the language, not with the Latin one ([`font_stretches`])
+    own: bool,
 }
 
 impl<'a> DRun<'a> {
@@ -382,6 +417,14 @@ fn is_ll(c: char) -> bool {
     uo_text::props::is_lowercase_letter(u32::from(c))
 }
 
+/// The complex-script font of the language of a run, when the host has it.
+fn language_font<'a>(r: &'a Run, m: &mut Meter<'_>) -> Option<&'a str> {
+    let ctx = r.extras.as_deref().and_then(|e| e.font_fallback.as_deref()).map(super::fallback::FallbackCtx::from)?;
+    super::fallback::language_faces(&ctx, serif_family(r.font.as_deref().unwrap_or("")), ctx.cs.and_then(serifs))
+        .into_iter()
+        .find(|f| m.font_available(f))
+}
+
 /// The capitals of `cap`: PowerPoint has no more letters for it than there were (`ß`, `ﬁ` and `ŉ` stay).
 fn capitals(text: &str, ppt: bool) -> String {
     if !ppt {
@@ -409,6 +452,7 @@ fn display_run<'a>(
     sz: Option<f64>,
     default_sz: f64,
     depth: u32,
+    (kind, own): (LangKind, bool),
     draws: &mut SymbolCodes<'_, '_>,
     out: &mut Vec<DRun<'a>>,
 ) -> Result<(), LayoutError> {
@@ -417,10 +461,10 @@ fn display_run<'a>(
     }
     let ex = src.and_then(|r| r.extras.as_deref());
     if text == "\n" {
-        out.push(DRun { src, text: text.to_string(), sz, font, rise: None, part: 1.0 });
+        out.push(DRun { src, text: text.to_string(), sz, font, rise: None, part: 1.0, kind, own });
         return Ok(());
     }
-    let mut base = DRun { src, text: text.to_string(), sz, font, rise: None, part: 1.0 };
+    let mut base = DRun { src, text: text.to_string(), sz, font, rise: None, part: 1.0, kind, own };
     let ppt = !draws.rules.ts_text;
     if is_symbol_font(font) {
         if draws.codes(font) {
@@ -447,11 +491,11 @@ fn display_run<'a>(
             let m = text.get(start..end).unwrap_or("");
             start = end;
             if pua && draws.codes(sf) {
-                display_run(src, m, sf, sz, default_sz, depth + 1, draws, out)?;
+                display_run(src, m, sf, sz, default_sz, depth + 1, (kind, own), draws, out)?;
             } else if pua {
-                display_run(src, &symbol_text(sf, m), Some(SYMBOL_FAMILY), sz, default_sz, depth + 1, draws, out)?;
+                display_run(src, &symbol_text(sf, m), Some(SYMBOL_FAMILY), sz, default_sz, depth + 1, (kind, own), draws, out)?;
             } else {
-                display_run(src, m, font, sz, default_sz, depth + 1, draws, out)?;
+                display_run(src, m, font, sz, default_sz, depth + 1, (kind, own), draws, out)?;
             }
         }
         return Ok(());
@@ -479,7 +523,7 @@ fn display_run<'a>(
                 let end = rest.find(|c| is_thai(c) != thai).unwrap_or(rest.len());
                 let (a, b) = rest.split_at(end);
                 let part = if thai { base.part * 1.4 } else { base.part };
-                out.push(DRun { src: base.src, text: a.to_string(), sz: base.sz, font: base.font, rise: base.rise, part });
+                out.push(DRun { src: base.src, text: a.to_string(), sz: base.sz, font: base.font, rise: base.rise, part, kind, own });
                 rest = b;
             }
             return Ok(());
@@ -517,9 +561,20 @@ fn display_run<'a>(
                             (true, _) => base.part,
                             _ => 1.0,
                         },
+                        kind,
+                        own,
                     });
                 } else {
-                    out.push(DRun { src: base.src, text: m.to_string(), sz: base.sz, font: base.font, rise: base.rise, part: base.part });
+                    out.push(DRun {
+                        src: base.src,
+                        text: m.to_string(),
+                        sz: base.sz,
+                        font: base.font,
+                        rise: base.rise,
+                        part: base.part,
+                        kind,
+                        own,
+                    });
                 }
             }
         }
@@ -583,6 +638,27 @@ fn drawn(text: &str) -> Cow<'_, str> {
     }
 }
 
+/// The text of a run as it is measured: Arabic written from the left (in a run marked as Chinese, Japanese or Korean) joins its letters
+/// the other way round, which gives them other widths.
+fn shown<'t>(text: &'t str, r: &DRun<'_>) -> Cow<'t, str> {
+    let joins = |c: char| uo_text::bidi::bidi_class(u32::from(c)) == uo_text::bidi::BidiClass::AL;
+    if r.kind.east_asian() && text.chars().any(joins) { Cow::Owned(format!("\u{202d}{}", drawn(text))) } else { drawn(text) }
+}
+
+/// The mark that keeps the painters from ordering a text at the level `lvl` again, where its letters are not written that way by
+/// themselves: Latin and Han from the right, Hebrew and Arabic from the left.
+fn direction_mark(text: &str, lvl: u8) -> Option<char> {
+    use uo_text::bidi::{BidiClass, bidi_class};
+    let has = |of: fn(BidiClass) -> bool| text.chars().any(|c| of(bidi_class(u32::from(c))));
+    if lvl & 1 == 1 && has(|c| c == BidiClass::L) {
+        Some('\u{202e}')
+    } else if lvl & 1 == 0 && has(|c| matches!(c, BidiClass::R | BidiClass::AL)) {
+        Some('\u{202d}')
+    } else {
+        None
+    }
+}
+
 /// A space that hosts a break (not TAB nor no-break space).
 fn is_space(c: char) -> bool {
     c != '\t' && c != '\u{a0}' && is_js_space(c)
@@ -607,6 +683,9 @@ struct Piece {
 ///
 /// `soft`: a line may break after a soft hyphen (`!SlidesRules::ts_text`); `letters`: and between any two letters
 /// (`latinLnBrk="1"`).
+///
+/// Where the text of the runs may be broken between letters depends on their language (`soft`: as PowerPoint does): Korean only at
+/// spaces and dashes, any other one between Hangul syllables too, and beside the numbers in circles and brackets.
 fn break_units(runs: &[DRun<'_>], soft: bool, letters: bool) -> Vec<Vec<Piece>> {
     let mut out: Vec<Vec<Piece>> = Vec::new();
     let mut cur: Vec<Piece> = Vec::new();
@@ -622,6 +701,11 @@ fn break_units(runs: &[DRun<'_>], soft: bool, letters: bool) -> Vec<Vec<Piece>> 
         *nb = false;
     }
     for (ri, r) in runs.iter().enumerate() {
+        let cjk = |c: char| match r.kind {
+            LangKind::Korean => false,
+            _ if soft => is_cjk(c) || matches!(u32::from(c), 0x1100..=0x11FF | 0x2460..=0x24FF | 0x3130..=0x318F | 0xAC00..=0xD7A3),
+            _ => is_cjk(c),
+        };
         if r.text == "\n" {
             close(&mut out, &mut cur, &mut prev, &mut nb);
             out.push(vec![Piece { text: "\n".into(), run: ri, at: 0 }]);
@@ -630,6 +714,9 @@ fn break_units(runs: &[DRun<'_>], soft: bool, letters: bool) -> Vec<Vec<Piece>> 
         let t = r.text.as_str();
         let mut start = 0usize;
         let mut last: Option<char> = None; // the unit before i inside this run
+        // between the words of Thai, in a run of any language, between Thai and a Latin letter, and to Thai
+        // from a digit or a closing bracket (`slides/text/thai-mix`: not from Thai to a digit or to an opening bracket)
+        let thai = if soft && t.chars().any(is_thai) { uo_text::thai::breaks(t) } else { Vec::new() };
         for (i, c0) in t.char_indices() {
             let c = unit_class(c0);
             if c0 == '\t' {
@@ -649,8 +736,12 @@ fn break_units(runs: &[DRun<'_>], soft: bool, letters: bool) -> Vec<Vec<Piece>> 
                 && ((is_space(p) && !nb)
                     || break_after(p)
                     || (soft && p == SOFT_HYPHEN)
+                    || (i > 0 && thai.binary_search(&i).is_ok())
                     || (letters && is_letter(c))
-                    || (p != '\u{a0}' && !is_space(p) && (is_cjk(c) || is_cjk(p))))
+                    || (soft
+                        && ((is_thai(p) && latin_letter(c))
+                            || ((latin_letter(p) || matches!(p, '0'..='9' | ')' | ']' | '}')) && is_thai(c))))
+                    || (p != '\u{a0}' && !is_space(p) && (cjk(c) || cjk(p))))
             {
                 if i > start {
                     cur.push(Piece { text: t.get(start..i).unwrap_or("").into(), run: ri, at: start });
@@ -711,7 +802,7 @@ fn font_of(r: &DRun<'_>, env: &Env<'_>) -> LayoutFont {
     let kern = kern_at.is_some_and(|k| k > 0.0 && size_pt >= k) && !(env.ppt && super::face_numbers::no_kern_table(family));
     // the run's fallback context (only present under `!ts_fallback_fonts`) rides in the face name; a display run whose
     // face was converted (symbol fonts) keeps the plain family
-    let own = r.src.is_some_and(|s| s.font.as_deref().is_none_or(|f| f == family));
+    let own = r.own || r.src.is_some_and(|s| s.font.as_deref().is_none_or(|f| f == family));
     let fb = r.ex().and_then(|e| e.font_fallback.as_deref()).filter(|_| own);
     let family: Box<str> = match fb {
         Some(fb) => super::measure::encode_face(family, fb).into(),
@@ -734,16 +825,23 @@ fn measure_emu(m: &mut Meter<'_>, text: &str, f: &LayoutFont) -> f64 {
     m.measure(text, &mfont(f)) * EMU_PER_POINT
 }
 
-/// The character spacing of a raised or lowered text is reduced with it (`!SlidesRules::ts_text`, whose size is in `part`).
-fn spc_part(r: &DRun<'_>) -> f64 {
-    if r.rise.is_some() && r.part != 1.0 { 2.0 / 3.0 } else { 1.0 }
+/// The character spacing of a raised or lowered text, and of small capitals, is reduced with it (`!SlidesRules::ts_text`, whose size
+/// is in `part`; the TS reduced only the raised and the lowered).
+fn spc_part(r: &DRun<'_>, ppt: bool) -> f64 {
+    if ppt {
+        min(r.part, 1.0)
+    } else if r.rise.is_some() && r.part != 1.0 {
+        2.0 / 3.0
+    } else {
+        1.0
+    }
 }
 
 /// `measureRun`: with the character spacing (`spc`; the autofit does NOT scale it — measured, syn-b-e27).
 fn measure_run(m: &mut Meter<'_>, text: &str, r: &DRun<'_>, f: &LayoutFont, env: &Env<'_>) -> f64 {
     let sc = env.sc;
-    let spc = r.spc().filter(|s| *s != 0.0 && !s.is_nan()).map(|s| s * spc_part(r));
-    let text = if env.ppt { drawn(text) } else { Cow::Borrowed(text) };
+    let spc = r.spc().filter(|s| *s != 0.0 && !s.is_nan()).map(|s| s * spc_part(r, env.ppt));
+    let text = if env.ppt { shown(text, r) } else { Cow::Borrowed(text) };
     let text = text.as_ref();
     if env.stacked {
         let mut cells = Cells::new(f);
@@ -751,7 +849,15 @@ fn measure_run(m: &mut Meter<'_>, text: &str, r: &DRun<'_>, f: &LayoutFont, env:
             .map(|g| cells.of(first_char(g)).0 * EMU_PER_POINT + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra))
             .sum();
     }
-    measure_emu(m, text, f) + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra * cp_len(text))
+    // the letters of a raised or lowered text are not rounded one by one (`slides/text/decoration`, b6a/0021), but an autofit's
+    // are (`slides/text/autofit`)
+    let width = if env.ppt && r.rise.is_some() && sc.auto == 1.0 {
+        const FINE: f64 = 256.0;
+        measure_emu(m, text, &LayoutFont { size_pt: f.size_pt * FINE, ..f.clone() }) / FINE
+    } else {
+        measure_emu(m, text, f)
+    };
+    width + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra * cp_len(text))
 }
 
 fn first_char(g: &str) -> char {
@@ -802,7 +908,8 @@ fn cell(c: char, n: &super::face_numbers::FaceNumbers, other: bool, size_pt: f64
 /// The East Asian and the complex-script fonts whose numbers are known, by the script they have.
 fn has_script(family: &str, c: char) -> bool {
     use uo_fonts::catalog::script_fallbacks::{Script, script_of};
-    let is = |names: &[&str]| names.iter().any(|n| n.eq_ignore_ascii_case(family));
+    let name = super::face_numbers::english(family);
+    let is = |names: &[&str]| names.iter().any(|n| n.eq_ignore_ascii_case(name));
     match script_of(u32::from(c)) {
         Some(Script::Arab) => is(&["arial", "times new roman", "courier new", "tahoma", "segoe ui", "microsoft sans serif"]),
         Some(Script::Hebr) => is(&[
@@ -816,6 +923,31 @@ fn has_script(family: &str, c: char) -> bool {
             "liberation serif",
             "liberation mono",
         ]),
+        // the fonts of Japanese and Chinese have no Hangul (`slides/text/lang-breaks`)
+        Some(Script::Hang)
+            if is(&[
+                "ms gothic",
+                "ms pgothic",
+                "ms ui gothic",
+                "ms mincho",
+                "ms pmincho",
+                "yu gothic",
+                "yu gothic ui",
+                "yu mincho",
+                "meiryo",
+                "meiryo ui",
+                "simsun",
+                "nsimsun",
+                "simhei",
+                "dengxian",
+                "microsoft yahei",
+                "microsoft jhenghei",
+                "mingliu",
+                "pmingliu",
+            ]) =>
+        {
+            false
+        }
         // a latin font of the list has no other script
         _ => ![
             "arial",
@@ -869,7 +1001,7 @@ impl<'f> Families<'f> {
     fn drawer(&mut self, c: char) -> Drawer {
         use super::fallback::{CharClass, FallbackCtx, bopomofo, char_class};
         let u = u32::from(c);
-        if u < 0x0590 {
+        if u < 0x0590 && !super::fallback::asian_sign(u) {
             return Drawer(CharClass::Latin, None, false);
         }
         let (_, own) = self.split.get_or_insert_with(|| super::measure::split_face(self.face));
@@ -898,7 +1030,22 @@ fn family_of(c: char, class: super::fallback::CharClass, family: &str, ctx: &sup
         CharClass::EastAsian if has_script(family, c) => return None,
         _ => {}
     }
-    let serif = [
+    let serif = serif_family(family);
+    let slot = super::fallback::slot_face(u32::from(c), ctx);
+    // Office fetches these from its cloud for a run that names them, not for a character another font lacks
+    let absent = |f: &str| (f.eq_ignore_ascii_case("MS Mincho") || f.eq_ignore_ascii_case("PMingLiU")) && slot != Some(f);
+    fallback_families(u32::from(c), ctx, serif).into_iter().find(|f| has_script(f, c) && !absent(f)).map(Into::into)
+}
+
+/// Whether a family has serifs, where its name tells.
+fn serifs(family: &str) -> Option<bool> {
+    let sans = ["aptos", "arial", "calibri", "carlito", "liberation sans", "segoe ui", "tahoma", "trebuchet ms", "verdana"];
+    if serif_family(family) { Some(true) } else { sans.iter().any(|n| n.eq_ignore_ascii_case(family)).then_some(false) }
+}
+
+/// The Latin families with serifs.
+fn serif_family(family: &str) -> bool {
+    [
         "times new roman",
         "liberation serif",
         "cambria",
@@ -912,8 +1059,7 @@ fn family_of(c: char, class: super::fallback::CharClass, family: &str, ctx: &sup
         "palatino linotype",
     ]
     .iter()
-    .any(|n| n.eq_ignore_ascii_case(family));
-    fallback_families(u32::from(c), ctx, serif).into_iter().find(|f| has_script(f, c)).map(Into::into)
+    .any(|n| n.eq_ignore_ascii_case(family))
 }
 
 /// Whether an East Asian character stands upright in a turned line (`eaVert`, `mongolianVert`); the brackets and the long marks
@@ -1035,11 +1181,13 @@ fn number_end(text: &str, lang: &str, digits: &mut bool) -> Option<usize> {
 }
 
 /// `segOf`: the width of the stretch after a tab and its part before the decimal separator.
-fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], env: &Env<'_>) -> (f64, f64) {
+///
+/// In a Hebrew or Arabic run of a paragraph that runs from the left (`from_left`) the space after the number stands before it.
+fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], env: &Env<'_>, from_left: bool) -> (f64, f64) {
     let mut w_all = 0.0;
     let mut w_dec = -1.0;
     let mut digits = false;
-    for it in items.iter().skip(from) {
+    for (k, it) in items.iter().skip(from).enumerate() {
         if it.text == "\t" || it.text == "\n" {
             break;
         }
@@ -1049,6 +1197,14 @@ fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], en
             && let Some(ix) = if env.ppt { number_end(&it.text, r.lang(), &mut digits) } else { it.text.find(['.', ',']) }
         {
             w_dec = w_all + measure_run(m, it.text.get(..ix).unwrap_or(""), r, &fo, env);
+            if from_left && r.kind.rtl() {
+                let of_number = |c: char| c.is_ascii_digit() || matches!(c, '.' | ',');
+                let same = items.iter().skip(from + k + 1).take_while(|n| n.run == it.run && !matches!(&*n.text, "\t" | "\n"));
+                let after: String = it.text.get(ix..).into_iter().chain(same.map(|n| &*n.text)).collect();
+                let rest = after.trim_start_matches(of_number);
+                let blank = rest.len() - rest.trim_start_matches(is_js_space).len();
+                w_dec += measure_run(m, rest.get(..blank).unwrap_or(""), r, &fo, env);
+            }
         }
         w_all += measure_run(m, &it.text, r, &fo, env);
     }
@@ -1064,6 +1220,10 @@ struct ProtoLine {
     para: usize,
     /// The bullet's width (EMU), which a right-to-left paragraph mirrors around.
     bullet_w: f64,
+    /// The width of the sign that hangs past the margin (EMU).
+    hang: f64,
+    /// The run of the break that ends a line without characters.
+    broken: Option<usize>,
 }
 
 /// `unitW`: the width of a unit and the part of it WITHOUT the trailing spaces (which hang past the line).
@@ -1109,6 +1269,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
     // the continuous factor (character spacing, superscript)
     let font_scale = sc.auto * sc.extra;
     let ppt = !opts.rules.ts_text;
+    m.hebrew = ppt;
     let reduction = tb.x().ln_spc_reduction.unwrap_or(0.0);
     let line_factor = LINE_FACTOR * (1.0 - reduction);
     // insets wider than the box leave a line in the middle of what they cross
@@ -1178,20 +1339,22 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let mut runs: Vec<DRun<'_>> = Vec::new();
         if has_chars {
             for r in &p.runs {
-                display_run(
-                    Some(r),
-                    &r.text,
-                    r.font.as_deref(),
-                    r.sz,
-                    default_sz,
-                    0,
-                    &mut SymbolCodes { m, rules: &opts.rules },
-                    &mut runs,
-                )?;
+                let kind = if ppt { LangKind::of(r.lang.as_deref().unwrap_or("")) } else { LangKind::Plain };
+                let stretches = if kind.complex() && !is_symbol_font(r.font.as_deref()) {
+                    font_stretches(&r.text, kind)
+                } else {
+                    vec![(&*r.text, false)]
+                };
+                let own_font = if stretches.iter().any(|s| s.1) { language_font(r, m) } else { None };
+                for (text, own) in stretches {
+                    let font = if own { own_font.or(r.font.as_deref()) } else { r.font.as_deref() };
+                    let draws = &mut SymbolCodes { m, rules: &opts.rules };
+                    display_run(Some(r), text, font, r.sz, default_sz, 0, (kind, own), draws, &mut runs)?;
+                }
             }
         } else {
             let s = synthetic.get(pi).and_then(|r| r.sz);
-            runs.push(DRun { src: None, text: String::new(), sz: s, font: None, rise: None, part: 1.0 });
+            runs.push(DRun { src: None, text: String::new(), sz: s, font: None, rise: None, part: 1.0, kind: LangKind::Plain, own: false });
         }
         if runs.is_empty() {
             // unreachable with the TS rules (a run with characters always displays): the TS would throw on runs[0]
@@ -1262,9 +1425,6 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 Some(pt) => pt * font_scale,
                 None => tf.size_pt * p.bu().bullet_size_pct.unwrap_or(1.0),
             };
-            // PowerPoint writes the Thai numbers larger than the text
-            let thai = ppt && p.bu().bullet_auto_num.as_deref().is_some_and(|s| s.starts_with("thai"));
-            let size_pt = if thai { size_pt * 1.4 } else { size_pt };
             // the bullet at the SMALLER of marL and marL+indent, the text at the larger (indent > 0 swaps); left of
             // the box the whole first line slides in. The text never starts before the END of the bullet — the
             // character's width at the BULLET size (buSzPct/buSzPts; measured, syn-b-e20/e25/e26)
@@ -1276,6 +1436,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             } else {
                 Cow::Borrowed(btext.as_str())
             };
+            let mut parts = Vec::new();
             let bw = if let Some(img) = p.bu().bullet_image.as_deref() {
                 // PowerPoint makes room for the picture as for a character
                 let size = if ppt { m.image_size(img.media).filter(|(w, h)| *w > 0.0 && *h > 0.0) } else { None };
@@ -1297,6 +1458,16 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 if env.stacked {
                     let mut cells = Cells::new(&bf);
                     raw_bullet.chars().map(|c| cells.of(c).0 * EMU_PER_POINT).sum()
+                } else if ppt && p.bu().bullet_auto_num.is_some() && wingdings.is_none() {
+                    let mut at = 0.0;
+                    for (text, rtl) in number_parts(&raw_bullet, rtl_para) {
+                        // PowerPoint writes the Thai letters of a number larger than the text
+                        let size_pt = if text.chars().any(is_thai) { size_pt * 1.4 } else { size_pt };
+                        let w = measure_emu(m, &text, &LayoutFont { size_pt, ..bf.clone() });
+                        parts.push(BulletPart { text, x: at, size_pt, rtl });
+                        at += w;
+                    }
+                    at
                 } else {
                     measure_emu(m, &raw_bullet, &bf)
                 }
@@ -1317,6 +1488,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 color,
                 image: p.bu().bullet_image.as_deref().cloned(),
                 rtl: rtl_para,
+                parts,
+                link: first_run.ex().filter(|_| !opts.rules.ts_links).and_then(|e| e.hyperlink.clone()),
             });
         }
         // a paragraph that does not count ends the lists of its level and the deeper ones; an empty one that would, does not
@@ -1336,7 +1509,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let tabs = TabCtx { p, def_tab, indent, mar_l };
 
         // grouping into lines by width
-        let mut cur = ProtoLine { runs: Vec::new(), mar_l: first_x, align: align.clone(), bullet, para: pi, bullet_w };
+        let mut cur =
+            ProtoLine { runs: Vec::new(), mar_l: first_x, align: align.clone(), bullet, para: pi, bullet_w, hang: 0.0, broken: None };
         let mut cur_w = 0.0;
         // where each unit of the current line starts in `cur.runs` (kinsoku moves the last one down)
         let mut u_starts: Vec<usize> = Vec::new();
@@ -1357,7 +1531,16 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                          last_max_pt: &mut f64| {
             let line = std::mem::replace(
                 cur,
-                ProtoLine { runs: Vec::new(), mar_l: cont_x, align: align.clone(), bullet: None, para: pi, bullet_w: 0.0 },
+                ProtoLine {
+                    runs: Vec::new(),
+                    mar_l: cont_x,
+                    align: align.clone(),
+                    bullet: None,
+                    para: pi,
+                    bullet_w: 0.0,
+                    hang: 0.0,
+                    broken: None,
+                },
             );
             // line height = the largest size present (an empty line uses the paragraph's size)
             let mut max_pt = if line.runs.is_empty() { empty_pt.get() } else { 0.0 };
@@ -1446,6 +1629,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             if wd.text == "\n" {
                 if ppt {
                     empty_pt.set(scaled_sz(runs.get(wd.run).and_then(|r| r.sz).unwrap_or(default_sz), sc));
+                    cur.broken = cur.runs.is_empty().then_some(wd.run);
                 }
                 flush(&mut cur, &mut cur_w, &mut u_starts, &mut first_line_of_para, &mut pending_spacer, &mut last_max_pt);
                 continue;
@@ -1453,7 +1637,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             if wd.text == "\t" {
                 let mut x_rel = cur.mar_l - ins_l + cur_w;
                 let mut first = cur.runs.is_empty();
-                let seg = seg_of(m, &words, at + 1, &runs, &env);
+                let seg = seg_of(m, &words, at + 1, &runs, &env, !rtl_para);
                 let mut target = tabs.tab_to(x_rel, seg, first);
                 // the TAB is not a break opportunity: it sticks to the next unit — if the pair does not fit, both go
                 // down and the TAB applies on the new line (gd-082972)
@@ -1465,7 +1649,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     flush(&mut cur, &mut cur_w, &mut u_starts, &mut first_line_of_para, &mut pending_spacer, &mut last_max_pt);
                     x_rel = cur.mar_l - ins_l + cur_w;
                     first = true;
-                    let seg = seg_of(m, &words, at + 1, &runs, &env);
+                    let seg = seg_of(m, &words, at + 1, &runs, &env, !rtl_para);
                     target = tabs.tab_to(x_rel, seg, first);
                 }
                 u_starts.push(cur.runs.len());
@@ -1526,8 +1710,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         let c = pc.and_then(|pc| if last { trim_end(&pc.text).chars().next_back() } else { pc.text.chars().next() });
                         c.is_some_and(|c| no_start_in.contains(c))
                     };
-                    !(ea && lang.starts_with(['z', 'Z'])
-                        && (sign(cur.runs.last(), true) || sign(units.get(ui + 1).and_then(|u| u.first()), false)))
+                    !(ea && lang.starts_with(['z', 'Z']) && sign(units.get(ui + 1).and_then(|u| u.first()), false))
                 } else {
                     let sign = u.iter().rev().find(|pc| !trim_end(&pc.text).is_empty()).and_then(|pc| runs.get(pc.run)).zip(last);
                     let w = sign.map_or(0.0, |(r, c)| measure_run(m, c.encode_utf8(&mut [0; 4]), r, &font_of(r, &env), &env));
@@ -1536,6 +1719,9 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     ends && cur_w + kp + w_core - w <= avail_w
                 };
                 if p.x().hanging_punct != Some(false) && hangs {
+                    let sign =
+                        u.iter().rev().find(|pc| !trim_end(&pc.text).is_empty()).and_then(|pc| runs.get(pc.run)).zip(last).filter(|_| ppt);
+                    cur.hang = sign.map_or(0.0, |(r, c)| measure_run(m, c.encode_utf8(&mut [0; 4]), r, &font_of(r, &env), &env));
                     u_starts.push(cur.runs.len());
                     cur.runs.extend(u.iter().cloned());
                     cur_w += kp + w_emu;
@@ -1671,6 +1857,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     }
                 }
             }
+            if let Some(r) = pl.broken.and_then(|k| runs.and_then(|rs| rs.get(k))) {
+                let f = font_of(r, &env);
+                faces.push((f.size_pt, face_ratio(m, &f)));
+            }
             // the end of the paragraph is on its last line, in the latin font of `endParaRPr` or of its last run
             let ends = proto.get(i + 1).is_none_or(|n| n.para != pl.para);
             if ppt
@@ -1681,6 +1871,12 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 if let Some(own) = tb.paragraphs.get(pl.para).and_then(|p| p.x().end_font().map(Box::from)) {
                     f.family = own;
                     f.size_pt = scaled_sz(r.sz.unwrap_or(default_sz), sc);
+                } else if r.kind == LangKind::Complex
+                    && !r.own
+                    && let Some(own) = r.src.and_then(|run| language_font(run, m))
+                {
+                    // the end is of the language of the run, whatever its last letters are (`slides/text/thai-mix`)
+                    f.family = own.into();
                 }
                 faces.push((f.size_pt, face_ratio(m, &f)));
             }
@@ -1769,6 +1965,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         }
     }
     let mut col_idx = 0.0;
+    // how far a line with a sign past the margin moved the rest of its centred paragraph
+    let mut carried: (u32, f64) = (0, 0.0);
     let mut reach = (f64::INFINITY, f64::NEG_INFINITY);
 
     // materialize the lines: join contiguous pieces of the SAME run, measure and align
@@ -1838,7 +2036,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             let Some(mm) = merged.get(mi) else { break };
             if mm.text == "\t" {
                 let x_rel = pl.mar_l - ins_l + w;
-                let seg = seg_of(m, &merged, mi + 1, runs, &env);
+                let seg = seg_of(m, &merged, mi + 1, runs, &env, !rtl_para);
                 let from = pl.mar_l + w;
                 w += tabs.tab_to(x_rel, seg, mi == 0) - x_rel;
                 seg_no += 1;
@@ -1873,10 +2071,11 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         fill_tile: false,
                         alpha: None,
                         rtl: false,
+                        mark: None,
                     });
                     meta.push((seg_no, lvls.get(mi).copied().unwrap_or(0)));
                     seg_no += 1;
-                    kinds.push(kind_of(r, &env));
+                    kinds.push(kind_of(r, mm.run, &env));
                 }
                 continue;
             }
@@ -1910,7 +2109,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     }
                 }),
                 strike: ex.and_then(|e| e.strike).unwrap_or(false),
-                spc: r.spc().filter(|v| *v != 0.0 && !v.is_nan()).map(|v| v * spc_part(r) * EMU_PER_POINT * sc.extra),
+                spc: r.spc().filter(|v| *v != 0.0 && !v.is_nan()).map(|v| v * spc_part(r, ppt) * EMU_PER_POINT * sc.extra),
                 outline: ex.and_then(|e| e.fx().outline.clone()),
                 patt_fill: ex.and_then(|e| e.fx().patt_fill.clone()),
                 grad_fill: ex.and_then(|e| e.fx().grad_fill.clone()),
@@ -1918,9 +2117,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 fill_tile: ex.and_then(|e| e.fx().fill_image.as_ref().and(e.fx().fill_tile)).unwrap_or(false),
                 alpha: ex.and_then(|e| e.alpha),
                 rtl: lvl & 1 == 1,
+                mark: None,
             };
             if ppt {
-                kinds.push(kind_of(r, &env));
+                kinds.push(kind_of(r, mm.run, &env));
             }
             placed.push(pr);
             meta.push((seg_no, lvl));
@@ -1935,8 +2135,9 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             rtl_para && &*pl.align == "dist" && placed.len() == 1 && placed.first().is_some_and(|p0| space_tokens(&p0.text).len() <= 1);
         // PowerPoint spreads all the characters of a distributed line alike, spaces too, from the first one that is no space and
         // after the last tab; a single one is centred
-        // (Hebrew and Arabic lines give it to their word gaps only)
-        let spread = ppt && !dist_centre && &*pl.align == "dist" && !merged.iter().any(|p| p.text.chars().any(maybe_rtl));
+        // (a line with a complex script gives it to its word gaps only)
+        let words = |c: char| maybe_rtl(c) || super::fallback::complex_script(c);
+        let spread = ppt && !dist_centre && &*pl.align == "dist" && !merged.iter().any(|p| p.text.chars().any(words));
         let mut from = if spread {
             merged.iter().rposition(|p| p.text == "\t").map_or(0, |i| merged.iter().take(i).filter(|p| p.text != "\t").count())
         } else {
@@ -1972,13 +2173,36 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         if spread && !dist_centre && !placed.is_empty() {
             let extra = col_w - (pl.mar_l - ins_l) - w;
             if extra > 0.0 {
-                let gap = extra / (letters - 1.0);
+                // a space takes a quarter of its size first, as in justified East Asian text
+                let spaces = |p: &PlacedRun| p.text.chars().filter(|c| is_js_space(*c)).count() as f64;
+                let own = |p: &PlacedRun| p.font.size_pt / 4.0 * EMU_PER_POINT;
+                let most: f64 = placed.iter().skip(from).map(|p| spaces(p) * own(p)).sum();
+                let part = min(1.0, if most > 0.0 { extra / most } else { 0.0 });
+                let gap = (extra - most * part) / (letters - 1.0);
+                if most > 0.0 {
+                    // the spaces apart from the words
+                    let cut: Vec<PlacedRun> = placed.split_off(from);
+                    let (cut_kinds, cut_meta) = (kinds.split_off(from), meta.split_off(from));
+                    for ((p, k), mt) in cut.into_iter().zip(cut_kinds).zip(cut_meta) {
+                        let r = runs.get(k.run);
+                        let mut x = p.x;
+                        for t in space_tokens(&p.text) {
+                            let tw = r.map_or(0.0, |r| measure_run(m, t, r, &p.font, &env));
+                            placed.push(PlacedRun { text: t.to_string(), x, w: tw, ..p.clone() });
+                            kinds.push(k.clone());
+                            meta.push(mt);
+                            x += tw;
+                        }
+                    }
+                }
                 let mut add = 0.0;
                 for p in placed.iter_mut().skip(from) {
                     p.x += add;
-                    let grown = gap * cp_len(&p.text);
+                    let blank = spaces(p) * own(p) * part;
+                    let grown = gap * cp_len(&p.text) + blank;
                     p.w += grown;
-                    p.spc = Some(p.spc.unwrap_or(0.0) + gap);
+                    // (a piece is all spaces or has none)
+                    p.spc = Some(p.spc.unwrap_or(0.0) + grown / max(1.0, cp_len(&p.text)));
                     add += grown;
                 }
                 w += extra;
@@ -1990,9 +2214,12 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         let lit = ppt && just && kinds.iter().any(|k| k.highlight.is_some());
         if (just || dist) && (!last_of_para || dist || lit) && !placed.is_empty() {
             // justified: the space left goes to the SPACES between words (dist: the last line too)
-            let extra = if last_of_para && lit { 0.0 } else { col_w - (pl.mar_l - ins_l) - w };
+            // (the sign that hangs past the margin takes no part)
+            let extra = if last_of_para && lit { 0.0 } else { col_w - (pl.mar_l - ins_l) - w + pl.hang };
             // merged.find((m) => m.text === pr.text)?.run ?? merged[0].run
+            // (the TS; the text of a piece is not always the one of its run: a soft hyphen is not drawn)
             let run_by_text = |text: &str| -> Option<usize> { merged.iter().find(|x| x.text == text).or(merged.first()).map(|x| x.run) };
+            let run_of = |kind: Option<&super::marks::Kind>, text: &str| if ppt { kind.map(|k| k.run) } else { run_by_text(text) };
             let mut pieces: Vec<PlacedRun> = Vec::new();
             let mut pmeta: Vec<(u32, u8)> = Vec::new();
             let mut pkinds: Vec<super::marks::Kind> = Vec::new();
@@ -2006,7 +2233,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     continue;
                 }
                 let mut x0 = pr.x;
-                let rr = run_by_text(&pr.text).and_then(|ix| runs.get(ix));
+                let rr = run_of(kinds.get(k), &pr.text).and_then(|ix| runs.get(ix));
                 for t in toks {
                     let tw = match rr {
                         Some(r) => measure_run(m, t, r, &pr.font, &env),
@@ -2022,7 +2249,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             if dist && pieces.len() == 1 && pieces.first().is_some_and(|p0| p0.text.chars().nth(1).is_some()) {
                 let p0 = pieces.remove(0);
                 let chars: Vec<char> = p0.text.chars().collect();
-                let rr = run_by_text(&p0.text).and_then(|ix| runs.get(ix));
+                let rr = run_of(pkinds.first(), &p0.text).and_then(|ix| runs.get(ix));
                 let mut x0 = p0.x;
                 let g = if extra > 0.0 { extra / (chars.len() as f64 - 1.0) } else { 0.0 };
                 let mt = pmeta.first().copied().unwrap_or((0, 0));
@@ -2043,6 +2270,39 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             let all_space = |s: &str| !s.is_empty() && s.chars().all(is_js_space);
             let n = pieces.len();
             let gaps = pieces.iter().enumerate().filter(|(k, p)| all_space(&p.text) && k + 1 < n).count();
+            // in Chinese, Japanese and Korean a space takes a quarter of its size at most, and all the letters share the rest
+            // (`slides/text/justify-asian`; not in a paragraph of `thaiDist` or `justLow`)
+            let mut shared = 0.0;
+            if ppt
+                && just
+                && tb.paragraphs.get(pl.para).is_some_and(|p| p.align.as_deref() == Some("just"))
+                && extra > 0.0
+                && !last_of_para
+                && merged.first().and_then(|pc| runs.get(pc.run)).is_some_and(|r| r.kind.east_asian())
+            {
+                let most: f64 =
+                    pieces.iter().take(n - 1).filter(|p| all_space(&p.text)).map(|p| p.font.size_pt / 4.0 * EMU_PER_POINT).sum();
+                let letters: f64 = pieces.iter().map(|p| cp_len(&p.text)).sum();
+                if extra > most && letters > 1.0 {
+                    shared = extra - most;
+                    let each = shared / (letters - 1.0);
+                    let mut add = 0.0;
+                    for p in &mut pieces {
+                        p.x += add;
+                        let grown = each * cp_len(&p.text);
+                        p.w += grown;
+                        p.spc = Some(p.spc.unwrap_or(0.0) + each);
+                        add += grown;
+                    }
+                    if gaps == 0 {
+                        placed = pieces.clone();
+                        meta.clone_from(&pmeta);
+                        kinds.clone_from(&pkinds);
+                        w += extra;
+                    }
+                }
+            }
+            let extra = extra - shared;
             if (extra > 0.0 || lit) && gaps > 0 {
                 let extra = max(extra, 0.0);
                 let g = extra / gaps as f64;
@@ -2057,7 +2317,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         }
                     }
                 }
-                w += extra;
+                w += extra + shared;
                 if ppt {
                     kinds = pkinds;
                 }
@@ -2071,11 +2331,19 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             }
         } else if &*pl.align == "ctr" || dist_centre {
             dx = (col_w - (pl.mar_l - ins_l) - w) / 2.0;
+            if ppt {
+                let para = u32::try_from(pl.para).unwrap_or(u32::MAX);
+                dx += if carried.0 == para { carried.1 } else { 0.0 };
+                if pl.hang > 0.0 && dx < 0.0 {
+                    carried = (para, dx);
+                }
+            }
         } else if &*pl.align == "r" {
             dx = col_w - (pl.mar_l - ins_l) - w;
         }
         // a line longer than a box that does not wrap reaches out of it on the side of its alignment
-        if dx > 0.0 || (ppt && !wrap) {
+        // (and a centred one that has a sign past the margin goes past both)
+        if dx > 0.0 || (ppt && (!wrap || (pl.hang > 0.0 && &*pl.align == "ctr"))) {
             for pr in &mut placed {
                 pr.x += dx;
             }
@@ -2089,6 +2357,11 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         }
         // front D: each tab segment in its visual order, and a right-to-left paragraph mirrored in the column (its bullet too)
         if pb.is_some() {
+            if ppt {
+                for (p, (_, level)) in placed.iter_mut().zip(&meta) {
+                    p.mark = direction_mark(&p.text, *level);
+                }
+            }
             let mirror = rtl_para.then_some(2.0 * ins_l + col_w);
             bidi_reposition(&mut placed, &meta, mirror);
             if drop_spaces && !ppt {
@@ -2201,8 +2474,38 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
     Ok(TextLayoutResult { lines, total_h })
 }
 
+/// The number of a list in the pieces it is drawn in, from the left: the Thai letters apart, for they have a size of their own,
+/// and in a right-to-left paragraph (`rtl`) by its order, with the brackets that face the other way written so, as in
+/// PowerPoint's own file (`1)` is `(1` there). Letters written right to left stay in their order, marked.
+fn number_parts(text: &str, rtl: bool) -> Vec<(String, bool)> {
+    if rtl && text.chars().any(maybe_rtl) {
+        return vec![(text.to_owned(), true)];
+    }
+    let mut shown = text.to_owned();
+    if rtl {
+        // a number or Latin letters, and the signs around it: these go to the other side
+        let word = |c: char| c.is_alphanumeric();
+        let from = text.find(word).unwrap_or(0);
+        let to = text.rfind(word).and_then(|i| text.get(i..)?.chars().next().map(|c| i + c.len_utf8())).unwrap_or(text.len());
+        let turned = |s: &str| {
+            s.chars().rev().map(|c| uo_text::bidi::mirror(u32::from(c)).and_then(char::from_u32).unwrap_or(c)).collect::<String>()
+        };
+        if let (Some(before), Some(middle), Some(after)) = (text.get(..from), text.get(from..to), text.get(to..)) {
+            shown = format!("{}{middle}{}", turned(after), turned(before));
+        }
+    }
+    let mut out: Vec<(String, bool)> = Vec::new();
+    for c in shown.chars() {
+        match out.last_mut() {
+            Some((t, _)) if t.chars().any(is_thai) == is_thai(c) => t.push(c),
+            _ => out.push((c.to_string(), false)),
+        }
+    }
+    out
+}
+
 /// What the marks of a line need of a run.
-fn kind_of(r: &DRun<'_>, env: &Env<'_>) -> super::marks::Kind {
+fn kind_of(r: &DRun<'_>, run: usize, env: &Env<'_>) -> super::marks::Kind {
     let deco = r.ex().and_then(|e| e.deco());
     super::marks::Kind {
         highlight: r.ex().and_then(|e| e.highlight().cloned()),
@@ -2210,6 +2513,7 @@ fn kind_of(r: &DRun<'_>, env: &Env<'_>) -> super::marks::Kind {
         underline_color: deco.and_then(|d| d.underline_color.clone()),
         double_strike: deco.is_some_and(|d| d.double_strike),
         full_size: scaled_sz(r.sz.unwrap_or(env.default_sz), env.sc),
+        run,
     }
 }
 
@@ -2238,7 +2542,8 @@ fn stack_line(
     flow: Flow,
     para: usize,
 ) {
-    let middle = if flow == Flow::StackedRtl { page_w - top - single / 2.0 } else { top + single / 2.0 };
+    // the letters stand at the left of the room of the line, whichever side it starts from
+    let middle = if flow == Flow::StackedRtl { page_w - top - height } else { top } + single / 2.0;
     let para = u32::try_from(para).unwrap_or(u32::MAX);
     let mut put = |line: PlacedLine| lines.push(line);
     // from the top of its cell to the baseline of a letter
@@ -2260,8 +2565,16 @@ fn stack_line(
             let step = room.0 * EMU_PER_POINT + r.spc.unwrap_or(0.0);
             if !is_js_space(c) {
                 let w = measure_emu(m, g, &r.font);
-                let run =
-                    PlacedRun { text: g.to_string(), x: middle - w / 2.0, w, spc: None, underline: false, strike: false, ..r.clone() };
+                let run = PlacedRun {
+                    text: g.to_string(),
+                    x: middle - w / 2.0,
+                    w,
+                    spc: None,
+                    underline: false,
+                    strike: false,
+                    mark: None,
+                    ..r.clone()
+                };
                 let baseline = at + down(room);
                 put(PlacedLine { runs: vec![run], top: baseline, baseline, height: 0.0, bullet: None, para, marks: Vec::new() });
             }
@@ -2415,6 +2728,8 @@ struct ParaBidi {
     para: BidiParagraph,
     /// the byte where each display run starts in the paragraph text
     starts: Vec<usize>,
+    /// the UTF-16 unit of each byte of it, and its length
+    units: Vec<u32>,
     /// the paragraph is right to left (`a:pPr rtl`)
     rtl: bool,
 }
@@ -2423,43 +2738,57 @@ impl ParaBidi {
     /// `None` for a left-to-right paragraph whose text resolves all at level 0 (Latin text costs one scan, no allocation
     /// past the text).
     fn of(runs: &[DRun<'_>], rtl: bool, ppt: bool, scratch: &mut BidiScratch) -> Option<ParaBidi> {
-        let rtl_run = |r: &DRun<'_>| (ppt && super::fallback::rtl_lang(r.lang())) || r.text.chars().any(maybe_rtl);
-        if !rtl && !runs.iter().any(rtl_run) {
+        let rtl_run = |r: &DRun<'_>| r.kind.rtl() || (!r.kind.east_asian() && r.text.chars().any(maybe_rtl));
+        // (Hebrew in a run marked as Chinese is left to right, but the painters have to be told)
+        if !rtl && !runs.iter().any(|r| rtl_run(r) || r.text.chars().any(maybe_rtl)) {
             return None;
         }
-        let mut text = String::new();
         let mut starts = Vec::with_capacity(runs.len());
+        let mut len = 0;
+        // each unit as the language of its run orders it, and the unit of each byte of the text
+        let (mut text, mut units): (Vec<u16>, Vec<u32>) = (Vec::new(), Vec::new());
+        let to32 = |v: usize| u32::try_from(v).unwrap_or(u32::MAX);
+        let mut spans: Vec<RunSpan> = Vec::new();
         for r in runs {
-            starts.push(text.len());
+            starts.push(len);
+            len += r.text.len();
+            let from = to32(text.len());
             if r.text == "\n" {
-                text.push(' ');
+                units.push(from);
+                text.push(u16::from(b' '));
             } else {
-                text.push_str(&r.text);
+                for c in r.text.chars() {
+                    units.extend(std::iter::repeat_n(to32(text.len()), c.len_utf8()));
+                    text.extend_from_slice(ordered_as(c, r.kind).encode_utf16(&mut [0; 2]));
+                }
+            }
+            if ppt {
+                spans.push(RunSpan { range: from..to32(text.len()), rtl: r.kind.rtl() });
             }
         }
+        units.push(to32(text.len()));
         let base = if rtl { BaseDirection::Rtl } else { BaseDirection::Ltr };
         let mut para = BidiParagraph::default();
-        let to32 = |v: usize| u32::try_from(v).unwrap_or(u32::MAX);
-        let spans: Vec<RunSpan> = if ppt {
-            runs.iter()
-                .zip(&starts)
-                .map(|(r, &at)| RunSpan { range: to32(at)..to32(at + r.text.len()), rtl: super::fallback::rtl_lang(r.lang()) })
-                .collect()
-        } else {
-            Vec::new()
-        };
         let rules = if ppt { &BidiRules::POWERPOINT_LANGUAGES } else { &BidiRules::POWERPOINT };
-        resolve_str(&text, base, &spans, &[], rules, scratch, &mut para);
-        if !rtl && para.is_all_ltr() {
+        resolve_utf16(&text, base, &spans, &[], rules, scratch, &mut para);
+        if ppt && turn_brackets(&mut text, runs, &spans, &para) {
+            resolve_utf16(&text, base, &spans, &[], rules, scratch, &mut para);
+        }
+        if !rtl && para.is_all_ltr() && !(ppt && runs.iter().any(|r| r.text.chars().any(maybe_rtl))) {
             return None;
         }
-        Some(ParaBidi { para, starts, rtl })
+        Some(ParaBidi { para, starts, units, rtl })
+    }
+
+    /// The unit of a byte of the text.
+    fn unit(&self, byte: usize) -> u32 {
+        self.units.get(byte).or(self.units.last()).copied().unwrap_or(0)
     }
 
     /// Whether the character before `at` in a piece runs in the direction opposite to the paragraph's.
     fn against(&self, pc: &Piece, at: usize) -> bool {
         let i = self.starts.get(pc.run).copied().unwrap_or(0) + pc.at + at;
-        let unit = i.checked_sub(1).and_then(|i| u32::try_from(i).ok());
+        let unit = i.checked_sub(1).map(|i| self.unit(i));
         unit.is_some_and(|u| self.para.level_at(u).is_rtl() != self.para.base_level().is_rtl())
     }
 
@@ -2474,12 +2803,16 @@ impl ParaBidi {
             return (merged, Vec::new());
         }
         let mut lv: Vec<Level> = Vec::new();
-        let to32 = |v: usize| u32::try_from(v).unwrap_or(u32::MAX);
-        line_levels(&self.para, to32(start)..to32(end), scratch, &mut lv);
+        let from = self.unit(start);
+        line_levels(&self.para, from..self.unit(end), scratch, &mut lv);
         let base = self.para.base_level().number();
         // the parity of the island a character is in, next to its level: [`bidi_reposition`] orders the islands apart
-        let island = |i: usize| if self.para.islands().partition_point(|&u| u <= to32(i)) & 1 == 1 { ISLAND } else { 0 };
-        let level_at = |i: usize| i.checked_sub(start).and_then(|k| lv.get(k)).map_or(base, |l| l.number()) | island(i);
+        let island = |u: u32| if self.para.islands().partition_point(|&v| v <= u) & 1 == 1 { ISLAND } else { 0 };
+        let level_at = |i: usize| {
+            let u = self.unit(i);
+            let level = u.checked_sub(from).and_then(|k| lv.get(usize::try_from(k).ok()?));
+            level.map_or(base, |l| l.number()) | island(u)
+        };
         let mut out: Vec<Piece> = Vec::with_capacity(merged.len());
         let mut lvls: Vec<u8> = Vec::with_capacity(merged.len());
         for pc in merged {
@@ -2505,6 +2838,57 @@ impl ParaBidi {
         }
         (out, lvls)
     }
+}
+
+/// A character standing for `c` with the direction the language of its run gives it, of the same length in UTF-16: in Hebrew and
+/// Arabic every letter that is not Latin runs from the right and the digits of an Arabic run are Arabic numbers; in Chinese,
+/// Japanese and Korean the letters of Hebrew and Arabic run from the left.
+fn ordered_as(c: char, kind: LangKind) -> char {
+    use uo_text::bidi::{BidiClass, bidi_class};
+    let class = bidi_class(u32::from(c));
+    let same = |one: char, two: char| if c.len_utf16() == 1 { one } else { two };
+    match class {
+        BidiClass::R | BidiClass::AL if kind.east_asian() => same('a', '\u{10000}'),
+        BidiClass::L if kind.rtl() && !super::fallback::latin_letter(c) => same('א', '\u{10800}'),
+        BidiClass::EN if kind == LangKind::Arabic => same('\u{661}', c),
+        _ => c,
+    }
+}
+
+/// In a run written from the right PowerPoint gives a stretch in the Latin font one direction once it has met a closing bracket that
+/// runs from the right: `(abc) def` after Hebrew comes out as `fed )cba(`. Turns the Latin letters of these stretches; `true`: some were.
+fn turn_brackets(text: &mut [u16], runs: &[DRun<'_>], spans: &[RunSpan], para: &BidiParagraph) -> bool {
+    let mut open: Vec<u16> = Vec::new();
+    let mut turned = false;
+    for (r, span) in runs.iter().zip(spans) {
+        let range = span.range.start as usize..span.range.end as usize;
+        let Some(units) = text.get_mut(range.clone()) else { continue };
+        let mut met = false;
+        for (i, u) in units.iter().enumerate() {
+            let pair = match u {
+                0x28 | 0x5B | 0x7B => {
+                    open.push(*u);
+                    continue;
+                }
+                0x29 => 0x28,
+                0x5D => 0x5B,
+                0x7D => 0x7B,
+                _ => continue,
+            };
+            if let Some(at) = open.iter().rposition(|o| *o == pair) {
+                open.truncate(at);
+                met |= para.level_at(span.range.start.saturating_add(u32::try_from(i).unwrap_or(u32::MAX))).is_rtl();
+            }
+        }
+        if met && r.kind.rtl() && !r.own {
+            let latin = |u: u16| char::from_u32(u32::from(u)).is_some_and(super::fallback::latin_letter);
+            for u in units.iter_mut().filter(|u| latin(**u)) {
+                *u = 0x5D0;
+                turned = true;
+            }
+        }
+    }
+    turned
 }
 
 /// The bit over a piece's level (at most 126) that tells one island of the paragraph from the next.

@@ -458,7 +458,7 @@ impl Canvas for RecCanvas {
         self.lines.push(l);
     }
 
-    fn fill_text(&mut self, text: &str, x: f64, y: f64) {
+    fn fill_text(&mut self, text: &str, x: f64, y: f64, _: bool) {
         let l = format!("fillText {} {} | {} fs={} {}", q(text), self.p(x, y), self.text_state(), self.paint(&self.s.fill), self.fx());
         self.lines.push(l);
     }

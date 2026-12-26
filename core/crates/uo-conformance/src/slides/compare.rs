@@ -34,12 +34,23 @@ const NARROW: f64 = 4.0;
 const TONE: f64 = 6.0;
 /// A filled path at most this thick (pt) is a line (an underline is a rectangle on one side and a stroke on the other).
 const THIN: f64 = 3.0;
+/// A stroke that goes up or down by less than this (pt) is level: PowerPoint's points are on a grid as coarse.
+const LEVEL: f64 = 0.14;
 /// A fill smaller than this (pt) on both sides is a speck.
 const SPECK: f64 = 1.5;
 /// A distance counts whole up to this; more than this counts by its logarithm, so that one term does not hide the others.
 pub const CAP: f64 = 20.0;
 /// Two lines with more than this part of their characters to change are not versions of each other.
 const UNLIKE: f64 = 0.6;
+
+/// The letters of a line reach this far above the baseline, at least and at most (em): an `x`, an accent on a capital.
+const INK_HIGH: (f64, f64) = (0.4, 0.95);
+/// And this far below it: a line without tails, a `g`.
+const INK_LOW: (f64, f64) = (-0.05, 0.25);
+/// The middle of a letter, a dot or an accent is this far above and below it (em); the next label, turned too, is not nearer.
+const INK_MID: (f64, f64) = (0.75, 0.15);
+/// The ink of its letters starts and ends inside the line, by less than this (a round letter has no corners), or this far outside (em).
+const INK_SIDE: (f64, f64) = (0.3, 0.1);
 
 /// How bad a distance is.
 fn grade(d: f64) -> f64 {
@@ -140,7 +151,17 @@ impl Tally {
             self.miss("back", 1.0, gap(&p.back, &o.back), || format!("background {} for {}", o.back, p.back));
         }
         // the letters PowerPoint draws as shapes are compared as text where ours are text, and as shapes elsewhere
-        let mut p = p.clone();
+        let (mut p, mut o) = (p.clone(), o.clone());
+        regroup(&mut p, &mut o);
+        self.outlined(&mut p, &mut o);
+        // the ink of a letter that PowerPoint outlines and whose pen is off the page: ours is a letter there, in no line either
+        let edge = |b: &[f64; 4]| b[0] < 0.02 || b[1] < 0.02 || b[2] > p.w - 0.02 || b[3] > p.h - 0.02;
+        let within =
+            |b: &[f64; 4], r: &[f64; 4]| b[0] >= r[0] - SPECK && b[1] >= r[1] - SPECK && b[2] <= r[2] + SPECK && b[3] <= r[3] + SPECK;
+        let count = p.objects.len();
+        p.objects.retain(|f| f.kind == Kind::Image || !edge(&f.b) || !o.off.iter().any(|r| within(&f.b, r)));
+        self.in_part |= p.objects.len() < count;
+        let o = &o;
         let (of_p, _) = twins(&p, o);
         let words: Vec<Vec<char>> = o.lines.iter().map(|b| b.text.chars().collect()).collect();
         for (l, twin) in std::mem::take(&mut p.lines).into_iter().zip(of_p) {
@@ -149,6 +170,55 @@ impl Tally {
         self.text(&p, o);
         self.emoji(&p, o);
         self.boxes(&p, o);
+    }
+
+    /// The labels of a chart that are turned, but not upright, are outlines in PowerPoint's PDF, without the words: nothing there says
+    /// that they are text. A line of ours at such an angle that PowerPoint has not is compared with the fills of its colour that
+    /// lie on it: together they have to begin and end where its letters do, and to be as high as letters. That is the place and
+    /// the size of the text, not its words. Fills that say less (a text that was cut) or a line without any stay different.
+    fn outlined(&mut self, p: &mut Page, o: &mut Page) {
+        let (_, of_o) = twins(p, o);
+        let mut of_o = of_o.into_iter();
+        let (objects, boxes) = (&mut p.objects, &o.objects);
+        o.lines.retain(|b| {
+            if of_o.next().flatten().is_some() || b.angle % 90.0 == 0.0 {
+                return true;
+            }
+            let ((c, d), (u, v)) = (super::drawing::turn(b.angle), along(b));
+            let on = |f: &Object| {
+                let (x, y) = ((f.b[0] + f.b[2]) / 2.0, (f.b[1] + f.b[3]) / 2.0);
+                let (at, off) = (x * c + y * d - u, y * c - x * d - v);
+                // (what is a box in ours too is no letter)
+                f.kind == Kind::Fill
+                    && !boxes.iter().any(|g| edges(&g.b, &f.b) <= EDGE)
+                    && b.paints.first().is_some_and(|p| same_paint(p, &f.paint))
+                    && (0.0..=b.len + INK_MID.1 * b.size).contains(&at)
+                    && (-INK_MID.0 * b.size..=INK_MID.1 * b.size).contains(&off)
+            };
+            let ink =
+                objects.iter().filter(|f| on(f)).fold([f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY], |m, f| {
+                    [min(m[0], f.b[0]), min(m[1], f.b[1]), max(m[2], f.b[2]), max(m[3], f.b[3])]
+                });
+            // the box of a text whose letters go `high` above the baseline and `low` below it, and start and end `side` inside
+            let held = |high: f64, low: f64, side: f64| {
+                let ends = [u + side * b.size, u + b.len - side * b.size];
+                ends.into_iter()
+                    .flat_map(|u| [v - high * b.size, v + low * b.size].map(|v| (u * c - v * d, u * d + v * c)))
+                    .fold([f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY], |m, q| {
+                        [min(m[0], q.0), min(m[1], q.1), max(m[2], q.0), max(m[3], q.1)]
+                    })
+            };
+            // (the dots of a text that was cut are low)
+            let high = if b.text.ends_with('\u{2026}') { 0.0 } else { INK_HIGH.0 };
+            let (least, most) = (held(high, INK_LOW.0, INK_SIDE.0), held(INK_HIGH.1, INK_LOW.1, -INK_SIDE.1));
+            let same =
+                (0..4).all(|i| if i < 2 { most[i] <= ink[i] && ink[i] <= least[i] } else { least[i] <= ink[i] && ink[i] <= most[i] });
+            if same {
+                self.in_part = true;
+                objects.retain(|f| !on(f));
+            }
+            !same
+        });
     }
 
     /// Each picture of an emoji has one of ours in it, and each of ours is in one: how it looks is not compared.
@@ -421,6 +491,132 @@ fn twins(p: &Page, o: &Page) -> (Vec<Option<usize>>, Vec<Option<usize>>) {
     pair(pairs, p.lines.len(), o.lines.len())
 }
 
+/// How far off the baseline of a line a piece of it may stand: a raised or a lowered text is drawn at 30 % of the size.
+const OFF_LINE: f64 = 0.35;
+/// A line is not looked for in more pieces than this.
+const PIECES: usize = 12;
+
+/// Gives a line the same pieces on both sides. A line of a reading is what lies near on a baseline (`drawing::group`), and what
+/// is just that near falls on either side with the last digit of PowerPoint's PDF: a raised text stands off the baseline by the
+/// 30 % of the size that the rule allows (`2` and `abc` of `x²abc` are one line or two), a number at a tab one and a half times the
+/// size away. The same letters in the same places are then one line on one side and several on the other. They are compared
+/// as the longer one; where each piece starts and ends is still compared ([`Tally::pieces`]), or its place in the text is.
+fn regroup(p: &mut Page, o: &mut Page) {
+    // ours in pieces: their letters, put in the order they stand in, are the text of PowerPoint's line
+    let (of_p, of_o) = twins(p, o);
+    let mut free: Vec<bool> = of_o.iter().map(Option::is_none).collect();
+    for a in p.lines.iter().zip(&of_p).filter(|(_, t)| t.is_none()).map(|(a, _)| a) {
+        let of: Vec<usize> = (0..o.lines.len()).filter(|j| free[*j] && holds(a, &o.lines[*j])).collect();
+        if (2..=PIECES).contains(&of.len())
+            && let Some(l) = joined(&of.iter().map(|j| &o.lines[*j]).collect::<Vec<_>>()).filter(|l| l.text == a.text)
+        {
+            of.iter().for_each(|j| free[*j] = false);
+            o.lines[of[0]] = l;
+            of[1..].iter().for_each(|j| o.lines[*j].text.clear());
+        }
+    }
+    o.lines.retain(|l| !l.text.is_empty());
+    // PowerPoint's in pieces: each one is the letters of ours that stand where it does
+    let (of_p, of_o) = twins(p, o);
+    let mut free: Vec<bool> = of_p.iter().map(Option::is_none).collect();
+    for b in o.lines.iter().zip(&of_o).filter(|(_, t)| t.is_none()).map(|(b, _)| b) {
+        let of: Vec<usize> = (0..p.lines.len()).filter(|i| free[*i] && p.lines[*i].shapes.is_empty() && holds(b, &p.lines[*i])).collect();
+        if (2..=PIECES).contains(&of.len())
+            && let Some(l) = pieced(b, &of.iter().map(|i| &p.lines[*i]).collect::<Vec<_>>())
+        {
+            of.iter().for_each(|i| free[*i] = false);
+            p.lines[of[0]] = l;
+            of[1..].iter().for_each(|i| p.lines[*i].text.clear());
+        }
+    }
+    p.lines.retain(|l| !l.text.is_empty());
+}
+
+/// The start of a line along its baseline, and the baseline.
+fn along(l: &Line) -> (f64, f64) {
+    let (c, d) = super::drawing::turn(l.angle);
+    (l.x * c + l.y * d, l.y * c - l.x * d)
+}
+
+/// Whether `piece` lies on `line`, between its ends.
+fn holds(line: &Line, piece: &Line) -> bool {
+    let ((u, v), (pu, pv)) = (along(line), along(piece));
+    // (an edge that was not measured is NaN, and rules nothing out)
+    let outside = pu < u - DW || pu + piece.len > u + line.len + DW;
+    !turned(line, piece)
+        && abs(v - pv) <= OFF_LINE * max(line.size, piece.size)
+        && !outside
+        && line.text.contains(piece.text.chars().next().unwrap_or(' '))
+}
+
+/// Some lines of ours as the one that has all of their letters; the baseline is the one of the first that was drawn.
+fn joined(of: &[&Line]) -> Option<Line> {
+    let first = of.first()?;
+    let mut all: Vec<_> = of
+        .iter()
+        .flat_map(|l| {
+            l.text.chars().zip(&l.at).zip(l.paints.iter().zip(&l.styles)).map(|((ch, at), (paint, style))| (*at, ch, paint, *style))
+        })
+        .collect();
+    all.sort_by(|a, b| (a.0.0 + a.0.1).total_cmp(&(b.0.0 + b.0.1)));
+    let (c, d) = super::drawing::turn(first.angle);
+    let (u, end) = of.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |m, l| (min(m.0, along(l).0), max(m.1, along(l).0 + l.len)));
+    let v = along(first).1;
+    Some(Line {
+        x: u * c - v * d,
+        y: u * d + v * c,
+        len: end - u,
+        size: of.iter().fold(0.0, |m, l| max(m, l.size)),
+        text: all.iter().map(|g| g.1).collect(),
+        at: all.iter().map(|g| g.0).collect(),
+        paints: all.iter().map(|g| g.2.clone()).collect(),
+        styles: all.iter().map(|g| g.3).collect(),
+        ..(*first).clone()
+    })
+}
+
+/// Some lines of PowerPoint as the one line `b` of ours, when each has the letters of `b` in its place and none is left; their ends
+/// are the pieces to compare.
+fn pieced(b: &Line, of: &[&Line]) -> Option<Line> {
+    let first = of.first()?;
+    let text: Vec<char> = b.text.chars().collect();
+    let mut from: Vec<Option<(usize, usize)>> = vec![None; text.len()];
+    let mut pieces = Vec::new();
+    // the short ones first: one may stand in a gap of a longer one
+    let mut order: Vec<usize> = (0..of.len()).collect();
+    order.sort_by(|i, j| of[*i].len.total_cmp(&of[*j].len));
+    for i in order {
+        let (l, u) = (of[i], along(of[i]).0);
+        let own: Vec<usize> =
+            (0..text.len()).filter(|k| from[*k].is_none() && (u..=u + l.len).contains(&((b.at[*k].0 + b.at[*k].1) / 2.0))).collect();
+        if own.iter().map(|k| text[*k]).ne(l.text.chars()) {
+            return None;
+        }
+        own.iter().enumerate().for_each(|(n, k)| from[*k] = Some((i, n)));
+        if let (Some(a), Some(z)) = (own.first(), own.last())
+            && z - a + 1 == own.len()
+        {
+            pieces.push((*a, own.len(), u, u + l.len));
+        }
+    }
+    let from: Vec<(usize, usize)> = from.into_iter().collect::<Option<_>>()?;
+    let (c, d) = super::drawing::turn(first.angle);
+    let (u, end) = of.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |m, l| (min(m.0, along(l).0), max(m.1, along(l).0 + l.len)));
+    let v = along(first).1;
+    Some(Line {
+        x: u * c - v * d,
+        y: u * d + v * c,
+        len: end - u,
+        size: of.iter().fold(0.0, |m, l| max(m, l.size)),
+        slanted: of.iter().any(|l| l.slanted),
+        text: b.text.clone(),
+        paints: from.iter().map(|(i, n)| of[*i].paints[*n].clone()).collect(),
+        styles: from.iter().map(|(i, n)| of[*i].styles[*n]).collect(),
+        pieces,
+        ..(*first).clone()
+    })
+}
+
 /// How far from its place a box still is the same one.
 fn reach(b: &[f64; 4]) -> f64 {
     max(3.0, 0.1 * max(b[2] - b[0], b[3] - b[1]))
@@ -542,21 +738,39 @@ impl Plain {
         if self.kind == Kind::Image { tones(&self.paint, &o.paint).iter().all(|d| *d <= TONE) } else { same_paint(&self.paint, &o.paint) }
     }
 
-    /// How far the numbers of the shapes are from each other: 0 within [`FORM`].
+    /// How far the numbers of the shapes are from each other: 0 within [`FORM`]. Of less ink than one of the rows a shape is read along,
+    /// only the amount is compared, and that it does not follow the other diagonal: a hairline is on one of them or between two, so where
+    /// its ink is is chance.
     fn form(&self, o: &Plain) -> f64 {
         let small = |p: &Plain| p.thin || min(p.b[2] - p.b[0], p.b[3] - p.b[1]) < NARROW;
-        if small(self) || small(o) || edges(&self.shape, &o.shape) <= FORM { 0.0 } else { total(&self.shape, &o.shape) }
+        if small(self) || small(o) || edges(&self.shape, &o.shape) <= FORM {
+            return 0.0;
+        }
+        let hair = |p: &Plain| p.kind != Kind::Image && p.shape[0] * (super::shape::ROWS as f64) < 100.0;
+        let (a, b) = (self.shape[3], o.shape[3]);
+        let turned = a * b < 0.0 && min(abs(a), abs(b)) > 2.0 * FORM;
+        if hair(self) && hair(o) && !turned && abs(self.shape[0] - o.shape[0]) <= FORM {
+            return 0.0;
+        }
+        total(&self.shape, &o.shape)
     }
 }
 
 /// The boxes with the straight lines in one form: a stroke along an axis and a thin rectangle are the box of the ink, and
-/// the pieces of one line (the cells of a table) are one. So are the specks a wavy underline is drawn with.
+/// the pieces of one line (the cells of a table) are one. So are the specks a wavy underline is drawn with. PowerPoint fills the
+/// two strokes of an `x` before it draws them, which leaves no ink: a fill with none, where a line of its colour is, is not
+/// compared.
 fn plain(objects: &[Object]) -> Vec<Plain> {
     let mut out: Vec<Plain> = Vec::new();
     let mut lines: Vec<Plain> = Vec::new();
     // the specks that follow each other, as one box
     let mut dust: Option<Plain> = None;
-    for o in objects {
+    let empty = |o: &Object| {
+        o.kind == Kind::Fill
+            && o.shape[0] == 0.0
+            && objects.iter().any(|l| l.kind == Kind::Stroke && l.paint == o.paint && edges(&l.b, &o.b) <= EDGE)
+    };
+    for o in objects.iter().filter(|o| !empty(o)) {
         let speck = o.kind == Kind::Fill && max(o.b[2] - o.b[0], o.b[3] - o.b[1]) < SPECK;
         if let Some(d) = &mut dust
             && !(speck && d.paint == o.paint && touches(&d.b, &o.b))
@@ -579,9 +793,9 @@ fn plain(objects: &[Object]) -> Vec<Plain> {
         let (w, h) = (o.b[2] - o.b[0], o.b[3] - o.b[1]);
         let mut p = Plain { kind: o.kind, thin: false, b: o.b, paint: o.paint.clone(), width: o.width, dash: o.dash, shape: o.shape };
         match o.kind {
-            Kind::Stroke if min(w, h) < 0.02 => {
+            Kind::Stroke if min(w, h) < LEVEL => {
                 let k = o.width / 2.0;
-                if h < 0.02 {
+                if h < LEVEL {
                     (p.b[1], p.b[3]) = (p.b[1] - k, p.b[3] + k);
                 } else {
                     (p.b[0], p.b[2]) = (p.b[0] - k, p.b[2] + k);

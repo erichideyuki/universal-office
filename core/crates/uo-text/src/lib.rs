@@ -12,6 +12,7 @@
 //!   borrows from Sheet, ported 1:1 from `sheet/packages/calc/src/collation.ts`.
 //! - [`grapheme`]: extended grapheme clusters as `Intl.Segmenter('grapheme')` splits them (tables probed from the
 //!   segmenter by `js/gen-grapheme.mjs`).
+//! - [`thai`]: the words of Thai a line may break between, from the word list of the repository (`js/gen-thai.mjs`).
 //! - [`utf16`]: code points over `&[u16]` with the JS view of lone surrogates.
 //! - [`bidi`] (feature `bidi`): the Unicode Bidirectional Algorithm with the measured Word/PowerPoint/Excel rules as
 //!   data, its tables generated from the Unicode 17.0 UCD files by `js/gen-bidi.mjs` (V8 has no Bidi_Class).
@@ -32,6 +33,9 @@ pub mod collation;
 pub mod nfc;
 pub mod props;
 pub mod space;
+pub mod thai;
+#[rustfmt::skip]
+mod thai_tables;
 #[rustfmt::skip]
 mod tables;
 #[cfg(feature = "collation")]
@@ -63,6 +67,7 @@ pub fn table_sizes() -> Vec<(&'static str, usize)> {
         ("SIGMA", size_of_val(&tables::SIGMA)),
         ("UPPER", size_of_val(&tables::UPPER_RUNS) + size_of_val(&tables::UPPER_SPECIAL) + size_of_val(&tables::UPPER_SPECIAL_POOL)),
         ("LOWER", size_of_val(&tables::LOWER_RUNS) + size_of_val(&tables::LOWER_SPECIAL) + size_of_val(&tables::LOWER_SPECIAL_POOL)),
+        ("THAI", size_of_val(&thai_tables::WORDS) + size_of_val(&thai_tables::FIRST)),
         ("LOWER_LETTER", size_of_val(&tables::LOWER_LETTER)),
         ("GRAPHEME", size_of_val(&grapheme_tables::GCB) + size_of_val(&grapheme_tables::EXT_PICT) + size_of_val(&grapheme_tables::INCB)),
     ];

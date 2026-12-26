@@ -564,6 +564,11 @@ to UAX #9 with the POWERPOINT preset's isolates as BN, no overrides and NSM → 
 Result: the 49 hand-made cases of `rtl-layout-oracle/ppt.json` (`uo-dml-render` `tests/rtl_layout.rs`; the seven groups it
 used to skip are compared now) and the 10 decks of the corpus `slides/rtl`. The one-letter case of round 2 needed no rule.
 
+Since then (`slides/text/lang-order`, 14 languages): a text that starts in a right-to-left run starts with R for W7, so a number before any
+letter is not left to right. What the language makes of the letters is not UAX #9 and is done by the caller, which gives the resolver
+other letters in their place (`uo-dml-render` `text/layout.rs` `ordered_as`): in Chinese, Japanese and Korean every letter is L, in
+Hebrew and Arabic every letter but the Latin ones is R, in Arabic a digit is AN.
+
 The preset POWERPOINT stays for a text whose runs are not known: with the runs PowerPoint makes of a typed text (the language
 changes at a letter of the other direction, everything else stays with the letters before it) both presets agree. The decks of
 `slides/bidi` had lost those runs when they were rebuilt from round 1's measurements; `tools/conformance/pptx-oracles.py`

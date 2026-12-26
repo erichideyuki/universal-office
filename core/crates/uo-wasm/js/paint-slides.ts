@@ -877,7 +877,11 @@ export class SlidesPainter {
             }
             case 'fillText': {
               if (it.text.start + it.text.len > list.texts.length) throw new RangeError('text span out of range');
+              const k = c as unknown as { fontKerning?: string };
+              const kern = k.fontKerning;
+              if (kern !== undefined && !it.kern) k.fontKerning = 'none';
               c.fillText(list.texts.slice(it.text.start, it.text.start + it.text.len), it.x, it.y);
+              if (kern !== undefined && !it.kern) k.fontKerning = kern;
               break;
             }
             case 'textAlign': c.textAlign = it.v; break;

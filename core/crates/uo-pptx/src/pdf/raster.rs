@@ -606,7 +606,7 @@ impl<'a, 'c> Raster<'a, 'c> {
                 SItem::FillText(t) => {
                     if let Some(units) = span_of(&self.cx.list.texts, &t.text) {
                         let text = String::from_utf16_lossy(units);
-                        self.fill_text(&text, t.x, t.y);
+                        self.fill_text(&text, (t.x, t.y), t.kern);
                     }
                 }
                 SItem::BeginPath => self.t.path.clear(),
@@ -1193,14 +1193,14 @@ impl<'a, 'c> Raster<'a, 'c> {
         glyph_polys(placed, size, x, y, m, TOL)
     }
 
-    fn fill_text(&mut self, text: &str, x0: f64, y0: f64) {
+    fn fill_text(&mut self, text: &str, (x0, y0): (f64, f64), kern: bool) {
         let Some((face_i, size)) = self.t.cur.font else { return };
         if !(size.is_finite() && size > 0.0 && x0.is_finite() && y0.is_finite()) || text.is_empty() {
             return;
         }
         let Some((face, bold, italic)) = self.face(face_i) else { return };
         let mut ch = FaceChooser::with_ctx(self.cx.fonts, Arc::clone(&face), bold, italic, self.face_ctx(face_i));
-        let (placed, width) = place_glyphs(&mut ch, size, true, 0.0, text);
+        let (placed, width) = place_glyphs(&mut ch, size, kern, 0.0, text);
         let mt = face.metrics();
         let upem = f64::from(mt.units_per_em);
         let (asc, desc) = (f64::from(mt.ascender) * size / upem, -f64::from(mt.descender) * size / upem);

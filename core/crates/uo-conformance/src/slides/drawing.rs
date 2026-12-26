@@ -66,6 +66,8 @@ pub struct Page {
     pub links: Vec<([f64; 4], String)>,
     /// the emoji: PowerPoint's pictures; ours, from the middle of the first character to the one of the last
     pub emoji: Vec<[f64; 4]>,
+    /// ours: the room of the letters whose pen is off the page, which are in no line though some of their ink may show
+    pub off: Vec<[f64; 4]>,
 }
 
 /// The paint of a character that PowerPoint draws as shapes: its text is there, its colour is not.
@@ -267,6 +269,8 @@ pub struct Glyph {
     pub paint: String,
     pub style: u8,
     pub text: String,
+    /// the rest of a cluster, whose first glyph has the text: the second half of the Thai am
+    pub rest: bool,
 }
 
 /// An emoji, which is a picture in PowerPoint's file.
@@ -313,6 +317,9 @@ struct Open {
     v: f64,
     u: (f64, f64),
     size: f64,
+    /// the smallest size: how far off the baseline a glyph may be goes by it, for a bullet of four times the size of its text
+    /// reaches over the next lines
+    least: f64,
     glyphs: Vec<(f64, f64, Glyph)>,
     /// the glyph each one is read with
     base: Vec<usize>,
@@ -346,12 +353,36 @@ impl Open {
     fn joins(&self, o: &Open) -> bool {
         let size = min(self.size, o.size);
         let gap = max(self.u.0, o.u.0) - min(self.u.1, o.u.1);
-        abs(self.angle - o.angle) < 0.05 && abs(self.v - o.v) <= max(1.0, 0.3 * size) && (-0.3 * size..=1.5 * size).contains(&gap)
+        abs(self.angle - o.angle) < 0.05
+            && abs(self.v - o.v) <= max(1.0, 0.3 * min(self.least, o.least))
+            && (-0.3 * size..=1.5 * size).contains(&gap)
     }
 }
 
-fn turn(a: f64) -> (f64, f64) {
+/// The direction of a baseline at `a` degrees.
+pub fn turn(a: f64) -> (f64, f64) {
     (cos(a * PI / 180.0), sin(a * PI / 180.0))
+}
+
+/// Whether the pen of a glyph is on the page.
+fn on_page(g: &Glyph, w: f64, h: f64) -> bool {
+    (-1.0..=w + 1.0).contains(&g.at.0) && (-1.0..=h + 1.0).contains(&g.at.1)
+}
+
+/// The room of the letters that [`group`] leaves out.
+pub fn off_page(glyphs: &[Glyph], w: f64, h: f64) -> Vec<[f64; 4]> {
+    let room = |g: &Glyph| {
+        let (c, d) = turn(g.angle);
+        // up to the accents and down to the tails, on both sides of the pen
+        [(g.at, 1.0), (g.at, -0.3), (g.end, 1.0), (g.end, -0.3)].into_iter().fold(
+            [f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY],
+            |b, ((x, y), up)| {
+                let (x, y) = (x + up * g.size * d, y - up * g.size * c);
+                [min(b[0], x), min(b[1], y), max(b[2], x), max(b[3], y)]
+            },
+        )
+    };
+    glyphs.iter().filter(|g| !g.rest && !g.text.is_empty() && g.size >= 0.01 && !on_page(g, w, h)).map(room).collect()
 }
 
 /// Glyphs into lines: the ones near each other on a baseline, left to right (`lines` of the extractor).
@@ -359,7 +390,20 @@ pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
     let mut open: Vec<Open> = Vec::new();
     for g in glyphs {
         let (x, y) = g.at;
-        if g.text.is_empty() || g.size < 0.01 || !(-1.0..=w + 1.0).contains(&x) || !(-1.0..=h + 1.0).contains(&y) {
+        if g.rest {
+            // it belongs to the glyph before it
+            if let Some(l) = open.last_mut()
+                && let Some((_, _, before)) = l.glyphs.last_mut()
+                && max(abs(before.end.0 - x), abs(before.end.1 - y)) < 0.05 * g.size
+            {
+                let (c, d) = turn(l.angle);
+                let u = g.end.0 * c + g.end.1 * d;
+                before.end = g.end;
+                l.u = (min(l.u.0, u), max(l.u.1, u));
+            }
+            continue;
+        }
+        if g.text.is_empty() || g.size < 0.01 || !on_page(&g, w, h) {
             continue;
         }
         let angle = if min(g.angle, 360.0 - g.angle) < 0.05 { 0.0 } else { g.angle };
@@ -367,12 +411,12 @@ pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
         let (u, v, eu) = (x * c + y * d, y * c - x * d, g.end.0 * c + g.end.1 * d);
         let near = open.last().is_some_and(|l| {
             abs(l.angle - angle) < 0.05
-                && abs(l.v - v) <= max(1.0, 0.3 * g.size)
+                && abs(l.v - v) <= max(1.0, 0.3 * min(l.least, g.size))
                 && l.u.0 - 1.5 * g.size <= max(u, eu)
                 && min(u, eu) <= l.u.1 + 1.5 * g.size
         });
         if !near {
-            open.push(Open { angle, v, u: (u, eu), size: g.size, glyphs: Vec::new(), base: Vec::new() });
+            open.push(Open { angle, v, u: (u, eu), size: g.size, least: g.size, glyphs: Vec::new(), base: Vec::new() });
         }
         let Some(l) = open.last_mut() else { continue };
         // the outline of a glyph already there, or the same glyph again
@@ -381,6 +425,7 @@ pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
         }
         l.u = (min(l.u.0, min(u, eu)), max(l.u.1, max(u, eu)));
         l.size = max(l.size, g.size);
+        l.least = min(l.least, g.size);
         l.glyphs.push((u, v, g));
     }
     open.iter_mut().for_each(Open::attach);
@@ -395,6 +440,7 @@ pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
         let l = &mut open[i];
         l.u = (min(l.u.0, o.u.0), max(l.u.1, o.u.1));
         l.size = max(l.size, o.size);
+        l.least = min(l.least, o.least);
         l.base.extend(o.base.iter().map(|i| i + l.glyphs.len()));
         l.glyphs.extend(o.glyphs);
     }

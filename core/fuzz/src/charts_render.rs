@@ -275,7 +275,7 @@ impl Canvas for Count {
         clip();
         fill_rect(a: f64, b: f64, c: f64, d: f64);
         stroke_rect(a: f64, b: f64, c: f64, d: f64);
-        fill_text(a: &str, b: f64, c: f64);
+        fill_text(a: &str, b: f64, c: f64, d: bool);
         draw_image(a: u32, b: f64, c: f64, d: f64, e: f64);
     }
     fn fill_style(&mut self, _: &CanvasPaint<'_>) {

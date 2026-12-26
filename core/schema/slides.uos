@@ -379,6 +379,8 @@ struct FillTextItem {
   text: Span,
   x: f64,
   y: f64,
+  /// false: without the pair kerning of the font (`fontKerning = 'none'` when supported)
+  kern: bool,
 }
 
 struct DrawImageItem {
@@ -459,7 +461,7 @@ enum SItem tag "op" {
   /// the chart engine's `ctx.font = [italic ][bold ]<size.toFixed(2)>px <stack>` (render.ts:177-180): not `Font`'s string
   /// (`700 <JS number>px`), so the recorder's `font=` and the `toFixed(2)` rounding are the chart's own
   ChartFont = "chartFont" (FontRef),
-  /// a plain `ctx.fillText(text, x, y)` under the current state (no fit, no kerning change): the chart's labels
+  /// a plain `ctx.fillText(text, x, y)` under the current state (no fit): the chart's labels
   FillText = "fillText" (FillTextItem),
   TextAlign = "textAlign" (Align),
   TextBaseline = "textBaseline" (Baseline),

@@ -60,13 +60,13 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 // a rich paragraph WITHOUT a:defRPr: 18.62 pt regular, inheriting neither the title's txPr nor the
                 // chart's size (measured, syn-a-misc3b #7/#9–#13); with defRPr (even empty): the base size, bold
                 let rt = if t.paras.is_some() && p.no_def_rpr {
-                    self.text(&[&TextProps { sz: Some(18.62), b: Some(false), ..TextProps::default() }, &r.props])
+                    self.rich_text(&[&TextProps { sz: Some(18.62), b: Some(false), ..TextProps::default() }, &r.props])
                 } else {
                     // the automatic text: 18 pt (TS); PowerPoint: 18 pt with c14:style or in an Office 2007 file, else the
                     // base size (measured, lab c-r2 #1: 10 pt without c14)
                     let auto_sz = if self.rules().ts_auto_title || cs.office2010 { 18.0 } else { self.base.sz };
                     let sz = if t.paras.is_some() || has_text { self.base.sz } else { auto_sz };
-                    self.text(&[&TextProps { sz: Some(sz), b: Some(true), ..TextProps::default() }, &t.tx_pr, &p.props, &r.props])
+                    self.rich_text(&[&TextProps { sz: Some(sz), b: Some(true), ..TextProps::default() }, &t.tx_pr, &p.props, &r.props])
                 };
                 if &*r.text == "\n" {
                     lines.push(std::mem::take(&mut cur));
@@ -85,7 +85,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             }
             lines.push(cur);
         }
-        let floor_style = self.text(&[&TextProps { sz: Some(self.base.sz), ..TextProps::default() }, &t.tx_pr]);
+        let floor_style = self.rich_text(&[&TextProps { sz: Some(self.base.sz), ..TextProps::default() }, &t.tx_pr]);
         let floor_line = self.title_line_h(&floor_style);
         let mut h = 0.0;
         for ln in &lines {
@@ -128,20 +128,16 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
     }
 
     /// The height of a title line: 1.2 em (TS); PowerPoint (`ts_insets` off) the font's line (ascent + descent of the
-    /// font box: Aptos 1.2207 em — measured, title boxes of 24.97/25.73/20.09/32.295 pt for 18/18.62/14/24-pt text = line + 3).
+    /// font box: Aptos 1.2207 em — measured, title boxes of 24.97/25.73/20.09/32.295 pt for 18/18.62/14/24-pt text = line + 3); the line gap of the font is above
+    /// it (`slides/charts/title-gap`).
     fn title_line_h(&mut self, t: &crate::layout::ResolvedText) -> f64 {
         if self.rules().ts_insets {
             return self.line_ts(t);
         }
         if !self.rules().ts_layout {
-            return self.line_h(t) + self.title_gap(t);
+            return self.line_h(t) + self.lead(t);
         }
         t.sz * self.s * self.font_k(t) * 1.22
-    }
-
-    /// The external leading of the font of a title, which is above its line (`slides/charts/title-gap`).
-    fn title_gap(&self, t: &crate::layout::ResolvedText) -> f64 {
-        if self.rules().ts_layout { 0.0 } else { self.host.line_gap(&t.font) * t.sz * self.s }
     }
 
     /// `paintTitle(T)`.
@@ -159,7 +155,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             let mut asc = 0.0;
             let ts = self.rules().ts_layout;
             for r in ln.iter().filter(|_| !ts) {
-                asc = uo_jsnum::math::max(asc, self.font_ad(&r.style).0 + self.title_gap(&r.style));
+                asc = uo_jsnum::math::max(asc, self.font_ad(&r.style).0 + self.lead(&r.style));
             }
             let mut lw = 0.0;
             for r in ln {

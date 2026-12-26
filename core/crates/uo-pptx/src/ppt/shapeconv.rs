@@ -5,6 +5,7 @@
 //! Everything is written explicitly; with round trip, the appearance PowerPoint 2007+ saved in the
 //! metroBlob (shapexml) overrides the binary's.
 
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use uo_drawingml::odraw::msospt::{self, PresetVariant};
@@ -2175,6 +2176,60 @@ fn split_lines(text: &str) -> Vec<String> {
     out
 }
 
+/// The lines of a table of a `.ppt`, which are shapes of its group: by their place, how far each goes and how thick it is.
+#[derive(Default)]
+struct TableEdges {
+    level: HashMap<i32, Vec<(i32, i32, f64)>>,
+    upright: HashMap<i32, Vec<(i32, i32, f64)>>,
+}
+
+/// The lines at one place that are looked at, at most.
+const SAME_PLACE: usize = 64;
+
+impl TableEdges {
+    /// A line along an axis: whether it is upright, its place, its ends and its thickness (master units).
+    fn line(sh: &OaShape<'_>) -> Option<(bool, i32, i32, i32, f64)> {
+        let a = sh.anchor.filter(|_| sh.children.is_none())?;
+        let w = f64::from(prop(&sh.props, 0x1cb).unwrap_or(9525)) / 1587.5;
+        match (a.l == a.r, a.t == a.b) {
+            (true, false) => Some((true, a.l, a.t.min(a.b), a.t.max(a.b), w)),
+            (false, true) => Some((false, a.t, a.l.min(a.r), a.l.max(a.r), w)),
+            _ => None,
+        }
+    }
+
+    fn of(kids: &[&OaShape<'_>]) -> TableEdges {
+        let mut out = TableEdges::default();
+        for (up, at, from, to, w) in kids.iter().filter_map(|k| TableEdges::line(k)) {
+            let all = if up { out.upright.entry(at) } else { out.level.entry(at) }.or_default();
+            if all.len() < SAME_PLACE {
+                all.push((from, to, w));
+            }
+        }
+        out
+    }
+
+    /// The line of `sh` as PowerPoint draws it: over half of the thickness of the lines at its ends (`ppt/pb-midia`).
+    fn longer<'a>(&self, sh: &OaShape<'a>) -> Option<OaShape<'a>> {
+        let (up, at, from, to, _) = TableEdges::line(sh).filter(|_| !self.level.is_empty() && !self.upright.is_empty())?;
+        let half = |end: i32| {
+            let all = if up { self.level.get(&end) } else { self.upright.get(&end) };
+            let w = all.into_iter().flatten().filter(|l| l.0 <= at && at <= l.1).fold(0.0, |m, l| max(m, l.2));
+            uo_jsnum::conv::to_int32(round(w / 2.0))
+        };
+        let (from, to) = (from.saturating_sub(half(from)), to.saturating_add(half(to)));
+        let mut out = sh.clone();
+        let a = out.anchor.as_mut()?;
+        let (lo, hi) = if up { (&mut a.t, &mut a.b) } else { (&mut a.l, &mut a.r) };
+        if *lo <= *hi {
+            (*lo, *hi) = (from, to)
+        } else {
+            (*hi, *lo) = (from, to)
+        }
+        Some(out)
+    }
+}
+
 /// Group: off/ext = the group's anchor; chOff/chExt = FSPGR (same scale).
 fn group_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) -> R {
     let g: Option<Rect> = sh.group_rect;
@@ -2186,8 +2241,10 @@ fn group_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) -> R {
     }
     let doc: &PptDocument<'_> = pc.conv.doc;
     let mut kids = String::new();
+    let edges = if is_table && !pc.conv.ts_table_lines { TableEdges::of(&doc.shapes.kids(sh)) } else { TableEdges::default() };
     for c in doc.shapes.kids(sh) {
-        let x = shape_xml(c, pc, ShapeOpts { in_group: true, ..opts });
+        let longer = edges.longer(c);
+        let x = shape_xml(longer.as_ref().unwrap_or(c), pc, ShapeOpts { in_group: true, ..opts });
         match x {
             Ok(v) => kids.push_str(&v),
             Err(e) => {

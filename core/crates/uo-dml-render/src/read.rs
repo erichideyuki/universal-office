@@ -17,7 +17,7 @@ use crate::read_text::read_tx_body;
 use crate::source::*;
 use crate::table_style::*;
 use crate::text_style::BlipResolver;
-use crate::theme::{Theme, apply_clr_map, color_from_dml, fill_alpha, read_theme, solid_fill_color};
+use crate::theme::{Theme, apply_clr_map, color_from_dml, fill_alpha, line_joint, read_theme, solid_fill_color};
 
 /// `mc:AlternateContent` and groups both recurse: one counter for the nesting.
 fn deeper(rd: &Rd<'_>, depth: u32) -> R<u32> {
@@ -1193,8 +1193,45 @@ fn line_more(ln: Element<'_>, theme: &Theme) -> LineMore {
         cmpd: kept("cmpd", "sng"),
         arrow_sizes: Some((size("a:headEnd"), size("a:tailEnd"))).filter(|s| *s != ([1; 2], [1; 2])),
         dash: dash.filter(|d| d.iter().sum::<f64>() > 0.0),
+        join: LineJoint::Miter,
     }
 }
+
+/// The preset shapes whose line has pointed corners when nothing says how it turns: all the others are round (measured in
+/// PowerPoint with the 187 presets, twice).
+const POINTED: [&str; 31] = [
+    "bentUpArrow",
+    "chevron",
+    "cube",
+    "downArrow",
+    "ellipseRibbon",
+    "ellipseRibbon2",
+    "leftArrowCallout",
+    "leftRightArrowCallout",
+    "leftUpArrow",
+    "mathEqual",
+    "mathMinus",
+    "mathMultiply",
+    "mathNotEqual",
+    "mathPlus",
+    "moon",
+    "notchedRightArrow",
+    "plus",
+    "quadArrowCallout",
+    "rightArrow",
+    "star10",
+    "star12",
+    "star16",
+    "star24",
+    "star32",
+    "star4",
+    "star5",
+    "star8",
+    "stripedRightArrow",
+    "upArrow",
+    "upDownArrow",
+    "upDownArrowCallout",
+];
 
 /// `sm`, `med` (the default) or `lg` of an arrowhead: 0, 1 or 2.
 fn arrow_size(v: Option<&str>) -> u8 {
@@ -1330,6 +1367,20 @@ pub fn read_shape(rd: &Rd<'_>, sp: Element<'_>, theme: &Theme, rels: Option<&Rel
     // effects (outer/inner shadow, glow, soft edges, reflection): the spPr's own or, without its
     // `<a:effectLst>`, the theme style by the effectRef
     let style_el = sp.first_child("p:style");
+    if !theme.rules.ts_presets {
+        // as the line says, else its style; a line of its own without either is round (`slides/draw/joins`)
+        let own = sp_pr.and_then(|s| s.first_child("a:ln")).and_then(line_joint);
+        let idx = style_el.and_then(|s| s.first_child("a:lnRef")).and_then(|l| l.attr("idx")).map_or(0.0, pint);
+        let of_style = || {
+            let i = usize_of(idx - 1.0).filter(|_| idx >= 1.0)?;
+            theme.line_joints.get(i.min(theme.line_joints.len().saturating_sub(1))).copied()
+        };
+        let pointed = shape.geom.as_deref().is_some_and(|g| POINTED.contains(&g));
+        let join = own.or_else(of_style).unwrap_or(if pointed { LineJoint::Miter } else { LineJoint::Round });
+        if join != LineJoint::Miter && (shape.line_color.is_some() || idx >= 1.0) && shape.line_none != Some(true) {
+            shape.x_mut().line_more.get_or_insert_default().join = join;
+        }
+    }
     let fx = read_effects(sp_pr, style_el, theme);
     shape.set_effects(fx);
     read_bevel(sp_pr, style_el, theme, &mut shape);

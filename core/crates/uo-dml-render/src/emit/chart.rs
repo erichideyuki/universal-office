@@ -311,7 +311,7 @@ impl uo_charts::emit::Canvas for BoundsPassCanvas<'_, '_, '_> {
     }
     fn fill_rect(&mut self, _: f64, _: f64, _: f64, _: f64) {}
     fn stroke_rect(&mut self, _: f64, _: f64, _: f64, _: f64) {}
-    fn fill_text(&mut self, _: &str, _: f64, _: f64) {}
+    fn fill_text(&mut self, _: &str, _: f64, _: f64, _: bool) {}
     fn draw_image(&mut self, media: u32, x: f64, y: f64, w: f64, h: f64) {
         self.0.draw_image(media, x, y, w, h);
     }

@@ -17,7 +17,7 @@ pub enum Pen {
     Solid,
     /// pieces and gaps along it, in turn, EMU
     Dashes([f64; 6]),
-    /// a wave of this period and thickness, EMU
+    /// a zigzag of whole waves of this half length, which is its height too, and thickness, EMU
     Wave(f64, f64),
 }
 
@@ -46,6 +46,8 @@ pub struct Kind {
     pub double_strike: bool,
     /// the size before the run was raised or lowered, pt
     pub full_size: f64,
+    /// the display run it is a piece of
+    pub run: usize,
 }
 
 /// The lines of an underline between `y0` (where the font starts it) and its thickness `t`.
@@ -63,9 +65,16 @@ fn underline(kind: &str, y: f64, t: f64) -> Vec<(f64, f64, Pen)> {
     };
     match kind {
         "dbl" => vec![(y - t, y - 0.45 * t, pen), (y + 0.45 * t, y + t, pen)],
-        "wavy" => vec![(y - 0.5 * t, y + 1.5 * t, Pen::Wave(3.64 * t, 0.7 * t))],
-        "wavyHeavy" => vec![(y - 0.5 * t, y + 1.5 * t, Pen::Wave(4.37 * t, 1.1 * t))],
-        "wavyDbl" => vec![(y - t, y, Pen::Wave(3.64 * t, 0.4 * t)), (y, y + t, Pen::Wave(3.64 * t, 0.4 * t))],
+        // twice as high as the line is thick (the double ones once), a dot thick or, heavy, half the line
+        "wavy" => vec![(y - 0.5 * t, y + 1.5 * t, Pen::Wave(2.0 * t - DOT, DOT))],
+        "wavyHeavy" => {
+            let pen = uo_jsnum::math::ceil(t / DOT / 2.0) * DOT;
+            vec![(y - 0.5 * t, y + 1.5 * t, Pen::Wave(2.0 * t - pen, pen))]
+        }
+        "wavyDbl" => {
+            let pen = Pen::Wave(uo_jsnum::math::max(t - DOT, DOT), DOT);
+            vec![(y - t, y, pen), (y, y + t, pen)]
+        }
         k if k.ends_with("Heavy") || k == "heavy" => vec![(y - t, y + uo_jsnum::math::floor(t / DOT / 2.0) * DOT, pen)],
         _ => vec![(y, y + t, pen)],
     }

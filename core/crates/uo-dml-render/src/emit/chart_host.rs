@@ -192,10 +192,15 @@ fn face_key(face: &ChartFace, size_px: f64) -> ((&str, bool, bool), f64) {
     if face.family.is_empty() { (("", false, false), 10.0) } else { ((&face.family, face.bold, face.italic), size_px) }
 }
 
+/// The kerning the painter has for a text of the chart.
+fn kerning(face: &ChartFace) -> Kerning {
+    if face.kern { Kerning::Current } else { Kerning::None }
+}
+
 impl ChartMeasure for TableMeasure<'_> {
     fn width(&self, face: &ChartFace, size_px: f64, text: &str) -> Option<f64> {
         let (f, s) = face_key(face, size_px);
-        self.table.width(f, s, Kerning::Current, 0.0, text)
+        self.table.width(f, s, kerning(face), 0.0, text)
     }
 
     fn font_box(&self, face: &ChartFace, size_px: f64) -> Option<FontBox> {
@@ -218,18 +223,20 @@ impl ChartMeasure for TableMeasure<'_> {
 
 /// A chart question as the shell's request (`None` for a picture: its size is asked through the media table).
 pub fn request_of(r: &ChartMeasureReq) -> Option<MeasureReq> {
-    let key = |face: &ChartFace, size_px: f64, text: &str| {
-        let (_, s) = face_key(face, size_px);
+    let key = |of: &ChartFace, size_px: f64, text: &str| {
+        let (face, (_, s)) = (of, face_key(of, size_px));
         let face = if face.family.is_empty() {
             FaceKey { family: "".into(), bold: false, italic: false }
         } else {
             FaceKey { family: face.family.clone(), bold: face.bold, italic: face.italic }
         };
-        StringKey { face, size_px: Bits::of(s), kerning: Kerning::Current, letter_spacing_px: Bits::of(0.0), text: text.into() }
+        StringKey { face, size_px: Bits::of(s), kerning: kerning(of), letter_spacing_px: Bits::of(0.0), text: text.into() }
     };
     match r {
         ChartMeasureReq::Width { face, size_px, text } => Some(MeasureReq::Width(key(face, *size_px, text))),
-        ChartMeasureReq::FontBox { face, size_px } => Some(MeasureReq::Metrics(key(face, *size_px, "Hg"))),
+        ChartMeasureReq::FontBox { face, size_px } => {
+            Some(MeasureReq::Metrics(StringKey { kerning: Kerning::Current, ..key(face, *size_px, "Hg") }))
+        }
         ChartMeasureReq::Image { .. } => None,
     }
 }

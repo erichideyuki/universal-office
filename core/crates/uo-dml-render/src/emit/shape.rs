@@ -9,13 +9,13 @@ use uo_jsnum::conv::truthy;
 use uo_jsnum::format::to_fixed;
 use uo_jsnum::math;
 use uo_render::slides::{
-    BevelEffect, Cap, CompositeOp, CtmAxis, CtmOperand, Effect, FillRule, ImageSrc, LayerThen, Paint, PathOp, Rect4, SItem,
+    BevelEffect, Cap, CompositeOp, CtmAxis, CtmOperand, Effect, FillRule, ImageSrc, Join, LayerThen, Paint, PathOp, Rect4, SItem,
 };
 
 use super::anim::{EmitSlot, EmitSlotKind};
 use super::cx::{Abort, CurShape, Cx, E, Img, K, rgba_of, rgba_sliced};
 use super::paint::{self, dash_pattern, inset_rect, is_gradient, make_linear_gradient, preset_pattern, shade_rgb};
-use crate::model::{CamRot, Fill, FillKind, Inset, Shape, Xfrm};
+use crate::model::{CamRot, Fill, FillKind, Inset, LineJoint, Shape, Xfrm};
 
 /// `shadowBlur` per px of the outer shadow's blur radius (`SHADOW_BLUR_K`, render.ts:32).
 pub const SHADOW_BLUR_K: f64 = 0.64;
@@ -713,31 +713,41 @@ struct ArrowLine {
 
 impl ArrowLine {
     /// Width and length of a head.
-    fn size(&self, ty: &str, size: [u8; 2]) -> (f64, f64) {
-        let k = |s: u8| match (s, ty) {
-            (0, "arrow") => 2.5,
-            (0, _) => 2.0,
-            (1, "arrow") => 3.5,
-            (1, _) => 3.0,
+    fn size(&self, size: [u8; 2]) -> (f64, f64) {
+        let k = |s: u8| match s {
+            0 => 2.0,
+            1 => 3.0,
             _ => 5.0,
         };
         (k(size[0]) * self.base, k(size[1]) * self.base)
     }
 
+    /// How far back and to the side the strokes of an open head go, from where they meet (`slides/draw/arrow-sizes`, `arrow-thin`).
+    fn open(base: f64, size: [u8; 2]) -> (f64, f64) {
+        let of = |s: u8, k: [f64; 3]| k.get(usize::from(s)).copied().unwrap_or(k[2]) * base;
+        (of(size[1], [2.0, 3.0, 4.5]), of(size[0], [1.25, 1.75, 2.5]))
+    }
+
+    /// Where the strokes of an open head meet, back from its sharp tip, and their angle to the line.
+    fn open_tip(&self, size: [u8; 2]) -> (f64, f64) {
+        let (a, b) = Self::open(self.base, size);
+        (self.lw / 2.0 * math::hypot(a, b) / b, math::atan2(b, a))
+    }
+
     /// How much of the line the head takes the place of.
-    fn cut(&self, ty: &str, len: f64) -> f64 {
+    fn cut(&self, ty: &str, size: [u8; 2], len: f64) -> f64 {
         match ty {
             "diamond" | "oval" => 0.0,
-            "arrow" => self.lw / 2.0,
+            "arrow" => self.open_tip(size).0,
             "stealth" => len * STEALTH,
             // (the line ends in the triangle, so the two are one shape)
-            _ => len * 0.9,
+            _ => len * 5.0 / 6.0,
         }
     }
 
     /// The head at `tip`, in the direction `(dx, dy)` (of length 1).
     fn head(&self, out: &mut Vec<PathOp>, ty: &str, size: [u8; 2], tip: [f64; 2], (dx, dy): (f64, f64)) {
-        let (w, len) = self.size(ty, size);
+        let (w, len) = self.size(size);
         // `a` back along the line, `b` to its side
         let at = |a: f64, b: f64| [tip[0] - a * dx - b * dy, tip[1] - a * dy + b * dx];
         let hw = w / 2.0;
@@ -761,24 +771,21 @@ impl ArrowLine {
             "diamond" => polygon(out, &[at(-len / 2.0, 0.0), at(0.0, hw), at(len / 2.0, 0.0), at(0.0, -hw)]),
             "stealth" => polygon(out, &[at(0.0, 0.0), at(len, hw), at(len * STEALTH, 0.0), at(len, -hw)]),
             "arrow" => {
-                // two strokes with round ends and a round joint, in one contour (as `a` back, `b` to the side)
+                // two strokes with round ends and a sharp tip, in one contour (as `a` back, `b` to the side)
                 let r = self.lw / 2.0;
-                let (a, b) = (len - r, hw);
-                let l = math::hypot(a, b);
-                let turn = math::atan2(b, a);
-                let mut contour: Vec<[f64; 2]> = Vec::new();
-                let mut arc = |c: [f64; 2], from: f64, to: f64| {
-                    for i in 0..=12 {
+                let (a, b) = Self::open(self.base, size);
+                let (tip, turn) = self.open_tip(size);
+                let arc = |c: [f64; 2], from: f64, to: f64| {
+                    (0..=12).map(move |i| {
                         let t = from + (to - from) * f64::from(i) / 12.0;
-                        contour.push(at(c[0] + r * math::cos(t), c[1] + r * math::sin(t)));
-                    }
+                        [c[0] + r * math::cos(t), c[1] + r * math::sin(t)]
+                    })
                 };
-                // around the end of one side, the tip, the end of the other side
-                arc([len, b], turn - PI / 2.0, turn + PI / 2.0);
-                arc([r, 0.0], turn + PI / 2.0, PI * 1.5 - turn);
-                arc([len, -b], PI * 1.5 - turn, PI * 2.5 - turn);
-                // and the corner inside
-                contour.push(at(r + r * l / b, 0.0));
+                // the tip, around the end of one side, the corner inside, around the end of the other side
+                let one = arc([tip + a, b], turn + PI / 2.0, turn - PI / 2.0);
+                let other = arc([tip + a, -b], PI / 2.0 - turn, -PI / 2.0 - turn);
+                let all = std::iter::once([0.0, 0.0]).chain(one).chain(std::iter::once([2.0 * tip, 0.0])).chain(other);
+                let contour: Vec<[f64; 2]> = all.map(|q| at(q[0], q[1])).collect();
                 polygon(out, &contour);
             }
             _ => polygon(out, &[at(0.0, 0.0), at(len, hw), at(len, -hw)]),
@@ -798,10 +805,10 @@ fn polygon(out: &mut Vec<PathOp>, pts: &[[f64; 2]]) {
     out.push(PathOp::Close);
 }
 
-/// The outline of an open polyline of width `lw`, with flat ends and pointed joints.
-fn outline(out: &mut Vec<PathOp>, pts: &[[f64; 2]], lw: f64) {
-    let mut left = beside(pts, false, lw / 2.0);
-    left.extend(beside(pts, false, -lw / 2.0).into_iter().rev());
+/// The outline of an open polyline of width `lw`, with flat ends.
+fn outline(out: &mut Vec<PathOp>, pts: &[[f64; 2]], lw: f64, join: LineJoint) {
+    let mut left = beside(pts, false, lw / 2.0, join);
+    left.extend(beside(pts, false, -lw / 2.0, join).into_iter().rev());
     polygon(out, &left);
 }
 
@@ -887,11 +894,22 @@ fn lines_of(ops: &[PathOp]) -> Vec<Line> {
         let meets = pts.first().zip(pts.last()).is_some_and(|(a, b)| math::hypot(a[0] - b[0], a[1] - b[1]) < 1e-3);
         if closed && pts.len() > 2 && meets {
             pts.pop();
+            if matches!(part, [PathOp::Ellipse(_)]) {
+                // (the ellipse of the format starts on the left)
+                let half = pts.len() / 2;
+                pts.rotate_left(half);
+            }
+        } else if closed {
+            // PowerPoint begins with the side that closes the line: that is where the dashes start (`slides/draw/lines`)
+            pts.rotate_right(1);
         }
         out.push(Line { pts, closed });
     }
     out
 }
+
+/// The length given to a dash of none.
+const DOT: f64 = 1e-4;
 
 /// The dashes of lines (`pattern`: dash, gap…); `None` when there would be too many to draw one by one.
 fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
@@ -912,7 +930,9 @@ fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
             while l - at > left {
                 at += left;
                 if i % 2 == 0 {
-                    dash.push(point(at));
+                    // (a dot between round caps has no length, but a direction)
+                    let dot = dash.first().is_some_and(|p| dash.len() == 1 && math::hypot(point(at)[0] - p[0], point(at)[1] - p[1]) < DOT);
+                    dash.push(point(if dot { at + DOT } else { at }));
                     out.push(Line { pts: core::mem::take(&mut dash), closed: false });
                 } else {
                     dash = vec![point(at)];
@@ -940,8 +960,9 @@ fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
 }
 
 /// The area lines cover: `stripes` are the parts of the width that have ink, from the outside of a shape drawn clockwise.
-fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, cap: Option<&str>) -> Vec<PathOp> {
+fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, (cap, join): (Option<&str>, LineJoint)) -> Vec<PathOp> {
     let mut out = Vec::new();
+    let mut dots = Vec::new();
     let mut ring = |pts: &mut dyn Iterator<Item = [f64; 2]>| {
         for (i, p) in pts.enumerate() {
             let p = pair(p[0], p[1]);
@@ -949,33 +970,65 @@ fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, cap: Option<&str>)
         }
         out.push(PathOp::Close);
     };
+    let round = |out: &mut Vec<PathOp>, at: [f64; 2]| {
+        out.push(PathOp::MoveTo(pair(at[0] + lw / 2.0, at[1])));
+        out.push(ellipse_op(at[0], at[1], lw / 2.0, lw / 2.0, 0.0, PI * 2.0));
+        out.push(PathOp::Close);
+    };
+    let dot = |line: &Line| matches!(&line.pts[..], [p, q] if cap == Some("rnd") && math::hypot(q[0] - p[0], q[1] - p[1]) <= 2.0 * DOT);
+    // a dash with round ends is one contour
+    let whole = cap == Some("rnd") && matches!(stripes, [(from, to)] if *from == 0.0 && *to == 1.0);
+    let turn = |end: [f64; 2], next: [f64; 2]| {
+        let from = math::atan2(end[1] - next[1], end[0] - next[0]) - PI / 2.0;
+        (1..16).map(move |i| {
+            let t = from + PI * f64::from(i) / 16.0;
+            [end[0] + lw / 2.0 * math::cos(t), end[1] + lw / 2.0 * math::sin(t)]
+        })
+    };
+    // a square end is half of the width more of the line
+    let longer = |line: &Line| {
+        let mut pts = line.pts.clone();
+        let n = pts.len();
+        if n > 1 {
+            let past = |end: [f64; 2], next: [f64; 2]| {
+                let k = lw / 2.0 / math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
+                [end[0] + (end[0] - next[0]) * k, end[1] + (end[1] - next[1]) * k]
+            };
+            (pts[0], pts[n - 1]) = (past(line.pts[0], line.pts[1]), past(line.pts[n - 1], line.pts[n - 2]));
+        }
+        Line { pts, closed: false }
+    };
+    let square = cap == Some("sq");
     for line in lines {
+        if dot(line) {
+            round(&mut dots, line.pts[0]);
+            continue;
+        }
+        let long = (square && !line.closed).then(|| longer(line));
+        let line = long.as_ref().unwrap_or(line);
         for (from, to) in stripes {
-            let (a, b) = (beside(&line.pts, line.closed, (from - 0.5) * lw), beside(&line.pts, line.closed, (to - 0.5) * lw));
+            let side = |at: f64| beside(&line.pts, line.closed, (at - 0.5) * lw, join);
+            let (a, b) = (side(*from), side(*to));
+            let n = line.pts.len();
             if line.closed {
                 ring(&mut a.into_iter());
                 ring(&mut b.into_iter().rev());
+            } else if whole && n > 1 {
+                let (end, start) = (turn(line.pts[n - 1], line.pts[n - 2]), turn(line.pts[0], line.pts[1]));
+                ring(&mut a.into_iter().chain(end).chain(b.into_iter().rev()).chain(start));
             } else {
                 ring(&mut a.into_iter().chain(b.into_iter().rev()));
             }
         }
     }
-    if cap.is_some() {
-        for line in lines.iter().filter(|l| !l.closed) {
-            let n = line.pts.len();
-            for (end, next) in [(line.pts[0], line.pts[1]), (line.pts[n - 1], line.pts[n - 2])] {
-                let l = math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
-                let to = [end[0] + (end[0] - next[0]) * lw / 2.0 / l, end[1] + (end[1] - next[1]) * lw / 2.0 / l];
-                if cap == Some("rnd") {
-                    out.push(PathOp::MoveTo(pair(end[0] + lw / 2.0, end[1])));
-                    out.push(ellipse_op(end[0], end[1], lw / 2.0, lw / 2.0, 0.0, PI * 2.0));
-                    out.push(PathOp::Close);
-                } else {
-                    outline(&mut out, &[end, to], lw);
-                }
+    if cap == Some("rnd") && !whole {
+        for line in lines.iter().filter(|l| !l.closed && !dot(l)) {
+            for end in [line.pts.first(), line.pts.last()].into_iter().flatten() {
+                round(&mut out, *end);
             }
         }
     }
+    out.extend(dots);
     out
 }
 
@@ -992,7 +1045,7 @@ fn around(lines: &[Line], by: f64) -> Vec<PathOp> {
         } else {
             by
         };
-        for (i, p) in beside(&line.pts, line.closed, d).into_iter().enumerate() {
+        for (i, p) in beside(&line.pts, line.closed, d, LineJoint::Miter).into_iter().enumerate() {
             let p = pair(p[0], p[1]);
             out.push(if i == 0 { PathOp::MoveTo(p) } else { PathOp::LineTo(p) });
         }
@@ -1003,9 +1056,9 @@ fn around(lines: &[Line], by: f64) -> Vec<PathOp> {
     out
 }
 
-/// The points of a line at the distance `d` to the right of it (inside a shape drawn clockwise), with pointed joints; one
-/// that turns back is cut.
-fn beside(pts: &[[f64; 2]], closed: bool, d: f64) -> Vec<[f64; 2]> {
+/// The points of a line at the distance `d` to the right of it (inside a shape drawn clockwise), with the joints `join` on the
+/// outside of a turn; a pointed one that turns back is cut.
+fn beside(pts: &[[f64; 2]], closed: bool, d: f64, join: LineJoint) -> Vec<[f64; 2]> {
     let n = pts.len();
     if n < 2 {
         return Vec::new();
@@ -1015,16 +1068,27 @@ fn beside(pts: &[[f64; 2]], closed: bool, d: f64) -> Vec<[f64; 2]> {
         let l = math::max(1e-9, math::hypot(dx, dy));
         [-dy / l, dx / l]
     };
-    (0..n)
-        .map(|i| {
-            let p = pts[i];
-            let before = if i > 0 || closed { normal((i + n - 1) % n, i) } else { normal(0, 1) };
-            let after = if i + 1 < n || closed { normal(i, (i + 1) % n) } else { before };
-            // (the miter limit of the format: 8 times the line)
-            let k = d / math::max(2.0 / 64.0, 1.0 + before[0] * after[0] + before[1] * after[1]);
-            [p[0] + (before[0] + after[0]) * k, p[1] + (before[1] + after[1]) * k]
-        })
-        .collect()
+    let mut out = Vec::with_capacity(n);
+    for (i, p) in pts.iter().enumerate() {
+        let before = if i > 0 || closed { normal((i + n - 1) % n, i) } else { normal(0, 1) };
+        let after = if i + 1 < n || closed { normal(i, (i + 1) % n) } else { before };
+        let turn = before[0] * after[1] - before[1] * after[0];
+        let same = before[0] * after[0] + before[1] * after[1];
+        if join != LineJoint::Miter && turn * d < 0.0 && same < 0.999 {
+            let (from, by) = (math::atan2(before[1], before[0]), math::atan2(turn, same));
+            // about a step for each 11 degrees, as the round ends have
+            let steps = if join == LineJoint::Bevel { 1 } else { uo_jsnum::conv::to_int32(math::ceil(math::abs(by) * 16.0 / PI)).max(1) };
+            for k in 0..=steps {
+                let t = from + by * f64::from(k) / f64::from(steps);
+                out.push([p[0] + math::cos(t) * d, p[1] + math::sin(t) * d]);
+            }
+            continue;
+        }
+        // (the miter limit of the format: 8 times the line)
+        let k = d / math::max(2.0 / 64.0, 1.0 + same);
+        out.push([p[0] + (before[0] + after[0]) * k, p[1] + (before[1] + after[1]) * k]);
+    }
+    out
 }
 
 /// Takes `by` from the start of a line (its last point always stays); the direction from what is left to the old start.
@@ -1054,6 +1118,24 @@ fn shorten(pts: &mut Vec<[f64; 2]>, by: f64) -> (f64, f64) {
     if l > 0.0 { ((tip[0] - from[0]) / l, (tip[1] - from[1]) / l) } else { (1.0, 0.0) }
 }
 
+/// A dash with a square cap is as long as without one: only where the line itself begins and ends does it go half of the width
+/// further (`slides/draw/arrow-caps`). `free`: whether there is no head at the start and at the end.
+fn square_ends(dashes: &mut [Line], whole: &[Line], lw: f64, free: [bool; 2]) {
+    let [Line { pts, closed: false }] = whole else { return };
+    let near = |a: Option<&[f64; 2]>, b: Option<&[f64; 2]>| a.zip(b).is_some_and(|(a, b)| math::hypot(a[0] - b[0], a[1] - b[1]) < 1e-3);
+    let past = |end: [f64; 2], next: [f64; 2]| {
+        let k = lw / 2.0 / math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
+        [end[0] + (end[0] - next[0]) * k, end[1] + (end[1] - next[1]) * k]
+    };
+    if let Some(l) = dashes.first_mut().filter(|l| free[0] && l.pts.len() > 1 && near(l.pts.first(), pts.first())) {
+        l.pts[0] = past(l.pts[0], l.pts[1]);
+    }
+    if let Some(l) = dashes.last_mut().filter(|l| free[1] && l.pts.len() > 1 && near(l.pts.last(), pts.last())) {
+        let n = l.pts.len();
+        l.pts[n - 1] = past(l.pts[n - 1], l.pts[n - 2]);
+    }
+}
+
 /// The line `pts` with its arrowheads (type and size at the start and at the end) as one path.
 fn arrow_line(
     mut pts: Vec<[f64; 2]>,
@@ -1061,6 +1143,7 @@ fn arrow_line(
     min_base: f64,
     ends: [Option<(&str, [u8; 2])>; 2],
     (dash, stripes, cap): (Option<&[f64]>, Option<&[(f64, f64)]>, Option<&str>),
+    join: LineJoint,
 ) -> Vec<PathOp> {
     let line = ArrowLine { lw, base: math::max(lw, min_base) };
     let mut heads = Vec::new();
@@ -1068,19 +1151,23 @@ fn arrow_line(
         // the start, then the end turned to the front
         if let Some((ty, size)) = end {
             let tip = pts[0];
-            let (_, len) = line.size(ty, size);
-            let dir = shorten(&mut pts, line.cut(ty, len));
+            let (_, len) = line.size(size);
+            let dir = shorten(&mut pts, line.cut(ty, size, len));
             line.head(&mut heads, ty, size, tip, dir);
         }
         pts.reverse();
     }
     let mut out = Vec::new();
     if dash.is_none() && stripes.is_none() {
-        outline(&mut out, &pts, lw);
+        outline(&mut out, &pts, lw, join);
     } else {
         let whole = vec![Line { pts, closed: false }];
-        let lines = dash.and_then(|d| dashed(&whole, d)).unwrap_or(whole);
-        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, cap.filter(|_| dash.is_some())));
+        let mut lines = dash.and_then(|d| dashed(&whole, d));
+        if let (Some(l), Some("sq")) = (&mut lines, cap) {
+            square_ends(l, &whole, lw, ends.map(|e| e.is_none()));
+        }
+        let lines = lines.unwrap_or(whole);
+        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap.filter(|c| dash.is_some() && *c != "sq"), join)));
     }
     out.extend(heads);
     out
@@ -1351,6 +1438,23 @@ fn paint_outer_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f6
     let sx = sd.dist * math::cos(sd.dir_deg * PI / 180.0) * fit.scale;
     let sy = sd.dist * math::sin(sd.dir_deg * PI / 180.0) * fit.scale;
     cx.save();
+    // PowerPoint draws one shadow of the shape with its line, and nothing of it under an opaque shape that has a line
+    // (`slides/draw/shadow-line`)
+    let lw = if cx.env.rules.ts_presets || sh.line_none == Some(true) || sh.line_color.is_none() {
+        0.0
+    } else {
+        cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale)
+    };
+    let filled = sh.fill.is_some() || sh.paint().fill_image.is_some();
+    // (it shows through a gradient that is transparent somewhere: `shadow-hold`)
+    let solid = |a: Option<f64>| a.is_none_or(|a| a >= 1.0);
+    let clear = sh.fill.as_deref().is_some_and(|f| f.stops.iter().flatten().any(|s| !solid(s.alpha)));
+    if lw > 0.0 && filled && !clear && solid(sh.paint().fill_alpha) {
+        cx.begin_path();
+        cx.path(vec![PathOp::Rect(Rect4 { x: fit.ox - K, y: fit.oy - K, w: 2.0 * K, h: 2.0 * K })]);
+        shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), true);
+        cx.clip(Some(FillRule::EvenOdd));
+    }
     cx.shadow_color(&rgba_sliced(sd.color.as_str(), sd.alpha));
     cx.shadow_blur(sd.blur_rad * fit.scale * SHADOW_BLUR_K);
     let ov_fill = cx.cur.fill_ov.clone();
@@ -1383,8 +1487,48 @@ fn paint_outer_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f6
     } else {
         off_screen(cx, sx, sy);
     }
-    let rule = shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), false);
-    cx.fill(rule);
+    let lined = if lw > 0.0 {
+        let (ops, _) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Fill), false);
+        Some(around(&lines_of(&ops), lw / 2.0)).filter(|a| !a.is_empty())
+    } else {
+        None
+    };
+    if let Some(area) = lined {
+        cx.begin_path();
+        cx.path(area);
+        cx.fill(None);
+    } else {
+        let rule = shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), false);
+        cx.fill(rule);
+    }
+    cx.restore();
+}
+
+/// The shadow of a shape without a fill is the one of its line (`slides/draw/shadow-lab`).
+fn paint_line_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fit: &Fit) {
+    let Some(sd) = sh.extras.as_ref().and_then(|e| e.fx().shadow.as_ref()) else { return };
+    if sh.line_none == Some(true) || sh.line_color.is_none() {
+        return;
+    }
+    let (sin, cos) = (math::sin(sd.dir_deg * PI / 180.0), math::cos(sd.dir_deg * PI / 180.0));
+    cx.save();
+    cx.shadow_color(&rgba_sliced(sd.color.as_str(), sd.alpha));
+    cx.shadow_blur(sd.blur_rad * fit.scale * SHADOW_BLUR_K);
+    off_screen(cx, sd.dist * cos * fit.scale, sd.dist * sin * fit.scale);
+    if sd.sx.is_some() || sd.sy.is_some() {
+        let (ax, ay) = shadow_anchor(sd.algn.as_deref(), x, y, w, h);
+        cx.translate(ax, ay);
+        cx.scale(sd.sx.unwrap_or(1.0), sd.sy.unwrap_or(1.0));
+        cx.translate(-ax, -ay);
+    }
+    let lw = cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale);
+    cx.stroke_css("#000");
+    cx.line_width(lw);
+    if let Some(d) = sh.x().line_dash.as_deref().filter(|d| !d.is_empty()) {
+        cx.line_dash(&dash_pattern(d, lw, false));
+    }
+    shape_path(cx, sh, x, y, w, h, Some(Mode::Stroke), false);
+    cx.stroke();
     cx.restore();
 }
 
@@ -1654,6 +1798,8 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         || (sh.paint().fill_image.is_some() && sh.paint().use_bg_fill.unwrap_or(false));
     if extras.is_some_and(|e| e.fx().shadow.is_some()) && has_visible_fill {
         paint_outer_shadow(cx, sh, x, y, w, h, fit);
+    } else if sh.paint().fill_image.is_none() && !cx.env.rules.ts_presets {
+        paint_line_shadow(cx, sh, x, y, w, h, fit);
     }
     let line_geom = is_line_geom(sh.geom.as_deref());
     let wire = is_wireframe(extras.and_then(|e| e.fx().extrusion.as_ref()).and_then(|e| e.mat.as_deref()));
@@ -1750,6 +1896,10 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         if let Some(cap) = cap {
             cx.push(SItem::LineCap(if cap == "rnd" { Cap::Round } else { Cap::Square }));
         }
+        let join = more.map_or(LineJoint::Miter, |m| m.join);
+        if join != LineJoint::Miter {
+            cx.push(SItem::LineJoin(if join == LineJoint::Round { Join::Round } else { Join::Bevel }));
+        }
         let lw = cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale);
         cx.line_width(lw);
         let mut dash = match (more.and_then(|m| m.dash.as_deref()), sh.x().line_dash.as_deref()) {
@@ -1757,7 +1907,8 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
             (None, Some(d)) if !d.is_empty() => dash_pattern(d, lw, cx.env.rules.ts_presets),
             _ => Vec::new(),
         };
-        if cap.is_some() {
+        // (a square cap adds nothing to a dash: PowerPoint writes it with flat ends)
+        if cap == Some("rnd") || (cap.is_some() && cx.env.rules.ts_presets) {
             // the caps are part of the dashes
             for (i, v) in dash.iter_mut().enumerate() {
                 *v = math::max(0.0, *v + if i % 2 == 0 { -lw } else { lw });
@@ -1766,6 +1917,9 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         let dash = (!dash.is_empty()).then_some(dash);
         if let Some(d) = &dash {
             cx.line_dash(d);
+            if cap == Some("sq") && !cx.env.rules.ts_presets {
+                cx.push(SItem::LineCap(Cap::Butt));
+            }
         }
         let head = extras.and_then(|e| e.head_arrow.as_deref()).filter(|a| !a.is_empty());
         let tail = extras.and_then(|e| e.tail_arrow.as_deref()).filter(|a| !a.is_empty());
@@ -1778,8 +1932,11 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
             let sizes = more.and_then(|m| m.arrow_sizes).unwrap_or(([1; 2], [1; 2]));
             let ends = [head.map(|t| (t, sizes.0)), tail.map(|t| (t, sizes.1))];
             // the heads of a thin line are the ones of a 2 pt line
-            let path = arrow_line(pts, lw, 25_400.0 * fit.scale, ends, (dash.as_deref(), stripes, cap));
+            let path = arrow_line(pts, lw, 25_400.0 * fit.scale, ends, (dash.as_deref(), stripes, cap), join);
             fill_line(cx, path, line_fill, lc, [x, y, w, h], lw, fit);
+            if join != LineJoint::Miter {
+                cx.push(SItem::LineJoin(Join::Miter));
+            }
             if dash.is_some() {
                 cx.line_dash(&[]);
             }
@@ -1792,11 +1949,18 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         let area = (line_fill.is_some() || stripes.is_some()).then(|| {
             let (ops, _) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Stroke), ts);
             let lines = lines_of(&ops);
+            let square = cap == Some("sq") && dash.is_some();
             let lines = match &dash {
-                Some(d) => dashed(&lines, d),
+                Some(d) => dashed(&lines, d).map(|mut l| {
+                    if square {
+                        square_ends(&mut l, &lines, lw, [true; 2]);
+                    }
+                    l
+                }),
                 None => Some(lines),
             };
-            lines.map(|l| line_area(&l, stripes.unwrap_or(&[(0.0, 1.0)]), lw, cap)).filter(|a| !a.is_empty())
+            let cap = cap.filter(|_| !square);
+            lines.map(|l| line_area(&l, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap, join))).filter(|a| !a.is_empty())
         });
         if let Some(area) = area.flatten() {
             fill_line(cx, area, line_fill, lc, [x, y, w, h], lw, fit);
@@ -1806,6 +1970,9 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         }
         if cap.is_some() {
             cx.push(SItem::LineCap(Cap::Butt));
+        }
+        if join != LineJoint::Miter {
+            cx.push(SItem::LineJoin(Join::Miter));
         }
         if dash.is_some() {
             cx.line_dash(&[]);

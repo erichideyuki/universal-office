@@ -276,8 +276,8 @@ impl Interp<'_, '_> {
     }
 
     /// `ctx.fillText(text, x, y)` under the current font, fill, alignment and baseline (the chart engine's labels):
-    /// the font's natural advances with kerning, no fit.
-    pub(super) fn fill_text(&mut self, text: &str, x0: f64, y0: f64) {
+    /// the font's natural advances, with its kerning or without, no fit.
+    pub(super) fn fill_text(&mut self, text: &str, (x0, y0): (f64, f64), kern: bool) {
         if self.t.cur.dead || text.is_empty() || !(x0.is_finite() && y0.is_finite()) || !self.can_paint(false) {
             return;
         }
@@ -287,7 +287,7 @@ impl Interp<'_, '_> {
         }
         let Some(f) = self.font_of(face) else { return };
         self.w.report.text_runs += 1;
-        let width = self.width_of(&f, size, true, 0.0, text);
+        let width = self.width_of(&f, size, kern, 0.0, text);
         let m = f.entry.face.metrics();
         let upem = f64::from(m.units_per_em);
         let (asc, desc) = (f64::from(m.ascender) * size / upem, -f64::from(m.descender) * size / upem);
@@ -304,7 +304,7 @@ impl Interp<'_, '_> {
             uo_render::slides::Baseline::Ideographic | uo_render::slides::Baseline::Bottom => y0 - desc,
         };
         let fill = self.t.cur.fill.clone();
-        self.fill_glyphs(&f, size, x, y, text, true, 0.0, &fill, 1.0, width);
+        self.fill_glyphs(&f, size, x, y, text, kern, 0.0, &fill, 1.0, width);
     }
 
     pub(super) fn text_run(&mut self, index: u32, r: &TextRun) {
@@ -322,7 +322,7 @@ impl Interp<'_, '_> {
             return;
         }
         // the run's link: the layout box at once (the TS rule), or, PowerPoint's rule, the ink of its glyphs once they are placed
-        let ink_mark = !r.bullet && !self.w.opts.ts_link_rects && self.links.is_linked(index);
+        let ink_mark = !self.w.opts.ts_link_rects && self.links.is_linked(index);
         if !r.bullet && !ink_mark {
             self.links.mark(index, self.t.cur.ctm, self.t.cur.align);
         }
@@ -345,6 +345,10 @@ impl Interp<'_, '_> {
         }
         let fill = self.t.cur.fill.clone();
         if r.bullet {
+            if ink_mark {
+                let (placed, _) = place_glyphs(&mut self.chooser(&f), size, true, 0.0, &text);
+                self.links.mark_ink(index, self.t.cur.ctm, self.t.cur.align, super::links::ink_box(&placed, size, x0, y), Vec::new());
+            }
             self.fill_glyphs(&f, size, x0, y, &text, true, 0.0, &fill, 1.0, natural);
             return;
         }

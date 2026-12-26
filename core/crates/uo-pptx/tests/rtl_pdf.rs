@@ -79,8 +79,9 @@ fn rtl_text_is_shaped_ordered_and_keeps_its_text() {
     let v = pdf_view::view(&bytes).unwrap();
     let (text, unknown) = v.text();
     // the runs come in their logical order, each one's glyphs left to right: the RTL piece "שלום " reversed, the number,
-    // the RTL " (" (its bracket the mirrored glyph, its text still "("), then "abc)" left to right
-    assert!(text.contains(" םולש123( abc)"), "Hebrew line: {text}");
+    // the RTL " (", "abc" left to right and the RTL ")" beside the edge of the box, each bracket the mirrored glyph with its own text: a
+    // Hebrew run keeps the pair of brackets around Latin letters together (`slides/holdout/rtl-brackets`)
+    assert!(text.contains(" םולש123 (abc)"), "Hebrew line: {text}");
     // the bullet of the RTL paragraph: ".1"
     assert!(text.contains(".1םולש"), "RTL bullet: {text}");
     // the Arabic: the shaper's clusters in visual order (the lam-alef one CID whose text is the two letters)

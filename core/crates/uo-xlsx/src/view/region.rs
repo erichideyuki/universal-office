@@ -1095,5 +1095,6 @@ fn fill_text(o: &mut Out<'_>, units: &[u16], x: f64, y: f64) {
         text: uo_render::slides::Span { start, len: u32::try_from(units.len()).unwrap_or(u32::MAX) },
         x,
         y,
+        kern: true,
     }));
 }

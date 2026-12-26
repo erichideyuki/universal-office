@@ -41,20 +41,23 @@ the line and the `@ why`.
 
 ## PowerPoint (`slides/`)
 
-- samples/showcase_animado (and its .ppt twin), samples/stress-media, samples/stress-shapes, b1a, b3a, b6a: PowerPoint turns
-  shadows, glows, soft edges and 3-D into pictures of its own; ours have other pixels and a box up to 4 pt larger or smaller.
-- slides/charts (cat-long, dates, density-v, density-v2), samples/stress-shapes and ppt/lo-stress-shapes ('15', '45'):
-  PowerPoint writes turned chart labels as outlines without text, so only ours has the words.
-- slides/charts/radar: PowerPoint breaks a category that does not fit beside the chart and makes the radar smaller.
-- slides/charts/pie-labels, pie-labels2, pie-labels3: labels at the edge of a slice are up to 3 pt off, and a long one that
-  PowerPoint breaks ('Categoria 2; 3,2') is one line here.
-- samples/showcase_animado, slides/charts/radar-scale: the values of a radar chart in Arial start 1.6 pt too far right.
-- slides/charts/markers: PowerPoint also fills the two strokes of an x, star or plus marker, which leaves no ink.
+- b1a, b3a, b6a: glows, soft edges, 3-D and the shadow of a text are pictures of PowerPoint's own; ours have other pixels and
+  another box. (The shadow of a shape is measured: `draw/shadow-lab`; not the one of a half transparent shape with a line, of
+  an enlarged or a turned one, `draw/shadow-line`, nor of a text, `draw/shadow-lab2`. The shadow of a picture with an outline is
+  one picture there: samples/stress-media.)
+- samples/showcase_animado: an underline is 0.4 pt longer, and one small icon has slightly other colours in a quarter. Its .ppt
+  twin: also the colours of the chart titles, and markers of a radar chart 1 pt larger.
+- slides/charts/cat-long: the first turned label starts 0.6 pt further right; the widths of Aptos in PowerPoint's layout are not the
+  ones of its file.
+- slides/charts/pie-labels, pie-labels2, pie-labels3: a label PowerPoint puts where it fits best (no position, `bestFit`) and the
+  labels in the end of six equal slices are up to 4 pt off.
+- slides/holdout: decks made to try the rules of the charts, lines and shadows on fonts, sizes and frames they were not found with. The
+  labels of a radar are cut earlier than ours (`radar-hold`, `radar-cut`); one step less on the axis over turned labels (`cut-hold`,
+  `cut-hold2`); labels inside of a pie up to 1.2 pt off, and one broken two letters earlier (`pie-hold`, `pie-cut`); the shadow of a rounded, a
+  star or a slanted form up to 3 pt larger (`shadow-hold`).
 - b5b/0016, b5b/0036: a pen without a width in a WMF that maps no window is about twice as wide here.
-- slides/draw/arrow-sizes: an open arrowhead (`arrow`) of the shortest length has 2 to 4 % more ink.
-- slides/draw/color-models: an a:scrgbClr above 100 % is cut before its modifiers; PowerPoint cuts the result.
-- c1d/0041: PowerPoint does not draw the chart (it refuses the part); ours does.
-- b1a/0061, b1a/0175: the dashes of a compound line on a closed shape start 2 to 6 pt further along.
+- c1d/0041: PowerPoint draws nothing of the chart: it refuses a part whose `c:dLbl` has a `c:layoutTarget` in its layout. Ours does.
+- b1a/0061, b1a/0175, slides/draw/lines: the dashes of a compound line on an ellipse or a heart are up to 2 pt further along.
 - samples/pb-365: the circle of an SVG picture is 1.3 pt smaller on each side in PowerPoint, and PowerPoint renders the 3-D
   model anew, with other colours than the picture in the file.
 - ppt/lo-stress-shapes: three preset shapes of page 1 and one of page 3 have other inner parts.
@@ -64,25 +67,28 @@ the line and the `@ why`.
 - samples/pb-midia: a picture on page 1 is slightly off in tone (about 2.6 of 255).
 - b5b/0009: 'Hello', 'ABCxyz' and 'Thequickbrownfox' are regular in ours and bold in PowerPoint.
 - b1a/0193: '•aute' is italic in ours and regular in PowerPoint; b1a/0151 has a bold line PowerPoint has regular.
-  Bullets in several b1a and b3a decks take the weight or slant of the text.
-- b1a, b3a, b5b, b6a, c1d (the 86 synthetic stress decks): about 3,300 PowerPoint lines without an equal one. Known causes:
-  Thai is broken by a dictionary in PowerPoint and by letter here, and one other break moves every line after it (most
-  text of b3a); text on a path or a wave (`textArchUp`, `textCircle`, `textWave1`: b1a/0146, 0151, 0197, b3a/0070, 0095,
+- b1a, b3a, b5b, b6a, c1d (the 86 synthetic stress decks): about 2,700 PowerPoint lines without an equal one. Known causes:
+  they are decks of every feature at once, and one other break moves every line after it (most text of b3a); text on a path or a wave (`textArchUp`, `textCircle`, `textWave1`: b1a/0146, 0151, 0197, b3a/0070, 0095,
   0100, 0105, ppt/lo-wordart-test) is outlines here and turned letters in PowerPoint's PDF, and its place on an ellipse is not
   explained (`uo-dml-render.md`); some stacked letters (`wordArtVert`) and columns of `eaVert` are 1 to 25 pt away.
 - links/pp-jumps: the areas are up to 1.5 pt off. The deck is in Aptos, which is not in the repository and whose widths were not measured.
-- bidi/digits-persian: PowerPoint draws the word rial as one ligature, 6 pt narrower; and 1.2 pt of the digits with their separators
-  are not explained.
-- text/vertical, text/breaks, text/decoration: upright and turned letters mixed in one column, Thai, and the ends of
-  some underlines.
-- slides/text: digits of a Hindi, Bengali, Tamil or Thai run are drawn in the font of the script in PowerPoint, up to 5 % wider or
-  narrower (decimal-tab*, draw/arrow-thin); Hebrew in a run marked as Chinese is laid left to right there (bidi-language, hanging4).
+- bidi/digits-persian, bidi-pages/digits-persian: PowerPoint draws the word rial as one ligature, 0.9 pt narrower than the open font's letters.
+- text/vertical, text/decoration2: upright and turned letters mixed in one column; the pitch of the dashes under a text of two sizes.
+- text/breaks, hanging3: a simplified Chinese sign that MS Gothic or Malgun Gothic lacks comes from another font, whose line is 0.5 to
+  0.9 pt lower: the layout does not know the signs of a font.
+- text/lang-hebrew, lang-order, lang-digits, holdout/rtl-brackets (the same texts in paragraphs that run from the right): PowerPoint turns the Latin letters of some pieces of a Hebrew or an Arabic run around (beside a
+  tab, a quote or a bracket that closes); some widths of Hebrew and Arabic letters there. text/lang-signs: breaks beside `¥`.
+- text/thai-words, thai-mix: a line filled to a tenth of a point ends elsewhere. A word missing from `uo-text/data/thai-words.txt` is not broken.
+- samples/stress-advanced: Aptos has other widths in PowerPoint's layout than in its file.
+- text/waves: one wave more under a text; ppt/lo-footer-test: a bold line of 28 pt is one space longer, not explained.
 - slides/text: vertical2, stacked: insets and spaces of stacked letters, up to 1 pt a line; a turned shape with vertical text is
-  outlines in PowerPoint. bullet2: bullets of 400 % are told apart by the reader of the suite, not by their place.
-- slides/charts/mixed2: the steps of a radar axis; a long label of a pie or a bar is broken by PowerPoint.
-- slides/draw/lines, arrow-lines: dashes of compound lines on closed shapes start elsewhere; round dots with an arrowhead are one shape
-  here and one each there.
-- bidi-pages: the decks of `bidi` exported whole: a mark over a sign beside a bracket is 14 pt off, the word rial is one ligature.
+  outlines in PowerPoint.
+- slides/charts/mixed: the title of a vertical axis is 0.6 pt higher, and a line of 85 points has a little less ink. mixed2: a pie with
+  labels that PowerPoint puts where they fit best.
+- slides/draw/lines: a gradient and a pattern on a line have slightly other colours at the corners. draw/table-merged: the line between two
+  merged cells that ends under a thicker one, and one that begins at a line of another colour.
+- slides/draw/gradients-tile: a gradient towards the middle (`path="rect"` and `shape`) is a picture in both files. All of it has the same
+  mean colour; one quarter of it reads 6.5 of 255 apart, where the pixels fall.
 
 ## PowerPoint: a presentation that plays (`playback/`)
 

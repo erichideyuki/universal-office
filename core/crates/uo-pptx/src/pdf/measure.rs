@@ -14,8 +14,9 @@ use std::sync::{Arc, Mutex};
 use rustc_hash::FxHashMap;
 use uo_dml_render::PartSource;
 use uo_dml_render::model::FontFallback;
+use uo_dml_render::text::emoji::KEYCAP;
 use uo_dml_render::text::fallback::{
-    FallbackCtx, complex_faces_with, fallback_families_with as powerpoint_families, panose_serif, slot_face,
+    FallbackCtx, asian_run, asian_sign, complex_faces_with, fallback_families_with as powerpoint_families, panose_serif, slot_face,
 };
 use uo_dml_render::text::{FaceKey, Kerning, MeasureReq, MeasureTable, StringKey, TextMetrics, split_face};
 use uo_fonts::Face;
@@ -464,6 +465,14 @@ impl<'a> FaceChooser<'a> {
                 self.memo.insert(cp, Some(Arc::clone(&f)));
                 return Some(f);
             }
+            if asian_sign(cp)
+                && asian_run(&ctx)
+                && let Some(f) = slot_face(cp, &ctx).and_then(|s| self.fonts.face_known(s, self.bold, self.italic))
+                && f.glyph_id(cp) != 0
+            {
+                self.memo.insert(cp, Some(Arc::clone(&f)));
+                return Some(f);
+            }
         }
         if self.primary.glyph_id(cp) != 0 {
             return Some(Arc::clone(&self.primary));
@@ -529,6 +538,10 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
     let mut it = text.chars().peekable();
     while let Some(c) = it.next() {
         let cp = u32::from(c);
+        if matches!(cp, 0x202D | 0x202E) {
+            // the direction the layout has chosen: this path has only one
+            continue;
+        }
         if matches!(cp, 0xFE0E | 0xFE0F | 0x200D | 0x1F3FB..=0x1F3FF) && prev.is_some() {
             joined = cp == 0x200D && out.last().is_some_and(|p: &Placed| p.cp >= 0x2190);
             continue;
@@ -536,7 +549,34 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
         if std::mem::take(&mut joined) {
             continue;
         }
-        let emoji = if it.peek() == Some(&'\u{fe0f}') { ch.emoji_face(cp) } else { None };
+        // the picture of a key: the digit and the key in the room of one emoji
+        if uo_dml_render::text::emoji::is_key(c) {
+            let mut rest = it.clone();
+            let _ = rest.next_if_eq(&'\u{fe0f}');
+            if rest.next() == Some(KEYCAP)
+                && let Some(f) = ch.emoji_face(u32::from(KEYCAP))
+                && let Some(whole) = ch.emoji_face(0x1F600)
+            {
+                let em = |gid: u32| f64::from(f.advance_width(gid)) * size_px / f64::from(f.metrics().units_per_em);
+                let room = f64::from(whole.advance_width(whole.glyph_id(0x1F600))) * size_px / f64::from(whole.metrics().units_per_em);
+                let digit = f.glyph_id(cp);
+                let at = x + (room - em(digit)) / 2.0;
+                out.push(Placed { face: Some(Arc::clone(&f)), gid: digit, cp, x: at, shaped: None });
+                let (key, after) = (f.glyph_id(u32::from(KEYCAP)), at + em(digit));
+                out.push(Placed { gid: key, face: Some(f), cp: u32::from(KEYCAP), x: after, shaped: None });
+                x += room + spacing_px;
+                prev = None;
+                it = rest;
+                continue;
+            }
+        }
+        // the selector asks for the emoji font where the run's own has no such glyph; a picture by default needs no selector
+        let asks = match it.peek() {
+            Some('\u{fe0f}') => ch.primary.glyph_id(cp) == 0,
+            Some('\u{fe0e}') => false,
+            _ => !ch.bullet && uo_dml_render::text::emoji::is_picture(c) && ch.primary.glyph_id(cp) == 0,
+        };
+        let emoji = if asks { ch.emoji_face(cp) } else { None };
         let face = emoji.or_else(|| ch.face_for(cp));
         let (gid, adv_face) = match &face {
             Some(f) => (f.glyph_id(cp), Arc::clone(f)),
@@ -561,10 +601,42 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
             Some(f) => Placed { gid: f.glyph_id(cp), face: Some(f), cp, x, shaped: None },
             None => Placed { face: face.clone(), gid, cp, x, shaped: None },
         });
-        x += f64::from(adv_face.advance_width(gid)) * size_px / upem + spacing_px;
+        let room = f64::from(adv_face.advance_width(gid)) / upem;
+        // several people, or a flag with a picture on it, are one glyph with a room of its own
+        #[cfg(feature = "shape")]
+        let room = if matches!(it.peek(), Some('\u{200d}' | '\u{fe0f}' | '\u{1f3fb}'..='\u{1f3ff}'))
+            && ch.fonts.shapes()
+            && let Some(f) = ch.emoji_face(cp).filter(|f| Arc::ptr_eq(f, &adv_face))
+            && let Some(sequence) = emoji_sequence(c, it.clone())
+            && let Some(own) = super::shape::sequence_advance(&f, &sequence)
+        {
+            own
+        } else {
+            room
+        };
+        x += room * size_px + spacing_px;
         prev = face.is_some().then_some((gid, id));
     }
     (out, x)
+}
+
+/// The emoji that starts with `c` and goes on in `rest`, when joiners put more than one picture into it.
+#[cfg(feature = "shape")]
+fn emoji_sequence(c: char, rest: std::iter::Peekable<std::str::Chars<'_>>) -> Option<String> {
+    // the longest ones are families and people with an occupation: ten characters
+    const LONGEST: usize = 16;
+    let mut out = String::from(c);
+    let mut joined = false;
+    for c in rest.take(LONGEST) {
+        match c {
+            _ if out.ends_with('\u{200d}') => {}
+            '\u{200d}' => joined = true,
+            '\u{fe0f}' | '\u{1f3fb}'..='\u{1f3ff}' => {}
+            _ => break,
+        }
+        out.push(c);
+    }
+    joined.then_some(out)
 }
 
 /// [`text_width`] with the per-character fallback of `fonts`: the same number when `face` has every character.
@@ -597,7 +669,9 @@ pub(crate) fn text_width_ctx(
     ctx: Option<&FontFallback>,
 ) -> f64 {
     let complex = (fonts.routes_complex() || fonts.shapes()) && has_complex(text);
-    if !complex && text.chars().all(|c| face.glyph_id(u32::from(c)) != 0) {
+    let signs =
+        fonts.routes_complex() && ctx.is_some_and(|c| asian_run(&FallbackCtx::from(c))) && text.chars().any(|c| asian_sign(u32::from(c)));
+    if !complex && !signs && text.chars().all(|c| face.glyph_id(u32::from(c)) != 0) {
         return text_width(face, size_px, kerning, spacing_px, text);
     }
     let mut ch = FaceChooser::with_ctx(fonts, Arc::clone(face), bold, italic, ctx.cloned());
@@ -684,7 +758,7 @@ pub fn fill_measures_with(
                 let m = face_of(fonts, &k.face).map_or_else(TextMetrics::default, |f| string_metrics(fonts, &f, k, ppt_box));
                 table.set_metrics(k, m);
             }
-            MeasureReq::FontAvailable { family } => table.set_font_available(family, fonts.face(family, false, false).is_some()),
+            MeasureReq::FontAvailable { family } => table.set_font_available(family, fonts.face_known(family, false, false).is_some()),
             // the face the family resolves to is symbol-encoded: the font itself or its stand-in (compiled into the native
             // library, `uo-fonts` feature `symbol-fonts`), which then draws the codes in the PDF too
             MeasureReq::SymbolFace { family } => {

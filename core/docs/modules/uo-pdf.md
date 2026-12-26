@@ -1110,10 +1110,12 @@ Measured on 5 synthetic decks (`l1`-`l4`, `pp-rules`; 60 link cases) and checked
   On a turned shape it is the axis-aligned bounds of the turned ink.
 - **Kept off the page**: lines overflowing the slide keep their rectangles beyond the media box (negative or larger than the page):
   the 2,741 "wholly off the page" rectangles of the corpus.
-- **A link that ends its text writes nothing**: a paragraph mark without `a:endParaRPr` takes the link of the paragraph's last run
+- **A link that is all of its text writes nothing** (corrected 2026-12, `slides/text/link-bullet`): a paragraph mark without `a:endParaRPr` takes the link of the paragraph's last run
   (an empty paragraph without it, the previous mark's); consecutive runs, breaks and marks with one `a:hlinkClick` (relationship id
-  and action) are one range, and **a range that holds the text body's last paragraph mark has no annotation at all** (a one-run text
-  box whose run is a link, two paragraphs of one link, a link followed by an empty paragraph). An `a:endParaRPr`, a following run
+  and action) are one range, and **a range that is the whole text of a shape, its last mark included, has no annotation at all** (a
+  one-run text box whose run is a link, two paragraphs of one link, a link followed by an empty paragraph), unless a paragraph says something
+  of its bullet (`buChar`, `buAutoNum`, `buBlip`, `buNone` too) or the text is a cell's. A link that ends a longer text has its rectangle:
+  the rule of wave 5 dropped it, for all its cases were whole texts. The bullet or the number of a linked first run is in a rectangle of its own. An `a:endParaRPr`, a following run
   (even a space; an empty run does not count), a break with its own properties or a following paragraph with text end the range.
   Jumps follow the same rule.
 - **Shape clicks** (`sc` deck, versioned as `pp-clicks.pptx`: 10, 20, 40 and 60 pt text, Liberation Sans, Times New Roman and

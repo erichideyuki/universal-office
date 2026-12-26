@@ -6,7 +6,7 @@ use uo_jsnum::math::{abs, hypot, max, min, round};
 use super::pdf::{Box4, M, at};
 
 /// A shape is read along this many rows of its box, a picture at as many points a side.
-const ROWS: usize = 32;
+pub const ROWS: usize = 32;
 /// A picture is averaged down to at most this many pixels a side.
 const SIDE: usize = 64;
 /// What is under a picture: transparent parts count, and a white icon is not nothing.

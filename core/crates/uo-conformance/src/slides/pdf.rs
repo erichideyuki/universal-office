@@ -8,7 +8,7 @@ use std::rc::Rc;
 use uo_jsnum::math::{abs, atan2, hypot, max, min, round, sqrt};
 use uo_opc::flate::inflate_zlib;
 
-use super::drawing::{Glyph, Kind, Object, Page, group, is_emoji, norm, style};
+use super::drawing::{Glyph, Kind, Object, Page, group, is_emoji, norm, off_page, style};
 use super::shape::{Area, Cell, GROUND, Pixels, Points, Shape, filled, inverse, is_box, picture, stroked};
 
 #[path = "../../../uo-pdf/tests/support/pdf_parse.rs"]
@@ -197,11 +197,13 @@ fn add(path: &mut [Vec<(f64, f64)>], points: &[(f64, f64)]) {
 
 /// The boxes of a filled path: one per part that lies apart from the others (the bars of a series in one path).
 fn apart(path: &[Vec<(f64, f64)>], whole: Box4) -> Vec<Box4> {
-    if path.len() > MANY {
+    // (a move with nothing after it, which our writer leaves before a circle, is no part)
+    let parts = || path.iter().filter(|p| p.len() > 1);
+    if parts().count() > MANY {
         return vec![whole];
     }
     let mut out: Vec<Box4> = Vec::new();
-    for part in path.iter().filter(|p| !p.is_empty()) {
+    for part in parts() {
         let mut b = hull(part);
         while let Some(i) = out.iter().position(|o| b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3]) {
             let o = out.remove(i);
@@ -438,6 +440,9 @@ enum Paint {
 struct State {
     ctm: M,
     clip: Box4,
+    /// the box of the last clip, not cut to the page: a gradient is ours a shading through the outline of its shape, and PowerPoint's a
+    /// pattern in it, whose colours the extractor takes over all of the shape
+    around: Box4,
     /// the clips that are not a rectangle
     clips: Vec<Rc<Area>>,
     fill: Paint,
@@ -534,6 +539,7 @@ impl Reader<'_, '_> {
                     style,
                     // no text: the rest of a cluster, whose first glyph has it all
                     text: if emoji { String::new() } else { norm(raw) },
+                    rest: raw.is_empty(),
                 };
                 if s.mode == 7 { &mut self.clipped } else { &mut self.glyphs }.push(glyph);
             }
@@ -624,6 +630,7 @@ impl Reader<'_, '_> {
                         }
                         if clip {
                             s.clip = cut(s.clip, b);
+                            s.around = b;
                             s.clips.extend(own);
                         }
                     }
@@ -634,7 +641,7 @@ impl Reader<'_, '_> {
                     let sh = self.doc.resource(res, "Shading", &name(0))?;
                     let p = Paint::Shading(sh, s.ctm);
                     if self.clipped.is_empty() {
-                        let p = self.paint(&p, s.fa, Some(s.clip))?;
+                        let p = self.paint(&p, s.fa, Some(s.around))?;
                         self.draw(Kind::Fill, s.clip, s.clip, p, (0.0, false), |v| filled(s.clips.iter().map(|a| &**a), v));
                     } else {
                         let p = self.paint(&p, s.fa, None)?;
@@ -753,6 +760,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Page>, String> {
         let state = State {
             ctm: IDENT,
             clip: [0.0, 0.0, w, h],
+            around: [0.0, 0.0, w, h],
             clips: Vec::new(),
             fill: black.clone(),
             stroke: black,
@@ -769,6 +777,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Page>, String> {
         let mut r = Reader { doc: &mut doc, page: Page::new(w, h), glyphs: Vec::new(), clipped: Vec::new(), after: (f64::NAN, f64::NAN) };
         r.run(&data, &res, state, 0)?;
         let (mut done, glyphs) = (r.page, r.glyphs);
+        done.off = off_page(&glyphs, w, h);
         done.lines = group(glyphs, w, h);
         for a in page.get("Annots").map(|a| a.arr().to_vec()).unwrap_or_default() {
             let a = doc.load(&a);

@@ -505,7 +505,7 @@
 503	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-shapes.xlsx	xml2003		14980:04d5f9cf4a1a7fcd276f89adc5b11864
 504	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-shapes.xlsx	html	full	6043:e8ef97648491f4be4c1e416c84143f0f
 505	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-shapes.xlsx	markdown		2077:8cf483f06f8e455653a922149600dcd2
-506	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-shapes.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	119055:bf18b8324c1a16bb77b5b515a2491c36
+506	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-shapes.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	119115:23925c4abd7959c16529bebe97ca5469
 507	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-shapes.xlsx	pdf	conv now=45678.5	67398:dd117437208c5dce71893345fd07038c
 508	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-hf-image.xlsx	csv		984:8d86e71e0a5a3d5f91e27ece4c2b413a
 509	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-hf-image.xlsx	tsv		984:f1526067e5256fca53dfbf476b9c4616
@@ -529,7 +529,7 @@
 527	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-group-cxn.xlsx	xml2003		14980:04d5f9cf4a1a7fcd276f89adc5b11864
 528	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-group-cxn.xlsx	html	full	6043:e8ef97648491f4be4c1e416c84143f0f
 529	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-group-cxn.xlsx	markdown		2077:8cf483f06f8e455653a922149600dcd2
-530	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-group-cxn.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	84395:a1a233150a549d198921dd369025ac5b
+530	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-group-cxn.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	84435:ca84d273804a20efba46702fba6734db
 531	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-group-cxn.xlsx	pdf	conv now=45678.5	67398:dd117437208c5dce71893345fd07038c
 532	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-formats.xlsx	csv		1476:db9fc7e5dbbffecda74b8745bd49b7e3
 533	core/crates/uo-xlsx/tests/oracle/excel-print/dr/in/dr-formats.xlsx	tsv		1476:f402610f5a9e30e987902cea53f21ba9

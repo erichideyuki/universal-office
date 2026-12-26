@@ -41,7 +41,7 @@ uo-corpus 1
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>\n
 <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>\n
 </Relationships>
---- ppt/theme/theme1.xml < @theme1.xml-2
+--- ppt/theme/theme1.xml < @theme1.xml-3
 @@ 1 4
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="GapsSmoke">\n
@@ -422,7 +422,7 @@ uo-corpus 1
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>\n
 </Relationships>
 --- !office
-clock 20261214143023
+clock 20261226012536
 page 720 405 fefefe
 f 33.82 294.78 110.18 371.14 4472c4 44,50,50,33
 f 108 90 180 126 2e8b57
@@ -460,8 +460,8 @@ w 2 EPSadegilmnorstuv–•␣ 632,603,684,601,623,596,623,272,272,973,633,607,4
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail" Target="docProps/thumbnail.jpeg"/>
 @@ 5 0
 <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
---- ppt/presentation.xml < @presentation.xml-2
-@@ 7 1
+--- ppt/presentation.xml < @presentation.xml-9
+@@ 7 3
 <p:sldId id="256" r:id="rId2"/>
 <p:sldId id="257" r:id="rId3"/>
 --- ppt/slides/slide1.xml
@@ -1321,7 +1321,7 @@ AIC/AACAPwAAgL8AAIC/AACAvwAAgD8AAIA/AACAvwAAgD8AAIA/AACAPwAAgD8AAIC/AACAPwAAgD8=
 <dcterms:created xsi:type="dcterms:W3CDTF">2026-10-06T05:20:25Z</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-06T05:20:25Z</dcterms:modified>
 --- !office
-clock 20261214143030
+clock 20261226012538
 page 960 540 f4f4f0
 f 389.31 149.31 571.19 331.2 2980b9 78,50,50,0
 s 436.76 208.62 527.7 275.84 ffffff 19.77 42,51,59,-73
@@ -1910,7 +1910,7 @@ k 1 SVVGrazo -10,-20,-32,-17
 @@ 7 1
 <Paragraphs>5</Paragraphs>
 --- !office
-clock 20261214143031
+clock 20261226012539
 page 960 540 f4f4f0
 f 120 160 400 360 c0392b 98,50,50,0
 f 540 = 820 = 2980b9 =
@@ -4021,7 +4021,7 @@ k 1 owrarergzo -8,-30,-11,-16,-11
 <dcterms:created xsi:type="dcterms:W3CDTF">2026-10-05T20:53:24Z</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-05T20:53:24Z</dcterms:modified>
 --- !office
-clock 20261214143033
+clock 20261226012542
 page 960 540 f4f4f0
 f 30 100 310 270 c0392b 99,50,50,0
 f 340 = 620 = 2980b9 =
@@ -7821,7 +7821,7 @@ k 1 PuTaTrcafafogorarerêstto -18,-70,-45,-9,-15,-8,-10,-29,-16,-14,-9,-10
 @+ 43 4
 --- !office < pb-enfase
 @@ 1 1
-clock 20261214143035
+clock 20261226012559
 @@ 10 7
 t 45.41 37.2 156.95 27.96 1e1e1e 1 Entrada1
 t 190.8 132.77 207.25 18 ffffff 1 Aparecer
@@ -14953,7 +14953,7 @@ k 1 /cAsFaFoPeVecaezgorarcrergrorsréstswtetotóxaçã -59,12,-24,-10,-32,-44,-1
 <PresentationFormat>Widescreen</PresentationFormat>
 <Paragraphs>24</Paragraphs>
 --- !office
-clock 20261214143042
+clock 20261226012600
 page 960 540 f4f4f0
 s 103.95 392.88 869 392.88 d9d9d9 0.75
 s = 330.72 = 330.72 = =
@@ -16529,7 +16529,7 @@ k 1 ATEGTOVaVeezgaianvreve -44,-10,-24,-50,-43,-17,-9,-9,-8,-12,-11
 <vt:vector size="12" baseType="lpstr">
 @@ 41 1
 --- !office
-clock 20261214143044
+clock 20261226012601
 page 960 540 f4f4f0
 s 103.95 396.12 869 396.12 d9d9d9 0.75
 s = 337.44 = 337.44 = =
@@ -21322,7 +21322,7 @@ k 2 ia -9
 @@ 41 4
 --- !office < pb-entrada
 @@ 1 1
-clock 20261214143051
+clock 20261226012621
 @@ 10 63
 t 45.41 37.2 129.5 27.96 1e1e1e 1 Saída1
 t 190.8 141.53 198.43 18 ffffff 1 Esticar
@@ -23143,7 +23143,7 @@ k 1 AsVecaezrarcsttetoxoçã 12,-44,-10,-16,-30,-16,-9,-8,-10,-22,-9
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-05T20:53:26Z</dcterms:modified>
 --- !office < pb-entrada
 @@ 1 1
-clock 20261214143053
+clock 20261226012625
 @@ 10 2
 t 45.41 37.2 129.5 27.96 1e1e1e 1 Saída1
 t 190.8 117.41 222.62 18 ffffff 1 Desaparecer
@@ -23628,7 +23628,7 @@ k 1 /cFaFoPefogorarcrerorsrésttetotóvoxa -59,-24,-10,-32,-11,-11,-29,-16,-15,-
 <p:bldP spid="3" grpId="0" animBg="1"/>
 <p:bldP spid="4" grpId="0" animBg="1"/>
 --- !office
-clock 20261214143055
+clock 20261226012627
 page 960 540 f4f4f0
 f 340 160 620 360 2980b9 98,50,50,0
 n 1 Aptos,Bold
@@ -25900,7 +25900,7 @@ RU5ErkJggg==
 <dcterms:created xsi:type="dcterms:W3CDTF">2026-10-05T20:53:31Z</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-05T20:53:31Z</dcterms:modified>
 --- !office
-clock 20261214143057
+clock 20261226012742
 page 960 540 f4f4f0
 f 40 110 300 260 c0392b 99,50,50,0
 f 340 = 600 = 2980b9 =
@@ -25992,14 +25992,14 @@ t 255.82 439.37 520.69 18 ffffff 1 vaievolta
 page 960 540 34495e
 f 430 100 600 270 ffffff 78,50,50,0
 f 640 = 830 = 1e1e1e 50,50,67,0
-i 430 300 730 488 515b8c-a07065-776985-c48346
+i 430 300 730 488 4e598a-9f7065-766987-c38247
 i 760 = 930 470 a48a46
 t 45.41 37.2 442 27.96 = 1 T14transiçãode2s,intervalo2s
 t 269.11 = 240.19 189.98 = 1 14
 page 960 540 e74c3c
 f 430 = 600 = ffffff 78,50,50,0
 f 640 = 830 = 1e1e1e 50,50,67,0
-i 430 = 730 488 515b8c-a07065-776985-c48346
+i 430 = 730 488 4e598a-9f7065-766987-c38247
 i 760 = 930 470 a48a46
 t 45.41 = 128.8 27.96 = 1 T15fim
 t 269.11 = 240.19 189.98 = 1 15
@@ -27859,7 +27859,7 @@ k 1 /fLTTOcagaozr,rarergrorvrês,vavevozoçã -17,-64,-20,-11,-13,-16,-80,-30,-1
 @@ 7 1
 <Paragraphs>48</Paragraphs>
 --- !office
-clock 20261214143059
+clock 20261226012744
 page 960 540 f4f4f0
 n 1 Aptos,Bold
 t 45.41 37.2 427.17 27.96 1e1e1e 1 Listaem5níveis—por3ºnível
@@ -29442,7 +29442,7 @@ k 2 PrTeTrVecaexgoo,ovrarcrergrorsrêswvevo -11,-78,-43,-42,-8,-14,-9,-31,-12,-3
 @@ 7 1
 <Paragraphs>44</Paragraphs>
 --- !office
-clock 20261214143101
+clock 20261226012745
 page 960 540 f4f4f0
 n 1 Aptos,Bold
 t 45.41 37.2 428.84 27.96 1e1e1e 1 Textoporparágrafo(esmaecer)
@@ -30563,7 +30563,7 @@ k 2 A.B.PrTeexfoo,rarcreroráve 15,-20,-10,-84,-16,-12,-30,-29,-11,-14,-10,-27,-
 <dcterms:created xsi:type="dcterms:W3CDTF">2026-10-06T05:20:00Z</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-06T05:20:00Z</dcterms:modified>
 --- !office
-clock 20261214143102
+clock 20261226012746
 page 960 540 f4f4f0
 f 120 150 250 230 c0392b 99,50,50,0
 f 420 = 550 = 2980b9 =
@@ -31153,7 +31153,7 @@ k 1 Trm)ra -41,-9,-30
 <Paragraphs>28</Paragraphs>
 --- !office < pb-trajetorias-2
 @@ 1 1
-clock 20261214143104
+clock 20261226012826
 @@ 10 35
 t 45.41 37.2 192.63 27.96 1e1e1e 1 Trajetórias1
 t 194.26 157.06 212.96 12.96 ffffff 1 Esquerda
@@ -36927,7 +36927,7 @@ k 1 LaPaTrcagorardtoxozazoçã 15,-30,-41,-10,-11,-26,-8,-12,-22,-12,-19,-10
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-05T20:53:16Z</dcterms:modified>
 --- !office < pb-tempo
 @@ 1 91
-clock 20261214143106
+clock 20261226012832
 page 960 540 c0392b
 @@ 96 2
 n 1 Aptos,Bold
@@ -38317,7 +38317,7 @@ k 1 FaFoPecafogorarcrdrerorávexaxozo -18,-9,-34,-10,-9,-13,-30,-14,-12,-12,-11,
 @@ 41 1
 --- !office < pb-transicoes-classicas
 @@ 1 2
-clock 20261214143110
+clock 20261226012835
 page 960 540 8e44ad
 @@ 8 1
 t 45.41 37.2 313.33 27.96 ffffff 1 Cair(duraçãodefault)
@@ -44361,7 +44361,7 @@ k 1 AvFaPaPoPrVeVócafagagegorarcrerâstvevoxa -11,-18,-30,-34,-8,-46,-46,-9,-17
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-10-06T05:19:58Z</dcterms:modified>
 --- !office < pb-transicoes-dinamicas
 @@ 1 1
-clock 20261214143112
+clock 20261226012838
 @@ 8 1
 t 45.41 37.2 451.43 27.96 ffffff 1 VortexUp(3864,duraçãodefault)
 @@ 15 1
@@ -45666,7 +45666,7 @@ k 1 FaFeLePaPeVoWaexfaftgagegooxrareroryvexayozo -18,-9,8,-30,-34,-46,-52,-14,-1
 @@ 41 16
 --- !office < pb-transicoes-variantes-3d
 @@ 1 1
-clock 20261214143114
+clock 20261226013024
 @@ 8 1
 t 45.41 37.2 426.21 27.96 ffffff 1 Random(513,duraçãodefault)
 @@ 15 1
@@ -46767,7 +46767,7 @@ k 2 ROrorá -14,-10,-29
 <vt:lpstr>Universal Slides</vt:lpstr>
 <vt:lpstr>Recursos</vt:lpstr>
 --- !office
-clock 20261214143120
+clock 20261226013025
 page 720 405
 n 1 AptosDisplay
 t 191.3 214.9 505.2 45 000000 1 UniversalSlides
@@ -46794,7 +46794,7 @@ k 4 exrexa -16,-13,-11
 
 === showcase_animado
 @ ext pptx
-@ why engine: the shadow pictures of pages 2 to 4 are PowerPoint's own pixels; a chart title in Arial and what is under it are 0.45 pt higher; the numbers of the radar chart start 1.6 pt further right
+@ why engine: an underline is 0.4 pt longer; one icon of 29 pt has slightly other colours in one quarter
 --- [Content_Types].xml < pb-tempo
 @@ 1 1
 <?xml version="1.0" encoding="UTF-8"?>
@@ -48052,7 +48052,7 @@ rgbAqH40GQC7JF0c9/MBmORe37V+aaJVVzUARnVs2tpk+zgLAJr3oaQ9sxYoXHZXB2BQP91ohdKbJL01
 CByQdH2YOgCMLPfyd7fU/BMh8OTYVQIY5I6/g9tq/okQeELSJ/3XBGCkI/9TczX/RAg81P10AKAeF7Z92r9BCHyVXweAqr7t399L80+EwOckHeZsACjW
 JUkrknb02vzrgmCvpBPcNQgUdW//8Zl3+A0UBPkBoh9LOsV6AoDl2/2Tkp6RtHO0xp8RBrslPdY9UPQHSWe71YZZchxYzNWul852vbXa9dpua9MDAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDi+C+wW2eOk5jlgQAAAABJRU5ErkJggg==
---- ppt/theme/theme1.xml < @theme1.xml-1
+--- ppt/theme/theme1.xml < @theme1.xml-3
 @@ 1 2
 <?xml version="1.0" encoding="UTF-8"?>
 <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme">
@@ -57963,9 +57963,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDi+C+wW2eOk5jlgQAAAABJ
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/package" Target="../embeddings/Microsoft_Excel_Worksheet2.xlsx"/>
 </Relationships>
 --- !office
-clock 20261214143121
+clock 20261226013026
 page 960 540
-i 0 0 960 540 042936-061f2c-061f2c-081423
+i 0 0 960 540 042a36-061f2d-061f2c-081423
 i 460.8 61.2 500.4 100.8 ff78ff-ffd2ff-ff6eff-ff74ff
 f 439.2 338.4 450.72 349.92 028090 78,50,50,0
 f 471.6 = 483.12 = 00a896 =
@@ -58410,12 +58410,12 @@ t = 470.88 537.16 = = 3 Sobconsulta
 t = 742.08 791.6 = = 4 Dedicado
 t 421.78 282.67 674.69 12 64748b 3 Cabeçalhocolorido•linhamescladanotopo•célulamescladanalinhaEnterprise
 page 960 540
-i 0 0 960 540 018a92-019493-019493-009e95
-i 72 122.4 244.8 295.2 8a5f69-3a527d-3a527d-ab5d8c 78,50,50,0
-i 273.96 111.36 474.3 311.7 d700d7-d600d6-d700d7-d800d8
-i 282.12 116.52 466.68 301.08 943c89-6c3a96-77439f-9d4faa 61,50,50,0
-i 504 122.4 676.8 295.2 a23693-7538a4-7538a4-b546b2
-i 734.4 = 907.2 = 06685b-57653d-798174-06685b
+i 0 0 960 540 028a92-019493-019493-009e95
+i 72 122.4 244.8 295.2 8a5e68-3a517c-3a517c-a95d8c 78,50,50,0
+i 273.96 111.36 474.3 311.7 d700d7-d600d6-d700d7-d700d7
+i 282.12 116.52 466.68 301.08 943c89-6d3a96-77439f-9e4faa 61,50,50,0
+i 504 122.4 676.8 295.2 a23693-7537a3-7537a3-b545b1
+i 734.4 = 907.2 = 06675a-57643c-798073-06675a
 f 217.08 410.4 348.72 411.48 f9c846
 t 68.66 43.2 520.98 32.04 ffffff 2 Imagens:recorte,rotaçãoelinks
 t 320.95 120.14 196.52 12 = 4 Recortecircular
@@ -58433,7 +58433,7 @@ f 259.2 = 460.8 = =
 i 338.4 140.4 381.6 183.6 fc7196-fd3ec5-fe2cd6-fe25dc
 i 488.64 117.24 706.02 320.22 e400e4-e500e5-e500e5-e600e6
 f 496.8 = 698.4 = =
-i 576 140.4 619.2 183.6 7958c8-7f55ca-7958c8-7f54ca
+i 576 140.4 619.2 183.6 7d55c9-7d55c9-7c56c9-7c56c9
 i 726.24 117.24 943.62 320.22 e400e4-e500e5-e500e5-e600e6
 f 734.4 = 936 = =
 i 813.6 140.4 856.8 183.6 3d62aa-a52ed8-684dbd-b426de
@@ -58501,7 +58501,7 @@ t 274.87 = 664.95 = ffffff*1,1e293b*17 8*1,4*17 ✕Avisosdesegurança
 t 336.07 = 699.47 = ffffff*1,1e293b*23 8*1,4*23 ✕Requerhabilitarconteúdo
 t 397.3 = 717.36 = ffffff*1,1e293b*22 8*1,4*22 ✕NãorodanoPowerPointweb
 @+ 2 2
-i 453.6 115.2 504 165.6 5a54b6-5e51b8-6a4bbe-6d4abf
+i 453.6 115.2 504 165.6 5f50b8-5f51b8-6a4bbd-6a4bbd
 s 334.8 331.2 622.8 331.2 00a896 2
 t 234.65 354.19 603.29 54.02 ffffff 2 Obrigado!
 t 293.47 215.11 742.19 15.96 eaf6f7 3 12slides•formas,gráficos,tabelas,imagens,listas,linksenotasdoapresentador
@@ -58511,7 +58511,7 @@ w 9 ✓✕✗ 749,817,817
 
 === stress-advanced
 @ ext pptx
-@ why engine: 'est' stays on the line PowerPoint breaks before it, and two words in narrow boxes break at another letter; the borders of a table meet 0.5 pt elsewhere
+@ why engine: 'est' stays on the line PowerPoint breaks before it: Aptos has other widths in its layout than in its file, letter by letter; the borders of a table meet 0.5 pt elsewhere
 --- [Content_Types].xml < pb-midia
 @@ 3 1
 @@ 5 1
@@ -59438,7 +59438,7 @@ BERAgAgIEAEBIiBABERAgAgIEAEBIiBABERAgAgIEAEBIiBABERAgAgIEAEBIiBABERAgGhxH02jpxm6
 <PresentationFormat>Apresentação na tela (16:9)</PresentationFormat>
 <Paragraphs>13</Paragraphs>
 --- !office
-clock 20261214143122
+clock 20261226013027
 page 720 405
 s 30 30 650 119.06 b4b4b4 0.75
 f 680 200 720 405 e6f0ff
@@ -59468,7 +59468,7 @@ s 204.37 273.13 466.87 405 = = 67,50,25,0
 f 493.12 = 720 = =
 s 493.12 = 720 = = = 50,32,18,-70
 page 720 405
-i 40 40 340 240 a68748-a68648-b76146-ba5e44 98,50,50,0
+i 40 40 340 240 a68648-a68648-b76046-b96045 98,50,50,0
 s 40 40 340 240 042433 = 94,50,50,0
 f 420 200 580 308 4472c4
 s 420 200 580 308 = =
@@ -59537,12 +59537,12 @@ t 289.49 47.21 71.01 = = 1 C31
 t = 213.91 237.71 = = 1 C32
 t = 380.59 404.39 = = 1 C33
 w 1 ,.1234CDEFLNTUVabcdefghilmnopqrstuvx␣ 286,286,534,534,534,534,692,686,556,524,500,706,479,681,585,531,561,525,561,527,301,484,551,239,260,853,551,552,561,561,334,486,323,559,452,442,203
-k 1 4pEsVeacatcaexr.rcrerospstvevoxcxe 288,293,-45,291,-9,-12,-14,-79,-15,-15,-15,292,-8,-9,-10,-16,-17
+k 1 Veatcaexr.rcrerostvevoxcxe -45,-9,-12,-14,-79,-15,-15,-15,-8,-9,-10,-16,-17
 w 2 123C 534,534,534,707
 
 === stress-media
 @ ext pptx
-@ why engine: PowerPoint draws a picture with a shadow and an outline as one picture; the underline and the area of a link are about 2 pt off
+@ why engine: PowerPoint draws the shadow of a picture with an outline as one with it; the area of a link is about 2 pt off
 --- [Content_Types].xml < pb-transicoes-variantes
 @@ 14 35
 --- _rels/.rels = pb-365
@@ -60217,7 +60217,6 @@ k 2 ge -13
 
 === stress-shapes
 @ ext pptx
-@ why engine: the turned labels '15' and '45' of the chart are outlines without text in PowerPoint; an effect is a picture there; the gradient of a shape cut by the edge of the slide has other colours at its corners
 --- [Content_Types].xml = pb-saida-2
 --- _rels/.rels = pb-365
 --- ppt/presentation.xml = stress-advanced
@@ -62187,7 +62186,7 @@ k 2 ge -13
 @@ 7 1
 <Paragraphs>21</Paragraphs>
 --- !office
-clock 20261214143124
+clock 20261226013050
 page 720 405
 f 25 20 114.33 90 3c64c8
 s 25 20 114.33 90 042433 1.5
@@ -62361,7 +62360,6 @@ k 1 ro -15
 
 === stress-table-chart
 @ ext pptx
-@ why engine: the dates around the radar chart are up to 1.5 pt off
 --- [Content_Types].xml < pb-graficos-partes
 @@ 14 4
 @@ 51 15
@@ -63949,7 +63947,7 @@ k 1 ro -15
 <dcterms:created xsi:type="dcterms:W3CDTF">2026-07-25T08:06:05Z</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-07-25T08:06:05Z</dcterms:modified>
 --- !office
-clock 20261214143125
+clock 20261226013051
 page 720 405
 f 40 40 568 110 156082
 f 568 = 720 = =
@@ -64211,7 +64209,7 @@ k 2 /0XYcaia -9,9,-11,-9
 
 === stress-text
 @ ext pptx
-@ why engine: expanded spacing is 5.8 pt too long; the subscript 'e' is on the line of the text
+@ why engine: what a turned text past the lower edge of page 4 draws is missing, and one line of page 3 is ours only
 --- [Content_Types].xml < reference
 @@ 11 0
 <Override PartName="/ppt/slides/slide4.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
@@ -65177,7 +65175,7 @@ k 2 /0XYcaia -9,9,-11,-9
 <dcterms:created xsi:type="dcterms:W3CDTF">2026-07-25T08:05:59Z</dcterms:created>
 <dcterms:modified xsi:type="dcterms:W3CDTF">2026-07-25T08:05:59Z</dcterms:modified>
 --- !office
-clock 20261214143126
+clock 20261226013052
 page 720 405
 n 1 AptosDisplay
 t 69.55 56.71 300.68 33 000000 1 Bulletsmultiníveis
@@ -65266,7 +65264,7 @@ t 400.39 = 172.15 = = 3 ComSpaceBefore18pt
 w 1 Beilmnstuví␣ 583,494,210,244,800,506,463,304,506,433,210,193
 k 1 ve -9
 w 3 ),-.012348:ABCDEFHILMNOPQRSTUVabcdefghijklmnopqrstuvwxz²Úàáâãçéêí␣ 293,286,340,286,534,534,534,534,534,534,286,589,604,692,686,556,524,707,260,500,790,706,732,577,732,606,566,479,681,585,531,561,525,561,527,301,484,551,239,239,487,260,853,551,552,561,561,334,486,323,559,452,721,442,438,340,681,531,531,531,531,525,527,527,239,203
-k 3 COFoLOPaPrTaTeafatcaexfafogoleovowrarcrdrerorqrárêstvevow.xaxpçã -11,-11,-27,-37,-9,-72,-80,-9,-10,-12,-14,-18,-8,-8,217,-13,-16,-24,-18,-15,-15,-15,-15,-24,-17,-8,-10,-11,-58,-8,221,-15
+k 3 COFoLOPaPrTaTeafatcaexfafogoovowrarcrdrerorqrárêstvevow.xaçã -11,-11,-27,-37,-9,-72,-80,-9,-10,-12,-14,-18,-8,-8,-13,-16,-24,-18,-15,-15,-15,-15,-24,-17,-8,-10,-11,-58,-8,-15
 w 4 Negiort␣ 723,556,511,268,573,369,355,203
 k 4 to -12
 w 8 New 748,523,723
