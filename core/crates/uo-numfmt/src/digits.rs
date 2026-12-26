@@ -157,7 +157,7 @@ pub fn format_general(x: f64, loc: &FormatLocale, budget: i32) -> String {
 /// [`format_general`] appended to `out`.
 pub(crate) fn general_into(x: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &mut GenScratch) {
     let budget = budget.min(MAX_GENERAL_BUDGET);
-    if x == 0.0 {
+    if crate::shown(x) == 0.0 {
         out.push('0');
         return;
     }

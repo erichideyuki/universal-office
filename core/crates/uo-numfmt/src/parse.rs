@@ -407,6 +407,10 @@ pub(crate) fn parse_section(raw: &[u16]) -> Section {
     let date_like =
         probe.iter().any(|&c| u8::try_from(c).is_ok_and(|b| matches!(b.to_ascii_lowercase(), b'y' | b'm' | b'd' | b'h' | b's')))
             || (0..probe.len()).any(|i| probe.get(i..).is_some_and(|r| starts_with_ci(r, "am/pm") || starts_with_ci(r, "a/p")));
+    // `:.0` alone is a time too, of nothing but the fraction of its seconds (`calc/fix-text/TEXT`)
+    let colon_subsec = bare.windows(3).any(|w| w == [cu(':'), cu('.'), cu('0')])
+        && !remove_dot_zeros(&bare).iter().any(|&c| c == cu('0') || c == cu('#') || c == cu('?'));
+    let date_like = date_like || colon_subsec;
     let has_digit = {
         let b = if date_like { remove_dot_zeros(&bare) } else { bare };
         b.iter().any(|&c| c == cu('0') || c == cu('#') || c == cu('?'))
@@ -415,9 +419,12 @@ pub(crate) fn parse_section(raw: &[u16]) -> Section {
     let len = raw.len();
     let find = |ch: char, from: usize| raw.get(from..).and_then(|r| r.iter().position(|&c| c == cu(ch))).map(|p| p + from);
     let mut i = 0;
+    // a part of a date or a `:` came before, looked for in the tokens up to `looked`
+    let (mut in_date, mut looked) = (false, 0);
     while i < len {
         let ch = raw.get(i).copied().unwrap_or(0);
         let next = raw.get(i + 1).copied();
+        in_date = in_date || ch == cu(':');
         if ch == cu('"') {
             let j = find('"', i + 1).unwrap_or(len);
             push_lit(&mut toks, raw.get(i + 1..j).unwrap_or(&[]));
@@ -499,10 +506,12 @@ pub(crate) fn parse_section(raw: &[u16]) -> Section {
             continue;
         }
         if ch == cu('.') {
-            // .0/.00/.000 right after the seconds = fraction of a second
+            // .0/.00/.000 anywhere after a part of a date or a `:` = fraction of a second, also in `h.00` or `ss" ".0`
             let n = raw.get(i + 1..).unwrap_or(&[]).iter().take_while(|&&c| c == cu('0')).count();
-            let prev_s = matches!(toks.last(), Some(Tok::Dt { c: b's', .. } | Tok::El { c: b's', .. }));
-            if n > 0 && date_like && prev_s {
+            let is_date = |t: &Tok| matches!(t, Tok::Dt { .. } | Tok::El { .. } | Tok::AmPm { .. });
+            in_date = in_date || toks.get(looked..).is_some_and(|t| t.iter().any(is_date));
+            looked = toks.len();
+            if n > 0 && date_like && in_date {
                 toks.push(Tok::Subsec(n));
                 i += n + 1;
                 continue;

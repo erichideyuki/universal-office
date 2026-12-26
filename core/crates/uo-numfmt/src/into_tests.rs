@@ -265,7 +265,9 @@ fn into_paths_equal_the_reference_engine() {
         };
         let widths = [None, Some(12.0), Some(0.0), Some(3.7), Some(f64::NAN), Some(40.0)];
         let opts = FormatOptions { locale, col_width_chars: *r.pick(&widths), date1904: r.below(5) == 0, show_zeros: r.below(4) != 0 };
-        let want = reference::format_value_parts(v, code_opt, &opts);
+        // the reference is from before the rule that a subnormal number shows as 0
+        let vr = if let Value::Num(x) = v { Value::Num(crate::shown(x)) } else { v };
+        let want = reference::format_value_parts(vr, code_opt, &opts);
         // fresh-buffer wrapper, reused buffer, pre-parsed code
         let got = crate::format_value_parts(v, code_opt, &opts);
         assert!(same_parts(&want, &got), "case {case}: {code_s:?} {v:?}\nwant {want:?}\n got {got:?}");
@@ -275,7 +277,7 @@ fn into_paths_equal_the_reference_engine() {
         format_value_parts_with(v, &fmt, &opts, &mut buf2);
         assert!(same_parts(&want, &buf2.to_parts()), "case {case} (with): {code_s:?} {v:?}");
         // text: appended after whatever `out` holds
-        let want_t = reference::format_value(v, code_opt, &opts);
+        let want_t = reference::format_value(vr, code_opt, &opts);
         out.clear();
         out.resize(case % 7, 0x7a);
         let pre = out.len();
@@ -305,8 +307,8 @@ fn general_and_digits_into_equal_the_reference() {
         s.truncate(case % 3);
         let pre = s.len();
         format_general_into(x, loc, budget, &mut buf, &mut s);
-        assert_eq!(&s[pre..], reference::digits::format_general(x, loc, budget), "case {case}: {x:e} {budget}");
-        assert_eq!(crate::format_general(x, loc, budget), reference::digits::format_general(x, loc, budget));
+        assert_eq!(&s[pre..], reference::digits::format_general(crate::shown(x), loc, budget), "case {case}: {x:e} {budget}");
+        assert_eq!(crate::format_general(x, loc, budget), reference::digits::format_general(crate::shown(x), loc, budget));
         let nf = r.below(40);
         decimal_digits_into(x, nf, &mut int, &mut frac);
         let (wi, wf) = reference::digits::decimal_digits(x, nf);
