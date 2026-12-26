@@ -2268,7 +2268,7 @@ w 1 01234568CSaegiorté␣ 534,534,534,534,534,534,534,534,692,566,531,527,484,2
 
 === cat-long
 @ ext pptx
-@ why PowerPoint writes labels turned by 45 degrees as outlines without text; the plot area beside them starts up to 3.4 pt elsewhere
+@ why engine: the plot area beside the turned labels starts 0.6 pt further right: PowerPoint has other widths for Aptos in its layout
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -3874,7 +3874,6 @@ w 1 0123456Caegiort␣ 534,534,534,534,534,534,534,692,531,527,484,239,552,334,3
 
 === dates
 @ ext pptx
-@ why PowerPoint writes turned labels as outlines without text
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -5982,7 +5981,6 @@ w 1 0123456CSaegiorté␣ 534,534,534,534,534,534,534,692,566,531,527,484,239,55
 
 === markers
 @ ext pptx
-@ why PowerPoint also fills the strokes of x, star and plus markers, which leaves no ink
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -6352,7 +6350,7 @@ s 573.28 384.76 578.32 389.8 = 0.75 71,50,50,0
 
 === pie-labels
 @ ext pptx
-@ why engine: 'Categoria 2; 3,2' stays on one line, PowerPoint breaks it; labels at the edge of a slice are up to 2 pt off
+@ why engine: a label PowerPoint puts where it fits best is in another place, and 'Categoria 2; 3,2' is broken there
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -8264,7 +8262,6 @@ w 1 .012345678Caegiort␣ 286,534,534,534,534,534,534,534,534,534,692,531,527,48
 
 === density-v
 @ ext pptx
-@ why PowerPoint writes turned labels as outlines without text; the smallest chart keeps more room for them
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -8447,7 +8444,6 @@ w 1 0123456Caegiort␣ 534,534,534,534,534,534,534,692,531,527,484,239,552,334,3
 
 === density-v2
 @ ext pptx
-@ why PowerPoint writes turned labels as outlines without text
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -10047,7 +10043,7 @@ k 1 ©r -8
 
 === pie-labels2
 @ ext pptx
-@ why engine: labels outside of a pie are up to 2 pt off, one 4 pt
+@ why engine: two labels PowerPoint puts where they fit best are up to 4 pt off
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -10190,7 +10186,7 @@ w 1 %,01234589CNaegimort␣ 826,286,534,534,534,534,534,534,534,534,692,706,531,
 
 === pie-labels3
 @ ext pptx
-@ why engine: labels in the end of a slice are up to 2 pt off
+@ why engine: the labels in the end of six equal slices are up to 2 pt off, and the one of a doughnut
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -10350,7 +10346,6 @@ w 1 %,012345689CNaegimort␣ 826,286,534,534,534,534,534,534,534,534,534,692,706
 
 === radar
 @ ext pptx
-@ why engine: PowerPoint breaks a category that does not fit beside the chart and makes the radar smaller
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -11931,7 +11926,6 @@ k 1 Ve -43
 
 === radar-scale
 @ ext pptx
-@ why engine: a title in Arial and what is under it are 0.45 pt higher; the numbers of a radar chart in Arial start 1.6 pt further right
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -13148,7 +13142,6 @@ w 1 -.01234568 340,286,534,534,534,534,534,534,534,534
 
 === ticks-minor
 @ ext pptx
-@ why engine: the last small tick of an axis is 1 pt shorter
 --- [Content_Types].xml = area
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2

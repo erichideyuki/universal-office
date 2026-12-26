@@ -3652,7 +3652,6 @@ w 2 ✓ 749
 
 === 0032
 @ ext pptx
-@ why engine: text is broken or placed otherwise; the parts of a line with right-to-left text are in another order; some text is in another colour (fafafa for a7d436); lines thinner than 1 pt are 1 pt thick; underlines, highlights and other boxes are missing or elsewhere
 --- [Content_Types].xml = @[Content_Types].xml-11
 --- _rels/.rels = @.rels-3
 --- docProps/app.xml = @app.xml-1

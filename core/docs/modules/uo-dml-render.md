@@ -970,18 +970,30 @@ the preset shapes themselves are in `uo-drawingml.md`.
   radial gradient; `rotWithShape="0"` stays with the page (and is not mirrored).
 - **Lines on paper** (`SlidesRules::on_paper`, set by the PDF and by the Sheet print): no width of at least one px; 0.14 pt is
   the least PowerPoint draws. The dashes are the ones of the format (dash 4:3, long 8:3, dot 1:3, `sys*` with gaps of 1);
-  `a:custDash` is read; round and square ends are part of the dashes.
+  `a:custDash` is read.
 - **Lines PowerPoint fills** (`shape.rs` `line_area`): a gradient or a pattern on a line (over the box and half the line more),
   a compound line (thirds, sixths), and every line with arrowheads, dashes included. One path with nonzero winding.
-- **Arrowheads:** 2, 3 or 5 times the line, which counts as 2 pt at least; the open `arrow` 2.5, 3.5 and 5; the notch of
-  `stealth` at 0.58; the line ends inside its head.
+- **Arrowheads:** 2, 3 or 5 times the line, which counts as 2 pt at least; the notch of `stealth` at 0.58; the line ends 5/6 into a
+  triangle. The open `arrow`: two strokes of the line with a sharp tip and round ends, 2, 3 or 4.5 widths back and 1.25, 1.75 or 2.5
+  to the side from where they meet; the line ends there (`arrow-sizes`, `arrow-thin`, `arrow-caps`).
+- **Joints** (`LineJoint`): what the line says, else its style (`lnRef`), else round, and pointed in 31 presets (`POINTED` in `read.rs`:
+  the 187 presets were asked twice, in two sizes; `joins`).
+- **Dashes with ends:** round ones are part of the dash (a dot has no length left and is a circle); a square one adds nothing to a dash,
+  only to the ends of the line. On a closed shape the dashes of a filled line start with the side that closes it; an ellipse starts on
+  the left (`lines`, `arrow-caps`).
+- **The shadow of a shape** is one picture of the shape with its line; nothing of it is under an opaque shape that has a line; a shape
+  without a fill has the shadow of its line. In the PDF it is as large as PowerPoint's: the blur radius + 0.18 on the left and above,
+  0.94 of it + 0.04 on the right and below (`shadow-lab`, `shadow-line`).
+- **`a:scrgbClr` beyond 0…100 %** counts in `tint`, `shade` and the channel modifiers; the others begin with the colour cut
+  (`color-over`, `color-over2`; `uo_drawingml::office_color_mods`).
 - **Pictures:** the outline goes around the picture (its middle is half its width outside, with pointed joints), and a shape
   that reaches out of its box (a callout) has the picture over all it covers.
 - **Metafiles on a page** (`metafile::rasterize_for`, `Gx::thin`): a pen without a width is 0.14 pt too (Excel, an EMF), or one
   unit of the window of a WMF (PowerPoint), not one px of the screen.
 - **3-D models:** the picture of an `am3d:model3d` is a square of `viewportSz` around the middle of its frame.
-- Not matched: where the dashes of a compound line start on a closed shape (`b1a/0061`, `b1a/0175`); the shadows, glows and soft
-  edges PowerPoint turns into pictures of its own (`ppt/showcase_animado`), which only their box is compared with.
+- Not matched: the dashes of a compound line on an ellipse and a heart, up to 2 pt further along (`lines`); the shadows of a half transparent
+  shape with a line, of an enlarged and a turned one (`shadow-line`), of a text (`shadow-lab2`); glows and soft edges, which PowerPoint
+  turns into pictures of its own.
 
 ## The text body as PowerPoint lays it out (2026-12, conformance corpus `slides/text`)
 

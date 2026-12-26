@@ -50,20 +50,19 @@ the line and the `@ why`.
 
 ## PowerPoint (`slides/`)
 
-- samples/showcase_animado (and its .ppt twin), samples/stress-media, samples/stress-shapes, b1a, b3a, b6a: PowerPoint turns
-  shadows, glows, soft edges and 3-D into pictures of its own; ours have other pixels and a box up to 4 pt larger or smaller.
-- slides/charts (cat-long, dates, density-v, density-v2), samples/stress-shapes and ppt/lo-stress-shapes ('15', '45'):
-  PowerPoint writes turned chart labels as outlines without text, so only ours has the words.
-- slides/charts/radar: PowerPoint breaks a category that does not fit beside the chart and makes the radar smaller.
-- slides/charts/pie-labels, pie-labels2, pie-labels3: labels at the edge of a slice are up to 3 pt off, and a long one that
-  PowerPoint breaks ('Categoria 2; 3,2') is one line here.
-- samples/showcase_animado, slides/charts/radar-scale: the values of a radar chart in Arial start 1.6 pt too far right.
-- slides/charts/markers: PowerPoint also fills the two strokes of an x, star or plus marker, which leaves no ink.
+- b1a, b3a, b6a: glows, soft edges, 3-D and the shadow of a text are pictures of PowerPoint's own; ours have other pixels and
+  another box. (The shadow of a shape is measured: `draw/shadow-lab`; not the one of a half transparent shape with a line, of
+  an enlarged or a turned one, `draw/shadow-line`, nor of a text, `draw/shadow-lab2`. The shadow of a picture with an outline is
+  one picture there: samples/stress-media.)
+- samples/showcase_animado: an underline is 0.4 pt longer, and one small icon has slightly other colours in a quarter. Its .ppt
+  twin: also the colours of the chart titles, and markers of a radar chart 1 pt larger.
+- slides/charts/cat-long: the first turned label starts 0.6 pt further right; the widths of Aptos in PowerPoint's layout are not the
+  ones of its file.
+- slides/charts/pie-labels, pie-labels2, pie-labels3: a label PowerPoint puts where it fits best (no position, `bestFit`) and the
+  labels in the end of six equal slices are up to 4 pt off.
 - b5b/0016, b5b/0036: a pen without a width in a WMF that maps no window is about twice as wide here.
-- slides/draw/arrow-sizes: an open arrowhead (`arrow`) of the shortest length has 2 to 4 % more ink.
-- slides/draw/color-models: an a:scrgbClr above 100 % is cut before its modifiers; PowerPoint cuts the result.
-- c1d/0041: PowerPoint does not draw the chart (it refuses the part); ours does.
-- b1a/0061, b1a/0175: the dashes of a compound line on a closed shape start 2 to 6 pt further along.
+- c1d/0041: PowerPoint draws nothing of the chart: it refuses a part whose `c:dLbl` has a `c:layoutTarget` in its layout. Ours does.
+- b1a/0061, b1a/0175, slides/draw/lines: the dashes of a compound line on an ellipse or a heart are up to 2 pt further along.
 - samples/pb-365: the circle of an SVG picture is 1.3 pt smaller on each side in PowerPoint, and PowerPoint renders the 3-D
   model anew, with other colours than the picture in the file.
 - ppt/lo-stress-shapes: three preset shapes of page 1 and one of page 3 have other inner parts.
@@ -89,9 +88,11 @@ the line and the `@ why`.
 - text/waves: one wave more under a text; ppt/lo-footer-test: a bold line of 28 pt is one space longer, not explained.
 - slides/text: vertical2, stacked: insets and spaces of stacked letters, up to 1 pt a line; a turned shape with vertical text is
   outlines in PowerPoint.
-- slides/charts/mixed2: the steps of a radar axis; a long label of a pie or a bar is broken by PowerPoint.
-- slides/draw/lines, arrow-lines: dashes of compound lines on closed shapes start elsewhere; round dots with an arrowhead are one shape
-  here and one each there.
+- slides/charts/mixed: the title of a vertical axis is 0.6 pt higher, and a line of 85 points has a little less ink. mixed2: a pie with
+  labels that PowerPoint puts where they fit best.
+- slides/draw/lines: a gradient and a pattern on a line have slightly other colours at the corners. draw/table-merged: the line between two
+  merged cells that ends under a thicker one, and one that begins at a line of another colour.
+- slides/draw/gradients-tile: a picture tiled with `flip="xy"` begins elsewhere.
 
 ## PowerPoint: a presentation that plays (`playback/`)
 

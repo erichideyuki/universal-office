@@ -1907,7 +1907,6 @@ f 406 = 446 = 9acd32
 
 === color-models
 @ ext pptx
-@ why engine: an a:scrgbClr above 100 % is cut before its modifiers
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -4398,7 +4397,6 @@ s 610 = 670 = = 6
 
 === arrow-sizes
 @ ext pptx
-@ why engine: an open arrowhead of the shortest length has 2 to 4 % more ink
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -19472,6 +19470,7 @@ f 828 250 928 310 =
 
 === shadow-line
 @ ext pptx
+@ why engine: the shadow of a half transparent shape with an opaque line, of an enlarged and of a turned one
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -19649,6 +19648,7 @@ s 310 180 410 240 = 3
 
 === shadow-lab2
 @ ext pptx
+@ why engine: the shadow of a text without a shape is a picture of the text only; PowerPoint has the box with it
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
