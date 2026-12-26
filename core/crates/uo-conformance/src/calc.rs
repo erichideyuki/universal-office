@@ -340,7 +340,11 @@ impl Calc {
             out.same(id, "r1c1-local", &to_local(&mut tr, r1c1, &rc), r1c1_local);
             out.same(id, "r1c1", &from_local(&mut tr, r1c1_local, &rc), r1c1);
             if shown != "-" {
-                out.same(id, "shown", &to_local(&mut tr, file, &a1), shown);
+                // an @ the file does not have (`=@A1:A3` is saved as `A1:A3`) comes back when it is opened, before any
+                // translation: the engine's reader puts it there too
+                let legacy = canonical.contains('@') && !file.contains("SINGLE") && !file.contains('@') && !file.contains('[');
+                let opened = legacy.then(|| opened_legacy(file));
+                out.same(id, "shown", &to_local(&mut tr, opened.as_deref().unwrap_or(file), &a1), shown);
                 out.same(id, "shown-canonical", &from_local(&mut tr, shown, &a1), shown_canonical);
             }
             match set {
@@ -363,16 +367,8 @@ impl Calc {
         let bare = |f: &str| f.replace("_xlfn.", "").replace("_xlws.", "");
         for excel in text.lines() {
             let f = excel.replace('@', "");
-            let mut ast = Ast::new();
             out.lines += 1;
-            let ours = match FormulaParser::new().parse(&mut ast, js(f.trim_start_matches('=')).as_js(), &ParseOptions::default()) {
-                Ok(n) => {
-                    let root = legacy_to_dynamic(&mut ast, n, &NoNames).root;
-                    let p = print_formula(&ast, root, &PrintOptions { ui: true, ..PrintOptions::default() });
-                    format!("={}", p.as_js().to_string_lossy())
-                }
-                Err(e) => format!("{e:?}"),
-            };
+            let ours = opened_legacy(&f);
             // the formula without the `@` is the id
             let id = f.trim_start_matches('=').replace(['=', ' '], "_");
             out.compare(&id, text_distance(&bare(&ours), &bare(excel)), || (ours.clone(), excel.to_owned()));
@@ -675,6 +671,19 @@ fn c_plain<'a>(c: &[&'a str], plain: &str) -> &'a str {
 
 fn pt(table: Option<&JsString>) -> SyntaxOptions<'_> {
     SyntaxOptions { lang: LangSpec::Id(PT), in_table: table.map(JsString::as_js), ..SyntaxOptions::default() }
+}
+
+/// A formula of a file from before the dynamic arrays as the engine opens it, with the `@` Excel puts in.
+fn opened_legacy(f: &str) -> String {
+    let mut ast = Ast::new();
+    match FormulaParser::new().parse(&mut ast, js(f.trim_start_matches('=')).as_js(), &ParseOptions::default()) {
+        Ok(n) => {
+            let root = legacy_to_dynamic(&mut ast, n, &NoNames).root;
+            let p = print_formula(&ast, root, &PrintOptions { ui: true, ..PrintOptions::default() });
+            format!("={}", p.as_js().to_string_lossy())
+        }
+        Err(e) => format!("{e:?}"),
+    }
 }
 
 fn to_local(tr: &mut Translator, f: &str, o: &SyntaxOptions<'_>) -> String {
