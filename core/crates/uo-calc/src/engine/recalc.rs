@@ -615,6 +615,7 @@ impl Run<'_> {
                 Ok(v) => v,
                 Err(Throw::NeedCell(p)) => return Err(p as u32),
                 Err(Throw::Range) => Value::Scalar(Scalar::Err(ErrorCode::Num)),
+                Err(Throw::Pending) => Value::Scalar(Scalar::Err(ErrorCode::Busy)),
                 Err(Throw::Internal(what)) => {
                     self.g.internal_errors.push(InternalError { sheet, row, col, what });
                     Value::Scalar(Scalar::Err(ErrorCode::Value))

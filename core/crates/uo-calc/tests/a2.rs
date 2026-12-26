@@ -617,6 +617,7 @@ fn replay_a2(path: &Path) -> uo_testkit::Report {
                         }
                         Err(Throw::NotPorted(_)) => "A4".into(),
                         Err(Throw::Range) => "range".into(),
+                        Err(Throw::Pending) => "e#BUSY!".into(),
                         Err(Throw::Internal(m)) => format!("throw:{}", m.split(':').next().unwrap()),
                         Err(Throw::NeedCell(_)) => "needcell".into(),
                     }

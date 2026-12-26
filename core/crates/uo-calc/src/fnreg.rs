@@ -203,6 +203,8 @@ pub enum Throw {
     NeedCell(u64),
     /// Any other exception (a `TypeError` in a body): `#VALUE!` + `internalErrors` at the engine.
     Internal(&'static str),
+    /// A function waits for a service: the whole formula is `#BUSY!`, whatever is around the call (`ISERROR` too).
+    Pending,
     /// A function body of frontier A4 is not ported yet.
     NotPorted(FnIx),
 }

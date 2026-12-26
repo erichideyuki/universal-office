@@ -431,6 +431,7 @@ pub fn outcome_text(ctx: &dyn FnContext, r: &EvalResult) -> Option<String> {
         Ok(v) => Some(clip(value_text(ctx, v))),
         Err(Throw::NotPorted(_)) => None,
         Err(Throw::Range) => Some("throw:RangeError".into()),
+        Err(Throw::Pending) => Some("e#BUSY!".into()),
         Err(Throw::Internal(m)) => Some(format!("throw:{}", m.split(':').next().unwrap_or(m))),
         Err(Throw::NeedCell(_)) => Some("throw:NeedCell".into()),
     }
