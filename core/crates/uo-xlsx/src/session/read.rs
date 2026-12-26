@@ -512,7 +512,7 @@ impl Session {
         }
         let tables = if has_cf && has_tables {
             let ws = self.book.sheets.get(si).and_then(Option::as_ref)?;
-            let mut pb = PaintBook::build(&self.book.styles);
+            let mut pb = PaintBook::build(&self.book.styles).with_rules(&self.book.rules);
             Some(SheetPaint::build(&mut pb, ws, &self.book.styles, &self.book.cx))
         } else {
             None

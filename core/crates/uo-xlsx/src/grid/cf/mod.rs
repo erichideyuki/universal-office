@@ -25,5 +25,5 @@ pub use engine::{
     BarPaint, CfBar, CfCell, CfClock, CfContext, CfDxf, CfEngine, CfFill, CfIcon, CfLimits, Rect, StoreCells, cf_value, decode_strings,
     parse_sqref, prepare_book, rgb_text,
 };
-pub use icons::{BarFill, BarRect, CanvasOp, IconKind, bar_rects, icon_ops, icon_set};
+pub use icons::{BarFill, BarRect, CanvasOp, IconKind, bar_rects, icon_ops, icon_set, printed_icon_ops};
 pub use layer::layout_cell_cf;

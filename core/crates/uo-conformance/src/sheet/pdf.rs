@@ -460,6 +460,11 @@ impl Reader<'_, '_> {
                     let x = self.doc.resource(res, "XObject", name)?;
                     let d = self.doc.load(&x);
                     // the pictures are compared apart (`export::printed_pages`)
+                    if d.get("Subtype").map_or("", Obj::name) == "Image" && !self.drawing {
+                        // the gradient of a cell
+                        let corners = [(0.0, 0.0), (1.0, 1.0)].map(|p| at(s.ctm, p.0, p.1));
+                        self.part(&s, &corners, None, None);
+                    }
                     if d.get("Subtype").map_or("", Obj::name) == "Form" && depth < 12 {
                         let mut t = s.clone();
                         if let [a, b, c, d, e, f] = d.get("Matrix").map_or(&[][..], Obj::arr) {

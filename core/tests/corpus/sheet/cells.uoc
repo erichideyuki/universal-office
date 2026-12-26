@@ -1267,7 +1267,6 @@ h 0.1	55 467.5	87.1 101.6 116.1 130.6 145.2 159.7 174.2 188.7 203.2 217.8 232.3 
 v 1	72 450.5	54.5 467.4
 
 === cell-cf
-@ why Excel prints the icons as pictures of 24 pixels, the engine as vectors
 @ ext xlsx
 --- docProps/app.xml = cell-align
 --- docProps/core.xml = cell-align
@@ -1772,7 +1771,6 @@ v 1	72 363.4	54.5 467.4
 @@ 21 27
 
 === cell-gradient
-@ why Excel prints oblique and path gradients as pictures of the screen's pixels, the engine as shadings
 @ ext xlsx
 --- docProps/app.xml = cell-align
 --- docProps/core.xml = cell-align
@@ -17345,3 +17343,321 @@ page 595.32 841.92
 351.77 11.04 r270	= nnnnn nnnnn nnnnn 	= nnnnn nnnnn nnnnn
 423.65 11.04 r270	= n nn nnn nnnn 	= nnnnn nnnnnn
 467.95 11.04 r270	= nnnnnnn	= n nn nn
+
+=== gradient-angles
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml < turned-wrap-180-12
+@@ 3 2
+<dcterms:created xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T12:46:13Z</dcterms:created>
+<dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T12:55:16Z</dcterms:modified>
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1"/>
+<pageSetUpPr/>
+</sheetPr>
+<dimension ref="A1:I9"/>
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="A1" sqref="A1"/>
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="15"/>
+<cols>
+<col width="12" customWidth="1" min="1" max="1"/>
+<col width="2" customWidth="1" min="2" max="2"/>
+<col width="12" customWidth="1" min="3" max="3"/>
+<col width="2" customWidth="1" min="4" max="4"/>
+<col width="12" customWidth="1" min="5" max="5"/>
+<col width="2" customWidth="1" min="6" max="6"/>
+<col width="12" customWidth="1" min="7" max="7"/>
+<col width="2" customWidth="1" min="8" max="8"/>
+<col width="12" customWidth="1" min="9" max="9"/>
+<col width="2" customWidth="1" min="10" max="10"/>
+</cols>
+<sheetData>
+<row r="1" ht="60" customHeight="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>x</t>
+</is>
+</c>
+<c r="C1" s="2" t="n">
+</c>
+<c r="E1" s="3" t="n">
+</c>
+<c r="G1" s="4" t="n">
+</c>
+<c r="I1" s="5" t="n">
+</c>
+</row>
+<row r="3" ht="60" customHeight="1">
+<c r="A3" s="6" t="n">
+</c>
+<c r="C3" s="7" t="n">
+</c>
+<c r="E3" s="8" t="n">
+</c>
+<c r="G3" s="9" t="n">
+</c>
+<c r="I3" s="10" t="n">
+</c>
+</row>
+<row r="5" ht="60" customHeight="1">
+<c r="A5" s="11" t="n">
+</c>
+<c r="C5" s="12" t="n">
+</c>
+<c r="E5" s="13" t="n">
+</c>
+<c r="G5" s="14" t="n">
+</c>
+<c r="I5" s="15" t="n">
+</c>
+</row>
+<row r="7" ht="60" customHeight="1">
+<c r="A7" s="16" t="n">
+</c>
+<c r="C7" s="17" t="n">
+</c>
+<c r="E7" s="18" t="n">
+</c>
+<c r="G7" s="19" t="n">
+</c>
+<c r="I7" s="20" t="n">
+</c>
+</row>
+<row r="9" ht="60" customHeight="1">
+<c r="A9" s="21" t="n">
+</c>
+<c r="C9" s="22" t="n">
+</c>
+<c r="E9" s="23" t="n">
+</c>
+<c r="G9" s="24" t="n">
+</c>
+<c r="I9" s="25" t="n">
+</c>
+</row>
+</sheetData>
+<printOptions gridLines="0"/>
+<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/>
+<pageSetup paperSize="9"/>
+</worksheet>
+--- xl/styles.xml
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="0"/>
+<fonts count="1">
+<font>
+<name val="Calibri"/>
+<sz val="11"/>
+</font>
+</fonts>
+<fills count="27">
+<fill>
+<patternFill/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+<fill>
+<gradientFill type="linear">
+<stop position="0">
+<color rgb="FFFF0000"/>
+</stop>
+<stop position="1">
+<color rgb="FF0000FF"/>
+</stop>
+</gradientFill>
+</fill>
+<fill>
+<gradientFill type="linear" degree="15">
+@+ 18 9
+<gradientFill type="linear" degree="30">
+@+ 28 9
+<gradientFill type="linear" degree="45">
+@+ 38 9
+<gradientFill type="linear" degree="60">
+@+ 48 9
+<gradientFill type="linear" degree="75">
+@+ 58 9
+<gradientFill type="linear" degree="90">
+@+ 68 9
+<gradientFill type="linear" degree="105">
+@+ 78 9
+<gradientFill type="linear" degree="120">
+@+ 88 9
+<gradientFill type="linear" degree="135">
+@+ 98 9
+<gradientFill type="linear" degree="150">
+@+ 108 9
+<gradientFill type="linear" degree="165">
+@+ 118 9
+<gradientFill type="linear" degree="180">
+@+ 128 9
+<gradientFill type="linear" degree="200">
+@+ 138 9
+<gradientFill type="linear" degree="225">
+@+ 148 9
+<gradientFill type="linear" degree="250">
+@+ 158 9
+<gradientFill type="linear" degree="270">
+@+ 168 9
+<gradientFill type="linear" degree="300">
+@+ 178 9
+<gradientFill type="linear" degree="315">
+@+ 188 9
+<gradientFill type="linear" degree="340">
+@+ 198 9
+<gradientFill type="path" left="0.5" right="0.5" top="0.5" bottom="0.5">
+<stop position="0">
+<color rgb="FFFFFFFF"/>
+@+ 210 2
+<color rgb="FF70AD47"/>
+@+ 213 4
+<gradientFill type="path">
+@+ 218 9
+<gradientFill type="path" left="1" right="1">
+@+ 228 9
+<gradientFill type="path" left="1" right="1" top="1" bottom="1">
+@+ 238 9
+<gradientFill type="path" left="0.2" right="0.6" top="0.3" bottom="0.5">
+@+ 248 8
+</fills>
+<borders count="1">
+<border>
+<left/>
+<right/>
+<top/>
+<bottom/>
+<diagonal/>
+</border>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="26">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="2" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="3" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="5" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="6" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="7" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="8" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="9" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="10" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="11" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="12" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="13" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="14" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="15" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="16" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="17" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="18" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="19" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="20" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="21" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="22" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="23" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="24" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="25" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="26" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+</cellXfs>
+<cellStyles count="1">
+<cellStyle name="Normal" xfId="0" builtinId="0" hidden="0"/>
+</cellStyles>
+<tableStyles count="0" defaultTableStyle="TableStyleMedium9" defaultPivotStyle="PivotStyleLight16"/>
+<colors>
+<indexedColors>
+<rgbColor rgb="00000000"/>
+<rgbColor rgb="00FFFFFF"/>
+<rgbColor rgb="00FF0000"/>
+<rgbColor rgb="0000FF00"/>
+<rgbColor rgb="000000FF"/>
+<rgbColor rgb="00FFFF00"/>
+<rgbColor rgb="00FF00FF"/>
+<rgbColor rgb="0000FFFF"/>
+@+ 313 8
+<rgbColor rgb="00800000"/>
+<rgbColor rgb="00008000"/>
+<rgbColor rgb="00000080"/>
+<rgbColor rgb="00808000"/>
+<rgbColor rgb="00800080"/>
+<rgbColor rgb="00008080"/>
+<rgbColor rgb="00C0C0C0"/>
+<rgbColor rgb="00808080"/>
+<rgbColor rgb="009999FF"/>
+<rgbColor rgb="00993366"/>
+<rgbColor rgb="00FFFFCC"/>
+<rgbColor rgb="00CCFFFF"/>
+<rgbColor rgb="00660066"/>
+<rgbColor rgb="00FF8080"/>
+<rgbColor rgb="000066CC"/>
+<rgbColor rgb="00CCCCFF"/>
+<rgbColor rgb="00000080"/>
+<rgbColor rgb="00FF00FF"/>
+<rgbColor rgb="00FFFF00"/>
+<rgbColor rgb="0000FFFF"/>
+<rgbColor rgb="00800080"/>
+<rgbColor rgb="00800000"/>
+<rgbColor rgb="00008080"/>
+<rgbColor rgb="000000FF"/>
+<rgbColor rgb="0000CCFF"/>
+<rgbColor rgb="00CCFFFF"/>
+<rgbColor rgb="00CCFFCC"/>
+<rgbColor rgb="00FFFF99"/>
+<rgbColor rgb="0099CCFF"/>
+<rgbColor rgb="00FF99CC"/>
+<rgbColor rgb="00CC99FF"/>
+<rgbColor rgb="00FFCC99"/>
+<rgbColor rgb="003366FF"/>
+<rgbColor rgb="0033CCCC"/>
+<rgbColor rgb="0099CC00"/>
+<rgbColor rgb="00FFCC00"/>
+<rgbColor rgb="00FF9900"/>
+<rgbColor rgb="00FF6600"/>
+<rgbColor rgb="00666699"/>
+<rgbColor rgb="00969696"/>
+<rgbColor rgb="00003366"/>
+<rgbColor rgb="00339966"/>
+<rgbColor rgb="00003300"/>
+<rgbColor rgb="00333300"/>
+<rgbColor rgb="00993300"/>
+<rgbColor rgb="00993366"/>
+<rgbColor rgb="00333399"/>
+<rgbColor rgb="00333333"/>
+</indexedColors>
+</colors>
+</styleSheet>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+126.98 11.04	56.4 x
+f g	55.1 73 122.1 130.6	133.3 145.2 201.2 203.1	133.3 290.4 201.2 348.3	212.6 217.6 279.9 275.8
+i 133.34 72.36 201.16 130.58 90 78
+i 212.33 72.36 280.13 130.58 90 78
+i 291.29 72.36 359.11 130.58 90 78
+i 370.27 72.36 438.09 130.58 90 78
+i 54.36 144.98 122.18 203.18 90 78
+i 212.33 144.98 280.13 203.18 90 78
+i 291.29 144.98 359.11 203.18 90 78
+i 370.27 144.98 438.09 203.18 90 78
+i 54.36 217.59 122.18 275.81 90 78
+i 133.34 217.59 201.16 275.81 90 78
+i 291.29 217.59 359.11 275.81 90 78
+i 370.27 217.59 438.09 275.81 90 78
+i 54.36 290.21 122.18 348.41 90 78
+i 212.33 290.21 280.13 348.41 90 78
+i 291.29 290.21 359.11 348.41 90 78
+i 370.27 290.21 438.09 348.41 90 78
+i 54.36 362.81 122.18 421.01 90 78
+i 133.34 362.81 201.16 421.01 90 78
+i 212.33 362.81 280.13 421.01 90 78
+i 291.29 362.81 359.11 421.01 90 78
+i 370.27 362.81 438.09 421.01 90 78

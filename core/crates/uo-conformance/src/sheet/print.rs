@@ -33,11 +33,13 @@
 //!
 //! Not compared: the pixels of the pictures, gradients and patterns (only where they are), the form and the opacity of a
 //! shape (only the box of each part), the lengths of the dashes of an edge, how much larger than its content the box of a
-//! metafile is, the hairlines of Excel (thinner than 0.15 pt, under the fill of a chart), and the names of the fonts, since
+//! metafile is, whether a gradient of a cell is a shading or a picture ([`gradients`]), the form and the colours of an icon of a
+//! conditional format ([`icons`]: only its place), the hairlines of Excel (thinner than 0.15 pt, under the fill of a chart), and the names of the fonts, since
 //! the engine draws with the open twins.
 //!
 //! `@ printer SX SY OX OY`: the printer fitted a page to a paper of another size; that page of ours is scaled and moved the
-//! same way.
+//! same way. The headers and footers it puts on the new paper: as far from its top or bottom as the margin says, between where
+//! the cells begin and the right margin (`letter-hf`, `letter-hf-land`), with the texts as much smaller.
 //!
 //! `UO_CONF_DUMP=<name>` prints both sides of a document (`all`: of every one) and every difference.
 //!
@@ -321,7 +323,7 @@ pub fn printed(case: &Case, fonts: &[PdfFont]) -> Result<Vec<PrintedPage>, Strin
 }
 
 pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) -> Result<(), String> {
-    let want = parse(record)?;
+    let mut want = parse(record)?;
     if want.iter().all(|p| p.cells.is_empty() && p.drawn.is_empty() && p.pictures.is_empty() && p.edges.is_empty()) {
         return Err("nothing to compare: Excel's pages are empty".into());
     }
@@ -353,6 +355,11 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
     if crate::dump() {
         dump(&case.name, record, &got, &images);
     }
+    if case.package().any(|p| p.data.windows(9).any(|w| w == b"<iconSet>" || w == b"<iconSet ")) {
+        for ((e, p), own) in want.iter_mut().zip(&mut got).zip(printed(case, fonts)?) {
+            icons(e, p, &own.icons);
+        }
+    }
     let printer = case.prop("printer").map(numbers::<4>).transpose()?;
     out.add("pages", want.len().abs_diff(got.len()) as f64);
     if want.len() != got.len() {
@@ -360,12 +367,13 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
     }
     out.in_part |=
         want.iter().any(|p| !p.pictures.is_empty() || p.fills.iter().any(|f| f.0.is_none()) || p.parts.iter().any(|q| q.color.is_none()));
-    for (k, (e, p)) in want.iter().zip(&mut got).enumerate() {
+    for (k, (e, p)) in want.iter_mut().zip(&mut got).enumerate() {
+        gradients(e, &p.parts);
         let mut d = Diff { page: k + 1, out: &mut *out };
         let mut size_tol = 0.05;
         if abs(e.w - p.w) > 0.011 || abs(e.h - p.h) > 0.011 {
             if let Some(fit) = printer {
-                fitted(p, fit);
+                fitted(p, fit, (e.w, e.h), margins(case));
                 // the size is a whole number of the printer's dots
                 size_tol = 0.12;
             } else {
@@ -407,9 +415,61 @@ fn dump(name: &str, record: &str, got: &[pdf::Page], images: &[Vec<PrintedImage>
     print!("{o}");
 }
 
-/// The page as the printer scaled and moved it.
-fn fitted(p: &mut pdf::Page, [sx, sy, ox, oy]: [f64; 4]) {
-    for r in p.cells.iter_mut().chain(&mut p.drawn) {
+/// Excel prints an oblique gradient, and one from a rectangle, as a picture of the cell; here one is a shading and the other a
+/// picture. Where a cell of ours has a gradient a picture of Excel's as large is its gradient, and no more is told of it than of
+/// one that Excel writes in strips: where it is.
+fn gradients(page: &mut Page, got: &[Part]) {
+    let of_cell = |p: &Picture| {
+        let same = |g: &&Part| g.color.is_none() && g.width.is_none() && g.b.iter().zip(&p.rect).all(|(a, b)| abs(a - b) <= FILL_TOL);
+        got.iter().any(|g| same(&g))
+    };
+    let (cells, pictures): (Vec<Picture>, Vec<Picture>) = std::mem::take(&mut page.pictures).into_iter().partition(of_cell);
+    page.pictures = pictures;
+    page.fills.extend(cells.into_iter().map(|p| (None, p.rect)));
+}
+
+/// The icons of the conditional formats are pictures of 24 pixels in Excel and paths here. The pictures that have an icon of ours
+/// in their place go, and so do the paths of those icons: what is left over on either side is told as always.
+fn icons(page: &mut Page, got: &mut pdf::Page, own: &[Box4]) {
+    let near = |a: &Box4, b: &Box4| a.iter().zip(b).all(|(a, b)| abs(a - b) <= IMG_TOL);
+    let found: Vec<&Box4> = own.iter().filter(|o| page.pictures.iter().any(|p| p.px == (24, 24) && near(&p.rect, o))).collect();
+    page.pictures.retain(|p| p.px != (24, 24) || !found.iter().any(|o| near(&p.rect, o)));
+    let inside = |b: &Box4, o: &Box4| b[0] >= o[0] - 0.05 && b[1] >= o[1] - 0.05 && b[2] <= o[2] + 0.05 && b[3] <= o[3] + 0.05;
+    got.parts.retain(|q| !found.iter().any(|o| inside(&q.b, o)));
+}
+
+/// The margins of the first sheet, the one that a printer has to fit: left, right, top, bottom, header, footer (pt).
+fn margins(case: &Case) -> [f64; 6] {
+    let sheet = case.package().find(|p| p.name == "xl/worksheets/sheet1.xml");
+    let xml = sheet.map(|p| String::from_utf8_lossy(&p.data).into_owned()).unwrap_or_default();
+    let own = xml.split_once("<pageMargins ").and_then(|x| x.1.split_once('>')).map_or("", |x| x.0);
+    // the defaults of a file without them
+    [("left", 0.7), ("right", 0.7), ("top", 0.75), ("bottom", 0.75), ("header", 0.3), ("footer", 0.3)].map(|(name, or)| {
+        let v = own.split_once(&format!("{name}=\"")).and_then(|x| x.1.split_once('"'));
+        v.and_then(|x| num(x.0).ok()).unwrap_or(or) * INCH
+    })
+}
+
+/// The page as the printer scaled and moved it on a paper of `w` x `h`.
+fn fitted(p: &mut pdf::Page, [sx, sy, ox, oy]: [f64; 4], (w, h): (f64, f64), [left, right, top, bottom, head, foot]: [f64; 6]) {
+    // the ends of the band of the headers, here and there
+    let (from, to) = ((left, p.w - right), (left * sx + ox, w - right));
+    for r in &mut p.cells {
+        if r.base >= top && r.base <= p.h - bottom {
+            (r.x, r.base) = (r.x * sx + ox, r.base * sy + oy);
+        } else {
+            r.x = if r.x - from.0 < 2.0 {
+                to.0 + (r.x - from.0) * sx
+            } else if from.1 - r.end.0 < 2.0 {
+                to.1 - (from.1 - r.x) * sx
+            } else {
+                (to.0 + to.1) / 2.0 + (r.x - (from.0 + from.1) / 2.0) * sx
+            };
+            r.base = if r.base < top { head + (r.base - head) * sy } else { h - foot - (p.h - foot - r.base) * sy };
+        }
+        r.size *= sy;
+    }
+    for r in &mut p.drawn {
         (r.x, r.base, r.size) = (r.x * sx + ox, r.base * sy + oy, r.size * sy);
     }
     for q in p.parts.iter_mut().chain(&mut p.drawn_parts) {

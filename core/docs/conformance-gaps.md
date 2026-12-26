@@ -116,17 +116,15 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Excel: printing, values and editing (`sheet/`)
 
-- sheet/print/dr-chart-pie, dr-chartsheet, dr-chartsheet-p: labels in the slices of a pie are up to 1.5 pt off, along the edge.
+- sheet/print/dr-chart-pie, dr-chartsheet-p: labels in the slices of a pie are up to 1.5 pt off, along the edge.
 - sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines. With
   the font (UO_CONF_INSTALLED=1) only the pie of page 12 differs: its legend, 1 pt of a slice, and its sixth colour.
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
-- sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
-- sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
-  picture; the engine does neither.
-- sheet/print/papers: a Letter page on an A4 printer (the driver scales it).
-- sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
-- sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
+- sheet/print/dr-pic-offsets: Excel prints a sliver of 0.02 pt of a picture whose offset is past its cell, and writes a low picture
+  with 200 pixels to the inch; the engine does neither.
+- sheet/print/dr-scale150, dr-chartsheet, dr-chartsheet-default: the title of a chart is up to 1.3 pt off its middle, to one side or
+  the other, and the letters of a chart are whole dots (9.96 for 10 pt) before the zoom. No rule was found for the first.
 - sheet/cells/base-tops: the screen descent of Segoe UI from 20 pt, and of Verdana and Aptos from 24 pt, is a pixel off, and with it
   the text at the bottom of the row (0.7 to 1.8 pt). Rows of italic Arial are a pixel higher at 14 and 24 pt in Excel, those of bold
   Arial and Times at 32 and 36 pt one or two.

@@ -12,7 +12,7 @@ use uo_jsnum::math;
 
 use super::{PT, PageItems, Placed, SheetPlan};
 use crate::book::Book;
-use crate::grid::cf::{BarFill, CanvasOp, CfClock, CfEngine, CfLimits, bar_rects, icon_ops, prepare_book};
+use crate::grid::cf::{BarFill, CanvasOp, CfClock, CfEngine, CfLimits, bar_rects, prepare_book, printed_icon_ops};
 use crate::grid::paint_rules::fill::{PATH_GRADIENT_MAX_PIXELS, path_gradient_rgba};
 use crate::grid::paint_rules::{BStyle, Color, Edge, FillPaint, Palette, rank, winning_edge};
 use crate::grid::{
@@ -43,7 +43,7 @@ pub(super) struct Layers {
 
 impl Styles {
     pub fn new(book: &Book) -> Self {
-        Styles { book: PaintBook::build(&book.styles), table: StyleTable::build(&book.styles) }
+        Styles { book: PaintBook::build(&book.styles).with_rules(&book.rules), table: StyleTable::build(&book.styles) }
     }
 
     /// The layers of sheet `si`, with the sheets and texts its conditional formats read made ready.
@@ -580,7 +580,7 @@ impl Page<'_> {
                     // 16 px at the bottom left of the cell (Excel: 100 dots, 12 from the left, 1 from the bottom)
                     let k = self.plan.zoom / 100.0;
                     let at = (b[0] + 12.0 * k, b[1] + b[3] - 101.0 * k);
-                    items.icons.push((at.0, at.1, 100.0 * k / 16.0, icon_ops(set, index, 0.0, 0.0, 16.0)));
+                    items.icons.push((at.0, at.1, 100.0 * k / 16.0, printed_icon_ops(set, index)));
                 }
             }
         }

@@ -883,7 +883,7 @@ fn replay_workbooks(mut r: Run, bytes_of: &dyn Fn(&str) -> Option<Vec<u8>>, big:
             // is compared without it.
             let tables = if has_cf && has_tables {
                 t.sheets_cf_tables += 1;
-                let mut pb = PaintBook::build(&book.styles);
+                let mut pb = PaintBook::build(&book.styles).with_rules(&book.rules);
                 Some(SheetPaint::build(&mut pb, ws, &book.styles, &book.cx))
             } else {
                 None

@@ -404,7 +404,10 @@ mod tests {
         assert_eq!(excel_row_px(Some("Calibri"), 11.0, false), 20);
         assert_eq!(col_width_to_px(9.140_625, 7), 64.0);
         // Excel 365, Calibri 8, 11, 16 and 20 (3.787, 9.1406 and 10.6796 lose what is under a 256th)
-        assert_eq!([(5.2538, 6), (3.787_06, 7), (9.1406, 11), (10.6796, 14)].map(|(w, m)| col_width_to_px(w, m)), [31.0, 26.0, 100.0, 149.0]);
+        assert_eq!(
+            [(5.2538, 6), (3.787_06, 7), (9.1406, 11), (10.6796, 14)].map(|(w, m)| col_width_to_px(w, m)),
+            [31.0, 26.0, 100.0, 149.0]
+        );
         assert_eq!(default_col_px(7, None, None), 64.0);
         assert_eq!(row_pt_to_px(15.0), 20.0);
         assert_eq!(measured_family(Some("Helvetica")), Some("arial"));

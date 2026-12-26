@@ -561,7 +561,7 @@ impl Edges {
 }
 
 /// The pictures a page's list draws, with the list's transforms applied (the oracle replay compares their boxes with
-/// Excel's image placements): box in points from the top, pixel size of the media (0 for a generated or vector picture).
+/// Excel's image placements): box in points from the top, pixel size of what is drawn of the media (0 for a generated or vector picture).
 pub(super) fn list_images(
     list: &uo_render::slides::SlidesList,
     res: &uo_render::slides::SlidesResources,
@@ -611,6 +611,11 @@ pub(super) fn list_images(
                         })
                         .unwrap_or((0, 0)),
                     _ => (0, 0),
+                };
+                // of a cropped picture, the pixels that are drawn (Excel's PDF has only those)
+                let px = match &d.s {
+                    Some(s) if px.0 > 0 => (uo_jsnum::conv::to_uint32(math::round(s.w)), uo_jsnum::conv::to_uint32(math::round(s.h))),
+                    _ => px,
                 };
                 let r = &d.d;
                 let pts = [(r.x, r.y), (r.x + r.w, r.y), (r.x, r.y + r.h), (r.x + r.w, r.y + r.h)]

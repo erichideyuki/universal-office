@@ -1182,6 +1182,8 @@ pub struct PrintedPage {
     /// The whole box of every object drawn on the page (a chart's labels past the pane are written, clipped).
     pub objects: Vec<[f64; 4]>,
     pub images: Vec<PrintedImage>,
+    /// The boxes of the icons of the conditional formats.
+    pub icons: Vec<[f64; 4]>,
 }
 
 /// A placed column or row of a page: id, start (dots), size.
@@ -2151,7 +2153,9 @@ pub(crate) fn printed_pages(book: &mut Book, opts: &PdfOptions) -> Result<Vec<Pr
             }
         }
         let images = list.as_ref().map(|(l, r)| draw::list_images(l, r, src)).unwrap_or_default();
-        out.push(PrintedPage { width: r2(items.w * PT), height: r2(items.h * PT), runs, drawings, objects, images });
+        // (an icon has 16 of its units a side)
+        let icons = items.icons.iter().map(|(x, y, k, _)| [*x, *y, x + 16.0 * k, y + 16.0 * k].map(|v| r2(v * PT))).collect();
+        out.push(PrintedPage { width: r2(items.w * PT), height: r2(items.h * PT), runs, drawings, objects, images, icons });
         Ok(())
     })?;
     Ok(out)

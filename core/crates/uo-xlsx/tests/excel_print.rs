@@ -254,7 +254,6 @@ const DECLARED_DR: &[(&str, &str)] = &[
         "dr-pic-offsets",
         "an offset past its cell: Excel prints a 0.02 pt sliver of the first pixel column, we print nothing; a 10 px high picture is resampled by Excel to 48 x 20 px",
     ),
-    ("dr-crop-rot", "a cropped picture: Excel embeds the cropped pixels in the box, we place the whole picture clipped to it"),
     (
         "dr-shapes",
         "shadows: Excel rasterizes the shadow of the shape and of its text at its resolution; ours is one colour image + soft mask",

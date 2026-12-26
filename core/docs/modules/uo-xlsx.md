@@ -4479,7 +4479,10 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
 - **General** takes floor(pixels / digit width) - 1 characters, and one digit is always written; `#` are 46.5 dots each,
   15.5 from the end.
 - **Conditional formats**: colour scales, formats and borders as on the screen; a bar has 16 dots around it and 8 at the right;
-  icons are vectors of 100 dots (Excel: pictures of 24 px). **Gradients** are exact shadings (Excel rasterizes the oblique ones).
+  icons are vectors of 100 dots after Excel's pictures of 24 px (the arrows and circles; the others are those of the screen).
+  **Gradients** are exact shadings (Excel rasterizes the oblique ones): the gradient is turned in a square and stretched to the
+  cell, on the screen too (`ts_gradient_axis`), so at 45 degrees the lines of one colour go from corner to corner; 20 angles and 5
+  rectangles are Excel's pixels but for its 40 steps (3 of 255 in the middle).
 - **Header with `&G` and text**: the picture stands in the line, 16 dots under the baseline, with 12 dots to the text.
 
 Not there: an oblique text that wraps (Excel breaks it letter by letter in an automatic row).
@@ -4499,4 +4502,4 @@ cells cost -40 to +8 % in CPU cycles; before this, +48 to +82 % in CPU time):
 **Rules that came with it** (`SheetRules`, all on in `ts_strict()`, off = Excel): `ts_unwritten_zero` (a formula without a stored
 value whose result is 0 stays empty; Excel shows 0), `ts_fill_retypes` (Fill Down enters the text of a number again, 15 digits;
 Excel copies the value), `ts_last_clr` (a theme's `sysClr` is its `lastClr`; Excel takes the system's window and text colours),
-`ts_fit_wrap_only` (the row fit wraps only `wrapText`, with the cell's font).
+`ts_fit_wrap_only` (the row fit wraps only `wrapText`, with the cell's font), `ts_gradient_axis` (above).
