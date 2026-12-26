@@ -256,11 +256,12 @@ pub fn excel_mdw(name: Option<&str>, size_pt: f64) -> Option<i32> {
     Some(at(p))
 }
 
-/// File column width (character units) → px (`colWidthToPx`).
+/// File column width (character units) → px (`colWidthToPx`). Excel keeps the whole 256ths of a character: with 800 widths of
+/// the file, near the border between two pixels, all are as it shows them (the TS took the width as it is, 8 were a pixel off).
 #[must_use]
 pub fn col_width_to_px(width: f64, mdw: i32) -> f64 {
     let m = f64::from(mdw);
-    math::floor(((256.0 * width + math::floor(128.0 / m)) / 256.0) * m)
+    math::floor(((math::floor(256.0 * width) + math::floor(128.0 / m)) / 256.0) * m)
 }
 
 /// Default column width (px) of a sheet (`defaultColPx`).
@@ -402,6 +403,8 @@ mod tests {
         assert_eq!(excel_mdw(Some("Calibri"), 11.0), Some(7));
         assert_eq!(excel_row_px(Some("Calibri"), 11.0, false), 20);
         assert_eq!(col_width_to_px(9.140_625, 7), 64.0);
+        // Excel 365, Calibri 8, 11, 16 and 20 (3.787, 9.1406 and 10.6796 lose what is under a 256th)
+        assert_eq!([(5.2538, 6), (3.787_06, 7), (9.1406, 11), (10.6796, 14)].map(|(w, m)| col_width_to_px(w, m)), [31.0, 26.0, 100.0, 149.0]);
         assert_eq!(default_col_px(7, None, None), 64.0);
         assert_eq!(row_pt_to_px(15.0), 20.0);
         assert_eq!(measured_family(Some("Helvetica")), Some("arial"));

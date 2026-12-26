@@ -124,7 +124,7 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 - sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
 - sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
   picture; the engine does neither.
-- sheet/print/papers: a Letter page on an A4 printer (the driver scales it). s-demo, cal-calibri16: single texts 0.6 pt apart.
+- sheet/print/papers: a Letter page on an A4 printer (the driver scales it).
 - sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
 - sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
 - sheet/cells/base-tops: the screen descent of Segoe UI from 20 pt, and of Verdana and Aptos from 24 pt, is a pixel off, and with it

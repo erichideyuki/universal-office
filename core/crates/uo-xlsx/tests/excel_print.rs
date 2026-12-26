@@ -27,7 +27,6 @@ const DECLARED: &[(&str, &str)] = &[
     ("overflow", "font: Aptos Narrow substituted; overflowing right/centred texts move"),
     ("hf-styles", "Excel writes \"a&B\" for \"a&&b\"; Aptos Narrow bold italic substituted"),
     ("s-showcase", "Aptos Narrow has no metric twin: right and centred texts move"),
-    ("cal-calibri16", "a 55.7-character column of a 16 pt Normal font: 6 dots of column fraction"),
     ("s-demo", "accounting format: GDI advances of the padded number (0.56 pt)"),
 ];
 

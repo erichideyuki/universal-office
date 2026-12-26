@@ -81840,7 +81840,6 @@ h 1	50.4 365.7	54.5 702.7
 v 1	54 703.2	50.9 365.2
 
 === cal-calibri16
-@ why a 55.7-character column of a 16 pt Normal font: 6 dots
 @ ext xlsx
 @ now 46379.91136116
 --- [Content_Types].xml = fit23
@@ -85291,7 +85290,7 @@ h 1	219.3 375.1	347.9 493.1
 v 1	347.4 493.6	219.8 374.6
 
 === s-demo
-@ why accounting format: GDI advances of the padded number (0.56 pt)
+@ needs-font Aptos Narrow
 @ ext xlsx
 @ now 46379.91568808
 --- [Content_Types].xml < s-showcase
