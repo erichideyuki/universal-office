@@ -12,6 +12,7 @@
 use uo_jsnum::format::to_fixed;
 use uo_jsnum::math::{abs, ceil, cos, floor, log10, max, max_n, min, min_n, round, sin};
 use uo_jsnum::sort::js_sort_by;
+use uo_jsnum::text::trim_end;
 use uo_numfmt::{FormatOptions, Value, builtin_format_code, format_value};
 
 use super::util::{GENERAL, PERCENT, array_len, mix_white_hex, pick_fmt, rank, scale_rgb, to_ix, units};
@@ -559,11 +560,11 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     /// Office layout a turned line takes a little less than half of the height of the plot area. PowerPoint cuts a longer one after
     /// a word, or in the first one, and ends it with `…`, a sign it does not count (`cat-cut`).
     fn turned_labels(&mut self, cats: &[Box<str>], t: &ResolvedText, (rot, step): (f64, f64), max_w: f64) -> (Vec<Vec<Box<str>>>, f64) {
-        let whole = |c: &Box<str>| vec![c.clone()];
+        let whole = |c: &str| vec![Box::<str>::from(c)];
         let rad = abs(rot) * std::f64::consts::PI / 180.0;
         let most = (self.first_h / 2.0 - 0.05 * self.s - self.line_h(t) * cos(rad)) / max(0.01, sin(rad));
         if !self.office || !(self.first_h > 0.0) || (max_w <= most && step == 1.0) {
-            return (cats.iter().map(whole).collect(), max_w);
+            return (cats.iter().map(|c| whole(c)).collect(), max_w);
         }
         let sign = self.measure(ELLIPSIS, t);
         let mut longest: f64 = 0.0;
@@ -589,7 +590,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             }
             let (head, rest) = ends.get(lo).and_then(|e| c.split_at_checked(*e)).unwrap_or(("", c));
             let word = if rest.starts_with(' ') { None } else { head.rfind(' ').and_then(|i| head.get(..i)) };
-            let head = word.unwrap_or(head).trim_end();
+            let head = trim_end(word.unwrap_or(head));
             longest = max(longest, self.measure(head, t));
             out.push(vec![format!("{head}{ELLIPSIS}").into()]);
         }

@@ -301,8 +301,8 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             }
             plot = next;
         }
-        for k in 0..infos.len() {
-            let [left, right] = self.turned_ends(&infos[k], rest.w, EDGE * s, 2.0 * HALF_EDGE * s);
+        for inf in infos.iter() {
+            let [left, right] = self.turned_ends(inf, rest.w, EDGE * s, 2.0 * HALF_EDGE * s);
             let (x0, x1) = (max(plot.x, rest.x + left), min(plot.x + plot.w, rest.x + rest.w - right));
             if x1 - x0 >= 10.0 {
                 (plot.x, plot.w) = (x0, x1 - x0);

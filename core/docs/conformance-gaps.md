@@ -92,7 +92,8 @@ the line and the `@ why`.
   labels that PowerPoint puts where they fit best.
 - slides/draw/lines: a gradient and a pattern on a line have slightly other colours at the corners. draw/table-merged: the line between two
   merged cells that ends under a thicker one, and one that begins at a line of another colour.
-- slides/draw/gradients-tile: a picture tiled with `flip="xy"` begins elsewhere.
+- slides/draw/gradients-tile: a gradient towards the middle (`path="rect"` and `shape`) is a picture in both files. All of it has the same
+  mean colour; one quarter of it reads 6.5 of 255 apart, where the pixels fall.
 
 ## PowerPoint: a presentation that plays (`playback/`)
 
