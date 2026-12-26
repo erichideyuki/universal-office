@@ -703,7 +703,9 @@ fn convert_units(x: f64, from: &[u16], to: &[u16]) -> Result<f64, ErrorCode> {
     if from == to {
         return Ok(x);
     }
-    fin(x * (b.u / a.u) * a.pf / b.pf)
+    // through the base unit, as Excel does: the base units in one `a`, then the `b` in one base unit
+    let base = |u: &Unit| if eq(u.name, "mph") { 0.447_04 } else { 1.0 / u.u };
+    fin(x * base(&a) * b.u * a.pf / b.pf)
 }
 
 fn convert(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {

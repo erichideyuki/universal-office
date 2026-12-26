@@ -7,6 +7,7 @@ use uo_jsnum::math::{abs, atan2, cosh, exp, hypot, log, sign, sinh, sqrt};
 use super::super::shared::mathu::{Raw, atp_raw, lift_scalars};
 use super::super::shared::{EMPTY, R, Stop, arg, bodies, err, len, num, text};
 use crate::fnreg::{CallArgs, FnBody, FnContext, Throw};
+use crate::libm::{cr_cosh, cr_sinh};
 use crate::math_util::{TRIG_LIMIT, cos_ext, excel_power, fin, sin_ext, tan_ext};
 use crate::strings::JsStr;
 use crate::value::{ErrorCode, Scalar, Value};
@@ -557,12 +558,20 @@ fn c_(x: f64) -> f64 {
     if abs(x) >= TRIG_LIMIT { f64::NAN } else { cos_ext(x) }
 }
 
+/// `(e^y, e^−y)`: the second is the reciprocal of the first, as the sines of a small argument show.
+fn exp_pair(y: f64) -> (f64, f64) {
+    let e = exp_c(y);
+    if e > 0.0 && e < DBL_MAX { (e, 1.0 / e) } else { (e, exp_c(-y)) }
+}
+
 fn sh_n(y: f64) -> f64 {
-    (exp_c(y) - exp_c(-y)) / 2.0
+    let (e, r) = exp_pair(y);
+    (e - r) / 2.0
 }
 
 fn ch_n(y: f64) -> f64 {
-    (exp_c(y) + exp_c(-y)) / 2.0
+    let (e, r) = exp_pair(y);
+    (e + r) / 2.0
 }
 
 fn csin(z: Complex) -> Complex {
@@ -612,12 +621,22 @@ fn ccot(z: Complex) -> Result<Complex, ErrorCode> {
 
 const ONE: Complex = cx(1.0, 0.0);
 
-/// `hypCx(z)`: (sinh z, cosh z) by the exponential formulas.
-fn hyp_cx(z: Complex) -> (Complex, Complex) {
-    if z.im == 0.0 {
-        return (cx(sinh(z.re), 0.0), cx(ch_n(z.re), 0.0));
-    }
-    (cx(sh_n(z.re) * c_(z.im), ch_n(z.re) * s_(z.im)), cx(ch_n(z.re) * c_(z.im), sh_n(z.re) * s_(z.im)))
+/// `(sinh h, cosh h)` to the last digit, as the reciprocals of the sines have them (IMSIN and IMCOS take both from one
+/// exponential); in the saturated range of the exponential when they overflow.
+fn sinh_cosh(h: f64) -> (f64, f64) {
+    let ch = cr_cosh(h);
+    if ch.is_finite() { (cr_sinh(h), ch) } else { (sh_n(h), ch_n(h)) }
+}
+
+/// A part of a sine or cosine: 0 times the infinite hyperbolic function of the other part is 0.
+fn part(circular: f64, hyperbolic: f64) -> f64 {
+    if circular == 0.0 { 0.0 } else { circular * hyperbolic }
+}
+
+/// The reciprocal of `cos t·cosh h ± i·sin t·sinh h` (IMSEC and IMSECH).
+fn sec(t: f64, h: f64, sign: f64) -> Result<Complex, ErrorCode> {
+    let (sh, ch) = sinh_cosh(h);
+    div(ONE, cx(c_(t) * ch, sign * part(s_(t), sh)))
 }
 
 fn complex(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -781,11 +800,14 @@ fn imcot(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 }
 
 fn imsec(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    cx_fn(a, ctx, &[], |c, _| smith(ONE, ccos(c[0])).into())
+    cx_fn(a, ctx, &[], |c, _| sec(c[0].re, c[0].im, -1.0).into())
 }
 
 fn imcsc(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    cx_fn(a, ctx, &[], |c, _| smith(ONE, csin(c[0])).into())
+    cx_fn(a, ctx, &[], |c, _| {
+        let (sh, ch) = sinh_cosh(c[0].im);
+        smith(ONE, cx(part(s_(c[0].re), ch), c_(c[0].re) * sh)).into()
+    })
 }
 
 fn imsinh(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -797,9 +819,15 @@ fn imcosh(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 }
 
 fn imsech(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    cx_fn(a, ctx, &[], |c, _| div(ONE, hyp_cx(c[0]).1).into())
+    cx_fn(a, ctx, &[], |c, _| sec(c[0].im, c[0].re, 1.0).into())
 }
 
 fn imcsch(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    cx_fn(a, ctx, &[], |c, _| div(ONE, hyp_cx(c[0]).0).into())
+    cx_fn(a, ctx, &[], |c, _| {
+        let (y, (sh, ch)) = (c[0].im, sinh_cosh(c[0].re));
+        let (re, im) = (sh * c_(y), part(s_(y), ch));
+        // |sinh z|² without the cancellation of the products
+        let d = sh * sh + s_(y) * s_(y);
+        if d > f64::MIN_POSITIVE && d.is_finite() { Cx::C(cx(re / d, -im / d)) } else { div(ONE, cx(re, im)).into() }
+    })
 }
