@@ -1253,7 +1253,7 @@ struct Quote<'a> {
 }
 
 /// The years from the settlement to the maturity as [`newton_yield`] starts from: the whole ones, and the days after the
-/// last anniversary over those of the year of the basis (which is not YEARFRAC). 30/360 in bases 0 and 4.
+/// last anniversary over those of the year of the maturity (which is not YEARFRAC). 30/360 in bases 0 and 4.
 fn years_to(s: f64, m: f64, basis: f64, d1904: bool) -> f64 {
     if basis == 0.0 || basis == 4.0 {
         return year_frac(s, m, basis, d1904);
@@ -1264,18 +1264,10 @@ fn years_to(s: f64, m: f64, basis: f64, d1904: bool) -> f64 {
     while at(y + 1.0) <= m {
         y += 1.0;
     }
-    let last = at(y);
-    let year = if basis == 1.0 {
-        at(y + 1.0) - last
-    } else if basis == 3.0 {
-        365.0
-    } else {
-        360.0
-    };
-    y + (m - last) / year
+    y + (m - at(y)) / days_in_year(m, basis, d1904)
 }
 
-/// Newton's method as in YIELD and ODDFYIELD, found on 1,900 yields (all but 8 of them to 15 digits, 9 of 10 bit for bit).
+/// Newton's method as in YIELD and ODDFYIELD, found on 1,900 yields (all but 6 of them to 15 digits, 9 of 10 bit for bit).
 /// It starts at the approximate yield that weighs the price and the par (always 100) by the time to the redemption, and
 /// answers the yield whose next step would be under 1E−10, without that step.
 fn newton_yield(q: &mut Quote<'_>) -> Num {
