@@ -34,12 +34,23 @@ const NARROW: f64 = 4.0;
 const TONE: f64 = 6.0;
 /// A filled path at most this thick (pt) is a line (an underline is a rectangle on one side and a stroke on the other).
 const THIN: f64 = 3.0;
+/// A stroke that goes up or down by less than this (pt) is level: PowerPoint's points are on a grid as coarse.
+const LEVEL: f64 = 0.13;
 /// A fill smaller than this (pt) on both sides is a speck.
 const SPECK: f64 = 1.5;
 /// A distance counts whole up to this; more than this counts by its logarithm, so that one term does not hide the others.
 pub const CAP: f64 = 20.0;
 /// Two lines with more than this part of their characters to change are not versions of each other.
 const UNLIKE: f64 = 0.6;
+
+/// The letters of a line reach this far above the baseline, at least and at most (em): an `x`, an accent on a capital.
+const INK_HIGH: (f64, f64) = (0.4, 0.95);
+/// And this far below it: a line without tails, a `g`.
+const INK_LOW: (f64, f64) = (-0.05, 0.25);
+/// The middle of a letter, a dot or an accent is this far above and below it (em); the next label, turned too, is not nearer.
+const INK_MID: (f64, f64) = (0.75, 0.15);
+/// The ink of its letters starts and ends inside the line, by less than this (a round letter has no corners), or this far outside (em).
+const INK_SIDE: (f64, f64) = (0.3, 0.1);
 
 /// How bad a distance is.
 fn grade(d: f64) -> f64 {
@@ -142,6 +153,7 @@ impl Tally {
         // the letters PowerPoint draws as shapes are compared as text where ours are text, and as shapes elsewhere
         let (mut p, mut o) = (p.clone(), o.clone());
         regroup(&mut p, &mut o);
+        self.outlined(&mut p, &mut o);
         let o = &o;
         let (of_p, _) = twins(&p, o);
         let words: Vec<Vec<char>> = o.lines.iter().map(|b| b.text.chars().collect()).collect();
@@ -151,6 +163,55 @@ impl Tally {
         self.text(&p, o);
         self.emoji(&p, o);
         self.boxes(&p, o);
+    }
+
+    /// The labels of a chart that are turned, but not upright, are outlines in PowerPoint's PDF, without the words: nothing there says
+    /// that they are text. A line of ours at such an angle that PowerPoint has not is compared with the fills of its colour that
+    /// lie on it: together they have to begin and end where its letters do, and to be as high as letters. That is the place and
+    /// the size of the text, not its words. Fills that say less (a text that was cut) or a line without any stay different.
+    fn outlined(&mut self, p: &mut Page, o: &mut Page) {
+        let (_, of_o) = twins(p, o);
+        let mut of_o = of_o.into_iter();
+        let (objects, boxes) = (&mut p.objects, &o.objects);
+        o.lines.retain(|b| {
+            if of_o.next().flatten().is_some() || b.angle % 90.0 == 0.0 {
+                return true;
+            }
+            let ((c, d), (u, v)) = (super::drawing::turn(b.angle), along(b));
+            let on = |f: &Object| {
+                let (x, y) = ((f.b[0] + f.b[2]) / 2.0, (f.b[1] + f.b[3]) / 2.0);
+                let (at, off) = (x * c + y * d - u, y * c - x * d - v);
+                // (what is a box in ours too is no letter)
+                f.kind == Kind::Fill
+                    && !boxes.iter().any(|g| edges(&g.b, &f.b) <= EDGE)
+                    && b.paints.first().is_some_and(|p| same_paint(p, &f.paint))
+                    && (0.0..=b.len + INK_MID.1 * b.size).contains(&at)
+                    && (-INK_MID.0 * b.size..=INK_MID.1 * b.size).contains(&off)
+            };
+            let ink =
+                objects.iter().filter(|f| on(f)).fold([f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY], |m, f| {
+                    [min(m[0], f.b[0]), min(m[1], f.b[1]), max(m[2], f.b[2]), max(m[3], f.b[3])]
+                });
+            // the box of a text whose letters go `high` above the baseline and `low` below it, and start and end `side` inside
+            let held = |high: f64, low: f64, side: f64| {
+                let ends = [u + side * b.size, u + b.len - side * b.size];
+                ends.into_iter()
+                    .flat_map(|u| [v - high * b.size, v + low * b.size].map(|v| (u * c - v * d, u * d + v * c)))
+                    .fold([f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY], |m, q| {
+                        [min(m[0], q.0), min(m[1], q.1), max(m[2], q.0), max(m[3], q.1)]
+                    })
+            };
+            // (the dots of a text that was cut are low)
+            let high = if b.text.ends_with('\u{2026}') { 0.0 } else { INK_HIGH.0 };
+            let (least, most) = (held(high, INK_LOW.0, INK_SIDE.0), held(INK_HIGH.1, INK_LOW.1, -INK_SIDE.1));
+            let same =
+                (0..4).all(|i| if i < 2 { most[i] <= ink[i] && ink[i] <= least[i] } else { least[i] <= ink[i] && ink[i] <= most[i] });
+            if same {
+                self.in_part = true;
+                objects.retain(|f| !on(f));
+            }
+            !same
+        });
     }
 
     /// Each picture of an emoji has one of ours in it, and each of ours is in one: how it looks is not compared.
@@ -678,13 +739,20 @@ impl Plain {
 }
 
 /// The boxes with the straight lines in one form: a stroke along an axis and a thin rectangle are the box of the ink, and
-/// the pieces of one line (the cells of a table) are one. So are the specks a wavy underline is drawn with.
+/// the pieces of one line (the cells of a table) are one. So are the specks a wavy underline is drawn with. PowerPoint fills the
+/// two strokes of an `x` before it draws them, which leaves no ink: a fill with none, where a line of its colour is, is not
+/// compared.
 fn plain(objects: &[Object]) -> Vec<Plain> {
     let mut out: Vec<Plain> = Vec::new();
     let mut lines: Vec<Plain> = Vec::new();
     // the specks that follow each other, as one box
     let mut dust: Option<Plain> = None;
-    for o in objects {
+    let empty = |o: &Object| {
+        o.kind == Kind::Fill
+            && o.shape[0] == 0.0
+            && objects.iter().any(|l| l.kind == Kind::Stroke && l.paint == o.paint && edges(&l.b, &o.b) <= EDGE)
+    };
+    for o in objects.iter().filter(|o| !empty(o)) {
         let speck = o.kind == Kind::Fill && max(o.b[2] - o.b[0], o.b[3] - o.b[1]) < SPECK;
         if let Some(d) = &mut dust
             && !(speck && d.paint == o.paint && touches(&d.b, &o.b))
@@ -707,9 +775,9 @@ fn plain(objects: &[Object]) -> Vec<Plain> {
         let (w, h) = (o.b[2] - o.b[0], o.b[3] - o.b[1]);
         let mut p = Plain { kind: o.kind, thin: false, b: o.b, paint: o.paint.clone(), width: o.width, dash: o.dash, shape: o.shape };
         match o.kind {
-            Kind::Stroke if min(w, h) < 0.02 => {
+            Kind::Stroke if min(w, h) < LEVEL => {
                 let k = o.width / 2.0;
-                if h < 0.02 {
+                if h < LEVEL {
                     (p.b[1], p.b[3]) = (p.b[1] - k, p.b[3] + k);
                 } else {
                     (p.b[0], p.b[2]) = (p.b[0] - k, p.b[2] + k);

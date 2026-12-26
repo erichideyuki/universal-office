@@ -34,6 +34,9 @@
 //! compared as in any other line and the paths are left out of `boxes`. Where it has not (a WordArt in a form, which we draw
 //! as paths without the words; a letter alone; a text that is missing), the paths are compared as boxes, colour included.
 //!
+//! The labels of a chart at 45 degrees are filled paths too, and the words are nowhere in the file. Our line is compared with the paths
+//! that lie on it, by place and size (`Tally::outlined`), and the document counts as compared in part.
+//!
 //! What is one line is the reader's word, not PowerPoint's: a raised letter or a number at a tab is near enough to belong to the text
 //! beside it or just not. A line that is several on the other side, the same letters in the same places, is compared as one, the ends
 //! of its pieces too (`compare::regroup`); the reader takes the smaller of two sizes for the distance (here and in
