@@ -72,6 +72,7 @@ fn every_operation(s: &[u16]) -> usize {
     sink += usize::from(black_box(grapheme::incb(0x94D)) == grapheme::InCb::Linker);
     sink += black_box(grapheme::boundaries(s)).count();
     sink += black_box(grapheme::graphemes("é🇧🇷x")).count();
+    sink += black_box(uo_text::thai::breaks("abc วันนี้ฉันไปตลาด")).len();
     let mut br = grapheme::Breaker::new();
     sink += usize::from(black_box(grapheme::Breaker::step(&mut br, 0x61)));
     #[cfg(feature = "collation")]

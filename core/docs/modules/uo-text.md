@@ -155,6 +155,21 @@ collation adds about 40 KB (the NFKD table is 29.8 KB of it). The wasm validates
     maintainer wants the Unicode License v3 notice shipped next to generated tables, it is a `NOTICE` entry, not a code
     change.
 
+## Thai words (`thai`, 2026-12)
+
+`thai::breaks` gives the places where a line of Thai may break. PowerPoint breaks between words, Word between any two letters. The list
+(`data/thai-words.txt`, 2,703 words, 11 KB of table, front coded by `js/gen-thai.mjs`) is everyday vocabulary written for this repository
+under its licence: Microsoft's dictionary was not read, and none was copied. A text is cut into the words that leave the fewest letters
+over, and of these cuts into the fewest words; it takes O(n) steps, a letter starting at most some 250 words. Letters in no word stay
+together, so a word that is not in the list can keep a line from breaking where PowerPoint does.
+
+Against PowerPoint: twelve sentences in boxes of 30, 45, 60, 75 and 95 pt (`slides/text/thai-words`) end their lines alike but for two,
+which end within a tenth of a point of the margin. They showed what a word is there: compounds read as one (`ห้องสมุด`, `โรงเรียน`,
+`ภาษาไทย`) are not broken, two words side by side (`ประเทศ|ไทย`, `วัน|ศุกร์`, `ส่วน|บุคคล`, `ตอน|เช้า`) are.
+
+An option that was not taken: ICU's `thaidict` (26,383 words, 126 KB, Unicode licence) knows many more words, but cuts more compounds
+than PowerPoint, and would be the first third-party dictionary in every module that has the slides layout.
+
 ## Not done
 
 - `/iu` simple case folding and the other properties named in `uo-docx.md` G10 for the find engine (`\p{Alphabetic}`,
