@@ -85,7 +85,7 @@ the line and the `@ why`.
 - text/vertical, text/decoration2: upright and turned letters mixed in one column; the pitch of the dashes under a text of two sizes.
 - text/breaks, hanging3: a simplified Chinese sign that MS Gothic or Malgun Gothic lacks comes from another font, whose line is 0.5 to
   0.9 pt lower: the layout does not know the signs of a font.
-- text/lang-hebrew, lang-order, lang-digits: PowerPoint turns the Latin letters of some pieces of a Hebrew or an Arabic run around (beside a
+- text/lang-hebrew, lang-order, lang-digits, holdout/rtl-brackets (the same texts in paragraphs that run from the right): PowerPoint turns the Latin letters of some pieces of a Hebrew or an Arabic run around (beside a
   tab, a quote or a bracket that closes); some widths of Hebrew and Arabic letters there. text/lang-signs: breaks beside `¥`.
 - text/thai-words, thai-mix: a line filled to a tenth of a point ends elsewhere. A word missing from `uo-text/data/thai-words.txt` is not broken.
 - samples/stress-advanced: Aptos has other widths in PowerPoint's layout than in its file.

@@ -341,6 +341,7 @@ slides/holdout/pie-cut	dx=1.17 dy=1.06 moved=27 moved-by=31.94
 slides/holdout/pie-hold	chars=11 dx=8.1 dy=14.81 edits=11 extra=4 lines=4 moved=10 moved-by=69.8
 slides/holdout/radar-cut	boxes=61 boxes-extra=61 boxes-far=885.84 boxes-moved=222 boxes-moved-by=1014.34 chars=424 dx=625.58 dy=298.53 edits=470 extra=93 lines=25 moved=161 moved-by=1659.81 sizes=4 sizes-by=10.12 width=1 width-by=4.13
 slides/holdout/radar-hold	boxes=25 boxes-extra=25 boxes-far=507.09 boxes-moved=43 boxes-moved-by=197.97 chars=56 dx=15.43 dy=31.06 edits=62 extra=13 lines=7 moved=35 moved-by=407.6
+slides/holdout/rtl-brackets	dx=0.61 edits=54 extra=14 lines=14 moved=1 moved-by=0.64 width=1 width-by=3.32
 slides/holdout/shadow-hold	boxes-moved=2 boxes-moved-by=12.05 pictures=3 pictures-by=9.5 shapes=1 shapes-by=6
 slides/links	documents=3 in-part=3
 slides/links/pp-jumps	links-moved=5 links-moved-by=16.36
