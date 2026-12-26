@@ -1345,7 +1345,7 @@ the ones of the frozen TS: `SlidesRules::ts_strict` keeps those (`ts_timing`, `T
   and the beginnings are the written ones. `probes/ease`: ten slides.
 - **`xshear`** (Light Speed): a point goes to the side by its height under the centre, after the scale and before the turn
   (`PartState::shear`; -1 leans the top to the right by the whole height).
-- **Media**: a film begins to move four frames after its command (it was two); a GIF goes at the pace of the timeline, not of the films.; it ends on the
+- **Media**: a film begins to move four frames after its command (it was two); a GIF goes at the pace of the timeline, not of the films. A film ends on the
   clock of the timeline with its latency in it. PowerPoint does not play the linked film of a `.ppt` (measured with the film in its place); the
   engine does.
 
@@ -1362,7 +1362,9 @@ The clock of the export (measured with probes made for it and exported three tim
   them): `playback::turns`, `delays`. The live show still waits for the click.
 - **Build list** (`p:bldP`): `timing_parse::fit_to_builds`, `builds`. In a shape built by its text an effect of the whole shape moves only the
   background; an effect of paragraphs whose entry has no `build` is of the whole shape, once; with another group by text nothing of
-  the shape moves. `.ppt` targets of all the text become `p:charRg` 4294967295, as in PowerPoint's own conversion.
+  the shape moves. `.ppt` targets of all the text become `p:charRg` 4294967295, as in PowerPoint's own conversion. PowerPoint itself
+  writes these files: an entrance by paragraphs and then an exit, or a spin, of the whole shape, both added with its object model, have the
+  entries `build="p"` and none, and its film leaves the text on the slide. Films only: the live show was not measured.
 
 What the films themselves do wrong, so as not to look for a rule: one frame of another time now and then (another one in each export), and up to
 30 frames without the effects of a slide, always in the same place of the same deck, and not when the first slide is taken away. `playback.py`

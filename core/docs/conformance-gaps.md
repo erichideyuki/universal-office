@@ -33,6 +33,8 @@ the line and the `@ why`.
   hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures).
 - The bounds of a heavy wavy underline: Word cuts the line into pieces of 75 pt whose crests are up to 0.36 pt apart in height, and
   only the bounds of each piece are in the record, not its curve: ulstyles/ul-wavyHeavy (0.2 pt).
+- A text box without wrapping (`wrap="none"`) IN the line of text is as wide as its text in Word, and as high with auto fit; ours keeps the
+  size of the file, which is the same one when Word saved it: nowrapbox/nw-inline*. The ones with an anchor are done.
 - The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it
   in this file each time, and in none of 28 others with the same field (textrules/tr-field-en, tr-field-en-cal: one run or
   several, other fields, other fonts), so no rule was found.
@@ -91,6 +93,9 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   estimate). A paragraph that flies in starts 6 to 35 pt lower in PowerPoint, which gives `#ppt_h` of a text a margin that depends on the font
   (measured in four fonts and sizes, `uo-pptx.md`; the measure of the font was not found).
 - ppt/pb-midia-2 (slide 7): PowerPoint does not play the linked film of a `.ppt`, also with the film in its place; the engine does.
+- What the build list does to the effects of a text (`uo-pptx.md`) was measured in films only. In a show the engine does the same: after
+  an entrance by paragraphs, an exit or a spin of the whole shape moves the background and leaves the text. A live show of PowerPoint was not
+  looked at.
 - The live show waits for a click before a step with a time of its own; the export of the same slide does not (`probes/delays`). What the
   live show does was not measured.
 - painter: the transitions that take the picture to pieces (honeycomb, shred, vortex, fracture, checkerboard) have pieces of the size and the

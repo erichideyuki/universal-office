@@ -879,8 +879,6 @@ fn apply_behavior(n: &TimeNode, p: f64, before: Option<&PartState>, st: &mut Par
 struct Clock {
     ms: f64,
     frame: f64,
-    /// How many times more a value may be looked for in the picture before the one of a value.
-    back: u8,
 }
 
 /// Behaviours of an effect up to which the last picture before one is worked out (it takes all the others): no effect of
@@ -955,7 +953,10 @@ fn eval_node(
         return;
     }
     let kids = a.kids(n);
-    let first = clock.filter(|_| kids.len() <= CAPTURE_MAX).map(|_| st.clone());
+    // (an effect has its behaviours side by side; a tree that nests them would be worked out again at each level)
+    let behaviours = || kids.len() <= CAPTURE_MAX && !kids.iter().any(|k| matches!(&*a.node(*k).tag, "par" | "seq" | "excl"));
+    let present = || kids.iter().any(|k| starts_from_the_present(a.node(*k)));
+    let first = clock.filter(|_| behaviours() && present()).map(|clock| (clock, st.clone()));
     for k in kids {
         let kn = a.node(*k);
         let Some(b) = begin_offset(kn) else { continue };
@@ -963,7 +964,7 @@ fn eval_node(
             continue;
         }
         let mut last = None;
-        if let (Some(clock), Some(first)) = (clock, &first)
+        if let Some((clock, first)) = &first
             && b > 0.0
             && starts_from_the_present(kn)
         {
@@ -972,11 +973,10 @@ fn eval_node(
             let picture = math::floor(begin / clock.frame + 1e-9) * clock.frame;
             // one at that very time still has what ends with it
             let then = math::min(b - (begin - picture), b - 1e-6);
-            let clock = (clock.back > 0).then(|| Clock { ms: picture, back: clock.back - 1, ..clock });
             let mut s = first.clone();
             for o in kids.iter().filter(|o| *o != k) {
                 if let Some(ob) = begin_offset(a.node(*o)).filter(|ob| *ob < b && then >= *ob) {
-                    eval_node(a, *o, then - ob, outer, clock, None, &mut s, base, c);
+                    eval_node(a, *o, then - ob, outer, None, None, &mut s, base, c);
                 }
             }
             last = Some(s);
@@ -1107,7 +1107,7 @@ fn eval_tracks(
         if tr.e.done_at.is_some_and(|at| anim_ms >= at) && tr.e.fx.dur_ms.is_finite() {
             local = math::max(local, tr.e.fx.dur_ms);
         }
-        let clock = (tr.e.frame_ms > 0.0 && anim_ms.is_finite()).then_some(Clock { ms: anim_ms, frame: tr.e.frame_ms, back: 2 });
+        let clock = (tr.e.frame_ms > 0.0 && anim_ms.is_finite()).then_some(Clock { ms: anim_ms, frame: tr.e.frame_ms });
         eval_node(a, tr.e.fx.node, local, (0.0, 0.0), clock, None, &mut st, base, c);
         if tr.e.after_at.is_some_and(|at| anim_ms >= at) {
             match a.node(tr.e.fx.node).ctn_x().after().map(|x| &x.dim) {

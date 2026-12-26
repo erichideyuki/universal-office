@@ -215,6 +215,9 @@ struct Turn {
 const TURNS_STEPS: usize = 256;
 const TURNS_MAX: usize = 1024;
 
+/// Effects that a slide may have more than it says because its steps play again; the steps after that play once.
+const TURNS_EFFECTS: usize = 65_536;
+
 /// When the steps of a sequence play where some begin by themselves ([`AnimStep::delay_ms`]), in a presentation that plays by
 /// itself, in the order they begin. The first one begins at once. Any other begins at the click of the export or its delay after
 /// the end of the one before, what comes first. A click also cuts the step before; and it does not take away the time of the step's
@@ -282,6 +285,7 @@ fn take_turns(effects: &mut Vec<PlacedEffect>, turns: &[Turn], first: &[f64], ti
             l.push(t);
         }
     }
+    let mut spare = TURNS_EFFECTS;
     for e in effects.drain(..) {
         let Some((mine, first)) = usize::try_from(e.step).ok().and_then(|i| Some((of.get(i)?, first.get(i)?))) else {
             out.push(e);
@@ -292,6 +296,9 @@ fn take_turns(effects: &mut Vec<PlacedEffect>, turns: &[Turn], first: &[f64], ti
             out.push(e);
             continue;
         }
+        let again = mine.len() - 1;
+        let mine = if again <= spare { &mine[..] } else { &mine[..1] };
+        spare -= mine.len() - 1;
         for (k, turn) in mine.iter().enumerate() {
             let mut e = e.clone();
             // past its time, but for a click, which comes in a frame

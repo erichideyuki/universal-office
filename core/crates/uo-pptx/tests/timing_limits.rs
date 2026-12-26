@@ -366,6 +366,61 @@ fn hostile_deep_and_wide_trees_are_bounded() {
     assert_eq!(tl.slides.len(), 1);
 }
 
+/// Behaviours that start from the present value, in containers inside containers: the picture before each one is worked out
+/// again, but not once more at every level.
+#[test]
+fn hostile_nested_present_values_are_bounded() {
+    let mut a = TimeArena::default();
+    let mut inner: Option<NodeId> = None;
+    for _ in 0..200 {
+        let first = u32::try_from(a.children.len()).unwrap();
+        for _ in 0..23 {
+            let mut n = TimeNode { tag: "animScale".into(), dur: Some(1000.0), fill: Some("hold".into()), ..TimeNode::default() };
+            n.st = vec![TimeCond { delay_ms: Some(1.0), ..TimeCond::default() }];
+            n.bhvr_x_mut().to_xy = Some((1.5, 1.5));
+            a.children.push(NodeId(u32::try_from(a.nodes.len()).unwrap()));
+            a.nodes.push(n);
+        }
+        a.children.extend(inner);
+        let len = u32::try_from(a.children.len()).unwrap() - first;
+        inner = Some(NodeId(u32::try_from(a.nodes.len()).unwrap()));
+        let children = uo_dml_render::ids::Span::new(first, len);
+        a.nodes.push(TimeNode { tag: "par".into(), fill: Some("hold".into()), children, ..TimeNode::default() });
+    }
+    let (mut ps, _) = effect_over(a, inner.unwrap());
+    ps.effects[0].frame_ms = 33.0;
+    let hooks = shape_anim_hooks(&ps.effects, &ps.model.nodes, &["4"], 500.0, &ShapeAnimContext::default()).unwrap();
+    let t0 = Instant::now();
+    let st = hooks.all(&BASE, &mut AnimCaches::new());
+    assert!(st.sx > 1.0, "{st:?}");
+    assert!(t0.elapsed().as_millis() < 500, "one picture took {:?}", t0.elapsed());
+}
+
+/// Steps that begin by themselves play again and again: with many effects in them, the turns do not multiply.
+#[test]
+fn hostile_turns_of_large_steps_are_bounded() {
+    use uo_pptx::timing::AnimStep;
+    let mut n = TimeNode { tag: "par".into(), dur: Some(10.0), ..TimeNode::default() };
+    n.fill = Some("hold".into());
+    let (ps, _) = effect_over(TimeArena { nodes: vec![n], ..TimeArena::default() }, NodeId(0));
+    let fx = ps.effects[0].fx.clone();
+    let step = |k: usize| AnimStep {
+        auto: k == 0,
+        delay_ms: Some(500.0),
+        dur_ms: 10.0,
+        has_indefinite: false,
+        effects: vec![fx.clone(); if k == 39 { 20_000 } else { 1 }],
+    };
+    let model = TimingModel { steps: (0..40).map(step).collect(), nodes: ps.model.nodes.clone(), ..TimingModel::default() };
+    let placed: usize = model.steps.iter().map(|s| s.effects.len()).sum();
+    let t0 = Instant::now();
+    let opts = PlaybackOptions { tick_ms: Some(33.0), transition_fps: Some(30.0), ..Default::default() };
+    let tl = build_playback_timeline(&[Some(Arc::new(model))], &opts);
+    let n = tl.slides[0].effects.len();
+    assert!(n > placed && n <= placed + 65_536, "{n} of {placed}");
+    assert!(t0.elapsed().as_secs() < 5, "{:?}", t0.elapsed());
+}
+
 #[test]
 fn hostile_repeats_nan_and_infinite_durations_do_not_panic() {
     // repeat counts, durations and speeds taken from hostile files
