@@ -17735,3 +17735,913 @@ t 355.32 27.22 40.61 = = 1 L2
 @+ 74 2
 t 385.32 27.22 40.61 = = 1 L3
 @+ 77 2
+
+=== color-over
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < bg-ref-nocolor
+@@ 4 4
+@@ 23 2
+<a:off x="127000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@@ 27 2
+<a:avLst/>
+@@ 31 1
+<a:scrgbClr r="150000" g="-20000" b="50000">
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="s3"/>
+@+ 18 5
+<a:off x="762000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:tint val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="4" name="s4"/>
+@+ 18 5
+<a:off x="1397000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:tint val="20000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="5" name="s5"/>
+@+ 18 5
+<a:off x="2032000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:shade val="30000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="6" name="s6"/>
+@+ 18 5
+<a:off x="2667000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:greenMod val="300000"/>
+<a:tint val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="7" name="s7"/>
+@+ 18 5
+<a:off x="3302000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:redMod val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="8" name="s8"/>
+@+ 18 5
+<a:off x="3937000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:redMod val="200000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="9" name="s9"/>
+@+ 18 5
+<a:off x="4572000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:redOff val="50000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="10" name="s10"/>
+@+ 18 5
+<a:off x="5207000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:greenOff val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="11" name="s11"/>
+@+ 18 5
+<a:off x="5842000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:greenOff val="-100000"/>
+<a:greenOff val="70000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="12" name="s12"/>
+@+ 18 5
+<a:off x="6477000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:gamma/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="13" name="s13"/>
+@+ 18 5
+<a:off x="7112000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:invGamma/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="14" name="s14"/>
+@+ 18 5
+<a:off x="7747000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:alpha val="100000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="15" name="s15"/>
+@+ 18 5
+<a:off x="8382000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:lumMod val="100000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="16" name="s16"/>
+@+ 18 5
+<a:off x="9017000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:gray/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="17" name="s17"/>
+@+ 18 5
+<a:off x="9652000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:inv/>
+<a:inv/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="18" name="s18"/>
+@+ 18 5
+<a:off x="10287000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:shade val="60000"/>
+<a:lumMod val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="19" name="s19"/>
+@+ 18 5
+<a:off x="10922000" y="127000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="150000" g="-20000" b="50000">
+<a:lumMod val="150000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="20" name="s20"/>
+@+ 18 5
+<a:off x="127000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="21" name="s21"/>
+@+ 18 5
+<a:off x="762000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:tint val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="22" name="s22"/>
+@+ 18 5
+<a:off x="1397000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:tint val="20000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="23" name="s23"/>
+@+ 18 5
+<a:off x="2032000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:shade val="30000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="24" name="s24"/>
+@+ 18 5
+<a:off x="2667000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:greenMod val="300000"/>
+<a:tint val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="25" name="s25"/>
+@+ 18 5
+<a:off x="3302000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:redMod val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="26" name="s26"/>
+@+ 18 5
+<a:off x="3937000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:redMod val="200000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="27" name="s27"/>
+@+ 18 5
+<a:off x="4572000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:redOff val="50000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="28" name="s28"/>
+@+ 18 5
+<a:off x="5207000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:greenOff val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="29" name="s29"/>
+@+ 18 5
+<a:off x="5842000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:greenOff val="-100000"/>
+<a:greenOff val="70000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="30" name="s30"/>
+@+ 18 5
+<a:off x="6477000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:gamma/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="31" name="s31"/>
+@+ 18 5
+<a:off x="7112000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:invGamma/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="32" name="s32"/>
+@+ 18 5
+<a:off x="7747000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:alpha val="100000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="33" name="s33"/>
+@+ 18 5
+<a:off x="8382000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:lumMod val="100000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="34" name="s34"/>
+@+ 18 5
+<a:off x="9017000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:gray/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="35" name="s35"/>
+@+ 18 5
+<a:off x="9652000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:inv/>
+<a:inv/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="36" name="s36"/>
+@+ 18 5
+<a:off x="10287000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:shade val="60000"/>
+<a:lumMod val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="37" name="s37"/>
+@+ 18 5
+<a:off x="10922000" y="635000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:scrgbClr r="300000" g="20000" b="150000">
+<a:lumMod val="150000"/>
+<a:shade val="50000"/>
+</a:scrgbClr>
+@+ 33 6
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="38" name="s38"/>
+@+ 18 5
+<a:off x="127000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="39" name="s39"/>
+@+ 18 5
+<a:off x="762000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:tint val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="40" name="s40"/>
+@+ 18 5
+<a:off x="1397000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:tint val="20000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="41" name="s41"/>
+@+ 18 5
+<a:off x="2032000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:shade val="30000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="42" name="s42"/>
+@+ 18 5
+<a:off x="2667000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:greenMod val="300000"/>
+<a:tint val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="43" name="s43"/>
+@+ 18 5
+<a:off x="3302000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:redMod val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="44" name="s44"/>
+@+ 18 5
+<a:off x="3937000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:redMod val="200000"/>
+<a:shade val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="45" name="s45"/>
+@+ 18 5
+<a:off x="4572000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:redOff val="50000"/>
+<a:shade val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="46" name="s46"/>
+@+ 18 5
+<a:off x="5207000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:greenOff val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="47" name="s47"/>
+@+ 18 5
+<a:off x="5842000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:greenOff val="-100000"/>
+<a:greenOff val="70000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="48" name="s48"/>
+@+ 18 5
+<a:off x="6477000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:gamma/>
+<a:shade val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="49" name="s49"/>
+@+ 18 5
+<a:off x="7112000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:invGamma/>
+<a:shade val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="50" name="s50"/>
+@+ 18 5
+<a:off x="7747000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:alpha val="100000"/>
+<a:shade val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="51" name="s51"/>
+@+ 18 5
+<a:off x="8382000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:lumMod val="100000"/>
+<a:shade val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="52" name="s52"/>
+@+ 18 5
+<a:off x="9017000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:gray/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="53" name="s53"/>
+@+ 18 5
+<a:off x="9652000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:inv/>
+<a:inv/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="54" name="s54"/>
+@+ 18 5
+<a:off x="10287000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:shade val="60000"/>
+<a:lumMod val="50000"/>
+@+ 32 7
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="55" name="s55"/>
+@+ 18 5
+<a:off x="10922000" y="1143000"/>
+<a:ext cx="508000" cy="381000"/>
+@+ 25 2
+<a:avLst/>
+@+ 29 2
+<a:srgbClr val="FF8040">
+<a:lumMod val="150000"/>
+<a:shade val="50000"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261226051321
+page 960 540
+f 10 10 50 40 ff00bc
+f 60 = 100 = ffaae1
+f 110 = 150 = ffe2f3
+f 160 = 200 = b3006c
+f 210 = 250 = ffbce1
+f 260 = 300 = e100bc
+f 310 = 350 = bc0089
+f 360 = 400 = =
+f 410 = 450 = ff95bc
+f 460 = 500 = ffdabc
+f 510 = 550 = bc00a3
+f 560 = 600 = bc005c
+f 610 = 650 = e10089
+f 660 = 700 = bc0089
+f 710 = 750 = 444444
+f 760 = 800 = ff00bc
+f 810 = 850 = 7a004a
+f 860 = 900 = bc5ca2
+f 10 50 50 80 ff7cff
+f 60 = 100 = ffcbff
+f 110 = 150 = ffecff
+f 160 = 200 = f345b3
+f 210 = 250 = ffe7ff
+f 260 = 300 = ff7cff
+f 310 = 350 = bc59e1
+f 360 = 400 = =
+f 410 = 450 = ffdaff
+f 460 = 500 = =
+f 510 = 550 = bc87bc
+f 560 = 600 = bc23bc
+f 610 = 650 = ff59e1
+f 660 = 700 = bc59bc
+f 710 = 750 = a1a1a1
+f 760 = 800 = ff7cff
+f 810 = 850 = b000a3
+f 860 = 900 = bcbcbc
+f 10 90 50 120 ff8040
+f 60 = 100 = ffcdc0
+f 110 = 150 = ffede8
+f 160 = 200 = 954821
+f 210 = 250 = ffeac0
+f 260 = 300 = bc8040
+f 310 = 350 = bc5c2c
+f 360 = 400 = =
+f 410 = 450 = ffdc40
+f 460 = 500 = ffda40
+f 510 = 550 = bc8963
+f 560 = 600 = bc2607
+f 610 = 650 = bc5c2c
+f 660 = 700 = =
+f 710 = 750 = 969696
+f 760 = 800 = ff8040
+f 810 = 850 = 663219
+f 860 = 900 = bcaca4
+
+=== color-over2
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < color-over
+@@ 27 0
+<a:shade val="90000"/>
+<a:shade val="50000"/>
+@@ 50 1
+<a:tint val="90000"/>
+<a:shade val="50000"/>
+@@ 74 1
+<a:shade val="90000"/>
+<a:redMod val="50000"/>
+@@ 98 1
+<a:shade val="90000"/>
+<a:tint val="50000"/>
+@@ 122 25
+@@ 148 24
+@@ 182 249
+<p:cNvPr id="7" name="s7"/>
+@@ 436 1
+<a:off x="3302000" y="127000"/>
+@@ 444 1
+<a:greenMod val="50000"/>
+@@ 455 1
+<p:cNvPr id="8" name="s8"/>
+@@ 469 0
+<a:shade val="90000"/>
+<a:shade val="50000"/>
+@@ 478 1
+<p:cNvPr id="9" name="s9"/>
+@@ 492 1
+<a:tint val="90000"/>
+<a:shade val="50000"/>
+@@ 502 1
+<p:cNvPr id="10" name="s10"/>
+@@ 516 1
+<a:shade val="90000"/>
+<a:redMod val="50000"/>
+@@ 526 1
+<p:cNvPr id="11" name="s11"/>
+@@ 540 25
+<a:shade val="90000"/>
+@@ 575 1
+<p:cNvPr id="12" name="s12"/>
+@@ 581 1
+<a:off x="2667000" y="635000"/>
+@@ 590 24
+@@ 624 249
+<p:cNvPr id="13" name="s13"/>
+@@ 878 1
+<a:off x="3302000" y="635000"/>
+@@ 886 1
+<a:greenMod val="50000"/>
+@@ 889 442
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261226051354
+page 960 540
+f 10 10 50 40 bc0082
+f 60 = 100 = dd008f
+f 110 = 150 = bc00b3
+f 160 = 200 = ffbcdd
+f 210 = 250 = a50089
+f 260 = 300 = e10089
+f 10 50 50 80 bc55bc
+f 60 = 100 = ff69dd
+f 110 = 150 = bc76ff
+f 160 = 200 = ffcaff
+f 210 = 250 = bc59e1
+f 260 = 300 = ff3fe1

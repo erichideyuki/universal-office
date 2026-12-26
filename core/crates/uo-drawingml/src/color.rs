@@ -22,7 +22,11 @@ pub fn srgb_to_lin(v: f64) -> f64 {
 
 /// Linear light to the sRGB transfer curve (the input is clamped to 0..1 first).
 pub fn lin_to_srgb(v: f64) -> f64 {
-    let v = clamp01(v);
+    lin_to_srgb_open(clamp01(v))
+}
+
+/// The same curve carried on past both ends.
+fn lin_to_srgb_open(v: f64) -> f64 {
     if v <= 0.003_130_8 { v * 12.92 } else { 1.055 * pow(v, 1.0 / 2.4) - 0.055 }
 }
 
@@ -149,9 +153,10 @@ fn channel(mut c: Rgb, i: u8, f: impl FnOnce(f64) -> f64) -> Rgb {
     c
 }
 
-/// The colour of `a:scrgbClr`: linear channels, in 1/100000 as written.
+/// The colour of `a:scrgbClr`: linear channels, in 1/100000 as written. A channel may be below 0 or above 1: only
+/// [`office_color_mods`] says what is left of that.
 pub fn sc_rgb_color(r: f64, g: f64, b: f64) -> Rgb {
-    [r, g, b].map(|v| if v.is_finite() { lin_to_srgb(v / 100_000.0) } else { 0.0 })
+    [r, g, b].map(|v| if v.is_finite() { lin_to_srgb_open(v / 100_000.0) } else { 0.0 })
 }
 
 /// The colour of `a:hslClr`: the hue in 1/60000 of a degree, the saturation and the luminance in 1/100000, as written.
@@ -165,22 +170,31 @@ pub fn hsl_color(hue: f64, sat: f64, lum: f64) -> Rgb {
 /// where `inv` inverts the linear channels and `gamma`/`invGamma` are conversions of the colour itself (the sRGB curve once
 /// more, and undone), not a mode; a saturation may be less than nothing (the colour turns to its opposite), and a grey, which
 /// has no hue, gets the one of no colour ([`saturate_grey`]).
+///
+/// The channels of an `a:scrgbClr` beyond 0..1 count in what is done in linear light: `tint` leaves them beyond, `shade` cuts its
+/// result, and a modifier of one channel cuts that one only. Every other modifier begins with the colour cut to 0..1
+/// (`slides/draw/color-over`, `color-over2`). The result is within 0..1.
 pub fn office_color_mods(c: Rgb, mods: &[(ColorModKind, Option<f64>)]) -> Rgb {
-    mods.iter().fold(c, |c, m| match m.0 {
-        ColorModKind::Gamma => c.map(lin_to_srgb),
-        ColorModKind::InvGamma => c.map(srgb_to_lin),
-        ColorModKind::Inv => c.map(|v| lin_to_srgb(1.0 - srgb_to_lin(v))),
-        ColorModKind::Sat | ColorModKind::SatOff => {
-            let Some(val) = m.1.filter(|r| r.is_finite()).map(|r| r / 100_000.0) else { return c };
-            let grey = max_n(&c) == min_n(&c);
-            match m.0 {
-                _ if grey => saturate_grey(c, val),
-                ColorModKind::Sat => hsl(c, |h, _, l| [h, val, l]),
-                _ => hsl(c, |h, s, l| [h, s + val, l]),
+    let c = mods.iter().fold(c, |c, m| {
+        let val = m.1.filter(|r| r.is_finite()).map(|r| r / 100_000.0);
+        let cut = c.map(clamp01);
+        match (m.0, val) {
+            (ColorModKind::Shade, Some(val)) => c.map(|v| lin_to_srgb(srgb_to_lin(v) * val)),
+            (ColorModKind::Tint, Some(val)) => c.map(|v| lin_to_srgb_open(srgb_to_lin(v) * val + (1.0 - val))),
+            (ColorModKind::Channel(_) | ColorModKind::ChannelMod(_) | ColorModKind::ChannelOff(_), _) => {
+                apply_color_mods(c, std::slice::from_ref(m))
             }
+            (ColorModKind::Gamma, _) => cut.map(lin_to_srgb),
+            (ColorModKind::InvGamma, _) => cut.map(srgb_to_lin),
+            (ColorModKind::Inv, _) => cut.map(|v| lin_to_srgb(1.0 - srgb_to_lin(v))),
+            (ColorModKind::Sat | ColorModKind::SatOff, Some(val)) if max_n(&cut) == min_n(&cut) => saturate_grey(cut, val),
+            (ColorModKind::Sat, Some(val)) => hsl(cut, |h, _, l| [h, val, l]),
+            (ColorModKind::SatOff, Some(val)) => hsl(cut, |h, s, l| [h, s + val, l]),
+            (ColorModKind::Comp | ColorModKind::Gray, _) | (_, Some(_)) => apply_color_mods(cut, std::slice::from_ref(m)),
+            (_, None) => c,
         }
-        _ => apply_color_mods(c, std::slice::from_ref(m)),
-    })
+    });
+    c.map(clamp01)
 }
 
 /// A grey with the saturation `s` as PowerPoint makes it: a red whose blue it takes from the hue `0 - 1/3` without bringing
