@@ -71,8 +71,12 @@ pub struct SheetRules {
     /// justified or distributed, narrower by their indent, and a rich text with the font of each run (`sheet/cells`).
     pub ts_fit_wrap_only: bool,
     /// Row auto-fit of turned text (`textRotation`): the TS fits a row to its fonts only, so turned text is clipped to a
-    /// one-line row; Excel grows the row to the turned box (`grid::fit::rotated_height_px`, measured).
+    /// one-line row; Excel grows the row to the turned box (`grid::fit::rotated_height_px`, measured), turns numbers too, and
+    /// breaks a text straight up or down that wraps into lines side by side.
     pub ts_fit_ignores_rotation: bool,
+    /// An oblique linear gradient of a cell: the TS runs it along the diagonal; Excel turns it in a square and stretches it to
+    /// the cell (`grid::paint_rules::fill`, measured with 20 angles).
+    pub ts_gradient_axis: bool,
     /// The selection has no fill handle on its corner (the 0.9 editor could not drag it).
     pub ts_no_fill_handle: bool,
 }
@@ -96,6 +100,7 @@ impl SheetRules {
             ts_last_clr: true,
             ts_fit_wrap_only: true,
             ts_fit_ignores_rotation: true,
+            ts_gradient_axis: true,
             ts_no_fill_handle: true,
         }
     }

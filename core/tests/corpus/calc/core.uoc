@@ -740,8 +740,6 @@ uo-corpus 1
 681	=SHEET("P2")	2
 682	=ROWS(P2!A1:A9)	9	=ROWS('P2'!A1:A9)	~=LINS('P2'!A1:A9)
 683	=P2!A1:A2	{7;0}	='P2'!A1:A2	~='P2'!A1:A2
---- !known
-CELL("address") of another sheet names the oracle's workbook ([Pasta3])	679 680
 
 === NAMES
 --- !cases

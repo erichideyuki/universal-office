@@ -328,12 +328,38 @@ fn stand_in(
         put(b"OS/2", 62, &m.fs_selection.to_be_bytes())?;
         put(b"OS/2", 78, &m.code_page_range1.to_be_bytes())?;
     }
+    assemble(base, &tables)
+}
+
+/// `base` as a font of `family`, its advances times `wide`: a font no one has, for what depends on its widths.
+pub fn named(base: &[u8], family: &str, wide: f64) -> Option<Vec<u8>> {
+    let u32_at = |at: usize| usize::try_from(u32::from_be_bytes(base.get(at..at + 4)?.try_into().ok()?)).ok();
+    let mut tables: Vec<([u8; 4], Vec<u8>)> = Vec::new();
+    for r in (12..).step_by(16).take(usize::from(u16::from_be_bytes(base.get(4..6)?.try_into().ok()?))) {
+        let at = u32_at(r + 8)?;
+        let tag: [u8; 4] = base.get(r..r + 4)?.try_into().ok()?;
+        if tag != *b"name" {
+            tables.push((tag, base.get(at..at + u32_at(r + 12)?)?.to_vec()));
+        }
+    }
+    // one name: the family, in English for Windows
+    let text: Vec<u8> = family.encode_utf16().flat_map(u16::to_be_bytes).collect();
+    let words = [0, 1, 18, 3, 1, 0x409, 1, u16::try_from(text.len()).ok()?, 0];
+    let mut name: Vec<u8> = words.into_iter().flat_map(u16::to_be_bytes).collect();
+    name.extend(text);
+    tables.push((*b"name", name));
+    tables.sort();
+    with_scale(assemble(base, &tables)?, wide, 1.0)
+}
+
+/// A font file of `tables`, which are in the order of their tags; the kind is that of `base`.
+fn assemble(base: &[u8], tables: &[([u8; 4], Vec<u8>)]) -> Option<Vec<u8>> {
     let count = u16::try_from(tables.len()).ok()?;
     let mut font = base.get(..4)?.to_vec();
     font.extend(count.to_be_bytes());
     font.extend([0; 6]);
     let mut at = 12 + 16 * u32::from(count);
-    for (tag, data) in &tables {
+    for (tag, data) in tables {
         let len = u32::try_from(data.len()).ok()?;
         font.extend(tag);
         font.extend([0; 4]);
@@ -341,7 +367,7 @@ fn stand_in(
         font.extend(len.to_be_bytes());
         at += len.next_multiple_of(4);
     }
-    for (_, data) in &tables {
+    for (_, data) in tables {
         font.extend(data);
         font.resize(font.len().next_multiple_of(4), 0);
     }

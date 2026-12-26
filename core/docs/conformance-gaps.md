@@ -106,36 +106,45 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Excel: printing, values and editing (`sheet/`)
 
-- sheet/print/dr-chart-pie, dr-chartsheet, dr-chartsheet-p: labels in the slices of a pie are up to 1.5 pt off, along the edge.
-- sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines.
+- sheet/print/dr-chart-pie, dr-chartsheet-p: labels in the slices of a pie are up to 1.5 pt off, along the edge.
+- sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines. With
+  the font (UO_CONF_INSTALLED=1) only the pie of page 12 differs: its legend, 1 pt of a slice, and its sixth colour.
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
-- sheet/print/dr-rich: in a row made higher by another size, the texts of a rich cell stand 1.3 to 2.2 pt higher.
-- sheet/print/overflow, fonts, s-showcase: right-aligned and centred texts in Aptos Narrow (a workbook without a theme, whose
-  font the suite does not have) are up to 10 pt from Excel's: the stand-in has other widths.
-- sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
-- sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
-  picture; the engine does neither.
-- sheet/print/papers: a Letter page on an A4 printer (the driver scales it). hf-codes: a header in 14 pt Arial is 0.7 pt lower
-  in Excel. hf-styles: Excel prints `a&&b` after other codes as `a&B`. s-demo, cal-calibri16: single texts 0.7 pt apart.
-- sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
-- sheet/cells/cell-borders, -borders-grid, -bw, cell-edges, sheet/print/fonts-cal: where borders or gridlines of different
-  cells meet in a corner, up to 2 pt of a line.
-- sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
-- sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
-- sheet/cells/cell-turned-auto, -80: the automatic height of a row of turned text is up to 3 px off, since Excel measures it
-  without whole-pixel widths. cell-turned-wrap: Excel breaks a wrapped turned text into lines; ours stays on one.
+- sheet/print/dr-pic-offsets: Excel prints a sliver of 0.02 pt of a picture whose offset is past its cell, and writes a low picture
+  with 200 pixels to the inch; the engine does neither.
+- sheet/print/dr-scale150, dr-chartsheet, dr-chartsheet-default: the title of a chart is up to 1.3 pt off its middle, to one side or
+  the other, and the letters of a chart are whole dots (9.96 for 10 pt) before the zoom. No rule was found for the first.
+- sheet/cells/base-tops: the screen descent of Segoe UI from 20 pt, and of Verdana and Aptos from 24 pt, is a pixel off, and with it
+  the text at the bottom of the row (0.7 to 1.8 pt). Rows of italic Arial are a pixel higher at 14 and 24 pt in Excel, those of bold
+  Arial and Times at 32 and 36 pt one or two.
+- An oblique text in another size than 11 pt stands up to 2 pt away, and one that wraps goes on one line: Excel breaks it where the
+  height of the row allows, letter by letter in an automatic row (not in the corpus).
+- sheet/random (random workbooks, asked after the rules were written): turned: oblique texts of 9 and 14 pt are 0.5 to 1.7 pt off;
+  turned-wrap: a few of 70 texts break a word sooner or later than in Excel; borders, borders-grid: up to 0.3 pt of a line where three
+  styles meet; fonts-zoom: one text of 70 is 0.7 pt off.
 
 ## Formulas (`calc/`)
 
-- The bar shows ='TRUE'!A1 where Portuguese Excel has =TRUE!A1: the quotes follow the language: entry/rewrite.
-- entry/table-spaces: Excel keeps spaces around the brackets of a column (`Tbl[ [ A] ]`, `Tbl[ @B ]`); the engine drops some.
-- entry/spill-corner: Excel applies the # of B2:A1# to the whole range (#REF!), the engine to A1 alone.
-- The 15th digit of some statistical, complex and financial functions (order of the operations): stat-dist, eng/IMCSC,
-  fin/PPMT.
-- XIRR: Excel ends at a value `guess * n / 2^k` 1E-9 to 6E-9 from the root, so it halves an interval; when it stops was not
-  found: rates/XIRR, fin/XIRR. RATE, IRR and YIELD stop before full convergence too.
-- COUPDAYS on basis 1 with four coupons a year, settled on 31 August: 92 days in Excel: fin/COUPDAYS.
+Outside the ETS models, IMCSC and IMCOT near 0, random/left and the statistics of LINEST and LOGEST with collinear columns, every value agrees
+to 11 digits or more. What is left is the last digits, of an algorithm that was not identified (`docs/modules/uo-calc.md`,
+"Excel's numeric helpers", says what was measured):
+
+- The incomplete gamma and beta functions: Q of a half-integer over the mean, the expansion near a large mean, the steps and the
+  continued fraction of the beta function: CHISQ.DIST.RT, BETA.DIST, T.DIST*, F.DIST*, BINOM.DIST*, NEGBINOM.DIST, T.TEST, F.TEST.
+- The error function: ERFC of a small negative number, NORM.S.DIST under -10, Z.TEST. GAMMA of a fraction and over 100.
+- The search of the inverses (`*.INV`, CONFIDENCE.T, NORM.S.INV of 0.2): Excel ends on a value whose probability is exact.
+- HYPGEOM.DIST; LINEST, LOGEST, TREND and GROWTH (the order of the sums of the decomposition); MINVERSE of an ill-conditioned
+  matrix; BESSELK; CUMIPMT of 10.5 periods; a YIELD of 0.4%; IMTAN, IMCOT, IMCSC, IMCSCH and IMLOG2, one or two digits.
+- IMCSC and IMCOT near 0 lose up to 8 digits in Excel, in a subtraction; the engine loses fewer in IMCSC.
+- stat-ets: the initial states and the optimiser of FORECAST.ETS are not documented; exact series agree, noisy ones do not.
+- fix-elapsed: with less than 1E-6 s to half a second, `s [h]` rounds up in Excel, and `ss,00 [h]` only from 1E-10 s.
+- entry/table-brackets-lost: `Tbl[ [#All] ]` comes back as `Tbl [#All] `, a defect of Excel that is not copied.
+- XIRR answers 2.98E-09 when the first flow is 0 (no document has it), and ODDFPRICE and ODDFYIELD lose a coupon or refuse the dates
+  when the first coupon or the maturity is at the end of some months (random/left): defects of Excel that are not copied.
+- random/left: the rows of the blind sample that differ, some 50 of them in the last digits; ODDFYIELD settled on the last day of
+  February has 10 to 12 digits; IRR and RATE of amounts from 5E+11 on have a rate in one and `#NUM!` in the other when the rounding
+  that is left is near 1E-4; T.DIST and F.DIST with more than 10,000 degrees of freedom have 10 to 14 digits.
 
 ## Other formats and saving (`files/`)
 

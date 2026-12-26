@@ -156,6 +156,17 @@ fn fill_stroke(out: &mut Vec<CanvasOp>, path: &[CanvasOp], c: Pair) {
 #[must_use]
 #[allow(clippy::too_many_lines)]
 pub fn icon_ops(set: &str, index: f64, x: f64, y: f64, s: f64) -> Vec<CanvasOp> {
+    icon(set, index, x, y, s, false)
+}
+
+/// The icon as Excel prints it: its pictures of 24 pixels have finer lines, and arrows that end in a point
+/// (`sheet/cells/cell-cf` of the conformance corpus; the arrows and the circles were measured).
+#[must_use]
+pub fn printed_icon_ops(set: &str, index: f64) -> Vec<CanvasOp> {
+    icon(set, index, 0.0, 0.0, 16.0, true)
+}
+
+fn icon(set: &str, index: f64, x: f64, y: f64, s: f64, printed: bool) -> Vec<CanvasOp> {
     use CanvasOp::*;
     let Some(kinds) = icon_set(set) else { return Vec::new() };
     let i = math::max(0.0, math::min(kinds.len() as f64 - 1.0, index));
@@ -163,6 +174,35 @@ pub fn icon_ops(set: &str, index: f64, x: f64, y: f64, s: f64) -> Vec<CanvasOp> 
     let pi = core::f64::consts::PI;
     let mut o = vec![Save, Translate(x, y), Scale(s / 16.0, s / 16.0), LineJoinMiter, LineWidth(1.0)];
     match kind {
+        IconKind::Arrow(dir, c) if printed => {
+            // to the right, in the 24 pixels, about their middle
+            const PTS: [(f64, f64); 10] = [
+                (-10.5, -2.5),
+                (1.5, -2.5),
+                (-4.5, -8.5),
+                (2.5, -8.5),
+                (10.5, -0.5),
+                (10.5, 0.5),
+                (2.5, 8.5),
+                (-4.5, 8.5),
+                (1.5, 2.5),
+                (-10.5, 2.5),
+            ];
+            let a = ((dir - 90.0) * pi) / 180.0;
+            let (ca, sa) = (math::cos(a), math::sin(a));
+            let mut p = Vec::new();
+            for (k, (px, py)) in PTS.iter().enumerate() {
+                let (rx, ry) = (8.0 + (px * ca - py * sa) / 1.5, 8.0 + (px * sa + py * ca) / 1.5);
+                p.push(if k == 0 { MoveTo(rx, ry) } else { LineTo(rx, ry) });
+            }
+            p.push(ClosePath);
+            o.push(LineWidth(1.0 / 1.5));
+            fill_stroke(&mut o, &p, c);
+        }
+        IconKind::Circle(c) if printed => {
+            o.push(LineWidth(1.0 / 1.5));
+            fill_stroke(&mut o, &[Arc(8.0, 8.0, 7.0, 0.0, pi * 2.0)], c);
+        }
         IconKind::Arrow(dir, c) => {
             const PTS: [(f64, f64); 12] = [
                 (5.5, 0.5),

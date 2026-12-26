@@ -74335,7 +74335,6 @@ i 153.6 286.32 198.6 316.32 30 20
 i 260.37 289.87 327.47 327.06 0 0
 
 === dr-crop-rot
-@ why Excel embeds the cropped pixels, the engine clips the whole picture
 @ ext xlsx
 @ now 46379.91183527
 --- [Content_Types].xml = dr-titles
@@ -75619,7 +75618,6 @@ h 1	50.4 103	54.5 490.1
 v 1	54 490.6	50.9 102.5
 
 === hf-codes
-@ why Arial bold 14 in a header: the GDI ascent of VDMX (6 dots more)
 @ ext xlsx
 @ now 46379.91385547
 @ path C:\docs\in\
@@ -81841,7 +81839,6 @@ h 1	50.4 365.7	54.5 702.7
 v 1	54 703.2	50.9 365.2
 
 === cal-calibri16
-@ why a 55.7-character column of a 16 pt Normal font: 6 dots
 @ ext xlsx
 @ now 46379.91136116
 --- [Content_Types].xml = fit23
@@ -81998,7 +81995,7 @@ v 1	303.9 537.2	157.8 436.6
 i 229.68 434.52 384.48 521.64 48 32
 
 === overflow
-@ why Aptos Narrow has no metric twin: right and centred texts move
+@ needs-font Aptos Narrow
 @ ext xlsx
 @ now 46379.91523917
 --- [Content_Types].xml = fit23
@@ -82201,7 +82198,7 @@ page 595.32 841.92
 123.5 11.04	= J5	= K5	= L5	= M5	= N5
 
 === s-showcase
-@ why the charts are in Aptos Narrow, which the open fonts do not have; Aptos Narrow has no metric twin: right and centred texts move
+@ why in Aptos Narrow, with which only the pie of page 12 differs: its title 3 pt and a slice 1 pt away, a darker sixth colour
 @ ext xlsx
 @ now 46379.91602465
 --- [Content_Types].xml
@@ -84906,7 +84903,7 @@ d 343.1 9.96	= 400
 d 324.55 9.96	= 450
 d 504.55 9.98	330.31 1	369.72 2	409.13 3	448.54 4	487.94 5
 p f ffffff	282.1 87.1 511.1 290.3	313.1 98.2 511.1 265.3	282.1 310.7 511.1 513.8	313.1 321.8 511.1 488.9
-p s 898989 1	313.1 246.7 511.1 246.7	313.1 228.1 511.1 228.1	313.1 209.6 511.1 209.6	313.1 191 511.1 191	313.1 172.4 511.1 172.4	313.1 154 511.1 154	313.1 135.4 511.1 135.4	313.1 116.8 511.1 116.8	313.1 98.2 511.1 98.2	309.9 265.3 313.1 265.3	309.9 246.7 313.1 246.7	309.9 228.1 313.1 228.1	309.9 209.6 313.1 209.6	309.9 191 313.1 191	309.9 172.4 313.1 172.4	309.9 154 313.1 154	309.9 135.4 313.1 135.4	309.9 116.8 313.1 116.8	309.9 98.2 313.1 98.2	313.1 265.3 511.1 265.3	313.1 265.3 313.1 268.4	354.6 265.3 354.6 268.4	396.2 265.3 396.2 268.4	437.8 265.3 437.8 268.4	479.4 265.3 479.4 268.4	282.1 87.1 511.1 290.3	313.1 470.3 511.1 470.3	313.1 451.8 511.1 451.8	313.1 433.2 511.1 433.2	313.1 414.6 511.1 414.6	313.1 396 511.1 396	313.1 377.5 511.1 377.5	313.1 358.9 511.1 358.9	313.1 340.3 511.1 340.3	313.1 321.8 511.1 321.8	313.1 321.8 313.1 488.9	309.9 488.9 313.1 488.9	309.9 470.3 313.1 470.3	309.9 451.8 313.1 451.8	309.9 433.2 313.1 433.2	309.9 414.6 313.1 414.6	309.9 396 313.1 396	309.9 377.5 313.1 377.5	309.9 358.9 313.1 358.9	309.9 340.3 313.1 340.3	309.9 321.8 313.1 321.8	313.1 488.9 511.1 488.9	313.1 488.9 313.1 492	352.4 488.9 352.4 492	391.9 488.9 391.9 492	431.3 488.9 431.3 492	470.6 488.9 470.6 492	510.1 488.9 510.1 492	282.1 310.7 511.1 513.8
+p s 898989 1	313.1 246.7 511.1 246.7	313.1 228.1 511.1 228.1	313.1 209.6 511.1 209.6	313.1 191 511.1 191	313.1 172.4 511.1 172.4	313.1 154 511.1 154	313.1 135.4 511.1 135.4	313.1 116.8 511.1 116.8	313.1 98.2 511.1 98.2	313.1 98.2 313.1 265.3	309.9 265.3 313.1 265.3	309.9 246.7 313.1 246.7	309.9 228.1 313.1 228.1	309.9 209.6 313.1 209.6	309.9 191 313.1 191	309.9 172.4 313.1 172.4	309.9 154 313.1 154	309.9 135.4 313.1 135.4	309.9 116.8 313.1 116.8	309.9 98.2 313.1 98.2	313.1 265.3 511.1 265.3	313.1 265.3 313.1 268.4	354.6 265.3 354.6 268.4	396.2 265.3 396.2 268.4	437.8 265.3 437.8 268.4	479.4 265.3 479.4 268.4	282.1 87.1 511.1 290.3	313.1 470.3 511.1 470.3	313.1 451.8 511.1 451.8	313.1 433.2 511.1 433.2	313.1 414.6 511.1 414.6	313.1 396 511.1 396	313.1 377.5 511.1 377.5	313.1 358.9 511.1 358.9	313.1 340.3 511.1 340.3	313.1 321.8 511.1 321.8	313.1 321.8 313.1 488.9	309.9 488.9 313.1 488.9	309.9 470.3 313.1 470.3	309.9 451.8 313.1 451.8	309.9 433.2 313.1 433.2	309.9 414.6 313.1 414.6	309.9 396 313.1 396	309.9 377.5 313.1 377.5	309.9 358.9 313.1 358.9	309.9 340.3 313.1 340.3	309.9 321.8 313.1 321.8	313.1 488.9 511.1 488.9	313.1 488.9 313.1 492	352.4 488.9 352.4 492	391.9 488.9 391.9 492	431.3 488.9 431.3 492	470.6 488.9 470.6 492	510.1 488.9 510.1 492	282.1 310.7 511.1 513.8
 p f 156082	322 265 333.8 265.3	363.6 264.6 375.5 265.3	405.1 264.2 417 265.3	446.6 263.8 458.5 265.3	488.3 263.4 500.2 265.3
 p f e97132	333.8 228.1 345.7 265.3	375.5 172.4 387.4 265.3	417 198.5 428.9 265.3	458.5 146.5 470.4 265.3	500.2 157.7 511.1 265.3
 p s 156082 3	332.8 486.6 511.1 488.5
@@ -84968,7 +84965,6 @@ page 595.32 841.92
 190.58 11.04	= L10
 
 === dr-rich
-@ why in a row made higher by another size the texts of a rich cell are 1.3 to 2.2 pt too high
 @ ext xlsx
 @ now 46379.91290448
 --- [Content_Types].xml < dr-hf-image2
@@ -85114,7 +85110,7 @@ h 1	50.4 220.6	54.5 216.3
 v 1	54 216.7	50.9 220.1
 
 === hf-styles
-@ why Excel writes "a&B" for "a&&b"; Aptos Narrow has no metric twin
+@ needs-font Aptos Narrow
 @ ext xlsx
 @ now 46379.91428992
 --- [Content_Types].xml = fit23
@@ -85293,7 +85289,7 @@ h 1	219.3 375.1	347.9 493.1
 v 1	347.4 493.6	219.8 374.6
 
 === s-demo
-@ why accounting format: GDI advances of the padded number (0.56 pt)
+@ needs-font Aptos Narrow
 @ ext xlsx
 @ now 46379.91568808
 --- [Content_Types].xml < s-showcase
@@ -85447,7 +85443,7 @@ page 595.32 841.92
 144.86 11.04 b	39.24 Total	250.73 R$ ,000
 
 === fonts
-@ why Aptos Narrow has no metric twin: right and centred texts move
+@ needs-font Aptos Narrow
 @ ext xlsx
 @ now 46379.91369503
 --- [Content_Types].xml = fit23
@@ -86490,7 +86486,6 @@ page 595.32 841.92
 79.92 11.04	140.9 42
 
 === papers
-@ why the printer scales the Letter page to A4, and puts its header where the one of A4 is
 @ ext xlsx
 @ now 46379.91552999
 @ printer 0.95218 0.9506 2.405 43.45
@@ -87065,3 +87060,472 @@ page 595.32 841.92
 68.04 11.04	81.38 2	90.86 x;y
 page 595.32 841.92
 68.04 11.04	81.38 4	90.86 x;y
+
+=== hf-escape-1
+@ ext xlsx
+--- [Content_Types].xml = fit23
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = fit23
+--- xl/_rels/workbook.xml.rels = fit23
+--- xl/styles.xml = fit23
+--- xl/worksheets/sheet1.xml < hf-multiline
+@@ 179 4
+<oddHeader>a&amp;&amp;t&amp;&amp;u&amp;&amp;v&amp;&amp;x&amp;&amp;y&amp;&amp;z</oddHeader>
+--- xl/sharedStrings.xml = fit23
+--- !print < fit-small
+@@ 2 0
+33.12 11.04	255.05 a&T&U&v&X&Y&Z
+
+=== hf-escape-2
+@ ext xlsx
+--- [Content_Types].xml = fit23
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = fit23
+--- xl/_rels/workbook.xml.rels = fit23
+--- xl/styles.xml = fit23
+--- xl/worksheets/sheet1.xml < hf-escape-1
+@@ 179 1
+<oddHeader>&amp;Bx&amp;Bq&amp;&amp;p&amp;&amp;m&amp;&amp;w&amp;&amp;é&amp;&amp;b</oddHeader>
+--- xl/sharedStrings.xml = fit23
+--- !print < hf-escape-1
+@@ 2 1
+32.16 11.04 b	256.37 x
+32.16 11.04	261.41 q&P&m&w&é&B
+
+=== hf-escape-3
+@ ext xlsx
+--- [Content_Types].xml = fit23
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = fit23
+--- xl/_rels/workbook.xml.rels = fit23
+--- xl/styles.xml = fit23
+--- xl/worksheets/sheet1.xml < hf-escape-2
+@@ 179 1
+<oddHeader>&amp;Ca&amp;&amp;b&amp;Ra&amp;&amp;b</oddHeader>
+--- xl/sharedStrings.xml = fit23
+--- !print < hf-escape-2
+@@ 2 2
+33.12 11.04	287.81 a&B	525.22 a&B
+
+=== letter-hf-land
+@ printer 0.95193 0.9506 42.99 2.763
+@ ext xlsx
+--- docProps/app.xml < @app.xml-6
+@@ 1 1
+@@ 3 4
+<Application>Microsoft Excel Compatible / Openpyxl 3.1.5</Application>
+<AppVersion>3.1</AppVersion>
+--- docProps/core.xml
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties">
+<dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">openpyxl</dc:creator>
+<dcterms:created xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T12:43:51Z</dcterms:created>
+<dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T12:43:51Z</dcterms:modified>
+</cp:coreProperties>
+--- xl/theme/theme1.xml
+<?xml version="1.0"?>\n
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme">\n
+  <a:themeElements>\n
+    <a:clrScheme name="Office">\n
+      <a:dk1>\n
+        <a:sysClr val="windowText" lastClr="000000"/>\n
+      </a:dk1>\n
+      <a:lt1>\n
+        <a:sysClr val="window" lastClr="FFFFFF"/>\n
+      </a:lt1>\n
+      <a:dk2>\n
+        <a:srgbClr val="1F497D"/>\n
+      </a:dk2>\n
+      <a:lt2>\n
+        <a:srgbClr val="EEECE1"/>\n
+      </a:lt2>\n
+      <a:accent1>\n
+        <a:srgbClr val="4F81BD"/>\n
+      </a:accent1>\n
+      <a:accent2>\n
+        <a:srgbClr val="C0504D"/>\n
+      </a:accent2>\n
+      <a:accent3>\n
+        <a:srgbClr val="9BBB59"/>\n
+      </a:accent3>\n
+      <a:accent4>\n
+        <a:srgbClr val="8064A2"/>\n
+      </a:accent4>\n
+      <a:accent5>\n
+        <a:srgbClr val="4BACC6"/>\n
+      </a:accent5>\n
+      <a:accent6>\n
+        <a:srgbClr val="F79646"/>\n
+      </a:accent6>\n
+      <a:hlink>\n
+        <a:srgbClr val="0000FF"/>\n
+      </a:hlink>\n
+      <a:folHlink>\n
+        <a:srgbClr val="800080"/>\n
+      </a:folHlink>\n
+    </a:clrScheme>\n
+    <a:fontScheme name="Office">\n
+      <a:majorFont>\n
+        <a:latin typeface="Cambria"/>\n
+        <a:ea typeface=""/>\n
+        <a:cs typeface=""/>\n
+        <a:font script="Jpan" typeface="&#xFF2D;&#xFF33; &#xFF30;&#x30B4;&#x30B7;&#x30C3;&#x30AF;"/>\n
+        <a:font script="Hang" typeface="&#xB9D1;&#xC740; &#xACE0;&#xB515;"/>\n
+        <a:font script="Hans" typeface="&#x5B8B;&#x4F53;"/>\n
+        <a:font script="Hant" typeface="&#x65B0;&#x7D30;&#x660E;&#x9AD4;"/>\n
+        <a:font script="Arab" typeface="Times New Roman"/>\n
+        <a:font script="Hebr" typeface="Times New Roman"/>\n
+        <a:font script="Thai" typeface="Tahoma"/>\n
+        <a:font script="Ethi" typeface="Nyala"/>\n
+        <a:font script="Beng" typeface="Vrinda"/>\n
+        <a:font script="Gujr" typeface="Shruti"/>\n
+        <a:font script="Khmr" typeface="MoolBoran"/>\n
+        <a:font script="Knda" typeface="Tunga"/>\n
+        <a:font script="Guru" typeface="Raavi"/>\n
+        <a:font script="Cans" typeface="Euphemia"/>\n
+        <a:font script="Cher" typeface="Plantagenet Cherokee"/>\n
+        <a:font script="Yiii" typeface="Microsoft Yi Baiti"/>\n
+        <a:font script="Tibt" typeface="Microsoft Himalaya"/>\n
+        <a:font script="Thaa" typeface="MV Boli"/>\n
+        <a:font script="Deva" typeface="Mangal"/>\n
+        <a:font script="Telu" typeface="Gautami"/>\n
+        <a:font script="Taml" typeface="Latha"/>\n
+        <a:font script="Syrc" typeface="Estrangelo Edessa"/>\n
+        <a:font script="Orya" typeface="Kalinga"/>\n
+        <a:font script="Mlym" typeface="Kartika"/>\n
+        <a:font script="Laoo" typeface="DokChampa"/>\n
+        <a:font script="Sinh" typeface="Iskoola Pota"/>\n
+        <a:font script="Mong" typeface="Mongolian Baiti"/>\n
+        <a:font script="Viet" typeface="Times New Roman"/>\n
+        <a:font script="Uigh" typeface="Microsoft Uighur"/>\n
+      </a:majorFont>\n
+      <a:minorFont>\n
+        <a:latin typeface="Calibri"/>\n
+@+ 45 6
+        <a:font script="Arab" typeface="Arial"/>\n
+        <a:font script="Hebr" typeface="Arial"/>\n
+@+ 53 4
+        <a:font script="Khmr" typeface="DaunPenh"/>\n
+@+ 58 16
+        <a:font script="Viet" typeface="Arial"/>\n
+        <a:font script="Uigh" typeface="Microsoft Uighur"/>\n
+      </a:minorFont>\n
+    </a:fontScheme>\n
+    <a:fmtScheme name="Office">\n
+      <a:fillStyleLst>\n
+        <a:solidFill>\n
+          <a:schemeClr val="phClr"/>\n
+        </a:solidFill>\n
+        <a:gradFill rotWithShape="1">\n
+          <a:gsLst>\n
+            <a:gs pos="0">\n
+              <a:schemeClr val="phClr">\n
+                <a:tint val="50000"/>\n
+                <a:satMod val="300000"/>\n
+              </a:schemeClr>\n
+            </a:gs>\n
+            <a:gs pos="35000">\n
+              <a:schemeClr val="phClr">\n
+                <a:tint val="37000"/>\n
+@+ 122 3
+            <a:gs pos="100000">\n
+              <a:schemeClr val="phClr">\n
+                <a:tint val="15000"/>\n
+                <a:satMod val="350000"/>\n
+@+ 129 2
+          </a:gsLst>\n
+          <a:lin ang="16200000" scaled="1"/>\n
+        </a:gradFill>\n
+@+ 117 4
+                <a:shade val="51000"/>\n
+                <a:satMod val="130000"/>\n
+@+ 135 2
+            <a:gs pos="80000">\n
+              <a:schemeClr val="phClr">\n
+                <a:shade val="93000"/>\n
+@+ 145 3
+@+ 131 2
+                <a:shade val="94000"/>\n
+                <a:satMod val="135000"/>\n
+@+ 135 3
+          <a:lin ang="16200000" scaled="0"/>\n
+        </a:gradFill>\n
+      </a:fillStyleLst>\n
+      <a:lnStyleLst>\n
+        <a:ln w="9525" cap="flat" cmpd="sng" algn="ctr">\n
+          <a:solidFill>\n
+            <a:schemeClr val="phClr">\n
+              <a:shade val="95000"/>\n
+              <a:satMod val="105000"/>\n
+            </a:schemeClr>\n
+          </a:solidFill>\n
+          <a:prstDash val="solid"/>\n
+        </a:ln>\n
+        <a:ln w="25400" cap="flat" cmpd="sng" algn="ctr">\n
+          <a:solidFill>\n
+            <a:schemeClr val="phClr"/>\n
+@+ 171 3
+        <a:ln w="38100" cap="flat" cmpd="sng" algn="ctr">\n
+@+ 175 5
+      </a:lnStyleLst>\n
+      <a:effectStyleLst>\n
+        <a:effectStyle>\n
+          <a:effectLst>\n
+            <a:outerShdw blurRad="40000" dist="20000" dir="5400000" rotWithShape="0">\n
+              <a:srgbClr val="000000">\n
+                <a:alpha val="38000"/>\n
+              </a:srgbClr>\n
+            </a:outerShdw>\n
+          </a:effectLst>\n
+        </a:effectStyle>\n
+@+ 188 2
+            <a:outerShdw blurRad="40000" dist="23000" dir="5400000" rotWithShape="0">\n
+              <a:srgbClr val="000000">\n
+                <a:alpha val="35000"/>\n
+@+ 193 9
+@+ 202 3
+          <a:scene3d>\n
+            <a:camera prst="orthographicFront">\n
+              <a:rot lat="0" lon="0" rev="0"/>\n
+            </a:camera>\n
+            <a:lightRig rig="threePt" dir="t">\n
+              <a:rot lat="0" lon="0" rev="1200000"/>\n
+            </a:lightRig>\n
+          </a:scene3d>\n
+          <a:sp3d>\n
+            <a:bevelT w="63500" h="25400"/>\n
+          </a:sp3d>\n
+        </a:effectStyle>\n
+      </a:effectStyleLst>\n
+      <a:bgFillStyleLst>\n
+@+ 114 7
+                <a:tint val="40000"/>\n
+@+ 134 3
+            <a:gs pos="40000">\n
+              <a:schemeClr val="phClr">\n
+                <a:tint val="45000"/>\n
+                <a:shade val="99000"/>\n
+@+ 236 3
+@+ 154 2
+                <a:shade val="20000"/>\n
+                <a:satMod val="255000"/>\n
+@+ 158 3
+          <a:path path="circle">\n
+            <a:fillToRect l="50000" t="-80000" r="50000" b="180000"/>\n
+          </a:path>\n
+@+ 139 5
+                <a:tint val="80000"/>\n
+@+ 128 5
+                <a:shade val="30000"/>\n
+                <a:satMod val="200000"/>\n
+@+ 250 4
+            <a:fillToRect l="50000" t="50000" r="50000" b="50000"/>\n
+@+ 255 2
+      </a:bgFillStyleLst>\n
+    </a:fmtScheme>\n
+  </a:themeElements>\n
+  <a:objectDefaults/>\n
+  <a:extraClrSchemeLst/>\n
+</a:theme>\n
+--- xl/worksheets/sheet1.xml < hf-escape-3
+@@ 1 3
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1"/>
+<pageSetUpPr/>
+</sheetPr>
+<dimension ref="A1:B4"/>
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="A1" sqref="A1"/>
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="15"/>
+@@ 8 1
+<t>A1</t>
+@@ 13 6
+<t>B1</t>
+@@ 25 1
+<t>A2</t>
+@@ 30 6
+<t>B2</t>
+@@ 42 1
+<t>A3</t>
+@@ 47 6
+<t>B3</t>
+@@ 57 5
+@@ 64 108
+<t>cell</t>
+@@ 177 1
+<pageSetup orientation="landscape" paperSize="1"/>
+@@ 179 1
+<oddHeader>&amp;Lleft head&amp;Ccenter head&amp;Rright head</oddHeader>
+<oddFooter>&amp;Lleft foot&amp;Ccenter foot&amp;Rright foot</oddFooter>
+<evenHeader>
+</evenHeader>
+<evenFooter>
+</evenFooter>
+<firstHeader>
+</firstHeader>
+<firstFooter>
+</firstFooter>
+--- xl/styles.xml
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="0"/>
+<fonts count="2">
+<font>
+<name val="Calibri"/>
+<sz val="11"/>
+</font>
+@+ 4 2
+<family val="2"/>
+<color theme="1"/>
+<sz val="12"/>
+<scheme val="minor"/>
+</font>
+</fonts>
+<fills count="2">
+<fill>
+<patternFill/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border>
+<left/>
+<right/>
+<top/>
+<bottom/>
+<diagonal/>
+</border>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+</cellXfs>
+<cellStyles count="1">
+<cellStyle name="Normal" xfId="0" builtinId="0" hidden="0"/>
+</cellStyles>
+<colors>
+<indexedColors>
+<rgbColor rgb="00000000"/>
+<rgbColor rgb="00FFFFFF"/>
+<rgbColor rgb="00FF0000"/>
+<rgbColor rgb="0000FF00"/>
+<rgbColor rgb="000000FF"/>
+<rgbColor rgb="00FFFF00"/>
+<rgbColor rgb="00FF00FF"/>
+<rgbColor rgb="0000FFFF"/>
+@+ 44 8
+<rgbColor rgb="00800000"/>
+<rgbColor rgb="00008000"/>
+<rgbColor rgb="00000080"/>
+<rgbColor rgb="00808000"/>
+<rgbColor rgb="00800080"/>
+<rgbColor rgb="00008080"/>
+<rgbColor rgb="00C0C0C0"/>
+<rgbColor rgb="00808080"/>
+<rgbColor rgb="009999FF"/>
+<rgbColor rgb="00993366"/>
+<rgbColor rgb="00FFFFCC"/>
+<rgbColor rgb="00CCFFFF"/>
+<rgbColor rgb="00660066"/>
+<rgbColor rgb="00FF8080"/>
+<rgbColor rgb="000066CC"/>
+<rgbColor rgb="00CCCCFF"/>
+<rgbColor rgb="00000080"/>
+<rgbColor rgb="00FF00FF"/>
+<rgbColor rgb="00FFFF00"/>
+<rgbColor rgb="0000FFFF"/>
+<rgbColor rgb="00800080"/>
+<rgbColor rgb="00800000"/>
+<rgbColor rgb="00008080"/>
+<rgbColor rgb="000000FF"/>
+<rgbColor rgb="0000CCFF"/>
+<rgbColor rgb="00CCFFFF"/>
+<rgbColor rgb="00CCFFCC"/>
+<rgbColor rgb="00FFFF99"/>
+<rgbColor rgb="0099CCFF"/>
+<rgbColor rgb="00FF99CC"/>
+<rgbColor rgb="00CC99FF"/>
+<rgbColor rgb="00FFCC99"/>
+<rgbColor rgb="003366FF"/>
+<rgbColor rgb="0033CCCC"/>
+<rgbColor rgb="0099CC00"/>
+<rgbColor rgb="00FFCC00"/>
+<rgbColor rgb="00FF9900"/>
+<rgbColor rgb="00FF6600"/>
+<rgbColor rgb="00666699"/>
+<rgbColor rgb="00969696"/>
+<rgbColor rgb="00003366"/>
+<rgbColor rgb="00339966"/>
+<rgbColor rgb="00003300"/>
+<rgbColor rgb="00333300"/>
+<rgbColor rgb="00993300"/>
+<rgbColor rgb="00993366"/>
+<rgbColor rgb="00333399"/>
+<rgbColor rgb="00333333"/>
+</indexedColors>
+</colors>
+</styleSheet>
+--- _rels/.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml" Id="rId1"/>
+<Relationship Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml" Id="rId2"/>
+<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml" Id="rId3"/>
+</Relationships>
+--- xl/workbook.xml
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<workbookPr/>
+<sheets>
+<sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="P1p" sheetId="1" state="visible" r:id="rId1"/>
+</sheets>
+<definedNames/>
+<calcPr calcId="191029" fullCalcOnLoad="1"/>
+</workbook>
+--- xl/_rels/workbook.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="/xl/worksheets/sheet1.xml" Id="rId1"/>
+<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml" Id="rId2"/>
+<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml" Id="rId3"/>
+</Relationships>
+--- [Content_Types].xml < dr-chartsheet
+@@ 1 1
+@@ 5 1
+@@ 8 0
+<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
+@@ 9 3
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+--- !print
+page 841.92 595.32
+32.52 10.44	91.94 left head	415.37 center head	747.1 right head
+64.94 10.44	93.26 A1	142.34 B1
+78.74 10.44	= A2	= B2
+92.54 10.44	= A3	= B3
+106.34 10.44	142.34 cell
+569.16 10.44	91.94 left foot	417.05 center foot	750.58 right foot
+
+=== letter-hf
+@ printer 0.95218 0.9506 2.405 43.45
+@ ext xlsx
+--- docProps/app.xml = letter-hf-land
+--- docProps/core.xml = letter-hf-land
+--- xl/theme/theme1.xml = letter-hf-land
+--- xl/worksheets/sheet1.xml < letter-hf-land
+@@ 59 1
+<pageSetup orientation="portrait" paperSize="1"/>
+--- xl/styles.xml = letter-hf-land
+--- _rels/.rels = letter-hf-land
+--- xl/workbook.xml = letter-hf-land
+--- xl/_rels/workbook.xml.rels = letter-hf-land
+--- [Content_Types].xml = letter-hf-land
+--- !print < papers
+@@ 2 1
+32.52 10.44	51.36 left head	271.73 center head	500.5 right head
+@@ 6 35
+147.02 10.44	101.78 cell
+815.76 10.44	51.36 left foot	273.53 center foot	503.98 right foot

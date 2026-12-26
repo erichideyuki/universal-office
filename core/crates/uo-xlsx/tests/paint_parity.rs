@@ -484,7 +484,7 @@ fn sheet_facets(
     if let Some(e) = &eng {
         cf::prepare_book(book, e).unwrap();
     }
-    let mut pbook = PaintBook::build(&book.styles);
+    let mut pbook = PaintBook::build(&book.styles).with_rules(&book.rules);
     let cfp = eng.as_ref().map(|e| pbook.attach_cf(e));
     let sheet = SheetPaint::build(&mut pbook, &ws, &book.styles, &book.cx);
     if !sheet.is_empty() || has_cf {

@@ -33,13 +33,20 @@
 //!
 //! Not compared: the pixels of the pictures, gradients and patterns (only where they are), the form and the opacity of a
 //! shape (only the box of each part), the lengths of the dashes of an edge, how much larger than its content the box of a
-//! metafile is, the hairlines of Excel (thinner than 0.15 pt, under the fill of a chart), and the names of the fonts, since
+//! metafile is, whether a gradient of a cell is a shading or a picture ([`gradients`]), the form and the colours of an icon of a
+//! conditional format ([`icons`]: only its place), the hairlines of Excel (thinner than 0.15 pt, under the fill of a chart), and the names of the fonts, since
 //! the engine draws with the open twins.
 //!
 //! `@ printer SX SY OX OY`: the printer fitted a page to a paper of another size; that page of ours is scaled and moved the
-//! same way.
+//! same way. The headers and footers it puts on the new paper: as far from its top or bottom as the margin says, between where
+//! the cells begin and the right margin (`letter-hf`, `letter-hf-land`), with the texts as much smaller.
 //!
 //! `UO_CONF_DUMP=<name>` prints both sides of a document (`all`: of every one) and every difference.
+//!
+//! `@ needs-font A, B`: Excel drew the workbook with fonts whose widths no open one has. It is compared in part, and printed three
+//! times: with the font the engine takes instead, and with one 3/4 and one 1.45 times as wide in their place. A text or a part that
+//! goes with the widths has to be between where the three have it; all the rest is compared as always. `UO_CONF_INSTALLED=1`
+//! compares everything with this machine's fonts.
 //!
 //! A document with a picture, a gradient or a pattern is compared in part.
 
@@ -64,6 +71,8 @@ const FORM_TOL: f64 = 2.0;
 /// An edge up to this wide is a line, as in the extractor; the pieces of one this near are one line.
 const EDGE: f64 = 3.1;
 const GAP: f64 = 3.6;
+/// A piece of an edge as long as it is wide goes across, whatever a rounding makes of it.
+const SQUARE: f64 = 0.02;
 /// The end of an edge: half a line that crosses it.
 const EDGE_END: f64 = 1.5;
 /// The width of an edge.
@@ -94,6 +103,67 @@ pub fn fonts(repo: &Path) -> Vec<PdfFont> {
         }
     }
     out
+}
+
+/// The faces of `families` this machine has (`UO_CONF_INSTALLED=1`).
+#[cfg(not(target_family = "wasm"))]
+fn installed(families: &str) -> Vec<PdfFont> {
+    use uo_fonts::registry::FaceSource as _;
+    let index = uo_fonts::system::SystemFontIndex::shared();
+    let mut out = Vec::new();
+    for family in families.split(',').map(uo_jsnum::text::trim) {
+        for (bold, italic) in [(false, false), (true, false), (false, true), (true, true)] {
+            if let Some(f) = index.pick(family, bold, italic).filter(|f| !f.synth_bold && !f.synth_italic) {
+                // the name tells the reader of the PDF the weight and the slope
+                let name = format!("{family}-{}{}", if bold { "bold" } else { "" }, if italic { "italic" } else { "" });
+                out.push(PdfFont { bytes: Arc::clone(f.face.bytes()), bold, italic, name: Some(name) });
+            }
+        }
+    }
+    out
+}
+
+/// WebAssembly has no installed fonts (the crate is only checked for it, with the workspace).
+#[cfg(target_family = "wasm")]
+fn installed(_: &str) -> Vec<PdfFont> {
+    Vec::new()
+}
+
+/// Fonts called `families`, `wide` times as wide as the one the engine has in their place.
+fn stand_ins(fonts: &[PdfFont], families: &str, wide: f64) -> Result<Vec<PdfFont>, String> {
+    let mut out = Vec::new();
+    for family in families.split(',').map(uo_jsnum::text::trim) {
+        // the first four are the four styles of the first families; the engine takes the first font there is
+        for (bold, italic) in [(false, false), (true, false), (false, true), (true, true)] {
+            let base = fonts.iter().find(|f| f.bold == bold && f.italic == italic).ok_or("no font")?;
+            let bytes = crate::word::fonts::named(&base.bytes, family, wide).ok_or("a font without metrics")?;
+            out.push(PdfFont { bytes: bytes.into(), bold, italic, name: base.name.clone() });
+        }
+    }
+    Ok(out)
+}
+
+/// Notes how far the texts and the parts of `p` go in `q`, the same page with a font of other widths.
+fn moved(p: &mut pdf::Page, q: &pdf::Page) {
+    let add = |m: &mut (f64, f64), d: f64| *m = (min(m.0, d), max(m.1, d));
+    for (a, b) in [(&mut p.cells, &q.cells), (&mut p.drawn, &q.drawn)] {
+        // other lines or other labels: nothing to say; a number that does not fit is `#` in one of them
+        if a.len() == b.len() {
+            for (a, b) in a.iter_mut().zip(b).filter(|(a, b)| a.text == b.text) {
+                add(&mut a.moves[0], b.x - a.x);
+                add(&mut a.moves[1], b.base - a.base);
+            }
+        }
+    }
+    for (a, b) in [(&mut p.parts, &q.parts), (&mut p.drawn_parts, &q.drawn_parts)] {
+        if a.len() == b.len() && a.iter().zip(b).all(|(a, b)| (a.color, a.width.is_some()) == (b.color, b.width.is_some())) {
+            for (a, b) in a.iter_mut().zip(b) {
+                for i in 0..4 {
+                    add(&mut a.moves[i], b.b[i] - a.b[i]);
+                }
+            }
+        }
+    }
 }
 
 struct Picture {
@@ -156,7 +226,7 @@ fn runs(line: &str, above: &mut Vec<f64>, out: &mut Vec<Run>) -> Result<(), Stri
         let (x, text) = run.split_once(' ').ok_or("a run is X TEXT")?;
         let x = if x == "=" { *above.get(k).ok_or("no X above")? } else { num(x)? };
         xs.push(x);
-        out.push(Run { text: plain(text), x, base, size, look: look.clone(), end: (0.0, 0.0), seen: true });
+        out.push(Run { text: plain(text), x, base, size, look: look.clone(), end: (0.0, 0.0), seen: true, moves: Default::default() });
     }
     *above = xs;
     Ok(())
@@ -218,7 +288,7 @@ fn read(line: &str, pages: &mut Vec<Page>, above: &mut Vec<f64>) -> Result<(), S
             };
             let dash = words.map(num).collect::<Result<Vec<_>, _>>()?;
             for b in boxes() {
-                page.parts.push(Part { b: b?, color, width, dash: dash.clone() });
+                page.parts.push(Part { b: b?, color, width, dash: dash.clone(), phase: 0.0, moves: Default::default() });
             }
         }
         "i" => {
@@ -253,18 +323,42 @@ pub fn printed(case: &Case, fonts: &[PdfFont]) -> Result<Vec<PrintedPage>, Strin
 }
 
 pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) -> Result<(), String> {
-    let want = parse(record)?;
+    let mut want = parse(record)?;
     if want.iter().all(|p| p.cells.is_empty() && p.drawn.is_empty() && p.pictures.is_empty() && p.edges.is_empty()) {
         return Err("nothing to compare: Excel's pages are empty".into());
     }
-    let bytes = export::to_pdf(&mut open(case)?, &options(case, fonts)?).map_err(|e| e.to_string())?;
-    let mut got = pdf::read(&bytes)?;
+    let missing = case.prop("needs-font");
+    let own: Vec<PdfFont>;
+    let fonts = match missing.filter(|_| crate::word::installed()) {
+        Some(families) => {
+            own = fonts.iter().cloned().chain(installed(families)).collect();
+            &own[..]
+        }
+        None => fonts,
+    };
+    let pages = |fonts: &[PdfFont]| pdf::read(&export::to_pdf(&mut open(case)?, &options(case, fonts)?).map_err(|e| e.to_string())?);
+    let mut got = pages(fonts)?;
+    if let Some(families) = missing.filter(|_| !crate::word::installed()) {
+        out.in_part = true;
+        for wide in [0.75, 1.45] {
+            let mut fonts = fonts.to_vec();
+            fonts.extend(stand_ins(&fonts, families, wide)?);
+            for (p, q) in got.iter_mut().zip(&pages(&fonts)?) {
+                moved(p, q);
+            }
+        }
+    }
     // a metafile is drawn part by part: only the engine tells where the pictures are
     let with_pictures = case.package().any(|p| p.name.starts_with("xl/media/"));
     let images: Vec<Vec<PrintedImage>> =
         if with_pictures { printed(case, fonts)?.into_iter().map(|p| p.images).collect() } else { Vec::new() };
     if crate::dump() {
         dump(&case.name, record, &got, &images);
+    }
+    if case.package().any(|p| p.data.windows(9).any(|w| w == b"<iconSet>" || w == b"<iconSet ")) {
+        for ((e, p), own) in want.iter_mut().zip(&mut got).zip(printed(case, fonts)?) {
+            icons(e, p, &own.icons);
+        }
     }
     let printer = case.prop("printer").map(numbers::<4>).transpose()?;
     out.add("pages", want.len().abs_diff(got.len()) as f64);
@@ -273,12 +367,13 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
     }
     out.in_part |=
         want.iter().any(|p| !p.pictures.is_empty() || p.fills.iter().any(|f| f.0.is_none()) || p.parts.iter().any(|q| q.color.is_none()));
-    for (k, (e, p)) in want.iter().zip(&mut got).enumerate() {
+    for (k, (e, p)) in want.iter_mut().zip(&mut got).enumerate() {
+        gradients(e, &p.parts);
         let mut d = Diff { page: k + 1, out: &mut *out };
         let mut size_tol = 0.05;
         if abs(e.w - p.w) > 0.011 || abs(e.h - p.h) > 0.011 {
             if let Some(fit) = printer {
-                fitted(p, fit);
+                fitted(p, fit, (e.w, e.h), margins(case));
                 // the size is a whole number of the printer's dots
                 size_tol = 0.12;
             } else {
@@ -320,9 +415,61 @@ fn dump(name: &str, record: &str, got: &[pdf::Page], images: &[Vec<PrintedImage>
     print!("{o}");
 }
 
-/// The page as the printer scaled and moved it.
-fn fitted(p: &mut pdf::Page, [sx, sy, ox, oy]: [f64; 4]) {
-    for r in p.cells.iter_mut().chain(&mut p.drawn) {
+/// Excel prints an oblique gradient, and one from a rectangle, as a picture of the cell; here one is a shading and the other a
+/// picture. Where a cell of ours has a gradient a picture of Excel's as large is its gradient, and no more is told of it than of
+/// one that Excel writes in strips: where it is.
+fn gradients(page: &mut Page, got: &[Part]) {
+    let of_cell = |p: &Picture| {
+        let same = |g: &&Part| g.color.is_none() && g.width.is_none() && g.b.iter().zip(&p.rect).all(|(a, b)| abs(a - b) <= FILL_TOL);
+        got.iter().any(|g| same(&g))
+    };
+    let (cells, pictures): (Vec<Picture>, Vec<Picture>) = std::mem::take(&mut page.pictures).into_iter().partition(of_cell);
+    page.pictures = pictures;
+    page.fills.extend(cells.into_iter().map(|p| (None, p.rect)));
+}
+
+/// The icons of the conditional formats are pictures of 24 pixels in Excel and paths here. The pictures that have an icon of ours
+/// in their place go, and so do the paths of those icons: what is left over on either side is told as always.
+fn icons(page: &mut Page, got: &mut pdf::Page, own: &[Box4]) {
+    let near = |a: &Box4, b: &Box4| a.iter().zip(b).all(|(a, b)| abs(a - b) <= IMG_TOL);
+    let found: Vec<&Box4> = own.iter().filter(|o| page.pictures.iter().any(|p| p.px == (24, 24) && near(&p.rect, o))).collect();
+    page.pictures.retain(|p| p.px != (24, 24) || !found.iter().any(|o| near(&p.rect, o)));
+    let inside = |b: &Box4, o: &Box4| b[0] >= o[0] - 0.05 && b[1] >= o[1] - 0.05 && b[2] <= o[2] + 0.05 && b[3] <= o[3] + 0.05;
+    got.parts.retain(|q| !found.iter().any(|o| inside(&q.b, o)));
+}
+
+/// The margins of the first sheet, the one that a printer has to fit: left, right, top, bottom, header, footer (pt).
+fn margins(case: &Case) -> [f64; 6] {
+    let sheet = case.package().find(|p| p.name == "xl/worksheets/sheet1.xml");
+    let xml = sheet.map(|p| String::from_utf8_lossy(&p.data).into_owned()).unwrap_or_default();
+    let own = xml.split_once("<pageMargins ").and_then(|x| x.1.split_once('>')).map_or("", |x| x.0);
+    // the defaults of a file without them
+    [("left", 0.7), ("right", 0.7), ("top", 0.75), ("bottom", 0.75), ("header", 0.3), ("footer", 0.3)].map(|(name, or)| {
+        let v = own.split_once(&format!("{name}=\"")).and_then(|x| x.1.split_once('"'));
+        v.and_then(|x| num(x.0).ok()).unwrap_or(or) * INCH
+    })
+}
+
+/// The page as the printer scaled and moved it on a paper of `w` x `h`.
+fn fitted(p: &mut pdf::Page, [sx, sy, ox, oy]: [f64; 4], (w, h): (f64, f64), [left, right, top, bottom, head, foot]: [f64; 6]) {
+    // the ends of the band of the headers, here and there
+    let (from, to) = ((left, p.w - right), (left * sx + ox, w - right));
+    for r in &mut p.cells {
+        if r.base >= top && r.base <= p.h - bottom {
+            (r.x, r.base) = (r.x * sx + ox, r.base * sy + oy);
+        } else {
+            r.x = if r.x - from.0 < 2.0 {
+                to.0 + (r.x - from.0) * sx
+            } else if from.1 - r.end.0 < 2.0 {
+                to.1 - (from.1 - r.x) * sx
+            } else {
+                (to.0 + to.1) / 2.0 + (r.x - (from.0 + from.1) / 2.0) * sx
+            };
+            r.base = if r.base < top { head + (r.base - head) * sy } else { h - foot - (p.h - foot - r.base) * sy };
+        }
+        r.size *= sy;
+    }
+    for r in &mut p.drawn {
         (r.x, r.base, r.size) = (r.x * sx + ox, r.base * sy + oy, r.size * sy);
     }
     for q in p.parts.iter_mut().chain(&mut p.drawn_parts) {
@@ -386,33 +533,85 @@ impl Strip {
     }
 }
 
-/// The edges among the painted parts, the pieces of a line put together.
+/// The boxes a stroke of an edge paints: each dash of its own, as Excel's PDF has them.
+fn pieces(p: &Part, across: bool, width: f64) -> Vec<Box4> {
+    let (from, to) = if across { (p.b[0], p.b[2]) } else { (p.b[1], p.b[3]) };
+    let mid = if across { (p.b[1] + p.b[3]) / 2.0 } else { (p.b[0] + p.b[2]) / 2.0 };
+    let of = |a: f64, b: f64| {
+        if across { [a, mid - width / 2.0, b, mid + width / 2.0] } else { [mid - width / 2.0, a, mid + width / 2.0, b] }
+    };
+    let period: f64 = p.dash.iter().sum();
+    if period < 0.03 {
+        return vec![of(from, to)];
+    }
+    let mut out = Vec::new();
+    let mut at = from - uo_jsnum::math::rem(p.phase, period);
+    for (i, d) in p.dash.iter().cycle().enumerate() {
+        if at >= to {
+            break;
+        }
+        // Excel draws whole dots of its printer (0.12 pt): less than half of one is of the rounding
+        if i % 2 == 0 && min(at + d, to) - max(at, from) >= 0.06 {
+            out.push(of(max(at, from), min(at + d, to)));
+        }
+        at += d;
+    }
+    out
+}
+
+/// The edges among the painted parts, the pieces of a line put together, by the rules of the extractor (`paints` and `merge`
+/// in `excel-pages.py`): the rest of a dash that is shorter than its line is wide is a piece across, on both sides.
 fn strips(parts: &[Part]) -> Vec<Strip> {
-    let mut out: Vec<Strip> = Vec::new();
+    let mut out: Vec<(Strip, u32)> = Vec::new();
     for p in parts {
         let (dx, dy) = (p.b[2] - p.b[0], p.b[3] - p.b[1]);
-        let across = dy <= dx;
         let width = p.width.unwrap_or(min(dx, dy));
         if min(dx, dy) > EDGE || width < 0.03 {
             continue;
         }
-        let (at, a, b) = if across { ((p.b[1] + p.b[3]) / 2.0, p.b[0], p.b[2]) } else { ((p.b[0] + p.b[2]) / 2.0, p.b[1], p.b[3]) };
-        // dashed as the extractor tells it of Excel's, which draws each dash: more gaps than one, and than one for each 12 pt
-        let gaps = p.dash.len() as f64 / 2.0 * (b - a) / p.dash.iter().sum::<f64>();
-        let dashed = !p.dash.is_empty() && gaps >= 2.0 && uo_jsnum::math::floor(gaps) * 12.0 > b - a;
-        out.push(Strip { across, at, a, b, width, dashed, color: p.color });
+        for q in if p.width.is_some() { pieces(p, dy <= dx, width) } else { vec![p.b] } {
+            let (dx, dy) = (q[2] - q[0], q[3] - q[1]);
+            let across = dy <= dx + SQUARE;
+            let (at, a, b) = if across { ((q[1] + q[3]) / 2.0, q[0], q[2]) } else { ((q[0] + q[2]) / 2.0, q[1], q[3]) };
+            out.push((Strip { across, at, a, b, width: min(dx, dy), dashed: false, color: p.color }, 0));
+        }
     }
-    out.sort_by(|a, b| (a.across, round(a.at * 50.0)).partial_cmp(&(b.across, round(b.at * 50.0))).unwrap().then(a.a.total_cmp(&b.a)));
-    out.dedup_by(|b, a| {
+    out.sort_by(|(a, _), (b, _)| {
+        (a.across, round(a.at * 50.0)).partial_cmp(&(b.across, round(b.at * 50.0))).unwrap().then(a.a.total_cmp(&b.a))
+    });
+    out.dedup_by(|(b, _), (a, gaps)| {
         let one =
             a.across == b.across && abs(a.at - b.at) < 0.05 && b.a - a.b <= GAP && a.color == b.color && abs(a.width - b.width) < 0.05;
         if one {
-            a.dashed |= b.dashed;
+            *gaps += u32::from(b.a - a.b > 0.3);
             a.b = max(a.b, b.b);
         }
         one
     });
-    out
+    // more gaps than one, and than one for each 12 pt: Excel draws an edge cell by cell
+    let dashed = |s: &Strip, gaps: u32| gaps > 1 && f64::from(gaps) * 12.0 > s.b - s.a;
+    out.into_iter().map(|(s, gaps)| Strip { dashed: dashed(&s, gaps), ..s }).collect()
+}
+
+/// Takes out the strips that lie whole under another one of their colour: the gridlines of the next page reach the frame.
+fn uncovered(mut strips: Vec<Strip>) -> Vec<Strip> {
+    let half = |s: &Strip| s.width / 2.0;
+    // the record has one decimal
+    const ROUND: f64 = 0.11;
+    let under = |s: &Strip, by: &Strip| {
+        let (a, b) = (by.at - half(by) - ROUND, by.at + half(by) + ROUND);
+        s.across != by.across
+            && !by.dashed
+            && s.color == by.color
+            && s.a >= a
+            && s.b <= b
+            && s.at - half(s) >= by.a - ROUND
+            && s.at + half(s) <= by.b + ROUND
+    };
+    let short: Vec<bool> = strips.iter().map(|s| s.b - s.a <= EDGE && strips.iter().any(|by| under(s, by))).collect();
+    let mut short = short.into_iter();
+    strips.retain(|_| !short.next().unwrap_or(false));
+    strips
 }
 
 /// How much of `s` no strip of `by` covers, but for its ends; only the ones that are `alike`.
@@ -465,16 +664,22 @@ impl Diff<'_> {
     }
 
     fn runs(&mut self, of: &str, want: &[Run], got: &[Run], size_tol: f64) {
-        let shown = |r: &&Run| r.seen && !uo_jsnum::text::trim(&r.text).is_empty();
+        // Excel writes some of the texts of a chart that its pane cuts away, and not others: one that is not seen here can be
+        // there, and need not
+        let cut = !of.is_empty();
+        let shown = |r: &&Run| (r.seen || cut) && !uo_jsnum::text::trim(&r.text).is_empty();
         let mut pool: Vec<&Run> = got.iter().filter(shown).collect();
-        let far = |q: &Run, w: &Run| abs(q.x - w.x) + abs(q.base - w.base);
+        let far = |q: &Run, w: &Run| {
+            let (x, y) = q.away(w);
+            x + y
+        };
         let same = |q: &Run, w: &Run| uo_jsnum::text::trim_end(&q.text) == uo_jsnum::text::trim_end(&w.text);
         // the ones in place first: a run that moved does not take the place of another
         let mut left = Vec::new();
         let mut pairs = Vec::new();
         for w in want.iter().filter(shown) {
             let near = pool.iter().enumerate().filter(|(_, q)| same(q, w)).min_by(|a, b| far(a.1, w).total_cmp(&far(b.1, w)));
-            match near.map(|(i, q)| (i, max(abs(q.x - w.x), abs(q.base - w.base)))) {
+            match near.map(|(i, q)| (i, max(q.away(w).0, q.away(w).1))) {
                 Some((i, by)) if by <= TOL => pairs.push((w, pool.swap_remove(i))),
                 _ => left.push(w),
             }
@@ -515,6 +720,7 @@ impl Diff<'_> {
                 first_look = format!("\"{}\" is {} {:?}, Excel {} {:?}", w.text, q.size, q.look, w.size, w.look);
             }
         }
+        pool.retain(|q| q.seen);
         self.add(&format!("{of}lost"), f64::from(lost), || first);
         self.add(&format!("{of}extra"), pool.len() as f64, || {
             pool.first().map_or(String::new(), |q| format!("has \"{}\" at ({:.2}, {:.2}), not in Excel", q.text, q.x, q.base))
@@ -526,14 +732,20 @@ impl Diff<'_> {
     }
 
     fn edges(&mut self, want: &[Edges], got: &[Part]) {
-        let got = strips(got);
-        let want: Vec<Strip> = want
+        // with a font no one has, an underline is as long as at least, or as at most
+        let sides = |at_most: bool| -> Vec<Part> {
+            let side = |p: &Part, i: usize| if at_most == (i < 2) { p.moves[i].0 } else { p.moves[i].1 };
+            got.iter().map(|p| Part { b: std::array::from_fn(|i| p.b[i] + side(p, i)), ..p.clone() }).collect()
+        };
+        let (got, most) = (uncovered(strips(&sides(false))), uncovered(strips(&sides(true))));
+        let want = want
             .iter()
             .flat_map(|e| {
                 let one = |&at: &f64| Strip { across: e.across, at, a: e.a, b: e.b, width: e.width, dashed: e.dashed, color: e.color };
                 e.at.iter().map(one)
             })
             .collect();
+        let want = uncovered(want);
         let (mut only, mut look) = (0.0, 0.0);
         let (mut first, mut first_look) = (String::new(), String::new());
         let place = |s: &Strip| {
@@ -546,7 +758,7 @@ impl Diff<'_> {
                 s.b
             )
         };
-        for (a, b, who) in [(&want, &got, "not here"), (&got, &want, "not in Excel")] {
+        for (a, b, who) in [(&want, &most, "not here"), (&got, &want, "not in Excel")] {
             for s in a {
                 let free = bare(s, b, |_| true);
                 only += free;
@@ -611,7 +823,7 @@ impl Diff<'_> {
         let (want, mut got) = (visible(want), visible(got));
         // the record has no hairlines (`HAIRLINE` in `excel-pages.py`)
         got.retain(|p| p.width.is_none_or(|w| w >= 0.15));
-        let place = |w: &Part, q: &Part| w.b.iter().zip(q.b).fold(0.0, |m, (a, b)| max(m, abs(a - b)));
+        let place = |w: &Part, q: &Part| (0..4).fold(0.0, |m, i| max(m, pdf::outside(w.b[i] - q.b[i], q.moves[i])));
         // other widths and dashes; what is left over by a rounding is none
         let pen = |w: &Part, q: &Part| {
             let by = |a: f64, b: f64| if abs(a - b) > PEN_TOL { grade(abs(a - b)) } else { 0.0 };

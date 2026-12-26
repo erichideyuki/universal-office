@@ -165,10 +165,26 @@ fn number_to_text_general(x: f64, locale: &ValueLocale, out: &mut Vec<u16>) {
     // toExponential(14) = "d.dddddddddddddde±X": its 15 digits and exponent straight from the digit routine (stage
     // 5b: no text built and parsed back; the same `DoubleToAscii` call, test `general_text_path_is_unchanged`)
     let mut d15 = [0u8; 100];
-    let point = uo_jsnum::format::precision_digits(abs(x), 15, &mut d15).unwrap_or(1);
+    let mut point = uo_jsnum::format::precision_digits(abs(x), 15, &mut d15).unwrap_or(1);
+    // 14 digits from E+99 and E-99 on, so that 9.99999999999999E+307 is the text 1E+308. They are the 15 rounded again, a last
+    // 5 always up (measured)
+    let digits = if (point - 1).abs() >= 99 { 14 } else { 15 };
+    if digits == 14 && d15[14] >= b'5' {
+        match d15[..14].iter().rposition(|&d| d < b'9') {
+            Some(i) => {
+                d15[i] += 1;
+                d15[i + 1..14].fill(b'0');
+            }
+            None => {
+                d15[0] = b'1';
+                d15[1..14].fill(b'0');
+                point += 1;
+            }
+        }
+    }
     let mut buf = [0u16; 24];
     let mut n = 0usize;
-    for &b in &d15[..15] {
+    for &b in &d15[..digits] {
         buf[n] = u16::from(b);
         n += 1;
     }
@@ -1191,7 +1207,17 @@ mod tests {
     /// The general path as it was before stage 5 (the reference of `general_text_path_is_unchanged`).
     fn general_before(x: f64, locale: &ValueLocale) -> Vec<u16> {
         let neg = x < 0.0;
-        let e14 = uo_jsnum::format::to_exponential(abs(x), 14).unwrap_or_default();
+        let mut e14 = uo_jsnum::format::to_exponential(abs(x), 14).unwrap_or_default();
+        // the one change since: Excel writes 14 digits from E+99 and E-99 on (`calc/random/far-exponents`), the 15 rounded again
+        if e14.split_once('e').is_some_and(|(_, e)| uo_jsnum::parse::parse_int(e, 10).abs() >= 99.0) {
+            let (m, e) = e14.split_once('e').unwrap();
+            let fifteen: u64 = m.replace('.', "").parse().unwrap();
+            let (fourteen, up) = match (fifteen + 5) / 10 {
+                100_000_000_000_000 => (10_000_000_000_000, 1.0),
+                n => (n, 0.0),
+            };
+            e14 = format!("{fourteen}e{}", uo_jsnum::parse::parse_int(e, 10) + up);
+        }
         let (m, e) = e14.split_once('e').unwrap_or((&e14, "0"));
         let mut digits: Vec<u16> = m.bytes().filter(|&b| b != b'.').map(u16::from).collect();
         while digits.len() > 1 && digits.last() == Some(&u16::from(b'0')) {

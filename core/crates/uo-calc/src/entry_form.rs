@@ -250,10 +250,13 @@ impl Writer<'_> {
         };
         let (c1, c2) = (column(col1), column(col2));
         let this_row = items == [TableItem::ThisRow];
+        // of the spaces typed Excel keeps two facts: some at an end of the brackets (also after the @), some after a comma
+        let spacing = Spacing::of(inside);
         let mut list: Vec<u16> = Vec::new();
         for it in items.iter().filter(|_| !this_row) {
             if !list.is_empty() {
                 list.push(0x2c);
+                list.extend(spacing.comma.then_some(0x20));
             }
             list.push(0x5b);
             list.extend(it.text().bytes().map(u16::from));
@@ -273,36 +276,27 @@ impl Writer<'_> {
                 }
                 return;
             }
-            // one item needs no brackets of its own
-            (None, _) if items.len() == 1 => list = items[0].text().bytes().map(u16::from).collect(),
+            // one item needs no brackets of its own, but between spaces it is not read without them
+            (None, _) if items.len() == 1 && !spacing.ends => list = items[0].text().bytes().map(u16::from).collect(),
             (None, _) => {}
             (Some(c), None) if this_row => {
                 list.push(0x40);
                 if row_col_special(c.as_js()) { bracketed(c, &mut list) } else { push_escaped_col(&mut list, c.as_js(), true) }
             }
             (Some(c), None) if items.is_empty() => {
-                // the spaces around the brackets stay
-                let spaces = |n: usize| core::iter::repeat_n(0x20, n);
-                let around = |t: &[u16]| js_trim(t).first() == Some(&0x5b);
-                let (lead, trail) = if around(inside) {
-                    let count = |it: &mut dyn Iterator<Item = &u16>| it.take_while(|&&u| u == 0x20).count();
-                    (count(&mut inside.iter()), count(&mut inside.iter().rev()))
-                } else {
-                    (0, 0)
-                };
-                list.extend(spaces(lead));
-                if spaced(c.as_js()) {
+                // a name that a space around it would change keeps brackets of its own
+                if spaced(c.as_js()) || (spacing.ends && row_col_special(c.as_js())) {
                     bracketed(c, &mut list)
                 } else {
                     push_escaped_col(&mut list, c.as_js(), true)
                 }
-                list.extend(spaces(trail));
             }
             (Some(c), _) => {
                 if this_row {
                     list.push(0x40);
                 } else if !list.is_empty() {
                     list.push(0x2c);
+                    list.extend(spacing.comma.then_some(0x20));
                 }
                 bracketed(c, &mut list);
                 if let Some(c2) = &c2 {
@@ -311,9 +305,40 @@ impl Writer<'_> {
                 }
             }
         }
+        let space = spacing.ends.then_some(0x20);
         self.out.push(0x5b);
+        self.out.extend(space);
         self.out.extend_from_slice(&list);
+        self.out.extend(space);
         self.out.push(0x5d);
+    }
+}
+
+/// The spaces between the brackets of a table reference, as a token of Excel has them.
+struct Spacing {
+    ends: bool,
+    comma: bool,
+}
+
+impl Spacing {
+    /// `inside` is the text between the outer brackets.
+    fn of(inside: &[u16]) -> Spacing {
+        let space = |u: Option<&u16>| u == Some(&0x20);
+        let first = inside.iter().position(|&u| u != 0x20).and_then(|i| inside.get(i));
+        let after_at = first == Some(&0x40) && inside.iter().skip_while(|&&u| u != 0x40).nth(1) == Some(&0x20);
+        let (mut depth, mut comma, mut i) = (0i32, false, 0);
+        while i < inside.len() {
+            match inside[i] {
+                // the character after a ' is of the name
+                0x27 => i += 1,
+                0x5b => depth += 1,
+                0x5d => depth -= 1,
+                0x2c if depth == 0 => comma |= space(inside.get(i + 1)),
+                _ => {}
+            }
+            i += 1;
+        }
+        Spacing { ends: space(inside.first()) || space(inside.last()) || after_at, comma }
     }
 }
 

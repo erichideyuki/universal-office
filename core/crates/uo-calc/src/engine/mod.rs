@@ -200,7 +200,9 @@ pub struct EngineOptions {
     pub hooks: HostHooks,
     /// Ignore cached values (formulas start at 0).
     pub ignore_cache: bool,
-    /// Full path of the workbook file (`CELL("filename")`); `None` = unsaved.
+    /// Full path of the workbook file (`CELL("filename")`); `None` = unsaved. A name with neither a folder nor an
+    /// extension is the one Excel gives a workbook that was never saved: `CELL("address")` shows it, `CELL("filename")`
+    /// is empty.
     pub file_name: Option<JsString>,
     /// Record the evaluation order (parity; [`Engine::take_trace`]).
     pub trace: bool,
@@ -576,8 +578,11 @@ impl Engine {
             let cut = u.iter().rposition(|&c| c == u16::from(b'\\') || c == u16::from(b'/')).map_or(0, |i| i + 1);
             let (dir, base) = u.split_at(cut);
             e.g.book_lit = Some(e.ast.intern_units(base));
-            e.g.dir_lit = Some(e.ast.intern_units(dir));
-            for s in &mut e.g.sheets {
+            let saved = !dir.is_empty() || base.contains(&u16::from(b'.'));
+            if saved {
+                e.g.dir_lit = Some(e.ast.intern_units(dir));
+            }
+            for s in e.g.sheets.iter_mut().filter(|_| saved) {
                 let mut t = dir.to_vec();
                 t.push(u16::from(b'['));
                 t.extend_from_slice(base);

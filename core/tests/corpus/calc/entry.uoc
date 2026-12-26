@@ -211,6 +211,17 @@ uo-corpus 1
 14	=SUM(A1:A1048576:B2)	27	=SUM(A:A:B2)	~=SOMA(A:A:B2)
 15	=SUM(B3:A1:INDEX(C:C,2))	45	=SUM(A1:B3:INDEX(C:C,2))	~=SOMA(A1:B3:ÍNDICE(C:C;2))
 
+=== sheet-booleans
+--- !cases
+:sheet	TRUE	A1	7
+:sheet	VERDADEIRO	A1	8
+:sheet	falso	A1	9
+1	='TRUE'!A1	7	~=TRUE!A1
+2	='VERDADEIRO'!A1	8	=VERDADEIRO!A1
+3	=VERDADEIRO!A1	8	~='VERDADEIRO'!A1
+4	='FALSO'!A1	9	=falso!A1	~='falso'!A1
+5	=SUM('TRUE'!A1:A2,falso!A1)	16	~=SOMA(TRUE!A1:A2;'falso'!A1)
+
 === table-spaces
 --- !cases
 :cells	A1:B3	" A","B";1,2;1,2
@@ -223,6 +234,50 @@ uo-corpus 1
 6	=SUM(Tbl[[ B ]])	refused
 7	=SUM(Tbl[ [ A] ])	2
 8 R2	=Tbl[@ [B] ]	2	=Tbl[ @B ]	~=Tbl[ @B ]
+
+=== table-brackets
+--- !cases
+:cells	A1:C3	"A","B","C D";1,2,3;4,5,6
+:table	Tbl	A1:C3
+1	=SUM(Tbl[ [A]])	5	=SUM(Tbl[ A ])	~=SOMA(Tbl[ A ])
+2	=SUM(Tbl[[A] ])	5	=SUM(Tbl[ A ])	~=SOMA(Tbl[ A ])
+3	=SUM(Tbl[  [A]  ])	5	=SUM(Tbl[ A ])	~=SOMA(Tbl[ A ])
+4	=SUM(Tbl[ [A]:[B] ])	12
+5	=SUM(Tbl[[A]:[B] ])	12	=SUM(Tbl[ [A]:[B] ])	~=SOMA(Tbl[ [A]:[B] ])
+6	=SUM(Tbl[[#All],[A]])	5	~=SOMA(Tbl[[#Tudo];[A]])
+7	=SUM(Tbl[ [#All],[A] ])	5	~=SOMA(Tbl[ [#Tudo];[A] ])
+8	=SUM(Tbl[[#All], [A]])	5	~=SOMA(Tbl[[#Tudo]; [A]])
+9	=SUM(Tbl[ [#All], [A] ])	5	~=SOMA(Tbl[ [#Tudo]; [A] ])
+10	=SUM(Tbl[[#All] ,[A]])	5	=SUM(Tbl[[#All],[A]])	~=SOMA(Tbl[[#Tudo];[A]])
+11	=SUM(Tbl[[#Headers],[#Data],[A]])	5	~=SOMA(Tbl[[#Cabeçalhos];[#Dados];[A]])
+12	=SUM(Tbl[[#Headers], [#Data],[A]])	5	=SUM(Tbl[[#Headers], [#Data], [A]])	~=SOMA(Tbl[[#Cabeçalhos]; [#Dados]; [A]])
+14	=SUM(Tbl[ #All ])	refused
+16	=SUM(Tbl[[#All],[A]:[B] ])	12	=SUM(Tbl[ [#All],[A]:[B] ])	~=SOMA(Tbl[ [#Tudo];[A]:[B] ])
+17	=SUM(Tbl[[A] : [B]])	refused
+19 E2	=Tbl[ @A ]	1
+20 E2	=Tbl[@ A]	1	=Tbl[ @A ]	~=Tbl[ @A ]
+21 E2	=Tbl[ @A]	1	=Tbl[ @A ]	~=Tbl[ @A ]
+22 E2	=Tbl[@A ]	1	=Tbl[ @A ]	~=Tbl[ @A ]
+23 E2	=Tbl[@[A] ]	1	=Tbl[ @A ]	~=Tbl[ @A ]
+24 E2	=Tbl[@ [C D]]	3	=Tbl[ @[C D] ]	~=Tbl[ @[C D] ]
+25 E2	=Tbl[@[C D]]	3
+26 E2	=Tbl[ [#This Row],[A] ]	1	=Tbl[ @A ]	~=Tbl[ @A ]
+27 E2	=Tbl[[#This Row], [A]]	1	=Tbl[@A]	~=Tbl[@A]
+28 E2	=Tbl[ [#This Row], [A] ]	1	=Tbl[ @A ]	~=Tbl[ @A ]
+29 E2	=SUM(Tbl[ @ ])	refused
+30 E2	=SUM(Tbl[@ ])	refused
+31 E2	=SUM(Tbl[@ [A]:[B]])	3	=SUM(Tbl[ @[A]:[B] ])	~=SOMA(Tbl[ @[A]:[B] ])
+32 E2	=SUM(Tbl[ @[A]:[B] ])	3
+
+=== table-brackets-lost
+--- !cases
+:cells	A1:C3	"A","B","C D";1,2,3;4,5,6
+:table	Tbl	A1:C3
+13	=SUM(Tbl[ [#All] ])	21	=SUM(Tbl [#All] )	~=SOMA(Tbl [#Tudo] )
+15	=SUM(Tbl[ [C D] ])	9	=SUM(Tbl [C D] )	~=SOMA(Tbl [C D] )
+18	=SUM(Tbl[ ])	21	=SUM(Tbl  )	~=SOMA(Tbl  )
+--- !known
+with one item in brackets and a space Excel writes a blank for each outer bracket (`Tbl [#All] `), a text that is no longer the reference; the engine keeps them	13 15 18
 
 === table-marks
 --- !cases

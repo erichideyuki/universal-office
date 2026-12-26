@@ -169,3 +169,16 @@ repeat are the three commands above.
 The places left for decimals are counted from the integer digits of the number itself, not of the rounded one: 9.5168879 in 8
 characters is `9,516888`, and 99.97386 keeps its five decimals (Excel; the TS lost one). The nine captured cases are accepted
 by name in `tests/parity.rs` (`ROUNDS_UP`).
+
+## Fractions of a second, subnormals and General under 1E-04 (2026-12, the conformance corpus)
+
+- `.0`, `.00` and `.000` anywhere after a part of a date or an unquoted `:` are the fraction of the second, not only right after
+  the seconds: `h.00` is `18,66`, `ss" ".00` is `10 ,66`, and `:.0` alone is a time of nothing else (`calc/fix-text/TEXT`, 24
+  codes). A quoted `":".0` is a number. The captures accept the text of such codes (`far_subseconds` in `tests/parity.rs`).
+  An elapsed time alone is such a part too (`[m].00`). A month next to the fraction is the minutes (`d/m.0`), as next to the
+  seconds, also over a `/` or a fill (`m/ss`), but not over them next to `[s]` (`calc/random/TEXT`).
+- General counts an exponent of 99 as one of three digits: 7.285972E+99 is `7,286E+99` in 11 characters and 7.285972E+98 is
+  `7,28597E+98` (`calc/random/far-exponents-shown`).
+- Excel has no subnormal numbers: they show as 0 (`shown`).
+- Of the scientific and the decimal form equally far from the number, General takes the decimal one only when it is the number
+  itself in 15 digits: 8.99999999999998E-06 is `9E-06` and 0.000009 is `0,000009`.

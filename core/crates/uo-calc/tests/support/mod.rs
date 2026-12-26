@@ -14,6 +14,83 @@ use uo_calc::formula::{FormulaAttrs, FormulaType};
 use uo_calc::store::{RichRun, RowMeta, SstDecoded, SstSource};
 use uo_calc::{JsString, SheetIx, Store};
 
+/// Whether `ours` is `ts` except for the numbers written with an exponent of 99 or more: Excel writes those with 14
+/// significant digits (`calc/fix-text/TEXT` of the conformance corpus), 0.9 with 15.
+pub fn far_exponent_digits(ours: &str, ts: &str) -> bool {
+    let (ours, ts) = (&ours.replace('\u{66b}', ","), &ts.replace('\u{66b}', ","));
+    // the 15 digits are themselves a rounding, so a last 5 can go either way
+    *ours == far_rounded(ts, 5) || *ours == far_rounded(ts, 4)
+}
+
+/// The text with its 15-digit numbers of |exponent| >= 99 rounded to 14 digits (`half` is added to the last digit). A
+/// number may touch the text before it (the operator `&`), so it is recognised by its 14 decimals and its exponent.
+fn far_rounded(t: &str, half: u64) -> String {
+    let b = t.as_bytes();
+    let (mut out, mut at) = (String::new(), 0);
+    for i in 1..b.len().saturating_sub(18) {
+        let far = i > at
+            && b[i - 1].is_ascii_digit()
+            && matches!(b[i], b'.' | b',')
+            && b[i + 1..i + 15].iter().all(u8::is_ascii_digit)
+            && b[i + 15] == b'E'
+            && matches!(b[i + 16], b'+' | b'-')
+            && (b[i + 17..].iter().take(3).filter(|c| c.is_ascii_digit()).count() == 3 || b[i + 17..].starts_with(b"99"));
+        if !far {
+            continue;
+        }
+        let v = (format!("{}{}", &t[i - 1..i], &t[i + 1..i + 15]).parse::<u64>().unwrap() + half) / 10;
+        let digits = format!("{v:014}");
+        let (int, fraction) = digits.split_at(digits.len() - 13);
+        let fraction = fraction.trim_end_matches('0');
+        out.push_str(&t[at..i - 1]);
+        out.push_str(int);
+        if !fraction.is_empty() {
+            out.push_str(&t[i..=i]);
+            out.push_str(fraction);
+        }
+        at = i + 15;
+    }
+    out.push_str(&t[at..]);
+    out
+}
+
+/// Whether two value texts (`n<16 hex>` for a number) differ only in the last digits of their numbers: the relative
+/// distance is at most `relative`, or the distance `absolute`. A text of the capture that is only a digest (`#…`) cannot be looked into.
+pub fn last_digits(ours: &str, ts: &str, relative: f64, absolute: f64) -> bool {
+    let digest = |t: &str| t.starts_with('#') && t.contains(':');
+    if digest(ours) && digest(ts) {
+        return true;
+    }
+    let (a, na) = value_numbers(ours);
+    let (b, nb) = value_numbers(ts);
+    a == b
+        && na.len() == nb.len()
+        && na.iter().zip(&nb).all(|(x, y)| {
+            x == y || (x.is_nan() && y.is_nan()) || {
+                let d = (x - y).abs();
+                d <= absolute || d <= relative * x.abs() || d <= relative * y.abs()
+            }
+        })
+}
+
+fn value_numbers(t: &str) -> (String, Vec<f64>) {
+    let (mut rest, mut nums) = (String::new(), Vec::new());
+    let mut i = 0;
+    while i < t.len() {
+        let hex = t.get(i + 1..i + 17).filter(|h| t.as_bytes()[i] == b'n' && h.bytes().all(|c| c.is_ascii_hexdigit()));
+        if let Some(bits) = hex.and_then(|h| u64::from_str_radix(h, 16).ok()) {
+            nums.push(f64::from_bits(bits));
+            rest.push('n');
+            i += 17;
+        } else {
+            let c = t[i..].chars().next().unwrap();
+            rest.push(c);
+            i += c.len_utf8();
+        }
+    }
+    (rest, nums)
+}
+
 pub fn captures_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/captures")
 }

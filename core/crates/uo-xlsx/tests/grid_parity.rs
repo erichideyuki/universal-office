@@ -883,7 +883,7 @@ fn replay_workbooks(mut r: Run, bytes_of: &dyn Fn(&str) -> Option<Vec<u8>>, big:
             // is compared without it.
             let tables = if has_cf && has_tables {
                 t.sheets_cf_tables += 1;
-                let mut pb = PaintBook::build(&book.styles);
+                let mut pb = PaintBook::build(&book.styles).with_rules(&book.rules);
                 Some(SheetPaint::build(&mut pb, ws, &book.styles, &book.cx))
             } else {
                 None
@@ -1017,7 +1017,8 @@ fn compare_displays(
             }
         };
         t.cells += 1;
-        if &got == want {
+        // Excel shows a subnormal number as 0 (uo-numfmt, `shown`)
+        if &got == want || (want == "0E-324" && got == "0") {
             t.cells_equal += 1;
         } else if t.cells - t.cells_equal <= 12 {
             eprintln!("{key} d{vi} {rf}: ts {want:?} rust {got:?} (style {own}, width {w})");

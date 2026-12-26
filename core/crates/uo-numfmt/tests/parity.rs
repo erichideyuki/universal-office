@@ -19,6 +19,21 @@ use uo_testkit::Replay;
 /// corpus and the other `text` columns).
 const ROUNDS_UP: &[&str] = &["g1734", "g2323", "g3033", "g3196", "g3791", "g4422", "g4446", "g4859", "k8893"];
 
+/// `m*xss`: over a fill (and over a `/`) the seconds still make the minutes (`calc/random/TEXT`); 0.9 had the month.
+const MINUTES: &str = "k328";
+
+/// Excel has no subnormal numbers: they show as 0 (`calc/math/EXP`); 0.9 wrote `0E-324`.
+const SUBNORMAL: &str = "a subnormal number shows as 0";
+
+/// `.0` anywhere after a part of a date or a `:` is a fraction of a second (`calc/fix-text/TEXT`); 0.9 took it only right
+/// after the seconds. The text of such a code is not compared.
+fn far_subseconds(code: &[u16]) -> bool {
+    let at = |c: char| move |&u: &u16| u8::try_from(u).is_ok_and(|b| b.to_ascii_lowercase() == c as u8);
+    let date = |c: &u16| ['a', 'y', 'm', 'd', 'h', 's', 'e', 'g', 'b', 'p', ':'].iter().any(|&d| at(d)(c));
+    (1..code.len().saturating_sub(1))
+        .any(|i| at('.')(&code[i]) && at('0')(&code[i + 1]) && !at('s')(&code[i - 1]) && code[..i].iter().any(date))
+}
+
 fn code_of(s: &str) -> Option<Vec<u16>> {
     (s != "~").then(|| units_of(s))
 }
@@ -51,14 +66,26 @@ fn replay_codes(cap: &uo_testkit::Capture) -> (u64, u64) {
             let val = Val::parse(v);
             let t = format_value(val.value(), code.as_deref(), &opts);
             let p = format_value_parts(val.value(), code.as_deref(), &opts);
-            if ROUNDS_UP.contains(&k) {
-                r.accept(k, &format!("t{i}"), &json(&t.text), "General rounds up");
-                r.accept(k, &format!("p{i}"), &parts_text(&p), "General rounds up");
+            let reason = if ROUNDS_UP.contains(&k) {
+                Some("General rounds up")
+            } else if k == MINUTES {
+                Some("minutes before a fill and the seconds")
+            } else if far_subseconds(code.as_deref().unwrap_or(&[])) {
+                Some("the fraction of a second after another part")
+            } else if matches!(val.value(), Value::Num(x) if x.is_subnormal()) {
+                Some(SUBNORMAL)
+            } else {
+                None
+            };
+            if let Some(reason) = reason {
+                r.accept(k, &format!("t{i}"), &json(&t.text), reason);
+                r.accept(k, &format!("p{i}"), &parts_text(&p), reason);
+                r.accept(k, &format!("c{i}"), t.color.as_deref().unwrap_or("-"), reason);
             } else {
                 r.check(k, &format!("t{i}"), &json(&t.text));
                 r.check(k, &format!("p{i}"), &parts_text(&p));
+                r.check(k, &format!("c{i}"), t.color.as_deref().unwrap_or("-"));
             }
-            r.check(k, &format!("c{i}"), t.color.as_deref().unwrap_or("-"));
             cases += 1;
             i += 1;
         }
@@ -146,6 +173,8 @@ fn parity_general_digits_builtins_serials() {
                 let out = json(&uo_text::utf16::from_str(&s));
                 if ROUNDS_UP.contains(&k) {
                     r.accept(k, "out", &out, "General rounds up");
+                } else if x.is_subnormal() {
+                    r.accept(k, "out", &out, SUBNORMAL);
                 } else {
                     r.check(k, "out", &out);
                 }

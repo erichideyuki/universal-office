@@ -2,10 +2,10 @@
 //! the argument checks Excel makes) and STOCKHISTORY (validated, then `#BUSY!`: no quote service). The argument
 //! modes (`any` at the member/set positions, `value` elsewhere, lifted) are the registry's.
 
-use crate::fnreg::{CallArgs, FnBody, FnContext};
+use crate::fnreg::{CallArgs, FnBody, FnContext, Throw};
 use crate::value::{ErrorCode, Scalar, Value};
 
-use super::super::shared::{R, arg, bodies, scalar, to_num_d};
+use super::super::shared::{R, Stop, arg, bodies, scalar, to_num_d};
 
 pub(super) const CUBE: &[(&str, FnBody)] = bodies![
     "CUBEMEMBER" => cube_plain,
@@ -72,5 +72,5 @@ fn stockhistory(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             }
         }
     }
-    Err(ErrorCode::Busy.into())
+    Err(Stop::Throw(Throw::Pending))
 }

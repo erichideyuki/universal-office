@@ -55,6 +55,8 @@ struct Tally {
     compared: usize,
     equal: usize,
     nan: usize,
+    /// Equal but for last digits that follow Excel now (`LAST_DIGITS`).
+    last_digits: usize,
     deferred: usize,
     /// Legacy formulas the TS rewrites with `@` (frontier A5): compared now / deferred because the rewrite reaches
     /// `SINGLE` (A4e).
@@ -73,10 +75,11 @@ struct Tally {
 impl Tally {
     fn report(&self, what: &str) -> String {
         format!(
-            "{what}: compared {} equal {} (NaN payload accepted {}) deferred {} (legacy @ cases, A5: {} compared, {} deferred by SINGLE (A4e); {} whole-column calls skipped in debug) | TS timeouts answered {} (slowest {:.1} ms) | random records {} | mismatch {}",
+            "{what}: compared {} equal {} (NaN payload accepted {}, last digits of Excel {}) deferred {} (legacy @ cases, A5: {} compared, {} deferred by SINGLE (A4e); {} whole-column calls skipped in debug) | TS timeouts answered {} (slowest {:.1} ms) | random records {} | mismatch {}",
             self.compared,
             self.equal,
             self.nan,
+            self.last_digits,
             self.deferred,
             self.legacy_compared,
             self.deferred_a5,
@@ -102,7 +105,15 @@ impl Tally {
         } else if is_nan_text(&ours) && is_nan_text(ts) {
             self.nan += 1;
             e.1 += 1;
-        } else if DIVERGENCES.iter().any(|(k, _)| key.starts_with(k)) {
+        } else if DIVERGENCES.iter().any(|(k, _)| k.strip_suffix('$').map_or(key.starts_with(k), |k| key == k))
+            || support::far_exponent_digits(&ours, ts)
+        {
+            e.1 += 1;
+        } else if LAST_DIGITS
+            .iter()
+            .any(|(n, relative, absolute, _)| n.split(' ').any(|n| n == f) && support::last_digits(&ours, ts, *relative, *absolute))
+        {
+            self.last_digits += 1;
             e.1 += 1;
         } else {
             self.mismatch.push(format!("{key}: rust {ours} ts {ts}"));
@@ -364,7 +375,8 @@ fn print(t: &Tally, what: &str) {
     }
 }
 
-/// Where the frozen TS was not Excel, measured in the conformance corpus: the calls (by the start of their key) and what
+/// Where the frozen TS was not Excel, measured in the conformance corpus: the calls (by the start of their key, the whole
+/// key before a `$`) and what
 /// Excel does.
 const DIVERGENCES: &[(&str, &str)] = &[
     ("fin-coupdaybs-224", "calc/fin/COUPDAYBS: settlement on day 0"),
@@ -372,6 +384,77 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("fin-coupdaysnc-224", "calc/fin/COUPDAYSNC: settlement on day 0"),
     ("fin-coupnum-224", "calc/fin/COUPNUM: settlement on day 0"),
     ("fin-couppcd-224", "calc/fin/COUPPCD: settlement on day 0"),
+    ("fin-coupdays-72", "calc/fin/COUPDAYS: the quarter of a settlement on 31 August"),
+    ("date-second-390", "calc/date/SECOND: hours, minutes and seconds are cut one after the other"),
+    ("fin-accrint-5", "calc/fin/ACCRINT: the calculation method FALSE"),
+    ("fin-oddfprice-4", "calc/fin/ODDFPRICE: a whole quasi-coupon period counts 1"),
+    ("fin-vdb-57", "calc/fin/VDB: a salvage over the cost"),
+    ("RATE#p0/ptnum", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p0@en-US/ennum", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p1/rCell", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p2/e21", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p2/p53p", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("fin-rate-2$", "calc/fin/RATE"),
+    ("fin-rate-20", "calc/fin/RATE"),
+    ("fin-rate-50", "calc/fin/RATE"),
+    ("fin-xirr-9", "calc/fin/XIRR: a text in an array"),
+    ("fin-xirr-10", "calc/fin/XIRR: a text in an array"),
+    ("XIRR#p0/aRagged", "calc/fin/XIRR: the number of dates is looked at first"),
+    ("XIRR#p1/aRagged", "calc/fin/XIRR: the number of dates is looked at first"),
+    ("IRR#p1/inf", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("IRR#p1/ninf", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("IRR#p1/e21", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("IRR#p1/p53p", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("fin-yield-64", "calc/fin/YIELD: a yield under 0"),
+    ("YIELD#p0", "110 years of coupons: 0.9 gave up after 100 steps, 2E-7 from the root"),
+    ("YIELD#p2/ptnum", "a coupon of 123456%: the steps of Excel do not converge"),
+    ("YIELD#p2@en-US/ennum", "a coupon of 123456%: the steps of Excel do not converge"),
+    ("YIELD#p3/denorm", "calc/fin/YIELD: a price near 0 or over the flows"),
+    ("YIELD#p3/ptnum", "calc/fin/YIELD: a price near 0 or over the flows"),
+    ("YIELD#p3@en-US/ennum", "calc/fin/YIELD: a price near 0 or over the flows"),
+    ("fix-cube-64", "calc/fix-cube/ISERROR: a pending function"),
+    ("fix-cube-65", "calc/fix-cube/ERROR.TYPE: a pending function"),
+    ("eng-imsin-44", "calc/eng/IMSIN"),
+    ("eng-imcos-44", "calc/eng/IMCOS"),
+    ("eng-imsec-15", "calc/eng/IMSEC"),
+    ("eng-imsec-44", "calc/eng/IMSEC"),
+    ("eng-imcsc-15", "calc/eng/IMCSC"),
+    ("eng-imcsc-44", "calc/eng/IMCSC"),
+    ("eng-imsech-44", "calc/eng/IMSECH"),
+    ("eng-imcsch-1", "calc/eng/IMCSCH"),
+    ("eng-imcsch-44", "calc/eng/IMCSCH"),
+    // the true value; 0.9 lost it in a cancellation or stopped the search early
+    ("CUMPRINC#p0", "calc/fin/CUMPRINC: a rate over 100%"),
+    ("BINOM.INV#p0", "BINOM.INV(7,0.5,0.5) is 3: its cumulative probability is 0.5 exactly"),
+    ("BETAINV#p2/e21", "BETAINV(0.95,2.5,1E+21) is 5.5E-21"),
+    ("BETAINV#p2/p53p", "BETAINV(0.95,2.5,2^53) is 6.1E-16"),
+    ("GAMMAINV#p0/denorm", "GAMMAINV(5E-324,2.5,2) is 1.8E-129"),
+    ("LOGNORM.DIST#p0/denorm", "LOGNORM.DIST(5E-324,...): the density is 0, not an error"),
+    ("fix-text-756", "calc/fix-text/TEXT: a time with only fractions of a second"),
+    ("text-concatenate-27", "calc/text/CONCATENATE: 14 digits from an exponent of 99"),
+    ("F.DIST.RT#p0/em7", "F.DIST.RT(1E-7,1,50) is 0.999748945086016: 0.9 lost it in 1 - x"),
+    ("F.DIST.RT#p2/ptnum", "F.DIST.RT(0.001,1,1234) is 0.974777993099702: 0.9 lost it in 1 - x"),
+    ("F.DIST.RT#p2@en-US/ennum", "F.DIST.RT(0.001,1,1234) is 0.974777993099702: 0.9 lost it in 1 - x"),
+    // e to a power under 1E-308 is 1; 0.9 had an error
+    ("EXP#p0/denorm", "EXP(5E-324) is 1"),
+    ("COSH#p0/denorm", "COSH(5E-324) is 1"),
+    ("TANH#p0/denorm", "TANH(5E-324) is 0"),
+    ("SECH#p0/denorm", "SECH(5E-324) is 1"),
+    ("IMPOWER#p1/denorm", "IMPOWER(x,5E-324) is 1"),
+    // parts of a number text, which has 14 digits from an exponent of 99
+    ("LEN#p0/denorm", "calc/text/CONCATENATE"),
+    ("LENB#p0/denorm", "calc/text/CONCATENATE"),
+    ("LOWER#p0/denorm", "calc/text/CONCATENATE"),
+    ("MIDB#p0/denorm", "calc/text/CONCATENATE"),
+    ("REPLACE#p0/denorm", "calc/text/CONCATENATE"),
+    ("REPLACEB#p0/denorm", "calc/text/CONCATENATE"),
+    ("TEXTSPLIT#p0/denorm", "calc/text/CONCATENATE"),
+    ("ENCODEURL#p0/denorm", "calc/text/CONCATENATE"),
+    // a NaN is not a value a cell can have
+    ("MULTINOMIAL#p0/nan", "no NaN in Excel"),
+    ("MULTINOMIAL#p1/nan", "no NaN in Excel"),
+    ("MULTINOMIAL#p2/nan", "no NaN in Excel"),
+    ("MULTINOMIAL#p3/nan", "no NaN in Excel"),
     ("COUPDAYBS#p0", "calc/fin/COUPDAYBS: settlement on day 0"),
     ("COUPDAYS#p0", "calc/fin/COUPDAYS: the 29 February 1900 is not a day of the period"),
     ("COUPDAYSNC#p0", "calc/fin/COUPDAYSNC: settlement on day 0"),
@@ -398,6 +481,33 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("math-floor.precise-15", "calc/math/FLOOR.PRECISE: an empty cell as the significance is 0"),
     ("FLOOR.PRECISE#p1/null", "calc/math/FLOOR.PRECISE: an empty cell as the significance is 0"),
     ("FLOOR.PRECISE#p1/rEmpty", "calc/math/FLOOR.PRECISE: an empty cell as the significance is 0"),
+];
+
+/// The functions whose value is computed in Excel's own order now, how far 0.9 was from it (relative, absolute) and where
+/// Excel's digits are compared: the corpus, not this replay, says that they are Excel's.
+const LAST_DIGITS: &[(&str, f64, f64, &str)] = &[
+    ("COMBIN COMBINA MULTINOMIAL EXP", 2.5e-13, 0.0, "calc/math"),
+    ("PMT IPMT CUMIPMT CUMPRINC", 1e-13, 0.0, "calc/fin"),
+    // the methods of Excel, bit for bit or nearly, where 0.9 went to the root
+    ("PRICE DURATION MDURATION ODDFPRICE CONVERT ACCRINT VDB", 2.5e-13, 0.0, "calc/fin, calc/eng/CONVERT"),
+    ("RATE", 1e-10, 1e-8, "calc/fin/RATE"),
+    ("IRR", 1e-10, 0.0, "calc/fin/IRR"),
+    ("XIRR", 0.0, 1.3e-8, "calc/rates/XIRR"),
+    ("YIELD ODDFYIELD", 1e-9, 2e-10, "calc/fin/YIELD"),
+    // 0.9 subtracted the interest from the payment
+    ("PPMT", 1e-13, 1e-9, "calc/fin/PPMT"),
+    (
+        "NORM.DIST NORMDIST NORM.S.DIST GAMMALN LOGNORM.DIST LOGNORMDIST LOGNORM.INV LOGINV EXPON.DIST EXPONDIST",
+        2.5e-13,
+        0.0,
+        "calc/stat-dist",
+    ),
+    ("WEIBULL.DIST WEIBULL GAMMA.DIST GAMMADIST GAMMA.INV GAMMAINV POISSON.DIST POISSON", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("CHISQ.TEST CHISQ.DIST CHISQ.DIST.RT CHIDIST CHISQ.INV.RT CHIINV", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("BETA.DIST BETADIST BETA.INV BETAINV T.DIST T.DIST.RT T.DIST.2T TDIST", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("F.DIST F.DIST.RT FDIST F.INV.RT FINV", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("BINOM.DIST BINOMDIST BINOM.DIST.RANGE NEGBINOM.DIST NEGBINOMDIST", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("Z.TEST ZTEST T.TEST TTEST F.TEST FTEST", 2.5e-13, 0.0, "calc/stat-dist"),
 ];
 
 /// The bank (35,299 cases in pt-BR): every case of a function with a body equal.

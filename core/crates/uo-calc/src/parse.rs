@@ -90,6 +90,8 @@ pub struct ParseOptions<'a> {
     /// `tools/excel-structref.ps1`, `tests/oracle/excel-structref.jsonl`) reads the column `:` in all of them; off (the
     /// default) is Excel. On only for the A2 replays of the TS captures.
     pub ts_table_colon: bool,
+    /// Keep the TS, whose `#` in `A1:B2#` is of the cell `B2` (the replays): in Excel it is of the area.
+    pub ts_corner_spill: bool,
 }
 
 const ERROR_CODES: [(&str, ErrorCode); 16] = [
@@ -426,8 +428,17 @@ impl FormulaParser {
         self.args.clear();
         let mut lx = Lexer { s, o, toks: &mut self.toks, ast, scratch: &mut self.scratch };
         lx.run()?;
-        let mut p =
-            Parser { s, toks: &self.toks, i: 0, ast, frames: &mut self.frames, args: &mut self.args, arr: &mut self.arr, host_col: o.col };
+        let mut p = Parser {
+            s,
+            toks: &self.toks,
+            i: 0,
+            ast,
+            frames: &mut self.frames,
+            args: &mut self.args,
+            arr: &mut self.arr,
+            host_col: o.col,
+            corner_spill: o.ts_corner_spill,
+        };
         p.parse_all()
     }
 }
@@ -1131,6 +1142,8 @@ struct Parser<'a> {
     args: &'a mut Vec<(NodeId, u32)>,
     arr: &'a mut Vec<Scalar>,
     host_col: u32,
+    /// [`ParseOptions::ts_corner_spill`]
+    corner_spill: bool,
 }
 
 /// The upper-cased text of an identifier and its prefix-stripped canonical function name.
@@ -1374,6 +1387,18 @@ impl<'a> Parser<'a> {
             && matches!(kind, Node::Cell { .. } | Node::Name { .. } | Node::Area { .. } | Node::Fn { .. } | Node::Paren(_))
         {
             self.i += 1;
+            // the # of A1:B2# is of the area, not of its last corner (`calc/entry/spill-corner`)
+            let (mut n, mut d) = (n, d);
+            if let (Node::Cell { .. }, [.., Frame::BinRight { op: PeekOp::Tok(Op::Colon), left, ldepth, min, inp }, Frame::Expr { .. }]) =
+                (kind, self.frames.as_slice())
+                && !self.corner_spill
+                && matches!(self.ast.node(*left), Node::Cell { .. })
+            {
+                let (left, ldepth, outer) = (*left, *ldepth, Frame::Expr { min: *min, inp: *inp });
+                (n, d) = self.make_bin(BinOp::Range, left, n, ldepth, d);
+                self.frames.truncate(self.frames.len() - 2);
+                self.frames.push(outer);
+            }
             let a = self.fn_node("ANCHORARRAY", Some("_xlfn."), &[n], None);
             self.check_depth(d + 1)?;
             return Ok(Step::Postfix(a, d + 1));

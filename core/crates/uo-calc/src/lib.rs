@@ -68,6 +68,7 @@ pub mod stats;
 pub mod store;
 pub mod strings;
 pub mod value;
+pub mod xlnum;
 
 pub use cell::{CellWrite, FileCell, WriteKind};
 pub use error::{CalcError, Result};

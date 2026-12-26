@@ -27,6 +27,8 @@ from pdfminer.utils import apply_matrix_pt, mult_matrix
 EDGE = 3.1
 # pieces of an edge this near (pt) are one line: the dashes of a dashed one
 GAP = 3.6
+# a piece as long as it is wide goes across, whatever a rounding makes of it
+SQUARE = 0.02
 # the hairline Excel draws over the strip of every edge
 HAIRLINE = 0.15
 
@@ -134,6 +136,8 @@ class Interpreter(PDFPageInterpreter):
         super().init_state(ctm)
         self.clips, self.clipping = [], False
         self.device.clip = None
+        # a line is 1 wide until the page says otherwise; pdfminer begins with 0
+        self.graphicstate.linewidth = 1
 
     def do_BT(self):
         self.device.bt += 1
@@ -272,7 +276,7 @@ def paints(paths, w, h):
                     continue
                 if min(dx, dy) > EDGE:
                     fills.append((fill, *b))
-                elif dy <= dx:
+                elif dy <= dx + SQUARE:
                     strips.append(('h', fill, dy, (b[1] + b[3]) / 2, b[0], b[2]))
                 else:
                     strips.append(('v', fill, dx, (b[0] + b[2]) / 2, b[1], b[3]))

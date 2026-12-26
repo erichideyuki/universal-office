@@ -373,6 +373,7 @@ pub fn format_value_parts_into(value: Value<'_>, code: Option<&[u16]>, opts: &Fo
             }
         }
         Value::Num(x) => {
+            let x = shown(x);
             // a non-finite number overflows before the code is looked at
             if !x.is_finite() {
                 buf.reset();
@@ -406,6 +407,7 @@ pub fn format_value_parts_with(value: Value<'_>, fmt: &Format, opts: &FormatOpti
                 buf.set_overflow(None);
                 return;
             }
+            let x = shown(x);
             match &fmt.parsed {
                 None => {
                     buf.reset();
@@ -546,6 +548,11 @@ fn text_of_parts(opts: &FormatOptions<'_>, buf: &mut FormatBuf, out: &mut Vec<u1
             gap.fill(ch);
         }
     }
+}
+
+/// The number Excel shows: a subnormal one, which a cell can hold, is 0 (`calc/math/EXP`).
+fn shown(x: f64) -> f64 {
+    if x.is_subnormal() { 0.0 } else { x }
 }
 
 /// [`format_general`] appended to `out` with the scratch of `buf` (no allocation once both are warm).

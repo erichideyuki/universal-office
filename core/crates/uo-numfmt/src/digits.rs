@@ -157,7 +157,7 @@ pub fn format_general(x: f64, loc: &FormatLocale, budget: i32) -> String {
 /// [`format_general`] appended to `out`.
 pub(crate) fn general_into(x: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &mut GenScratch) {
     let budget = budget.min(MAX_GENERAL_BUDGET);
-    if x == 0.0 {
+    if crate::shown(x) == 0.0 {
         out.push('0');
         return;
     }
@@ -215,7 +215,14 @@ fn general_body(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &m
         if !sci.is_empty() {
             let es = (read_decimal(sci, &loc.decimal, tmp) - a).abs();
             let ed = (read_decimal(dec, &loc.decimal, tmp) - a).abs();
-            if es < ed * (1.0 - 1e-9) || (a < 1e-4 && ed > a * 1e-12 && es <= ed * (1.0 + 1e-9)) {
+            // of two that are equally far the decimal wins only when it is the number itself in 15 digits (which
+            // 8.99999999999998E-06 is not: `calc/stat-dist/NEGBINOM.DIST`)
+            let mut inexact = || {
+                decimal_digits_into(a, 20, &mut d.int, &mut d.frac);
+                trimmed_len(&d.frac) > frac_len
+            };
+            let equally_far = a < 1e-4 && es <= ed * (1.0 + 1e-9) && (ed > a * 1e-12 || inexact());
+            if es < ed * (1.0 - 1e-9) || equally_far {
                 out.push_str(sci);
                 return;
             }
@@ -242,6 +249,7 @@ fn read_decimal(s: &str, pat: &str, tmp: &mut String) -> f64 {
 /// The scientific General form appended to `out` (nothing when it does not fit).
 fn sci_general(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, d: &mut Digits) {
     let mut e = math::floor(math::log10(a));
+    let mut most = i64::MAX;
     for _pass in 0..2 {
         // `E±dd`: the exponent text on the stack
         let mut exp = [0u8; 40];
@@ -263,11 +271,15 @@ fn sci_general(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, d: &mu
             }
         });
         let exp_str = ascii_str(slice(&exp, 0, exp_len));
-        let room = i64::from(budget) - i64::try_from(exp_str.len()).unwrap_or(i64::MAX); // mantissa digits + ","
+        // Excel counts an exponent of 99 as one of three digits (`calc/math/EXP`, `calc/text/far-exponents`)
+        let wide = i64::from(e.abs() == 99.0);
+        let room = i64::from(budget) - i64::try_from(exp_str.len()).unwrap_or(i64::MAX) - wide; // mantissa digits + ","
         if room < 1 {
             return;
         }
-        let dec = if room >= 3 { room - 2 } else { 0 };
+        // (a number rounded up to the next power has no more decimals than it was rounded to)
+        let dec = most.min(if room >= 3 { room - 2 } else { 0 });
+        most = dec;
         decimal_digits_into(a / math::pow(10.0, e), usize::try_from(dec).unwrap_or(0), &mut d.int, &mut d.frac);
         if d.int.len() > 1 {
             e += 1.0;

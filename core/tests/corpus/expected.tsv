@@ -4,51 +4,25 @@
 calc/cmp	documents=2 in-part=2
 calc/contract	documents=1
 calc/core	documents=14 in-part=11
-calc/core/SHEETS	679=9 680=8
 calc/date	documents=23 in-part=9
-calc/date/SECOND	390=15 390:text=1
 calc/db	documents=12 in-part=12
 calc/dyn	documents=21 in-part=2
 calc/eng	documents=54
 calc/eng/BESSELK	76=1
-calc/eng/CONVERT	115=1 211=1 615=1
 calc/eng/ERFC	21=1 6=1
 calc/eng/ERFC.PRECISE	21=1 6=1
-calc/eng/IMCOS	44=15
 calc/eng/IMCOT	42=3 44=10
-calc/eng/IMCSC	10=1 11=1 15=2 44=7
-calc/eng/IMCSCH	10=1 11=1 44=2 48=2
+calc/eng/IMCSC	10=1 11=1 44=8
+calc/eng/IMCSCH	44=1 48=2
 calc/eng/IMLOG2	22=1
-calc/eng/IMSEC	15=2 44=2
-calc/eng/IMSECH	44=2
-calc/eng/IMSIN	44=2
 calc/eng/IMTAN	15=1
-calc/entry	documents=9 in-part=3
-calc/entry/rewrite	79:local=2
-calc/entry/spill-corner	2=16 2:text=5
-calc/entry/table-spaces	1:formula=2 1:local=2 4:formula=2 4:local=2 8:formula=2 8:local=2
+calc/entry	documents=12 in-part=4
+calc/entry/table-brackets-lost	13:formula=2 13:local=2 15:formula=2 15:local=2 18:formula=2 18:local=2
 calc/fin	documents=55 in-part=11
-calc/fin/ACCRINT	5=13 5:text=5
-calc/fin/COUPDAYS	72=14 72:text=1
 calc/fin/CUMIPMT	16=1
-calc/fin/CUMPRINC	1=1 7=1
-calc/fin/DURATION	18=1 29=1
-calc/fin/IPMT	2=1 43=1 8=2
-calc/fin/IRR	10=1 11=1 2=3 3=3 4=1 5=3 6=1
-calc/fin/MDURATION	43=1
-calc/fin/ODDFPRICE	4=9
-calc/fin/ODDFYIELD	1=4 12=4 17=4 2=4 22=4 27=4 3=6 32=4 37=4 42=4 47=4 48=4 49=4 50=4 7=4
-calc/fin/PMT	101=1 105=1 106=1 108=1 109=1 112=1 112:cells=2 113=1 23=2 24=1 64=1 65=1 67=1 69=1 86=1 91=1 95=1 96=1 97=1
-calc/fin/PPMT	12=1 13=1 33=1 9=1
-calc/fin/PRICE	16=1 20=1
-calc/fin/RATE	1=2 10=3 12=4 14=3 15=1 16=5 17=15 2=16 20=16 20:text=5 21=3 22=15 26=2 2:text=5 3=3 31=2 36=2 4=15 40=2 41=2 42=2 45=2 46=2 47=2 5=4 50=16 50:text=5 51=2 52=3 53=2 54=2 57=2 57:cells=4 58=2 6=2 7=3 9=1
-calc/fin/VDB	33=2 57=15
-calc/fin/XIRR	1=7 10=16 10:text=5 11=8 13=8 14=6 2=6 3=8 4=8 5=8 9=16 9:text=5
-calc/fin/YIELD	1=2 10=1 100=3 101=3 102=3 11=3 12=2 15=8 16=1 17=5 2=2 20=3 21=3 23=4 24=1 25=2 27=3 28=2 29=2 3=2 30=2 31=1 32=3 33=1 34=3 35=3 36=1 38=1 39=3 4=1 40=4 42=1 43=6 44=5 45=6 46=4 47=3 48=2 49=3 5=1 50=4 52=2 53=1 54=4 55=5 56=3 57=1 58=4 59=4 6=1 60=1 61=3 62=2 64=16 64:text=8 65=3 69=3 7=1 74=3 79=3 8=3 84=3 89=3 9=1 94=3 99=3
+calc/fin/YIELD	52=1
 calc/fix-bessel	documents=2
 calc/fix-cube	documents=10 in-part=3
-calc/fix-cube/ERROR.TYPE	65=16
-calc/fix-cube/ISERROR	64=16
 calc/fix-db	documents=2
 calc/fix-elapsed	documents=1
 calc/fix-elapsed/TEXT	572=1 574=1 576=1 578=1 580=1 581=3 582=1 583=3 584=1 585=6
@@ -57,69 +31,54 @@ calc/fix-math	documents=6 in-part=1
 calc/fix-stat	documents=5
 calc/fix-sum	documents=18
 calc/fix-text	documents=1
-calc/fix-text/TEXT	756=2
 calc/fix-value	documents=3
 calc/implicit	documents=1
 calc/info	documents=15 in-part=10
 calc/locale	documents=5
-calc/locale/syntax	fn-single:shown=1 ref-at:shown=1
 calc/lookup	documents=13 in-part=1
 calc/math	documents=76
-calc/math/COMBIN	13=1
-calc/math/COMBINA	11=1
-calc/math/EXP	31:text=5 33:text=7
 calc/math/MINVERSE	13=1
-calc/math/MULTINOMIAL	10=2 13=3 25=1 9=2
 calc/numfmt	documents=10
+calc/random	documents=24 in-part=4
+calc/random/left	1=1 10=1 11=1 12=1 13=5 14=4 15=3 16=1 17=1 18=1 19=1 2=1 20=1 21=1 22=1 23=16 23:text=8 24=1 25=6 26=1 27=1 28=16 28:text=8 29=14 29:text=6 3=1 30=16 30:text=8 31=14 31:text=6 32=1 33=1 34=1 35=1 36=1 37=13 37:text=2 38=14 38:text=6 39=1 4=1 40=1 41=1 42=1 43=1 44=1 45=1 46=1 47=1 48=1 49=1 5=1 50=1 51=4 52=6 53=1 54=1 55=5 56=5 57=1 58=4 59=5 6=1 60=4 61=5 62=3 63=2 64=5 65=1 66=2 67=16 67:text=5 68=1 69=1 7=1 70=4 71=1 72=1 73=1 74=1 75=1 8=1 9=1
 calc/rates	documents=3
-calc/rates/XIRR	1=8 10=8 11=8 12=8 13=7 14=8 15=8 16=8 17=8 18=8 19=8 2=8 20=7 21=8 22=8 23=8 24=8 25=7 26=16 26:text=5 27=8 28=8 29=8 3=8 30=7 31=8 32=7 33=7 34=8 35=7 36=8 37=7 38=8 39=8 4=8 40=8 5=8 6=8 7=8 8=8 9=8
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
-calc/stat-dist/BETA.DIST	0d001_0d5_8_false=1 0d001_1_8_true=1 0d001_2d5_0d5_false=1 0d001_2d5_2_false=1 0d001_2d5_8_false=1 0d001_30_0d5_false=2 0d001_30_0d5_true=2 0d001_30_2_false=2 0d001_30_2_true=2 0d001_30_8_false=2 0d001_30_8_true=1 0d2_0d5_8_false=1 0d2_2d5_2_true=1 0d2_2d5_8_false=1 0d2_30_0d5_true=1 0d2_30_2_false=1 0d2_30_2_true=1 0d2_30_8_false=1 0d2_30_8_true=1 0d5_1_0d5_false=1 0d5_1_0d5_true=1 0d5_30_0d5_true=1 0d5_30_2_false=1 0d5_30_8_false=1 0d8_0d5_2_true=1 0d8_0d5_8_false=1 0d8_30_2_true=1 0d8_30_8_false=1 0d999_0d5_0d5_true=1 0d999_1_8_false=1 0d999_2d5_0d5_true=1 0d999_2d5_2_false=1
-calc/stat-dist/BETA.INV	0d001_0d5_0d5=1 0d001_0d5_2=1 0d05_0d5_0d5=1 0d5_1_2=1 0d95_0d5_8=1 0d999_2d5_8=1 0d999_30_2=1
-calc/stat-dist/BETADIST	0d2_2d5_2_0_1=1 0d2_2d5_2_0_qomitqtrue=1 0d2_2d5_2_qomitqtrue_1=1 0d2_2d5_2_qomitqtrue_qomitqtrue=1
-calc/stat-dist/BINOM.DIST	1_10_0d99_true=1 1_10d9_0d99_true=1 2d7_10_0d99_true=1 2d7_10d9_0d99_true=1 3_10_0d99_true=1 3_10d9_0d99_true=1 5_10_0d01_false=1 5_10_0d99_false=1 5_10_0d99_true=1 5_10d9_0d01_false=1 5_10d9_0d99_false=1 5_10d9_0d99_true=1 big-0_1000_0d3_false=2 big-0_1000_0d3_true=2 big-10_1000_0d3_false=2 big-10_1000_0d3_true=1 big-10_1000_0d5_true=2 big-150_1000_0d3_false=1 big-150_1000_0d3_true=2 big-150_1000_0d5_true=2 big-900_1000_0d5_false=3
-calc/stat-dist/BINOM.DIST.RANGE	100_0d3_0_10=1 100_0d3_0_5=1 100_0d3_0_7=1 100_0d3_3_10=1 100_0d3_3_5=1 100_0d3_3_7=1 100_0d3_7_10=1 100_0d5_0_10=2 100_0d5_0_5=1 100_0d5_0_7=1 100_0d5_3_10=2 100_0d5_3_7=1 100_0d5_7_10=2 10_0d3_7_7=1 10_0d3_7_qomitqtrue=1
-calc/stat-dist/BINOMDIST	7_10_0d3_false=1
-calc/stat-dist/CHIDIST	30_10=1 3d84_1=1 500_1=2 500_10=2
+calc/stat-dist/BETA.DIST	0d2_30_8_true=1 0d8_0d5_2_true=1 0d999_0d5_0d5_true=1
+calc/stat-dist/BETA.INV	0d95_0d5_8=1 0d999_2d5_8=1 0d999_30_2=1
+calc/stat-dist/BINOM.DIST	big-10_1000_0d3_true=2 big-10_1000_0d5_true=3 big-150_1000_0d3_true=1 big-150_1000_0d5_true=2 big-500_1000_0d5_true=1
+calc/stat-dist/BINOM.DIST.RANGE	100_0d3_0_10=1 100_0d3_0_5=1 100_0d3_0_7=1 100_0d3_3_10=1 100_0d3_3_5=1 100_0d3_3_7=1 100_0d3_7_10=1 100_0d5_0_5=2 100_0d5_0_7=2 100_0d5_3_5=2 100_0d5_3_7=2 100_0d5_7_10=1 10_0d3_3_7=1
 calc/stat-dist/CHIINV	0d999_10=1
-calc/stat-dist/CHISQ.DIST	0d001_100_false=2 0d001_100_true=2 0d001_10_true=1 0d001_2_true=1 0d001_3d7_true=1 0d5_100_false=1 0d5_100_true=2 0d5_3d7_true=1 100_100_false=2 100_10_false=1 100_3d7_false=1 10_100_false=2 10_100_true=1 10_10_false=1 10_3d7_false=1 1500_100_false=2 1_100_false=1 1_100_true=1 1_10_false=1 1_10_true=1 30_100_false=2 30_100_true=2 30_10_false=1 3d84_100_false=2 3d84_100_true=2 3d84_10_true=1 500_100_false=2 500_10_false=2 500_3d7_false=2
-calc/stat-dist/CHISQ.DIST.RT	100_10=1 100_3d7=1 1500_100=2 30_10=1 3d84_1=1 500_1=2 500_10=2 500_3d7=1
+calc/stat-dist/CHISQ.DIST.RT	100_1=1 30_3d7=1
 calc/stat-dist/CHISQ.INV	0d001_10=1 0d05_100=1 0d999_10=1 0d999_3d7=1 1en10_3d7=1
 calc/stat-dist/CHISQ.INV.RT	0d95_100=1 0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2
 calc/stat-dist/CONFIDENCE.T	0d001_2d5_50d9=1 0d5_0d5_50d9=1 0d5_2d5_10=1 0d999_0d5_10=2 0d999_0d5_50d9=2 0d999_2d5_10=2 0d999_2d5_2=1 0d999_2d5_50d9=2
-calc/stat-dist/EXPON.DIST	1_10_false=1
-calc/stat-dist/F.DIST	0d001_10d5_1_true=1 0d001_10d5_4_false=1 0d001_10d5_50_false=1 0d001_1_1_false=1 0d001_1_4_true=1 0d001_1_50_false=1 0d001_3_1_true=1 0d001_3_50_false=1 0d5_10d5_4_false=1 0d5_10d5_50_false=2 0d5_1_4_false=1 0d5_1_4_true=1 0d5_1_50_true=1 0d5_3_1_false=1 0d5_3_50_false=1 10000_10d5_1_true=2 10000_10d5_4_false=1 10000_10d5_4_true=1 10000_10d5_50_false=2 10000_1_1_false=1 10000_1_1_true=1 10000_1_50_false=2 10000_3_1_true=1 10000_3_4_false=1 10000_3_50_false=2 100_10d5_1_true=1 100_10d5_4_false=1 100_10d5_50_false=2 100_1_50_false=2 100_3_4_false=1 100_3_50_false=2 10_10d5_1_false=1 10_10d5_4_false=1 10_10d5_50_false=2 10_1_4_false=1 10_3_1_false=1 10_3_4_false=1 10_3_50_false=1 1_10d5_4_false=1 1_1_50_false=1 1_3_50_false=2 2d5_10d5_1_false=1 2d5_10d5_50_false=2 2d5_1_4_true=1 2d5_1_50_false=1
-calc/stat-dist/F.DIST.RT	0d001_10d5_4=1 0d001_1_1=1 0d001_1_4=1 0d001_1_50=2 0d5_1_4=1 0d5_1_50=1 10000_10d5_1=1 10000_10d5_50=2 10000_1_50=2 10000_3_50=2 100_10d5_50=2 100_1_50=1 100_3_1=1 100_3_50=2 10_10d5_50=1 10_1_50=1 10_3_50=1 2d5_10d5_50=1 2d5_3_50=1
+calc/stat-dist/F.DIST	0d5_1_4_true=1 10000_10d5_1_true=2 10000_10d5_4_true=1 10000_1_1_true=1 10000_3_1_true=1 100_10d5_1_true=1
+calc/stat-dist/F.DIST.RT	0d001_10d5_4=1 0d5_1_4=1 0d5_3_1=1 10_10d5_50=1 10_1_50=1 10_3_50=1 2d5_10d5_50=1 2d5_3_50=1
 calc/stat-dist/F.INV	0d001_10d5_4=1 0d001_3_4=1 0d05_10d5_1=1 0d05_1_1=1 0d05_1_50=1 0d5_1_4=1 0d5_3_50=1 0d95_10d5_50=1 0d95_1_4=1 0d95_1_50=1 0d999_10d5_1=1 0d999_3_1=1 0d999_3_50=1 1en10_1_50=1
-calc/stat-dist/F.INV.RT	0d001_10d5_1=1 0d001_10d5_4=1 0d001_1_4=1 0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d95_1_1=1 0d999_10d5_4=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_50=1 1en10_1_1=1 1en10_1_4=1 1en10_3_1=1
+calc/stat-dist/F.INV.RT	0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d999_10d5_4=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_50=1 1en10_1_1=1 1en10_1_4=1 1en10_3_1=1
 calc/stat-dist/F.TEST	f.test-text=1
-calc/stat-dist/FDIST	100_3_50=2 2d5_3_50=1
+calc/stat-dist/FDIST	2d5_3_50=1
 calc/stat-dist/GAMMA	0d001=1 100d5=2 170d5=2 171=1 171d2=2 33d3=2 n170d5=3
-calc/stat-dist/GAMMA.DIST	0d001_10_0d5_false=1 0d001_10_0d5_true=1 0d001_10_2_false=1 0d001_10_2_true=2 0d001_1_2_true=1 0d001_2d5_0d5_true=1 0d5_100_0d5_false=2 0d5_100_0d5_true=2 0d5_100_2_false=2 0d5_100_2_true=2 0d5_10_0d5_false=1 0d5_10_0d5_true=1 0d5_10_2_false=1 0d5_10_2_true=1 0d5_2d5_2_true=1 10_100_0d5_false=1 10_100_0d5_true=1 10_100_2_false=2 10_100_2_true=2 1_100_0d5_false=1 1_100_0d5_true=2 1_100_2_false=2 1_100_2_true=2 1_10_0d5_true=1 1_10_2_true=1 200_100_0d5_false=2 200_10_0d5_false=2 200_10_2_false=1 200_2d5_0d5_false=1 200_2d5_2_false=1 3_100_0d5_false=1 3_100_2_false=2 3_100_2_true=2 3_10_0d5_true=1 3_10_2_false=1 3_10_2_true=1 50_100_0d5_false=1 50_100_2_false=1 50_10_0d5_false=1 50_10_2_false=1 50_1_0d5_false=1 50_2d5_0d5_false=1
-calc/stat-dist/GAMMA.INV	0d001_0d3_0d5=1 0d5_0d3_0d5=1 0d5_10_0d5=1 0d5_2d5_2=1
-calc/stat-dist/GAMMADIST	0d5_2d5_2_true=1
+calc/stat-dist/GAMMA.DIST	0d5_100_0d5_true=1 1_100_2_true=1
+calc/stat-dist/GAMMA.INV	0d001_0d3_0d5=1 0d5_0d3_0d5=1
 calc/stat-dist/HYPGEOM.DIST	1_4_5_20_false=1 1_4_5_20_true=1 1_5_12_20_false=1 2_4_12_20_true=1 2_5_5_40_false=1 4_4_12_40_false=1 4_5_12_40_false=1 4_5_5_40_false=1 5_5_12_20_false=1 bad0-qsqq1q=1 bad0-true=1 bad4-0=1 bad4-n1=1 bad4-null=1 bad4-true=1 big-30_100_300_600_false=1 big-30_100_300_600_true=1 big-70_100_300_600_false=1
-calc/stat-dist/LOGNORM.DIST	0d001_0_0d5_false=2 0d001_0_2_false=1 0d001_1d2_0d5_false=2 1000_0_0d5_false=2 1000_0_2_false=1 1000_1d2_0d5_false=2 10_1d2_0d5_false=1
 calc/stat-dist/LOGNORM.INV	0d3_0_2=1
-calc/stat-dist/NEGBINOM.DIST	100_10_0d3_false=1 100_10_0d5_false=1 100_1_0d3_false=1 100_1_0d3_true=1 100_3_0d3_false=2 100_3_0d9_false=2 1_10_0d05_false=1 20_10_0d05_false=1 20_10_0d05_true=1 20_3_0d3_false=1 20_3_0d5_true=1 20_3_0d9_false=1 5_1_0d9_false:text=7 5_3_0d05_true=1
-calc/stat-dist/NEGBINOMDIST	20_3_0d3=1 20_3_0d9=1
+calc/stat-dist/NEGBINOM.DIST	20_10_0d05_true=1 20_10_0d5_false=1 20_3_0d05_true=1
 calc/stat-dist/NORM.INV	0d9_n2d5_2=1
 calc/stat-dist/NORM.S.DIST	n10_true=1 n37d5_true=1
 calc/stat-dist/NORM.S.INV	0d2=1 0d8=1
 calc/stat-dist/NORMSDIST	n10=1 n37d5=1
 calc/stat-dist/NORMSINV	0d2=1 0d8=1
-calc/stat-dist/POISSON.DIST	1000_900_false=1 100_1_false=2 100_900_true=3 1_0d001_false=1 1_50_false=1 1_50_true=1 20_0d001_false=2 20_1_false=1 2d9_50_true=1 5_0d001_false=1
-calc/stat-dist/T.DIST	0_3d7_false=1 100000_2_false=1 100000_3d7_false=1 100_2_false=1 10_2_false=1 1d96_1000_true=1 1d96_3d7_false=1 2d5_1000_true=1 2d5_30_false=1 4_1000_false=1 4_10_false=1 n10_1000_true=1 n10_10_true=1 n10_2_false=1 n10_30_true=1 n1d5_1000_true=1 n1d5_10_true=1 n1d5_30_true=1 n1d5_3d7_true=1 n3_1000_true=2 n3_10_true=1 n3_30_true=1 n40_1000_false=2 n40_1000_true=2 n40_10_false=1 n40_10_true=1 n40_1_true=1 n40_30_true=1 n40_3d7_true=1
-calc/stat-dist/T.DIST.2T	100000_10=1 100000_2=1 100_10=1 100_2=1 10_1000=1 10_2=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1 4_2=1
-calc/stat-dist/T.DIST.RT	100000_1=1 100000_10=1 100000_2=1 100_10=1 100_2=1 10_10=1 10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
+calc/stat-dist/T.DIST	1d96_1000_true=1 2d5_1000_true=1 n10_1000_true=1 n1d5_1000_true=1 n1d5_10_true=1 n1d5_30_true=1 n1d5_3d7_true=1 n3_1000_true=2 n3_10_true=1 n3_30_true=1
+calc/stat-dist/T.DIST.2T	10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
+calc/stat-dist/T.DIST.RT	100000_1=1 10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
 calc/stat-dist/T.INV	0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d9_1000=1 0d9_30=1
 calc/stat-dist/T.INV.2T	0d001_1=1 0d001_10=1 0d001_1000=1 0d025_1000=1 0d025_2=1 0d1_1000=2 0d25_1000=2 0d25_30=1 0d5_1000=1 0d5_30=1 0d75_1000=3 0d75_30=1 0d95_1000=1 0d975_1000=1 0d975_30=1 0d999_1000=2 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_1=1 1en10_2=1
 calc/stat-dist/T.TEST	1-1=1 1.9-1=1 2-2=1 2-3=1 arr=1 pair-text=1 text=1
-calc/stat-dist/TDIST	100_10_1=1 100_10_1d5=1 100_10_2=1 1d96_10_1=1 1d96_10_1d5=1 1d96_10_2=1
+calc/stat-dist/TDIST	1d96_10_1=1 1d96_10_1d5=1 1d96_10_2=1
 calc/stat-dist/TINV	0d001_1=1 0d001_10=1
 calc/stat-dist/TTEST	legacy=1
-calc/stat-dist/WEIBULL.DIST	0d001_0d5_3d3_false=1 0d001_1_1_true=1 20_1_1_false=1 20_2d5_3d3_false=2 3_2d5_1_false=1
 calc/stat-dist/Z.TEST	3_null=1 arr=1
 calc/stat-ets	documents=4
 calc/stat-ets/FORECAST.ETS	dup-avg=14 dup-avg:text=3 dup-sum=15 dup-sum:text=7 f-noisy-1=14 f-noisy-1:text=5 f-noisy-1d5=14 f-noisy-1d5:text=5 f-noisy-2=14 f-noisy-2:text=7 f-noisy-5=14 f-noisy-5:text=5 f0-noisy=14 f0-noisy:text=3 f0-seas=14 f0-seas6=14 f0-seas6:text=7 f0-seas:text=5 gap-time=13 gap-time:text=5 hole=14 hole0=14 hole0:text=3 hole:text=5 season-big=14 season-big:text=6 short=15 short:text=6 text-time=14 text-time:text=5 text-value=14 text-value:text=5
@@ -133,7 +92,6 @@ calc/stat-reg/LOGEST	arr=1 big=1 big:cells=2 col-GH=1 col-GH-noconst=1 col-GH-no
 calc/stat-reg/TREND	colin=2 const0=1 nox=1 nox:cells=2 simple=1
 calc/structref	documents=1 in-part=1
 calc/text	documents=62 in-part=3
-calc/text/CONCATENATE	27=15
 files/doc	documents=11
 files/edits	documents=10
 files/formulas	documents=2
@@ -150,44 +108,28 @@ playback/ppt	documents=21 in-part=7
 playback/ppt/pb-midia-2	film=128 film-by=8421
 playback/ppt/pb-texto	ink=3 ink-by=0.41
 playback/probes	documents=17
-sheet/cells	documents=15 in-part=4
-sheet/cells/cell-borders	p1:edge-look=0.25 p1:edges=1.22
-sheet/cells/cell-borders-grid	p1:edge-look=1.86 p1:edges=1.03
-sheet/cells/cell-bw	p1:edge-look=5.81 p1:edges=0.01
-sheet/cells/cell-cf	p1:fills=0.28 p1:pictures=20 p1:pictures-lost=20
-sheet/cells/cell-edges	p2:edge-look=0.01 p2:edges=0.01
-sheet/cells/cell-gradient	p1:fills=0.77 p1:pictures=3 p1:pictures-lost=3
-sheet/cells/cell-rich	p1:far=0.84 p1:moved=2.24
-sheet/cells/cell-turned-auto	p1:far=6.65 p1:moved=103.26
-sheet/cells/cell-turned-auto-80	p1:far=4.85 p1:moved=81.8
-sheet/cells/cell-turned-wrap	p1:extra=1 p1:far=32.81 p1:lost=3 p1:moved=47.13
+sheet/cells	documents=52 in-part=5
+sheet/cells/base-tops	p10:far=0.75 p10:moved=0.75 p11:far=0.79 p11:moved=0.79 p12:far=0.79 p12:moved=0.79 p13:far=0.79 p13:moved=0.79 p5:far=0.79 p5:moved=0.79 p7:far=1.63 p7:moved=5.03 p8:far=1.87 p8:moved=6.11
 sheet/edit	documents=34
 sheet/find	documents=12
 sheet/open	documents=31
-sheet/print	documents=141 in-part=28
-sheet/print/cal-calibri16	p1:far=0.83 p1:moved=0.83
-sheet/print/dr-break-col	p2:drawing-lost=1
-sheet/print/dr-break-row	p1:drawing-extra=3 p2:drawing-extra=2
+sheet/print	documents=146 in-part=32
 sheet/print/dr-chart-pie	p1:drawing-far=2.59 p1:drawing-moved=6.26
 sheet/print/dr-chartsheet	p2:drawing-far=0.64 p2:drawing-moved=0.64
 sheet/print/dr-chartsheet-default	p2:drawing-far=1.31 p2:drawing-moved=1.31
 sheet/print/dr-chartsheet-p	p2:drawing-far=2.42 p2:drawing-moved=6.63
-sheet/print/dr-crop-rot	p1:pictures=2 p1:pictures-by=16
 sheet/print/dr-pic-offsets	p1:pictures=4 p1:pictures-by=38.18
-sheet/print/dr-rich	p1:far=2.18 p1:moved=8.3
 sheet/print/dr-scale150	p4:drawing-far=0.65 p4:drawing-font=0.71 p4:drawing-moved=0.65 p7:drawing-font=0.17
 sheet/print/dr-shapes	p1:pictures=2 p1:pictures-lost=2 p2:pictures=1 p2:pictures-lost=1
-sheet/print/fonts	p1:edges=0.01 p1:far=1.83 p1:moved=2.53 p2:far=1.58 p2:moved=1.58
-sheet/print/fonts-cal	p1:edges=0.01
-sheet/print/hf-codes	p1:far=0.74 p1:moved=1.46 p2:far=0.74 p2:moved=1.46
-sheet/print/hf-styles	p1:extra=1 p1:far=0.83 p1:lost=1 p1:moved=0.83
-sheet/print/overflow	p1:far=9.84 p1:moved=13.66 p2:far=9.43 p2:moved=12.97
-sheet/print/papers	p1:far=46.08 p1:moved=26.02
-sheet/print/s-demo	p1:far=0.66 p1:moved=0.66
-sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=63.27 p11:drawing-parts-lost=1 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.74 p2:moved=0.74 p3:far=5.86 p3:moved=22.13 p4:far=2.69 p4:moved=4.74 p5:edges=0.04 p5:far=1.13 p5:moved=1.13
+sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=64.5 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.66 p2:moved=0.66 p3:far=5.78 p3:moved=21.65 p4:far=2.61 p4:moved=3.88
+sheet/random	documents=8 in-part=3
+sheet/random/borders	p1:edge-look=2.55 p1:edges=0.19
+sheet/random/borders-grid	p1:edge-look=1.72 p1:edges=0.27
+sheet/random/fonts-zoom	p1:far=0.74 p1:moved=0.74
+sheet/random/turned	p1:far=1.7 p1:moved=14.52 p2:far=1.6 p2:moved=16.3
+sheet/random/turned-wrap	p1:extra=18 p1:far=350.3 p1:look=1 p1:lost=21 p1:moved=54.42 p2:extra=5 p2:far=13.73 p2:lost=6 p2:moved=13.73
 sheet/text	documents=4
 sheet/values	documents=12 in-part=1
-sheet/values/a-cells	Valores!H11=1
 slides/b1a	documents=38 in-part=36
 slides/b1a/0003	boxes=13 boxes-moved=13 boxes-moved-by=22.38 chars=3 dy=0.74 edits=3 lines=3 links=1 moved=6 moved-by=3.31 pictures=1 pictures-by=89.33 shapes=1 shapes-by=99 width=2 width-by=9.7
 slides/b1a/0010	boxes=382 boxes-extra=325 boxes-far=7600.7 boxes-moved=9 boxes-moved-by=41.67 dx=11.24 dy=0.59 links=10 links-moved=6 links-moved-by=166.46 moved=2 moved-by=11.91 paint=105 paint-by=17655 shapes=48 shapes-by=4559 sizes=1 sizes-by=8 stroke=29 stroke-by=5.69 width=1 width-by=18.02

@@ -26,9 +26,7 @@ const DECLARED: &[(&str, &str)] = &[
     ("fonts", "font: Aptos Narrow (theme-less minor font) has no metric-compatible open font; right/centred texts move"),
     ("overflow", "font: Aptos Narrow substituted; overflowing right/centred texts move"),
     ("hf-styles", "Excel writes \"a&B\" for \"a&&b\"; Aptos Narrow bold italic substituted"),
-    ("hf-codes", "Arial bold 14 header: GDI ascent from VDMX (+6 dots)"),
     ("s-showcase", "Aptos Narrow has no metric twin: right and centred texts move"),
-    ("cal-calibri16", "a 55.7-character column of a 16 pt Normal font: 6 dots of column fraction"),
     ("s-demo", "accounting format: GDI advances of the padded number (0.56 pt)"),
 ];
 
@@ -256,12 +254,10 @@ const DECLARED_DR: &[(&str, &str)] = &[
         "dr-pic-offsets",
         "an offset past its cell: Excel prints a 0.02 pt sliver of the first pixel column, we print nothing; a 10 px high picture is resampled by Excel to 48 x 20 px",
     ),
-    ("dr-crop-rot", "a cropped picture: Excel embeds the cropped pixels in the box, we place the whole picture clipped to it"),
     (
         "dr-shapes",
         "shadows: Excel rasterizes the shadow of the shape and of its text at its resolution; ours is one colour image + soft mask",
     ),
-    ("dr-rich", "cells: in a row made higher by another size the texts of a rich cell are 1.3 to 2.2 pt too high"),
 ];
 
 /// The differences of a drawings case (empty = equal): pages, the cell runs (each Excel run a Rust run explains, or one

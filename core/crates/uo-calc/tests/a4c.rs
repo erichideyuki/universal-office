@@ -109,7 +109,7 @@ fn zero_alloc_scalar_paths() {
         "CUMIPMT(0.01,36,A#*100+70000,1,12,0)",
         "AMORDEGRC(2400,B#,B#+100,300,1,0.15,1)",
         "ODDLPRICE(B#,B#+900,B#-30,0.05,0.06,100,2,1)",
-        "ODDFYIELD(B#,B#+2000,B#-30,B#+60,0.05,98,100,2,0)",
+        "ODDFYIELD(B#,EDATE(B#+60,66),B#-30,B#+60,0.05,98,100,2,0)",
     ];
     let fin: Vec<String> = (1..=n)
         .map(|i| {

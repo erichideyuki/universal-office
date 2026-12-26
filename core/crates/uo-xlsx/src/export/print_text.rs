@@ -116,18 +116,35 @@ impl Text<'_> {
         e
     }
 
-    /// The ascent, the descent and the row of a line.
-    fn metrics(&self, a: usize, b: usize) -> (f64, f64, f64) {
-        let mut m = (0.0, 0.0, 0.0);
+    /// Of a line, what is over it and under it, its row, and its height alone, without the space between two rows.
+    fn metrics(&self, a: usize, b: usize) -> (f64, f64, f64, f64) {
+        let mut m = (0.0, 0.0, 0.0, 0.0);
         let runs = self.runs(a, b);
         let of = runs.iter().filter_map(|r| self.looks.get(r.2)).chain(self.looks.first().filter(|_| runs.is_empty()));
         for l in of {
             let p = l.f.p();
             // a raised or lowered run counts as one of the text's size
             let full = if l.shift == 0.0 { p } else { PFont { emp: math::round(l.f.emp * 1.5), ..p } };
-            m = (math::max(m.0, full.ascent()), math::max(m.1, full.descent()), math::max(m.2, full.row()));
+            m = (
+                math::max(m.0, full.top()),
+                math::max(m.1, full.descent()),
+                math::max(m.2, full.row()),
+                math::max(m.3, full.top() + full.under_row() + DEV),
+            );
         }
         m
+    }
+
+    /// What a line has under it at 100 %, its lowered texts too.
+    fn descent(&self, a: usize, b: usize) -> f64 {
+        let runs = self.runs(a, b);
+        let of = runs.iter().filter_map(|r| self.looks.get(r.2)).chain(self.looks.first().filter(|_| runs.is_empty()));
+        of.fold(0.0, |d, l| {
+            let p = l.f.at_full_size();
+            // lowered by a fifth of the text's size, which is half again its own
+            let lowered = if l.shift > 0.0 { p.emp * 1.5 * 0.2 } else { 0.0 };
+            math::max(d, math::floor(lowered + math::max(p.descent(), p.under_row())))
+        })
     }
 
     /// Lines of at most `max` dots: `(from, to, ends a paragraph)`. A word that is wider is cut where it fits.
@@ -256,7 +273,14 @@ pub(super) fn decorations(fonts: &Fonts, t: &TextItem) -> Vec<(f64, f64)> {
     if t.underline == 0 && !t.strike {
         return out;
     }
-    let f = RFont { var: t.var, family: t.family.clone(), m: fonts.metrics(&t.family, t.var), emp: t.size_pt / PT, size_pt: t.size_pt };
+    let f = RFont {
+        var: t.var,
+        family: t.family.clone(),
+        m: fonts.metrics(&t.family, false, t.var),
+        emp: t.size_pt / PT,
+        full: t.size_pt / PT,
+        size_pt: t.size_pt,
+    };
     let (mid, thick) = underline(fonts, &f);
     match t.underline {
         0 => {}
@@ -274,8 +298,8 @@ pub(super) struct Args<'a, 'b> {
     pub book: &'a Book,
     pub fonts: &'a Fonts,
     pub cache: &'a mut FontCache,
-    /// `SheetGeom::row_text` of the row.
-    pub row_info: (bool, f64, f64),
+    /// `SheetGeom::row_descent` of the row.
+    pub row_desc: f64,
     /// A pixel of the screen (dots).
     pub px: f64,
     pub buf: &'b mut uo_numfmt::FormatBuf,
@@ -323,7 +347,7 @@ fn text_of<'a>(a: &mut Args<'a, '_>, xf: Option<&CellXf>, zoom: f64) -> Text<'a>
         let Some(va) = va else { return (f, 0.0) };
         let emp = math::round(f.emp * 2.0 / 3.0);
         let shift = if va == "superscript" { -math::round(f.emp / 2.0) } else { math::round(f.emp * 0.2) };
-        (RFont { emp, size_pt: emp * PT, ..f }, shift)
+        (RFont { emp, full: math::round(f.full * 2.0 / 3.0), size_pt: emp * PT, ..f }, shift)
     };
     let of_cell = |va: Option<&str>| {
         let (f, shift) = raised(base.clone(), va);
@@ -379,6 +403,10 @@ fn text_of<'a>(a: &mut Args<'a, '_>, xf: Option<&CellXf>, zoom: f64) -> Text<'a>
     t
 }
 
+fn font_of<'a>(xf: Option<&CellXf>, styles: &'a crate::read::model::Styles) -> Option<&'a Font> {
+    xf.and_then(|x| at(&styles.fonts, x.font_id))
+}
+
 /// Whether the cell's text goes on several lines.
 pub(super) fn wraps(xf: &CellXf) -> bool {
     let is = |a: &Option<String>| matches!(a.as_deref(), Some("justify" | "distributed"));
@@ -419,8 +447,8 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
     let mut text = text_of(&mut a, xf, zoom);
     let Some(rf) = text.looks.first().map(|l| l.f.clone()) else { return };
     let p = rf.p();
-    // the cell's own font, whatever the runs of a rich text are
-    let pad = text.base.p().pad();
+    // the cell's own font, whatever the runs of a rich text are; of a raised or lowered text it is the smaller one
+    let pad = if a.g.print.as_ref().is_some_and(|p| p.rich.is_some()) { text.base.p().pad() } else { p.pad() };
     let b = match a.grid.merge_at(a.r, a.c) {
         None => Place { x: a.x, w: a.w, y: a.y, h: a.h, merged: false },
         Some(mg) => {
@@ -455,7 +483,7 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
     let indent = if level > 0.0 && matches!(ha, Some("left" | "right" | "distributed")) { level * spaces() } else { 0.0 };
 
     if turn != 0.0 {
-        turned(items, &a, &text, &b, turn, ha, va);
+        turned(items, &a, &text, &b, turn, ha, va, xf.is_some_and(wraps));
         return;
     }
     let wrap = !numeric && xf.is_some_and(wraps);
@@ -517,21 +545,39 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
     }
 
     // the baselines
-    let m: Vec<(f64, f64, f64)> = lines.iter().map(|l| text.metrics(l.0, l.1)).collect();
+    let m: Vec<(f64, f64, f64, f64)> = lines.iter().map(|l| text.metrics(l.0, l.1)).collect();
     let total: f64 = m.iter().map(|m| m.2).sum();
-    let (custom, auto_h, row_desc) = a.row_info;
-    let bottom = if custom || b.merged || wrap || zoom == 100.0 { b.y + b.h } else { b.y + auto_h };
-    let last = m.last().copied().unwrap_or((0.0, 0.0, 0.0));
+    let last = m.last().copied().unwrap_or_default();
     let spread = matches!(va, "justify" | "distributed") && lines.len() > 1;
     let gap = if spread { math::max(0.0, (b.h - total) / (lines.len() - 1) as f64) } else { 0.0 };
     let top = match va {
         "top" | "justify" => b.y,
         "distributed" if spread => b.y,
-        "center" | "distributed" => b.y + math::floor((b.h - total) / 2.0),
-        // the last line stands on the row's largest descent
+        "center" | "distributed" => {
+            // the first line is as high as its glyphs
+            let over = (b.h - total - m.first().map_or(0.0, |f| f.3 - f.2)) / 2.0;
+            b.y + if over < 0.0 { math::ceil(over) } else { math::floor(over) }
+        }
+        // the last line stands on the row's largest descent, the one of a merged range on its own
         _ => {
-            let desc = if b.merged { last.1 } else { math::max(row_desc, last.1) };
-            bottom - desc - 1.0 - (total - last.2) - last.0 - DEV
+            let geom = &a.plan.geom;
+            let px = if b.merged {
+                let size = font_of(xf, styles).and_then(|f| f.size).unwrap_or(geom.normal_size);
+                math::max(
+                    geom.descent_px(None, geom.normal_size, geom.normal_bold),
+                    geom.descent_px(Some(&text.base.family), size, a.paint.font.bold),
+                )
+            } else {
+                a.row_desc
+            };
+            let mut under = geom.under(px, &a.plan.normal);
+            if facts.is_some_and(|f| f.rich.is_some()) && !b.merged {
+                // a rich text is as much over that as its last line goes less down
+                let own = lines.last().map_or(0.0, |l| text.descent(l.0, l.1));
+                under = math::max(under, 2.0 * under - own);
+            }
+            let k = zoom / 100.0;
+            b.y + b.h + DEV - (under + DEV) * k - (total - last.2) - last.0 - DEV
         }
     };
     let mut bases = Vec::with_capacity(lines.len());
@@ -629,7 +675,10 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
         put(items, &text, (from, to), x, base, Some(clip), cell, matches!(ha, "center"), None);
         // under a number only as long as it is
         let under = if numeric { (x, x + w) } else { (b.x + pad, b.x + b.w - (pad - 2.0 * DEV)) };
-        accounting(items, &text, (from, to), base, under);
+        // Excel cuts what goes over the bottom of a row that is only as high as its text and the lines under it
+        let lines_px = super::accounting_px(font_of(xf, styles), font_of(xf, styles).and_then(|f| f.size).unwrap_or(0.0));
+        let bottom = if b.h <= m.2 + lines_px * a.px + 1.0 { clip[3] } else { f64::INFINITY };
+        accounting(items, &text, (from, to), base, under, bottom);
     }
 }
 
@@ -682,14 +731,19 @@ fn put(
 }
 
 /// The accounting underline: under the whole cell, at the descent.
-fn accounting(items: &mut PageItems, t: &Text<'_>, (from, to): (usize, usize), base: f64, (x0, x1): (f64, f64)) {
+fn accounting(items: &mut PageItems, t: &Text<'_>, (from, to): (usize, usize), base: f64, (x0, x1): (f64, f64), bottom: f64) {
     let look = t.runs(from, to).first().and_then(|r| t.looks.get(r.2));
     let Some((l, u)) = look.and_then(|l| Some((l, l.underline.filter(|u| u.accounting)?))) else { return };
     let thick = underline(t.fonts, &l.f).1 * l.f.emp;
     let first = base + l.f.m.win_descent * l.f.emp / l.f.m.upem + thick / 2.0;
     for k in 0..1 + u8::from(u.double) {
         let y = first + f64::from(k) * 2.0 * thick;
-        items.lines.push(([x0, y, x1, y], thick, l.color.to_string(), &[]));
+        // the second line is cut at the bottom of the cell
+        let (top, end) = (y - thick / 2.0, math::min(y + thick / 2.0, bottom));
+        if end > top {
+            let y = (top + end) / 2.0;
+            items.lines.push(([x0, y, x1, y], end - top, l.color.to_string(), &[]));
+        }
     }
 }
 
@@ -727,10 +781,12 @@ fn words(
     }
 }
 
-/// Turned text (1 to 90 up, 91 to 180 down) and stacked text (255), measured with 90, 45, 20, -90 and -45 degrees.
-fn turned(items: &mut PageItems, a: &Args<'_, '_>, t: &Text<'_>, b: &Place, turn: f64, ha: Option<&str>, va: &str) {
+/// Turned text (1 to 90 up, 91 to 180 down) and stacked text (255), measured with 90, 45, 20, -90 and -45 degrees. Straight up
+/// or down a text that wraps goes on several lines as long as the row is high, less 24 dots, side by side.
+#[allow(clippy::too_many_arguments)]
+fn turned(items: &mut PageItems, a: &Args<'_, '_>, t: &Text<'_>, b: &Place, turn: f64, ha: Option<&str>, va: &str, wrap: bool) {
     let end = t.units.iter().position(|&u| u == 0x0A || u == 0x0D).unwrap_or(t.units.len());
-    let (_, desc, row) = t.metrics(0, end);
+    let (_, desc, row, _) = t.metrics(0, end);
     let asc = row - desc;
     let cell = [b.x, b.x + b.w];
     let clip = [math::max(a.clip_x[0], 0.0), 0.0, a.clip_x[1], a.plan.page_h];
@@ -771,25 +827,42 @@ fn turned(items: &mut PageItems, a: &Args<'_, '_>, t: &Text<'_>, b: &Place, turn
     let degrees = if up { turn } else { turn - 90.0 };
     let angle = degrees * std::f64::consts::PI / 180.0;
     let (sin, cos) = (math::sin(angle), math::cos(angle));
-    let w = t.width(0, end);
     let general = match (up, degrees >= 90.0) {
         (true, false) | (false, true) => "left",
         _ => "right",
     };
-    // the box of the turned line, and what Excel leaves on each side of it
-    let (wide, tall) = (w * cos + row * sin, w * sin + row * cos);
+    // what Excel leaves on each side of the box of the turned line
     let (l, r) = match (up, degrees >= 90.0) {
         (true, true) => (14.0, 15.0),
         (true, false) => (20.0, 10.0),
         (false, true) => (18.0, 11.0),
         (false, false) => (15.0, 14.0),
     };
-    let x = place(ha.unwrap_or(general), b.x + l, b.x + b.w - r, wide);
-    let under = desc * cos - (5.0 * sin + 13.0 * cos);
-    let y = place(va, b.y + 20.0, b.y + b.h + under, tall);
-    // the start of the baseline: the line turns up about its lower left corner, down about its upper left one
-    let (x, base, turn) = if up { (x + asc * sin, y + w * sin + asc * cos, -angle) } else { (x + desc * sin, y + asc * cos, angle) };
-    put(items, t, (0, end), x, base, Some(clip), cell, false, Some(turn));
+    // measured with 11 pt; those of another font follow its padding (20 dots there)
+    let more = t.base.at_full_size().pad() - 20.0;
+    let ext = row - DEV - desc - t.looks.first().map_or(0.0, |l| l.f.p().ascent());
+    // a smaller page has all of it smaller, but for the 8 dots of the printer and what is before a text straight down
+    let k = a.plan.zoom / 100.0;
+    let (l, r) = ((l + more) * if up || degrees < 90.0 { k } else { 1.0 }, (r + more) * k + if degrees >= 90.0 { ext } else { 0.0 });
+    let below = |v: f64| (v + DEV) * k - DEV;
+    let lines = if wrap && degrees >= 90.0 { t.wrap(math::max(1.0, b.h - 24.0)) } else { vec![(0, end, true)] };
+    let n = lines.len() as f64;
+    let mut before = 0.0;
+    for (from, to, _) in lines {
+        let to = if n > 1.0 { t.trimmed(from, to) } else { to };
+        let w = t.width(from, to);
+        // the box of the line, and of all of them
+        let (wide, tall) = (w * cos + row * sin, w * sin + row * cos);
+        let x = place(ha.unwrap_or(general), b.x + l, b.x + b.w - r, wide + (n - 1.0) * row);
+        // the first line is the left one of a text that goes up, and the right one of a text that goes down
+        let x = x + row * if up { before } else { n - 1.0 - before };
+        before += 1.0;
+        let under = desc * cos - (below(5.0 + more) * sin + below(13.0) * cos);
+        let y = place(va, b.y + (20.0 + more) * k, b.y + b.h + under, tall);
+        // the start of the baseline: the line turns up about its lower left corner, down about its upper left one
+        let (x, base, turn) = if up { (x + asc * sin, y + w * sin + asc * cos, -angle) } else { (x + desc * sin, y + asc * cos, angle) };
+        put(items, t, (from, to), x, base, Some(clip), cell, false, Some(turn));
+    }
 }
 
 /// The last column a text without wrapping reaches over the empty cells after it (`last` = its cell's when it does not):

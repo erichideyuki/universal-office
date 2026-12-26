@@ -114,7 +114,7 @@ impl Viewer {
     pub fn new(book: &Book, generation: u32, clock: CfClock) -> Viewer {
         Viewer {
             styles: StyleTable::build(&book.styles),
-            pbook: PaintBook::build(&book.styles),
+            pbook: PaintBook::build(&book.styles).with_rules(&book.rules),
             measure: MeasureTable::new(),
             res: SlidesResources::new(),
             enc: SlidesEncoder::new(generation),

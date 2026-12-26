@@ -408,6 +408,9 @@ fn translate_section(raw: &[u16], date: bool, locale: &ValueLocale, k: &Letters)
             continue;
         }
         if ch == c(b'@') {
+            if date {
+                return None;
+            }
             has_at = true;
             s.push(ch);
             i += 1;
@@ -421,11 +424,8 @@ fn translate_section(raw: &[u16], date: bool, locale: &ValueLocale, k: &Letters)
                     if last_time == 0 {
                         return None;
                     }
-                    if last_time == b's' {
-                        s.push(c(b'.'));
-                    } else {
-                        s.extend([c(b'\\'), ch]);
-                    }
+                    // the fraction of a second, after any part of a date (`h,00` is `18,66`)
+                    s.push(c(b'.'));
                     subsec = true;
                     continue;
                 }

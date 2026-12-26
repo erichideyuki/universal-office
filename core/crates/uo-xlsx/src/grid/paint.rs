@@ -82,6 +82,8 @@ pub struct PaintBook {
     borders: Vec<BorderSet>,
     normal_color: Option<Color>,
     nan_color: Color,
+    /// `SheetRules::ts_gradient_axis`.
+    ts_gradient_axis: bool,
 }
 
 fn font_paint(f: &Font, pal: &mut Palette) -> FontPaint {
@@ -100,6 +102,12 @@ impl PaintBook {
         b.nan_color = b.palette.intern("#NaNNaNNaN");
         b.sync(styles);
         b
+    }
+
+    /// The model with the rules of a book.
+    #[must_use]
+    pub fn with_rules(self, rules: &crate::rules::SheetRules) -> PaintBook {
+        PaintBook { ts_gradient_axis: rules.ts_gradient_axis, ..self }
     }
 
     /// Resolves the entries the XfPool added since the last call.
@@ -153,7 +161,15 @@ impl PaintBook {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
     pub fn fill_paint(&self, f: FillRef, x: f64, y: f64, w: f64, h: f64, ox: f64, oy: f64) -> FillPaint<'_> {
-        fill_paint(&self.arena, f, x, y, w, h, ox, oy)
+        let paint = fill_paint(&self.arena, f, x, y, w, h, ox, oy);
+        if self.ts_gradient_axis
+            && let (FillPaint::Linear { stops, .. }, FillRef::Id(i)) = (&paint, f)
+            && let Some(PaintFill::Linear { degree, .. }) = self.arena.get(i as usize)
+        {
+            let (p0, p1) = super::paint_rules::fill::ts_axis(*degree, x, y, w, h);
+            return FillPaint::Linear { p0, p1, stops };
+        }
+        paint
     }
 
     /// The border set of `styles.borders[i]`.

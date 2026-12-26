@@ -552,16 +552,21 @@ fn factdouble(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 #[must_use]
 pub fn binomial(n: f64, k: f64) -> f64 {
     let k = if k > n - k { n - k } else { k };
+    if k.is_nan() || k <= 0.0 {
+        return 1.0;
+    }
+    // Excel's order, bit for bit on 4,032 pairs: each factor over the next divisor, and n itself at the end
+    let d = n - k;
     let mut r = 1.0;
     let mut i = 1.0;
-    while i <= k {
-        r *= (n - k + i) / i;
+    while i < k {
+        r *= (d + i) / (i + 1.0);
         if !r.is_finite() {
             break;
         }
         i += 1.0;
     }
-    r
+    r * n
 }
 
 fn combin(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -636,29 +641,37 @@ fn lcm(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     Ok(num(l))
 }
 
+/// Excel adds decimal logarithms: those of 1 to the sum of the arguments, less those of 1 to each one, the last argument
+/// first. So `MULTINOMIAL(10)` is 0.999999999999999.
 fn multinomial(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     let mut xs = Vec::new();
     atp_list(a, ctx, &mut xs)?;
-    let (mut s, mut r) = (0.0, 1.0);
-    for &x in &xs {
-        if x < 0.0 {
+    let mut total = 0.0;
+    for x in &mut xs {
+        if *x < 0.0 {
             return Ok(err(ErrorCode::Num));
         }
-        let k = trunc(x);
-        if s + k > 170.0 {
+        *x = trunc(*x);
+        total += *x;
+        // (a NaN too: the sums below count up to it)
+        if total.is_nan() || total > 170.0 {
             return Ok(err(ErrorCode::Num));
         }
+    }
+    let mut s = 0.0;
+    let mut each = |n: f64, sign: f64| {
         let mut i = 1.0;
-        while i <= k {
-            s += 1.0;
-            r = (r * s) / i;
+        while i <= n {
+            s += sign * cr_log10(i);
             i += 1.0;
         }
+    };
+    each(total, 1.0);
+    for &k in xs.iter().rev() {
+        each(k, -1.0);
     }
-    if s > 170.0 {
-        return Ok(err(ErrorCode::Num));
-    }
-    f(r)
+    let t = s * core::f64::consts::LN_10;
+    f(if t < 0.0 { 1.0 / xl_exp(-t) } else { xl_exp(t) })
 }
 
 fn seriessum(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {

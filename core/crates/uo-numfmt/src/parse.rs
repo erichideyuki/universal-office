@@ -229,6 +229,28 @@ fn eq_ci(s: &[u16], lit: &str) -> bool {
     s.len() == lit.len() && starts_with_ci(s, lit)
 }
 
+/// Whether an elapsed time (`[h]`, `[mm]`, `[s]`) is among the brackets outside of the literals: the one part of a date that
+/// [`strip_quoted`] takes out.
+fn has_elapsed(raw: &[u16]) -> bool {
+    let find = |ch: char, from: usize| raw.get(from..).and_then(|r| r.iter().position(|&c| c == cu(ch))).map(|p| p + from);
+    let mut i = 0;
+    while let Some(&c) = raw.get(i) {
+        if c == cu('"') {
+            i = find('"', i + 1).unwrap_or(raw.len());
+        } else if c == cu('\\') || c == cu('_') || c == cu('*') {
+            i += 1;
+        } else if c == cu('[') {
+            let j = find(']', i + 1).unwrap_or(raw.len());
+            if is_elapsed(&to_lowercase(raw.get(i + 1..j).unwrap_or(&[]))) {
+                return true;
+            }
+            i = j;
+        }
+        i += 1;
+    }
+    false
+}
+
 /// `raw.replace(/"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/g, '')` (`.` excludes the line terminators).
 fn strip_quoted(raw: &[u16]) -> U {
     let is_lt = |c: u16| matches!(c, 0x0A | 0x0D | 0x2028 | 0x2029);
@@ -407,6 +429,11 @@ pub(crate) fn parse_section(raw: &[u16]) -> Section {
     let date_like =
         probe.iter().any(|&c| u8::try_from(c).is_ok_and(|b| matches!(b.to_ascii_lowercase(), b'y' | b'm' | b'd' | b'h' | b's')))
             || (0..probe.len()).any(|i| probe.get(i..).is_some_and(|r| starts_with_ci(r, "am/pm") || starts_with_ci(r, "a/p")));
+    // `:.0` alone is a time too, of nothing but the fraction of its seconds (`calc/fix-text/TEXT`)
+    let colon = bare.windows(3).any(|w| w == [cu(':'), cu('.'), cu('0')]);
+    // and so is a `.0` with an elapsed time as the only part of a date
+    let subsec = (colon || has_elapsed(raw)) && !remove_dot_zeros(&bare).iter().any(|&c| c == cu('0') || c == cu('#') || c == cu('?'));
+    let date_like = date_like || subsec;
     let has_digit = {
         let b = if date_like { remove_dot_zeros(&bare) } else { bare };
         b.iter().any(|&c| c == cu('0') || c == cu('#') || c == cu('?'))
@@ -415,9 +442,12 @@ pub(crate) fn parse_section(raw: &[u16]) -> Section {
     let len = raw.len();
     let find = |ch: char, from: usize| raw.get(from..).and_then(|r| r.iter().position(|&c| c == cu(ch))).map(|p| p + from);
     let mut i = 0;
+    // a part of a date or a `:` came before, looked for in the tokens up to `looked`
+    let (mut in_date, mut looked) = (false, 0);
     while i < len {
         let ch = raw.get(i).copied().unwrap_or(0);
         let next = raw.get(i + 1).copied();
+        in_date = in_date || ch == cu(':');
         if ch == cu('"') {
             let j = find('"', i + 1).unwrap_or(len);
             push_lit(&mut toks, raw.get(i + 1..j).unwrap_or(&[]));
@@ -499,10 +529,12 @@ pub(crate) fn parse_section(raw: &[u16]) -> Section {
             continue;
         }
         if ch == cu('.') {
-            // .0/.00/.000 right after the seconds = fraction of a second
+            // .0/.00/.000 anywhere after a part of a date or a `:` = fraction of a second, also in `h.00` or `ss" ".0`
             let n = raw.get(i + 1..).unwrap_or(&[]).iter().take_while(|&&c| c == cu('0')).count();
-            let prev_s = matches!(toks.last(), Some(Tok::Dt { c: b's', .. } | Tok::El { c: b's', .. }));
-            if n > 0 && date_like && prev_s {
+            let is_date = |t: &Tok| matches!(t, Tok::Dt { .. } | Tok::El { .. } | Tok::AmPm { .. });
+            in_date = in_date || toks.get(looked..).is_some_and(|t| t.iter().any(is_date));
+            looked = toks.len();
+            if n > 0 && date_like && in_date {
                 toks.push(Tok::Subsec(n));
                 i += n + 1;
                 continue;
@@ -644,12 +676,15 @@ fn resolve_minutes(toks: &mut [Tok]) {
             }
             Tok::Dt { c: b'M', n } => {
                 let n = *n;
-                let mut before_s = false;
+                let (mut before_s, mut over) = (false, false);
                 for u in toks.iter().skip(i + 1) {
-                    if matches!(u, Tok::Lit { .. } | Tok::Skip(_)) {
+                    over |= matches!(u, Tok::Fill(_) | Tok::Slash);
+                    if matches!(u, Tok::Lit { .. } | Tok::Skip(_) | Tok::Fill(_) | Tok::Slash) {
                         continue;
                     }
-                    before_s = matches!(u, Tok::Dt { c: b's', .. } | Tok::El { c: b's', .. });
+                    // the fraction of a second is as good as the seconds: `m.0` and even `d/m.0` have minutes
+                    // (over a `/` or a fill the elapsed seconds are not: `m/[s]` has the month)
+                    before_s = matches!(u, Tok::Dt { c: b's', .. } | Tok::Subsec(_)) || (!over && matches!(u, Tok::El { c: b's', .. }));
                     break;
                 }
                 if !after_el_m

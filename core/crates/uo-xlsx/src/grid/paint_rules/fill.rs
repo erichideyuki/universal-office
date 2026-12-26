@@ -204,6 +204,16 @@ pub enum FillPaint<'a> {
     },
 }
 
+/// The axis the TS gives a linear gradient (`SheetRules::ts_gradient_axis`): along the diagonal of the cell at 45 degrees, so the
+/// lines of one colour are square to it.
+pub(crate) fn ts_axis(degree: f64, x: f64, y: f64, w: f64, h: f64) -> ((f64, f64), (f64, f64)) {
+    let rad = (math::rem(degree, 360.0) * std::f64::consts::PI) / 180.0;
+    let (dx, dy) = (math::cos(rad), math::sin(rad));
+    let half = (math::abs(dx) + math::abs(dy)) / 2.0;
+    let at = |s: f64| (x + (0.5 + s * dx * half) * w, y + (0.5 + s * dy * half) * h);
+    (at(-1.0), at(1.0))
+}
+
 /// The pixels above which the TS gives up on the path gradient and paints the first stop.
 pub const PATH_GRADIENT_MAX_PIXELS: u64 = 4_000_000;
 
@@ -226,11 +236,12 @@ pub fn fill_paint<'a>(arena: &'a [PaintFill], f: FillRef, x: f64, y: f64, w: f64
             let rad = (math::rem(*degree, 360.0) * std::f64::consts::PI) / 180.0;
             let (dx, dy) = (math::cos(rad), math::sin(rad));
             let half = (math::abs(dx) + math::abs(dy)) / 2.0;
-            FillPaint::Linear {
-                p0: (x + (0.5 - dx * half) * w, y + (0.5 - dy * half) * h),
-                p1: (x + (0.5 + dx * half) * w, y + (0.5 + dy * half) * h),
-                stops,
-            }
+            // Excel turns the gradient in a square and stretches it to the cell: the lines of one colour at 45 degrees go from
+            // corner to corner. The axis is square to those lines (`sheet/cells/gradient-angles`, 20 angles)
+            let (gx, gy) = (dx / w, dy / h);
+            let k = half / (gx * gx + gy * gy);
+            let (cx, cy) = (x + w / 2.0, y + h / 2.0);
+            FillPaint::Linear { p0: (cx - gx * k, cy - gy * k), p1: (cx + gx * k, cy + gy * k), stops }
         }
         PaintFill::Path { left, right, top, bottom, stops } => {
             let (pw, ph) = (math::max(1.0, math::round(w)), math::max(1.0, math::round(h)));
@@ -355,8 +366,15 @@ mod tests {
         };
         let f = FillRef::resolve(&g, &mut pal, &mut arena);
         let FillPaint::Linear { p0, p1, .. } = fill_paint(&arena, f, 0.0, 0.0, 100.0, 50.0, 0.0, 0.0) else { panic!("linear") };
-        // 45 degrees runs corner to corner of the stretched cell
-        assert!((p0.0 - 0.0).abs() < 1e-9 && (p0.1 - 0.0).abs() < 1e-9 && (p1.0 - 100.0).abs() < 1e-9 && (p1.1 - 50.0).abs() < 1e-9);
+        // at 45 degrees the corners of the other diagonal have the colour in the middle, and those of this one the ends
+        let t = |x: f64, y: f64| {
+            let (dx, dy) = (p1.0 - p0.0, p1.1 - p0.1);
+            ((x - p0.0) * dx + (y - p0.1) * dy) / (dx * dx + dy * dy)
+        };
+        for (x, y, want) in [(0.0, 0.0, 0.0), (100.0, 0.0, 0.5), (0.0, 50.0, 0.5), (100.0, 50.0, 1.0)] {
+            assert!((t(x, y) - want).abs() < 1e-9, "{x} {y}");
+        }
+        assert!(ts_axis(45.0, 0.0, 0.0, 100.0, 50.0).0.0.abs() < 1e-9);
         assert_eq!(fill_paint(&arena, f, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0), FillPaint::Nothing);
         let pat = FillRef::resolve(&Fill { pattern: Some("darkUp".into()), ..Fill::default() }, &mut pal, &mut arena);
         let FillPaint::Pattern { phase, .. } = fill_paint(&arena, pat, 0.0, 0.0, 9.0, 9.0, -13.5, 0.0) else { panic!("pattern") };
