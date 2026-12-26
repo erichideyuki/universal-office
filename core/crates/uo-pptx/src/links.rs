@@ -269,8 +269,8 @@ fn action_target(h: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], jum
 /// One hyperlinked run (`a:r`, `a:fld`) of a slide shape's text as PowerPoint's PDF export treats it (wave 5, record
 /// `uo-pdf.md` "Link rectangles (wave 5)"). PowerPoint gives a paragraph mark without `a:endParaRPr` the link of the
 /// paragraph's last element (an empty paragraph without it, the previous mark's), joins the consecutive runs, breaks and
-/// marks of one `a:hlinkClick` (`r:id` and action) into a range, and writes NO annotation for a range that holds the
-/// text body's last paragraph mark (a link ending the text). Empty runs do not count.
+/// marks of one `a:hlinkClick` (`r:id` and action) into a range, and writes NO annotation for a range that is all of the text of a
+/// shape whose paragraphs say nothing of a bullet, its last mark included (`slides/text/link-bullet`). Empty runs do not count.
 #[derive(Clone, PartialEq, Debug)]
 pub struct RunRange {
     /// the shape (an index of `SlideModel::shapes`)
@@ -284,7 +284,7 @@ pub struct RunRange {
     pub chars: usize,
     /// the range: equal for the runs PowerPoint treats as one link (unique within the slide)
     pub range: u32,
-    /// the range holds the text body's last paragraph mark: PowerPoint writes no annotation for it
+    /// the range is all of the text of a shape: PowerPoint writes no annotation for it
     pub dropped: bool,
     /// the paragraph is justified or distributed (`algn` `just`, `dist`, `thaiDist`, `justLow`): PowerPoint writes one
     /// rectangle per word
@@ -347,12 +347,12 @@ pub fn run_ranges(deck: &mut Deck, index: u32) -> Result<Vec<RunRange>, PptxErro
                     continue;
                 }
                 if let Some(tb) = tc.first_child("a:txBody") {
-                    runs.extend(body_ranges(tb, &rels, &targets, &mut next_range));
+                    runs.extend(body_ranges(tb, &rels, &targets, &mut next_range, false));
                 }
             }
             runs
         } else {
-            el.first_child("p:txBody").map(|tb| body_ranges(tb, &rels, &targets, &mut next_range)).unwrap_or_default()
+            el.first_child("p:txBody").map(|tb| body_ranges(tb, &rels, &targets, &mut next_range, true)).unwrap_or_default()
         };
         by_id.entry(id).or_default().push(runs);
     }
@@ -400,7 +400,9 @@ impl RangeCursor<'_> {
 }
 
 /// The linked runs of one `p:txBody` with their ranges (see [`RunRange`]).
-fn body_ranges(tb: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], next_range: &mut u32) -> Vec<RunRange> {
+///
+/// `whole`: a link that is all of the text writes nothing (a shape, not a cell of a table).
+fn body_ranges(tb: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], next_range: &mut u32, whole: bool) -> Vec<RunRange> {
     fn key_of(rpr: Option<Element<'_>>) -> Option<(String, Element<'_>)> {
         let h = rpr?.first_child("a:hlinkClick")?;
         Some((format!("{}|{}", h.attr("r:id").or_else(|| h.attr("id")).unwrap_or(""), h.attr("action").unwrap_or("")), h))
@@ -408,11 +410,16 @@ fn body_ranges(tb: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], next
     let mut out: Vec<RunRange> = Vec::new();
     let mut cur = RangeCursor { next: next_range, prev: None, range: 0 };
     let mut last_mark: Option<String> = None;
+    // the range of the first element, and a paragraph that says something of its bullet, `buNone` too
+    let (mut first_range, mut listed) = (None, false);
     let mut last_range = 0u32;
     for p in tb.children_named("a:p") {
         let algn = p.first_child("a:pPr").and_then(|pp| pp.attr("algn")).unwrap_or("");
         let justified = matches!(algn, "just" | "dist" | "thaiDist" | "justLow");
         let mut para_last: Option<Option<String>> = None;
+        listed |= p
+            .first_child("a:pPr")
+            .is_some_and(|pp| ["a:buChar", "a:buAutoNum", "a:buBlip", "a:buNone"].iter().any(|b| pp.first_child(b).is_some()));
         for e in p.child_elements() {
             match e.name() {
                 "a:r" | "a:fld" => {
@@ -423,6 +430,7 @@ fn body_ranges(tb: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], next
                     let k = key_of(e.first_child("a:rPr"));
                     let key = k.as_ref().map(|(s, _)| s.clone());
                     let range = cur.step(key.as_ref());
+                    first_range.get_or_insert(range);
                     para_last = Some(key);
                     if let Some((_, h)) = k {
                         let external = uo_jsnum::text::trim(h.attr("action").unwrap_or("")).is_empty();
@@ -456,11 +464,9 @@ fn body_ranges(tb: Element<'_>, rels: &RelMap, slides: &[Option<Box<str>>], next
         last_range = cur.step(mark.as_ref());
         last_mark = mark;
     }
-    if last_mark.is_some() {
+    if last_mark.is_some() && first_range == Some(last_range) && whole && !listed {
         for r in &mut out {
-            if r.range == last_range {
-                r.dropped = true;
-            }
+            r.dropped = r.range == last_range;
         }
     }
     out

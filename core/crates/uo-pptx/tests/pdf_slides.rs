@@ -199,7 +199,7 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
     assert!(n_pdf >= 450, "decks found: {n_pdf}");
     assert_eq!(failed_slides, 0, "slides that became blank pages");
     // PowerPoint's link rule (wave 5): one rectangle per line and formatting run, ink bounds, kept off the page, none for a
-    // link ending its text
+    // link that is all of a text
     assert_eq!((links, off_page, not_written, hidden), PP_LINKS, "links, off the page, not written, hidden slides");
     // the TS-era rule over the same decks (hidden slides kept): the wave-4 numbers
     let (mut ts_links, mut ts_off) = (0u64, 0u64);
@@ -221,8 +221,9 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 /// `!SlidesRules::ts_text` (2026-12: the text bodies break and stand as PowerPoint's, so linked runs take other lines), and
 /// (11925, 9620, 1491, 14) after it (6543ed03 wrote 11930 here and already gave 11925: a number of its working copy; emoji and
 /// colours, blamed for the difference later, change no link), before the review of 2026-12-25 (columns with `wrap="none"`,
-/// decimal tabs, signs that hang in Chinese and Korean).
-const PP_LINKS: (u64, u64, u64, usize) = (12088, 9775, 1487, 14);
+/// decimal tabs, signs that hang in Chinese and Korean), and (12088, 9775, 1487, 14) before a link was dropped only where it is all
+/// of the text of a shape without bullets (`slides/text/link-bullet`): the links that end a longer text are written.
+const PP_LINKS: (u64, u64, u64, usize) = (14115, 11163, 34, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.
