@@ -19,12 +19,16 @@ use uo_xlsx::xls::{self, XlsError, XlsOpenError};
 /// What the converter reads as Excel does and the TS did not: the file, the facets that are another and why. Excel's own
 /// reading of the same files is in `core/tests/corpus/files/xls.uoc`, and `cargo conformance files/xls` compares with it; the
 /// rules are in `core/docs/modules/uo-xlsx.md`, "What Excel reads and the TS did not".
-const DIVERGENCES: [(&str, &str, &str); 17] = [
+const DIVERGENCES: [(&str, &str, &str); 21] = [
     ("a-cells", "p9 styles theme", THEME),
     ("a-cells", "p4 st0", FUNCTIONS),
     ("b-book", "p11 styles theme", THEME),
     ("biff5-demo", "p4 st0", "the formulas of BIFF5/7"),
+    ("biff5-demo", "p5 styles", SILVER),
     ("biff5-gaps", "p4 ws0 rw0", "row heights in points; a column with the default width is not written"),
+    ("biff5-gaps", "p6 styles", SILVER),
+    ("biff5-merge", "p5 styles", SILVER),
+    ("biff5-smoke", "p5 styles", SILVER),
     ("c-styles", "p4 rw0", "row heights in points"),
     ("d-sheet", "p11 styles theme", THEME),
     ("d-sheet", "p4 p7 ws0 ws1", "conditional formats of CFEX, the criteria of the AutoFilter, a split that is not frozen"),
@@ -43,6 +47,7 @@ const DIVERGENCES: [(&str, &str, &str); 17] = [
     ("xls1-0058", "p4 ws0 st0", FUNCTIONS),
     ("xls1-0073", "p4 st0", FUNCTIONS),
 ];
+const SILVER: &str = "the colour 47 of a fill of BIFF5/7 is the silver, whatever the palette has";
 const THEME: &str = "the default theme of the version in the THEME record";
 const FUNCTIONS: &str = "functions newer than the format and of the Analysis ToolPak by their name; the rule types of CFEX; edge spaces";
 
