@@ -61,7 +61,7 @@ function unzipStored(b) {
 
 const dig = (b) => `${b.length}:${createHash('sha256').update(b).digest('hex').slice(0, 32)}`;
 
-/** The files read as the TS did (`uo-xlsx/tests/viewport_parity.rs`, XLS_AS_THE_TS). */
+/** The files read as the TS did (`uo-xlsx/tests/viewport_parity.rs`, XLS_AS_THE_TS), but for the silver of their fills (`xls_parity.rs`, SILVER). */
 const AS_THE_TS = new Set(['biff5-merge.xls', 'biff5-smoke.xls']);
 
 test('every committed .xls: the parts of the C2 capture, byte for byte, and a frame in the viewer module', async () => {
@@ -82,7 +82,7 @@ test('every committed .xls: the parts of the C2 capture, byte for byte, and a fr
     parts += entries.length;
     if (AS_THE_TS.has(f)) {
       assert.equal(entries.map(([n]) => n).join('|'), want.get('names'), `${f}: part names`);
-      entries.forEach(([n, d], i) => assert.equal(dig(d), want.get(`p${i}`), `${f}: ${n}`));
+      entries.forEach(([n, d], i) => assert.equal(dig(d) === want.get(`p${i}`), n !== 'xl/styles.xml', `${f}: ${n}`));
     }
     const book = viewer.open(zip);
     const sheets = book.sheets();
