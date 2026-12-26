@@ -286,6 +286,7 @@ fn wire_state(s: &PartState, enc: &mut FrameEncoder) -> uo_render::slides::PartS
         sy: s.sy,
         mx: s.mx,
         my: s.my,
+        shear: s.shear,
         filters: s
             .filters
             .iter()

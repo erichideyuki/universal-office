@@ -41,6 +41,11 @@ pub struct PlacedEffect {
     pub end_at: Option<f64>,
     /// When its after-effect dims or hides the target (same base as `t0`).
     pub after_at: Option<f64>,
+    /// The next step comes before its end, which it jumps to (same base as `t0`).
+    pub done_at: Option<f64>,
+    /// The time between two pictures where it plays (ms): a behaviour takes its starting value from the last one before it.
+    /// 0 = without steps.
+    pub frame_ms: f64,
 }
 
 /// A slide of the timeline (`PlaybackSlide`). The effects' `NodeId`s resolve in `model.nodes`.
@@ -104,6 +109,11 @@ pub struct PlaceClock {
 /// click" of the last step. Shared by automatic playback and the click show.
 pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], end_ms: f64, clock: &PlaceClock) -> Vec<PlacedEffect> {
     let steps = &model.steps;
+    // in the frames of an export an effect begins in the first one PAST its time, but for those that begin with their step, which
+    // begins on a frame ([`click_frame`])
+    let past = if clock.tick_ms.is_some_and(|t| t > 0.0) && !model.nodes.ts { START_SEEN_MS } else { 0.0 };
+    // a show in real time: the usual screen
+    let frame_ms = if model.nodes.ts { 0.0 } else { clock.tick_ms.filter(|t| *t > 0.0).unwrap_or(1000.0 / 60.0) };
     let start_of = |si: usize| -> f64 { step_start_ms.get(si).copied().flatten().unwrap_or(STEP_PENDING + (si as f64) * 1e7) };
     let mut effects: Vec<PlacedEffect> = Vec::new();
     for (si, st) in steps.iter().enumerate() {
@@ -111,15 +121,19 @@ pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], e
         let next = if si + 1 < steps.len() { start_of(si + 1) } else { end_ms };
         let start = start_of(si);
         for (e, after) in st.effects.iter().zip(after_times(&model.nodes, st, next - start)) {
+            let at = start + e.start_ms;
             let mut pe = PlacedEffect {
                 fx: e.clone(),
-                t0: start + e.start_ms,
+                t0: if e.start_ms > 0.0 { at + past } else { at },
                 step: i32::try_from(si).unwrap_or(i32::MAX),
                 end_at: None,
                 after_at: after.map(|at| start + at),
+                done_at: None,
+                frame_ms,
             };
             if e.end_on_next == Some(true) {
-                pe.end_at = Some(next);
+                // still there in the frame the next one begins in
+                pe.end_at = Some(next + past);
             }
             effects.push(pe);
         }
@@ -139,11 +153,27 @@ pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], e
         }
         let at = play.at_ms + (if tick > 0.0 { 2.0 * tick } else { 0.0 }) + media_ms / clock_scale;
         for e in &bt.effects {
-            effects.push(PlacedEffect { fx: e.clone(), t0: at + e.start_ms, step: -1, end_at: None, after_at: None });
+            effects.push(PlacedEffect {
+                fx: e.clone(),
+                t0: at + e.start_ms,
+                step: -1,
+                end_at: None,
+                after_at: None,
+                done_at: None,
+                frame_ms,
+            });
         }
     }
     for e in &model.interactive {
-        effects.push(PlacedEffect { fx: e.clone(), t0: INTERACTIVE_PENDING + e.start_ms, step: -2, end_at: None, after_at: None });
+        effects.push(PlacedEffect {
+            fx: e.clone(),
+            t0: INTERACTIVE_PENDING + e.start_ms,
+            step: -2,
+            end_at: None,
+            after_at: None,
+            done_at: None,
+            frame_ms,
+        });
     }
     effects
 }
@@ -152,9 +182,136 @@ pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], e
 /// durations) in K+1 equal waits (K = click steps) — before each click and after the last.
 pub fn click_wait(steps: &[AnimStep], d: f64) -> f64 {
     let total: f64 = steps.iter().fold(0.0, |s, st| s + st.dur_ms);
-    let clicks = steps.iter().filter(|s| !s.auto).count();
-    math::max(0.0, d - total) / (clicks as f64 + 1.0)
+    math::max(0.0, d - total) / (clicks_of(steps) + 1.0)
 }
+
+fn clicks_of(steps: &[AnimStep]) -> f64 {
+    steps.iter().filter(|s| !s.auto).count() as f64
+}
+
+/// The frame of the export in which a click step begins: the first one past the waits, which go on from their own time and not from
+/// that of the frame (measured on 22 slides of 1 to 6 clicks, `probes/clicks`).
+fn click_frame(t: f64, tick: f64) -> f64 {
+    if t > 0.0 { (math::floor(t / tick + 1e-9) + 1.0) * tick } else { 0.0 }
+}
+
+/// What the export takes to see that the animations of a slide are over (measured to the millisecond on films of effects of
+/// 330 to 362 and 3322 to 3328 ms, one alone or five in a row: `probes/end-frames`).
+const END_SEEN_MS: f64 = 7.0;
+
+/// One time a step plays, from the start of the animations.
+#[derive(Clone, Copy, Debug)]
+struct Turn {
+    step: usize,
+    start: f64,
+    /// At its own time, not at a click (or at the start).
+    by_itself: bool,
+    /// A click begins the next step while it plays: it jumps to its end.
+    cut: Option<f64>,
+}
+
+/// Steps of a slide up to which [`turns`] works out their own times (with more, only the clicks), and its turns: the cost is their
+/// product.
+const TURNS_STEPS: usize = 256;
+const TURNS_MAX: usize = 1024;
+
+/// When the steps of a sequence play where some begin by themselves ([`AnimStep::delay_ms`]), in a presentation that plays by
+/// itself, in the order they begin. The first one begins at once. Any other begins at the click of the export or its delay after
+/// the end of the one before, what comes first. A click also cuts the step before; and it does not take away the time of the step's
+/// own, which comes later and plays the step from its start again, then the next one after it once more. Measured frame by frame
+/// on 13 slides (`probes/delays`).
+fn turns(steps: &[AnimStep], d: f64, tick: f64) -> Vec<Turn> {
+    let clicked = |i: usize| steps.get(i).is_some_and(|s| !s.auto && (i > 0 || s.delay_ms.is_none()));
+    let total: f64 = steps.iter().fold(0.0, |s, st| s + st.dur_ms);
+    let wait = math::max(0.0, d - total) / ((0..steps.len()).filter(|i| clicked(*i)).count() as f64 + 1.0);
+    let mut ideal = 0.0;
+    let clicks: Vec<f64> = (0..steps.len())
+        .map(|i| {
+            if clicked(i) {
+                ideal += wait;
+            }
+            let at = if clicked(i) && tick > 0.0 { click_frame(ideal, tick) } else { ideal };
+            ideal += steps[i].dur_ms;
+            if clicked(i) || i == 0 { at } else { f64::INFINITY }
+        })
+        .collect();
+    let mut out: Vec<Turn> = Vec::new();
+    // the time each step has of its own, set by the end of the one before
+    let mut own: Vec<f64> = vec![f64::INFINITY; steps.len()];
+    if let (Some(first), Some(s)) = (own.first_mut(), steps.first()) {
+        *first = s.delay_ms.filter(|x| *x > 0.0).unwrap_or(f64::INFINITY);
+    }
+    let mut next = 0;
+    while out.len() < TURNS_MAX {
+        let click = clicks.get(next).copied().unwrap_or(f64::INFINITY);
+        let (by_itself, at) = own.iter().enumerate().fold((0, f64::INFINITY), |m, (i, t)| if *t < m.1 { (i, *t) } else { m });
+        // its last turn, while it plays
+        let mut before = None;
+        let (step, start) = if at <= click {
+            if !at.is_finite() || at > ideal + d {
+                break;
+            }
+            own[by_itself] = f64::INFINITY;
+            (by_itself, at)
+        } else {
+            before = next.checked_sub(1).and_then(|b| out.iter_mut().rev().find(|t| t.step == b));
+            (next, click)
+        };
+        next = next.max(step + 1);
+        if let Some(b) = before
+            && b.start + steps[b.step].dur_ms > start
+        {
+            b.cut = Some(start);
+            own[step] = start + steps[step].delay_ms.unwrap_or(f64::INFINITY);
+        }
+        if let Some(after) = steps.get(step + 1) {
+            own[step + 1] = start + steps[step].dur_ms + after.delay_ms.unwrap_or(f64::INFINITY);
+        }
+        out.push(Turn { step, start, by_itself: step == by_itself && at <= click, cut: None });
+    }
+    out
+}
+
+/// Puts the turns on the effects of the steps, which `effects` has at their first one (`first`: when each step begins).
+fn take_turns(effects: &mut Vec<PlacedEffect>, turns: &[Turn], first: &[f64], tick: f64) {
+    let past = if tick > 0.0 { START_SEEN_MS } else { 0.0 };
+    let mut out = Vec::with_capacity(effects.len().max(turns.len()));
+    let mut of: Vec<Vec<&Turn>> = vec![Vec::new(); first.len()];
+    for t in turns {
+        if let Some(l) = of.get_mut(t.step) {
+            l.push(t);
+        }
+    }
+    for e in effects.drain(..) {
+        let Some((mine, first)) = usize::try_from(e.step).ok().and_then(|i| Some((of.get(i)?, first.get(i)?))) else {
+            out.push(e);
+            continue;
+        };
+        if mine.is_empty() {
+            // its time does not come on this slide
+            out.push(e);
+            continue;
+        }
+        for (k, turn) in mine.iter().enumerate() {
+            let mut e = e.clone();
+            // past its time, but for a click, which comes in a frame
+            let start = if turn.by_itself { turn.start + past } else { turn.start };
+            e.t0 += start - first;
+            e.done_at = turn.cut;
+            if let Some(again) = mine.get(k + 1) {
+                e.fx.fill = Some("remove".into());
+                e.end_at = Some(again.start + past);
+            }
+            out.push(e);
+        }
+    }
+    *effects = out;
+}
+
+/// An effect is seen in the first frame of the export past its time, not in one at it: with 330 to 362 ms before an effect it is
+/// seen 363 ms after the start, whether it waits for the one before or for a delay (`probes/start-frames`). Its progress counts
+/// from its time.
+const START_SEEN_MS: f64 = 1e-3;
 
 /// The timing model of a missing entry (`{ steps: [], interactive: [], hidden: false }`).
 pub fn no_timing() -> Arc<TimingModel> {
@@ -194,8 +351,8 @@ pub fn build_playback_timeline(models: &[Option<Arc<TimingModel>>], opts: &Playb
             transition_ms = tick;
         }
         let start_ms = cursor;
-        // a 1st slide without a transition starts straight; else the animations wait 2 ticks
-        let has_phase = !slides.is_empty() || tr.is_some_and(|t| &*t.kind != "none");
+        // a slide without a transition starts straight (0.9: only the 1st one); else the animations wait 2 ticks, also after a cut
+        let has_phase = (!slides.is_empty() && model.nodes.ts) || tr.is_some_and(|t| &*t.kind != "none");
         let mut anim_start_ms = start_ms + transition_ms + if has_phase { 2.0 * tick } else { 0.0 };
         if first_cut && !model.nodes.ts {
             // the black frame is one of the two (measured on the films of the probes)
@@ -208,27 +365,51 @@ pub fn build_playback_timeline(models: &[Option<Arc<TimingModel>>], opts: &Playb
         let steps: &[AnimStep] = &model.steps;
         let total = steps.iter().fold(0.0, |s, st| s + st.dur_ms);
         let wait = click_wait(steps, d);
+        let own = if steps.len() <= TURNS_STEPS && steps.iter().any(|s| s.delay_ms.is_some()) { turns(steps, d, tick) } else { Vec::new() };
         let mut step_start_ms: Vec<f64> = Vec::with_capacity(steps.len());
+        if !own.is_empty() {
+            let first = |i: usize| own.iter().find(|t| t.step == i).map_or(f64::INFINITY, |t| anim_start_ms + t.start);
+            step_start_ms.extend((0..steps.len()).map(first));
+        }
         let mut t = anim_start_ms;
         for st in steps {
+            if !own.is_empty() {
+                t += st.dur_ms;
+                continue;
+            }
             if !st.auto {
                 t += wait;
             }
-            step_start_ms.push(t);
+            step_start_ms.push(if st.auto || tick <= 0.0 || model.nodes.ts {
+                t
+            } else {
+                anim_start_ms + click_frame(t - anim_start_ms, tick)
+            });
             t += st.dur_ms;
         }
-        t += wait;
-        // end: the next slide begins on a whole FRAME (rounds up on the tick); +1 tick when the animations pass
-        // the interval (the slide waits for the chain)
-        if tick > 0.0 {
+        t += wait * if own.is_empty() { 1.0 } else { clicks_of(steps) + 1.0 };
+        // end: the next slide begins on a whole FRAME
+        if tick > 0.0 && model.nodes.ts {
+            // 0.9: rounds up on the tick; +1 tick when the animations pass the interval
             t = math::ceil(t / tick - 1e-9) * tick;
+            if !steps.is_empty() && total >= d {
+                t += tick;
+            }
+        } else if tick > 0.0 {
+            // the clock has to be past the interval, whatever the waits before the clicks add up to; the animations, seen to be
+            // over `END_SEEN_MS` later, cost one more frame
+            let timer = math::floor(math::max(d, 0.0) / tick) + 1.0;
+            let played = if steps.is_empty() { 0.0 } else { math::ceil((total + END_SEEN_MS) / tick) + 1.0 };
+            t = math::ceil(anim_start_ms / tick - 1e-9) * tick + math::max(timer, played) * tick;
         }
-        if !steps.is_empty() && total >= d {
-            t += tick;
-        }
-        let rel: Vec<Option<f64>> = step_start_ms.iter().map(|s| Some(s - anim_start_ms)).collect();
-        let effects =
+        let rel: Vec<Option<f64>> =
+            step_start_ms.iter().map(|s| Some(s - anim_start_ms).filter(|s| own.is_empty() || *s < f64::INFINITY)).collect();
+        let mut effects =
             place_slide_effects(&model, &rel, t - anim_start_ms, &PlaceClock { tick_ms: Some(tick), media_clock: Some(media_clock) });
+        if !own.is_empty() {
+            let first: Vec<f64> = step_start_ms.iter().map(|s| s - anim_start_ms).collect();
+            take_turns(&mut effects, &own, &first, tick);
+        }
         slides.push(PlaybackSlide {
             index: u32::try_from(index).unwrap_or(u32::MAX),
             start_ms,

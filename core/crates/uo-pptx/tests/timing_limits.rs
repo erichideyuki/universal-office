@@ -278,7 +278,7 @@ fn effect_over(a: TimeArena, id: NodeId) -> (uo_pptx::playback::PlaybackSlide, A
         node: id,
     };
     let model = Arc::new(TimingModel {
-        steps: vec![AnimStep { auto: true, dur_ms: 1000.0, has_indefinite: false, effects: vec![fx.clone()] }],
+        steps: vec![AnimStep { auto: true, delay_ms: None, dur_ms: 1000.0, has_indefinite: false, effects: vec![fx.clone()] }],
         nodes: a,
         ..TimingModel::default()
     });
@@ -290,7 +290,7 @@ fn effect_over(a: TimeArena, id: NodeId) -> (uo_pptx::playback::PlaybackSlide, A
         anim_start_ms: 0.0,
         step_start_ms: vec![0.0],
         end_ms: 5000.0,
-        effects: vec![PlacedEffect { fx, t0: 0.0, step: 0, end_at: None, after_at: None }],
+        effects: vec![PlacedEffect { fx, t0: 0.0, step: 0, end_at: None, after_at: None, done_at: None, frame_ms: 0.0 }],
         model: model.clone(),
     };
     (ps, model)
@@ -475,7 +475,7 @@ fn hostile_hand_built_models_do_not_panic() {
         });
     }
     let model = Arc::new(TimingModel {
-        steps: vec![uo_pptx::timing::AnimStep { auto: false, dur_ms: nan, has_indefinite: true, effects: effects.clone() }],
+        steps: vec![uo_pptx::timing::AnimStep { auto: false, delay_ms: None, dur_ms: nan, has_indefinite: true, effects: effects.clone() }],
         interactive: effects,
         nodes: a,
         ..TimingModel::default()

@@ -46,6 +46,8 @@ pub struct PartState {
     pub sy: f64,
     pub mx: f64,
     pub my: f64,
+    /// How far a point goes to the side for its height under the centre (`xshear`), after the scale and before the turn.
+    pub shear: f64,
     pub filters: Vec<AnimFilter>,
     pub fill_color: Option<CssColor>,
     pub line_color: Option<CssColor>,

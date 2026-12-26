@@ -20,6 +20,8 @@ struct PartState {
   sy: f64,
   mx: f64,
   my: f64,
+  /// how far a point goes to the side for its height under the centre (`xshear`)
+  shear: f64,
   filters: list<AnimFilter>,
 }
 

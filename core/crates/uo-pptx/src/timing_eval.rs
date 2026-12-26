@@ -10,7 +10,8 @@ use crate::timing::{AnimStep, AnimTarget, EffectTiming, NodeId, TimeArena, TimeN
 /// `STEP_PENDING` (`timing.ts:549`): a step not yet fired starts "far enough to never arrive".
 pub const STEP_PENDING: f64 = 1e12;
 
-/// `AFTER_LINK_MS` (`timing.ts:698`): the delay of each "after previous" link.
+/// `AFTER_LINK_MS` (`timing.ts:698`): the delay of each "after previous" link in 0.9. PowerPoint has none: five effects in a row
+/// end in the same frame as one of the same time (`playback/probes/end-frames`).
 pub const AFTER_LINK_MS: f64 = 1.0;
 
 /// The context of the duration evaluation (`TimingEvalCtx`): the text unit count and the animated
@@ -254,14 +255,23 @@ fn first_node_type(a: &TimeArena, id: NodeId) -> Option<&str> {
 /// `group` is the node whose children are the sub-groups (the TS passes a copy of the node with `st`
 /// emptied: only the children are read).
 pub fn collect_group(a: &TimeArena, group: NodeId, t0: f64, ctx: &EvalCtx<'_>, out: &mut Vec<EffectTiming>) -> f64 {
+    let link = if a.ts { AFTER_LINK_MS } else { 0.0 };
     let mut prev_end = t0;
     let mut end = t0;
     for (i, sub) in a.kids(a.node(group)).iter().enumerate() {
         let Some(b) = begin_offset(a.node(*sub)) else { continue };
-        let start = if i > 0 && first_node_type(a, *sub) == Some("afterEffect") { prev_end + AFTER_LINK_MS } else { t0 + b };
+        let start = if i > 0 && first_node_type(a, *sub) == Some("afterEffect") { prev_end + link } else { t0 + b };
+        let from = out.len();
         collect_effects(a, *sub, start, ctx, out);
-        prev_end = start + block_dur(a, *sub, ctx);
-        end = math::max(end, prev_end);
+        let long = block_dur(a, *sub, ctx);
+        // the next one does not wait for the 1 ms an effect that only appears lasts, and waits 1 ms more for one that goes letter
+        // by letter (measured on the lengths of 52 slides, `playback/probes/chains`)
+        let waits = |e: &EffectTiming| {
+            let more = if a.node(e.node).ctn_x().iterate.is_some() { AFTER_LINK_MS } else { 0.0 };
+            e.start_ms + if e.block_ms <= 1.0 { 0.0 } else { e.block_ms + more }
+        };
+        prev_end = if a.ts || out.len() == from { start + long } else { out[from..].iter().map(waits).fold(start, math::max) };
+        end = math::max(end, start + long);
     }
     end
 }
@@ -288,5 +298,5 @@ pub fn step_from(a: &TimeArena, nodes: &[(NodeId, f64)], auto: bool, ctx: &EvalC
             has_indefinite = true;
         }
     }
-    AnimStep { auto, dur_ms: dur, has_indefinite, effects }
+    AnimStep { auto, delay_ms: None, dur_ms: dur, has_indefinite, effects }
 }

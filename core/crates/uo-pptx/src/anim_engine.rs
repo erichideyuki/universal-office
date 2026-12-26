@@ -140,9 +140,20 @@ pub fn active_dur_of(a: &TimeArena, n: &TimeNode) -> f64 {
     d / n.ctn_x().spd.unwrap_or(1.0)
 }
 
+/// The start and the end of a time that go slower (`accel`, `decel`), as parts of it.
+type Ease = (f64, f64);
+
+/// The slow start and end of an effect that goes letter by letter are those of each of its behaviours over its own time, and the
+/// behaviours begin when they say; in any other effect they bend the time of the whole, with the beginnings in it (measured on ten
+/// slides, `playback/probes/ease`, and on Swish). A bounce goes past the end, so it is of the whole.
+fn ease_of_parts(n: &TimeNode, ts: bool) -> Option<Ease> {
+    let (accel, decel) = (n.ctn_x().accel.unwrap_or(0.0), n.ctn_x().decel.unwrap_or(0.0));
+    (!ts && n.ctn_x().iterate.is_some() && n.ctn_x().bounce().is_none() && (accel > 0.0 || decel > 0.0)).then_some((accel, decel))
+}
+
 /// Local time (ms since the node began) → fraction 0..1 of the simple time, with repetition,
-/// auto-reverse, accel/decel and `tmFilter`. `None` = ended without holding. Indefinite → 0.
-fn progress_of(n: &TimeNode, local: f64, simple: f64, ts: bool) -> Option<f64> {
+/// auto-reverse, accel/decel (`outer`: first the effect's, `given`: not its own) and `tmFilter`. `None` = ended without holding. Indefinite → 0.
+fn progress_of(n: &TimeNode, local: f64, simple: f64, outer: Ease, given: bool, ts: bool) -> Option<f64> {
     if !simple.is_finite() {
         return Some(0.0);
     }
@@ -152,9 +163,7 @@ fn progress_of(n: &TimeNode, local: f64, simple: f64, ts: bool) -> Option<f64> {
     let reps = n.ctn_x().repeat.unwrap_or(1.0);
     let active = if reps == f64::INFINITY { f64::INFINITY } else { period * reps };
     let it = if t >= active {
-        // an `anim` that does not say it holds its last value while its effect goes on (measured: the first of two movements)
-        let moved = !ts && n.fill.is_none() && !auto_rev && &*n.tag == "anim";
-        if !moved && n.fill.as_deref() != Some("hold") && n.fill.as_deref() != Some("freeze") {
+        if n.fill.as_deref() != Some("hold") && n.fill.as_deref() != Some("freeze") {
             return None;
         }
         let frac = reps - math::floor(reps);
@@ -166,8 +175,13 @@ fn progress_of(n: &TimeNode, local: f64, simple: f64, ts: bool) -> Option<f64> {
     };
     let s = if auto_rev && it > simple { 2.0 * simple - it } else { math::min(it, simple) };
     let mut f = if simple > 0.0 { s / simple } else { 1.0 };
+    if outer != (0.0, 0.0) {
+        f = ease(f, outer.0, outer.1);
+    }
     let (accel, decel) = (n.ctn_x().accel.unwrap_or(0.0), n.ctn_x().decel.unwrap_or(0.0));
     f = match n.ctn_x().bounce() {
+        // its parts take it
+        _ if given => f,
         _ if ts => accel_decel(f, accel, decel),
         Some(b) => ease_bounce(f, accel, b),
         None => ease(f, accel, decel),
@@ -516,7 +530,7 @@ fn own_value(attr: &str, st: &PartState) -> Option<(&'static str, f64)> {
 
 /// Numeric attributes (the values of `set` can be formulas: "(#ppt_y+0.4)").
 fn is_numeric_attr(a: &str) -> bool {
-    matches!(a, "ppt_x" | "ppt_y" | "ppt_w" | "ppt_h" | "style.rotation" | "r" | "style.opacity" | "style.fontSize")
+    matches!(a, "ppt_x" | "ppt_y" | "ppt_w" | "ppt_h" | "style.rotation" | "r" | "style.opacity" | "style.fontSize" | "xshear")
 }
 
 /// A value of an attribute: number or text.
@@ -546,6 +560,7 @@ fn current_of(attr: &str, st: &PartState) -> Option<V> {
         "ppt_w" => V::Num(st.w),
         "ppt_h" => V::Num(st.h),
         "style.rotation" | "r" => V::Num(st.rot),
+        "xshear" => V::Num(st.shear),
         "style.opacity" => V::Num(st.opacity),
         "style.fontSize" => V::Num(st.font_scale.unwrap_or(1.0)),
         "style.visibility" => V::Str(if st.visible { "visible" } else { "hidden" }.into()),
@@ -590,6 +605,12 @@ fn assign(attr: &str, v: &V, st: &mut PartState) {
         "style.rotation" | "r" => {
             if n.is_finite() {
                 st.rot = n;
+            }
+        }
+        // the last attribute 0.9 did not know: `apply_behavior` passes over it there
+        "xshear" => {
+            if n.is_finite() {
+                st.shear = n;
             }
         }
         "style.opacity" => {
@@ -647,8 +668,12 @@ fn image_opacity(s: &str) -> Option<&str> {
 }
 
 /// Applies ONE behaviour at progress `p` to the state.
-fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: &mut AnimCaches, ts: bool) {
+/// (`before`: the state it takes its starting values from, when that is not the present one.)
+fn apply_behavior(n: &TimeNode, p: f64, before: Option<&PartState>, st: &mut PartState, base: &AnimBase, c: &mut AnimCaches, ts: bool) {
     let attrs: &[Box<str>] = n.bhvr().attr_names.as_deref().unwrap_or(&[]);
+    if ts && attrs.iter().any(|a| &**a == "xshear") {
+        return;
+    }
     let vr = vars(base);
     match &*n.tag {
         "set" => {
@@ -667,7 +692,7 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
         }
         "anim" => {
             for a in attrs {
-                let vr = FormulaVars { now: if ts { None } else { own_value(a, st) }, ..vr };
+                let vr = FormulaVars { now: if ts { None } else { own_value(a, before.unwrap_or(st)) }, ..vr };
                 let mut v: Option<V> = None;
                 match n.bhvr().tav.as_deref().filter(|t| !t.is_empty()) {
                     Some(tav) => {
@@ -735,7 +760,9 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
                         }
                     }
                     None => {
-                        let cur = current_of(a, st);
+                        // a change `by` is added to what the others have come to
+                        let added = n.bhvr().to.is_none() && n.bhvr().from.is_none();
+                        let cur = current_of(a, before.filter(|_| !added).unwrap_or(st));
                         let from = match &n.bhvr().from {
                             Some(f) => num_val_str(f, &vr, c),
                             None => match &cur {
@@ -782,7 +809,8 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
             });
         }
         "animScale" => {
-            let from = n.bhvr_x().from_xy.unwrap_or((st.sx, st.sy));
+            let now = before.unwrap_or(st);
+            let from = n.bhvr_x().from_xy.unwrap_or((now.sx, now.sy));
             let to = n.bhvr_x().to_xy.unwrap_or_else(|| n.bhvr_x().by_xy.map_or(from, |b| (from.0 * b.0, from.1 * b.1)));
             st.sx = from.0 + (to.0 - from.0) * p;
             st.sy = from.1 + (to.1 - from.1) * p;
@@ -846,14 +874,65 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
     }
 }
 
+/// The time of the animations and the time between two pictures (ms).
+#[derive(Clone, Copy, Debug)]
+struct Clock {
+    ms: f64,
+    frame: f64,
+    /// How many times more a value may be looked for in the picture before the one of a value.
+    back: u8,
+}
+
+/// Behaviours of an effect up to which the last picture before one is worked out (it takes all the others): no effect of
+/// PowerPoint's has half as many.
+const CAPTURE_MAX: usize = 24;
+
+/// The behaviour goes from the value its attribute has when it begins.
+fn starts_from_the_present(n: &TimeNode) -> bool {
+    match &*n.tag {
+        "animScale" => n.bhvr_x().from_xy.is_none(),
+        "anim" => match n.bhvr().tav.as_deref().filter(|t| !t.is_empty()) {
+            // `ppt_x` is the present value, `#ppt_x` the one of the shape
+            Some(tav) => tav.iter().any(|t| matches!(&t.val, Some(TavValue::Str(s)) if present_name(s))),
+            None => {
+                let b = n.bhvr();
+                b.from.is_none() && b.by.is_none() || [&b.from, &b.to, &b.by].into_iter().flatten().any(|s| present_name(s))
+            }
+        },
+        _ => false,
+    }
+}
+
+fn present_name(formula: &str) -> bool {
+    formula.match_indices("ppt_").any(|(i, _)| !formula[..i].ends_with('#'))
+}
+
 /// Evaluates a node (container or behaviour) at the local time `local`.
-fn eval_node(a: &TimeArena, id: NodeId, local: f64, st: &mut PartState, base: &AnimBase, c: &mut AnimCaches) {
+///
+/// `clock` is the time of the animations at `local`, when the picture is drawn in steps: PowerPoint gives a behaviour that starts
+/// from the present value the one of the last picture before it, not the one its predecessor would have reached (measured on the
+/// films of Bounce, whose squash of 26 ms is never seen whole, and of ten behaviours one after another).
+#[expect(clippy::too_many_arguments, reason = "one recursion over the tree, with its state and its clock")]
+fn eval_node(
+    a: &TimeArena,
+    id: NodeId,
+    local: f64,
+    outer: Ease,
+    clock: Option<Clock>,
+    before: Option<&PartState>,
+    st: &mut PartState,
+    base: &AnimBase,
+    c: &mut AnimCaches,
+) {
     let n = a.node(id);
     let container = matches!(&*n.tag, "par" | "seq" | "excl");
     let simple = simple_dur_of(a, n);
-    let Some(f) = progress_of(n, local, simple, a.ts) else { return };
+    let parts = if container { ease_of_parts(n, a.ts) } else { None };
+    let own = if container { (0.0, 0.0) } else { outer };
+    let Some(f) = progress_of(n, local, simple, own, parts.is_some(), a.ts) else { return };
+    let outer = parts.unwrap_or(outer);
     if !container {
-        apply_behavior(n, f, st, base, c, a.ts);
+        apply_behavior(n, f, before, st, base, c, a.ts);
         return;
     }
     let t = if simple.is_finite() { f * simple } else { local };
@@ -866,7 +945,7 @@ fn eval_node(a: &TimeArena, id: NodeId, local: f64, st: &mut PartState, base: &A
             if t < c0 {
                 break;
             }
-            eval_node(a, *k, t - c0, st, base, c);
+            eval_node(a, *k, t - c0, outer, clock, None, st, base, c);
             c0 += active_dur_of(a, kn);
             // an indefinite child: the following ones never begin (Infinity − Infinity = NaN)
             if !c0.is_finite() {
@@ -875,12 +954,34 @@ fn eval_node(a: &TimeArena, id: NodeId, local: f64, st: &mut PartState, base: &A
         }
         return;
     }
-    for k in a.kids(n) {
-        let Some(b) = begin_offset(a.node(*k)) else { continue };
+    let kids = a.kids(n);
+    let first = clock.filter(|_| kids.len() <= CAPTURE_MAX).map(|_| st.clone());
+    for k in kids {
+        let kn = a.node(*k);
+        let Some(b) = begin_offset(kn) else { continue };
         if t < b {
             continue;
         }
-        eval_node(a, *k, t - b, st, base, c);
+        let mut last = None;
+        if let (Some(clock), Some(first)) = (clock, &first)
+            && b > 0.0
+            && starts_from_the_present(kn)
+        {
+            // the others at the time of the last picture before this one begins
+            let begin = clock.ms - (t - b);
+            let picture = math::floor(begin / clock.frame + 1e-9) * clock.frame;
+            // one at that very time still has what ends with it
+            let then = math::min(b - (begin - picture), b - 1e-6);
+            let clock = (clock.back > 0).then(|| Clock { ms: picture, back: clock.back - 1, ..clock });
+            let mut s = first.clone();
+            for o in kids.iter().filter(|o| *o != k) {
+                if let Some(ob) = begin_offset(a.node(*o)).filter(|ob| *ob < b && then >= *ob) {
+                    eval_node(a, *o, then - ob, outer, clock, None, &mut s, base, c);
+                }
+            }
+            last = Some(s);
+        }
+        eval_node(a, *k, t - b, outer, clock, last.as_ref(), st, base, c);
     }
 }
 
@@ -1003,7 +1104,11 @@ fn eval_tracks(
             }
             local = end_at - tr.e.t0;
         }
-        eval_node(a, tr.e.fx.node, local, &mut st, base, c);
+        if tr.e.done_at.is_some_and(|at| anim_ms >= at) && tr.e.fx.dur_ms.is_finite() {
+            local = math::max(local, tr.e.fx.dur_ms);
+        }
+        let clock = (tr.e.frame_ms > 0.0 && anim_ms.is_finite()).then_some(Clock { ms: anim_ms, frame: tr.e.frame_ms, back: 2 });
+        eval_node(a, tr.e.fx.node, local, (0.0, 0.0), clock, None, &mut st, base, c);
         if tr.e.after_at.is_some_and(|at| anim_ms >= at) {
             match a.node(tr.e.fx.node).ctn_x().after().map(|x| &x.dim) {
                 Some(Some(dim)) => {

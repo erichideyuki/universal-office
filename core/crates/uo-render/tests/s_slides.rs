@@ -334,6 +334,7 @@ fn slot_frames_round_trip_and_check_against_the_list() {
         sy: 1.0,
         mx: 0.0,
         my: 0.0,
+        shear: 0.0,
         filters: vec![AnimFilter { filter, out: true, p: 0.25 }],
     };
     let frame = SlotFrame {

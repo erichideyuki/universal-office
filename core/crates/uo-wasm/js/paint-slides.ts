@@ -271,9 +271,11 @@ function applyPart(ctx: CanvasRenderingContext2D, st: PartState, base: Rect4,
   ctx.globalAlpha = ctx.globalAlpha * st.opacity;
   const bcx = x + w / 2, bcy = y + h / 2;
   const ncx = m.ox + (st.x + st.mx) * m.sw, ncy = m.oy + (st.y + st.my) * m.sh;
-  if (Math.abs(ncx - bcx) > 1e-3 || Math.abs(ncy - bcy) > 1e-3 || st.rot || Math.abs(kx - 1) > 1e-6 || Math.abs(ky - 1) > 1e-6) {
+  if (Math.abs(ncx - bcx) > 1e-3 || Math.abs(ncy - bcy) > 1e-3 || st.rot || st.shear || Math.abs(kx - 1) > 1e-6 || Math.abs(ky - 1) > 1e-6) {
     ctx.translate(ncx, ncy);
     if (st.rot) ctx.rotate((st.rot * Math.PI) / 180);
+    // the slant of Light Speed: the height is not scaled by the width
+    if (st.shear) ctx.transform(1, 0, st.shear, 1, 0, 0);
     if (baseRotRad && (kx !== 1 || ky !== 1)) { ctx.rotate(baseRotRad); ctx.scale(kx, ky); ctx.rotate(-baseRotRad); }
     else ctx.scale(kx, ky);
     ctx.translate(-bcx, -bcy);

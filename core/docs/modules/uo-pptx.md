@@ -1336,6 +1336,38 @@ the ones of the frozen TS: `SlidesRules::ts_strict` keeps those (`ts_timing`, `T
 - **Until the next click**: such a repetition counts one of its times when the free time is shared.
 - **First slide with a plain cut**: the black frame of the start of a film is one of the two of the change of phase, not a third.
 - **Hue, clockwise**: a negative angle goes the rest of the turn (-120 is 240 degrees the other way). Anticlockwise is not measured.
-- **Movements in two parts**: an `anim` that does not say its `fill` holds its last value while the effect goes on, and in an `anim` of `ppt_x`
-  the name `ppt_x` (without `#`) is the value the one before left. The names of the other attributes are the place on the slide.
-- **Media**: a film begins to move four frames after its command (it was two); a GIF goes at the pace of the timeline, not of the films.
+- **Values taken from the present**: a behaviour whose start is the present value (`ppt_x` without `#`, an `animScale` without `from`)
+  takes the one of the last picture before it begins, not the one its predecessor would reach (`PlacedEffect::frame_ms`: the frame of an
+  export, 1/60 s in a show). The squash of Bounce (26 ms, to 60 %) is seen at 85 %, and Boomerang leaves 1.5 times as wide. An `anim`
+  without `fill` does not hold its value once it is over. `probes/present-value`: ten slides.
+- **Slow start and end of an effect**: they bend the time of the whole effect, with the beginnings of its behaviours in it (an exit with
+  `decel` 100 % of 4 s is hidden at 3.79 s); in an effect that goes letter by letter they are those of each behaviour over its own time,
+  and the beginnings are the written ones. `probes/ease`: ten slides.
+- **`xshear`** (Light Speed): a point goes to the side by its height under the centre, after the scale and before the turn
+  (`PartState::shear`; -1 leans the top to the right by the whole height).
+- **Media**: a film begins to move four frames after its command (it was two); a GIF goes at the pace of the timeline, not of the films.; it ends on the
+  clock of the timeline with its latency in it. PowerPoint does not play the linked film of a `.ppt` (measured with the film in its place); the
+  engine does.
+
+The clock of the export (measured with probes made for it and exported three times: `playback/probes`):
+
+- **Length of a slide**: 2 frames of phase (none without a transition; a plain cut has them) and the longer of the interval,
+  floor(d / 33) + 1 frames, and the animations, ceil((T + 7) / 33) + 1 (`end-frames`, to the millisecond).
+- **Beginning of an effect**: seen in the first frame past its time (`start-frames`).
+- **Clicks**: the free time in equal waits as before; a click comes in the first frame past its time and the ones after it keep the ideal
+  time (`clicks`).
+- **Chains**: "after previous" adds no time (0.9 added 1 ms each). After an effect that only appears the next one begins with it, after one
+  by letters 1 ms later (`chains`).
+- **Steps with a time of their own** (a child of the main sequence with a number where PowerPoint writes `indefinite`; other programs write
+  them): `playback::turns`, `delays`. The live show still waits for the click.
+- **Build list** (`p:bldP`): `timing_parse::fit_to_builds`, `builds`. In a shape built by its text an effect of the whole shape moves only the
+  background; an effect of paragraphs whose entry has no `build` is of the whole shape, once; with another group by text nothing of
+  the shape moves. `.ppt` targets of all the text become `p:charRg` 4294967295, as in PowerPoint's own conversion.
+
+What the films themselves do wrong, so as not to look for a rule: one frame of another time now and then (another one in each export), and up to
+30 frames without the effects of a slide, always in the same place of the same deck, and not when the first slide is taken away. `playback.py`
+takes what two of three exports show, and frames of an export of part of the deck.
+
+Open: the start of a flight of a paragraph (`1+#ppt_h/2`) is lower than its line: in Arial by 6.7, 12.3, 22.9 and 35 pt at 14, 28, 60 and
+90 pt, in Verdana by 6.4, 10.7, 18.9 and 27.3, the same with one line or three and without insets. PowerPoint's `#ppt_h` of a text has a margin
+that depends on the font; no measure of the font was found that gives it.

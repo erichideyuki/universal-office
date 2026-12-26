@@ -169,14 +169,21 @@ pub fn media_state_at(
     // the media node ends at command + duration (on the media clock): freezes there. Counts what PLAYED since
     // the playFrom (+ the start latency) — time paused does not consume the duration
     let mut ended = false;
+    // its node ends on the clock of the animations, with the latency in it (measured: a film of 4 s is still there 121 frames of
+    // 33 ms after its command); 0.9 counted it on the clock of the media
+    let (played, whole): (f64, f64) = match dur_ms {
+        Some(d) if arena.ts => ((time_sec - pos0) * 1000.0 + lat * k, d - lat * k),
+        Some(d) => ((time_sec - pos0) * 1000.0 / k + lat, (d - lat) * k),
+        None => (0.0, 0.0),
+    };
     if started
         && !looping
         && let Some(d) = dur_ms
-        && (time_sec - pos0) * 1000.0 + lat * k >= d
+        && played >= d - 1e-6
     {
         playing = false;
         ended = true;
-        time_sec = math::min(time_sec, pos0 + (d - lat * k) / 1000.0);
+        time_sec = math::min(time_sec, pos0 + whole / 1000.0);
     }
     MediaPlayState { started, playing, time_sec, dur_ms, ended: ended.then_some(true) }
 }

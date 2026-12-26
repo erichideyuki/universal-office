@@ -335,6 +335,9 @@ pub struct EffectTiming {
 #[derive(Clone, PartialEq, Debug)]
 pub struct AnimStep {
     pub auto: bool,
+    /// The step waits this long (ms) after the one before and begins by itself, if no click comes first: a child of the main
+    /// sequence with a time where PowerPoint writes `indefinite` (other programs write them).
+    pub delay_ms: Option<f64>,
     pub dur_ms: f64,
     pub has_indefinite: bool,
     pub effects: Vec<EffectTiming>,

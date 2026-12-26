@@ -6,7 +6,7 @@
 //! `Limits::max_time_nodes` (declared in `uo-pptx.md` "B6"): a subtree that would pass either bound is
 //! dropped as if it were not a time node, so hostile trees never overflow the stack.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use uo_dml_render::color::CssColor;
 use uo_dml_render::ids::Span;
@@ -282,6 +282,56 @@ fn bounce_in_behaviours(arena: &mut TimeArena) {
             e.bounce = None;
             e
         });
+    }
+}
+
+/// Gives the effects of a text the target their entry of the build list (`true`: by its text) has PowerPoint play. In a shape
+/// built by its text an effect of the whole shape moves only the background. An effect of paragraphs with an entry that is not by
+/// text is of the whole shape, and only the first one of its group counts; when another group of the shape is by text nothing of
+/// that shape moves, though the time passes. Measured on 26 slides (`playback/probes/builds`).
+fn fit_to_builds(arena: &mut TimeArena, builds: &HashMap<(&str, &str), bool>) {
+    let effect = |n: &TimeNode| n.preset_class.as_deref().is_some_and(|p| !p.is_empty());
+    let mut found: Vec<(NodeId, AnimTarget, Option<bool>, String)> = Vec::new();
+    for (i, n) in arena.nodes.iter().enumerate().filter(|(_, n)| effect(n)) {
+        let Ok(id) = u32::try_from(i).map(NodeId) else { break };
+        if let Some(t) = first_target(arena, id) {
+            let group = n.grp_id.as_deref().unwrap_or("0");
+            found.push((id, t.clone(), builds.get(&(&*t.spid, group)).copied(), group.to_owned()));
+        }
+    }
+    let by_text: HashSet<Box<str>> = found.iter().filter(|f| f.2 == Some(true)).map(|f| f.1.spid.clone()).collect();
+    let all_text = |t: &AnimTarget| t.char_range.is_some_and(|(st, _)| st >= f64::from(u32::MAX));
+    let of_text = |t: &AnimTarget| (t.p_range.is_some() || all_text(t)) && t.sub.is_none();
+    let still: HashSet<Box<str>> =
+        found.iter().filter(|f| f.2 == Some(false) && of_text(&f.1) && by_text.contains(&f.1.spid)).map(|f| f.1.spid.clone()).collect();
+    let mut seen: HashSet<(Box<str>, String)> = HashSet::new();
+    for (id, t, build, group) in found {
+        if still.contains(&t.spid) {
+            aim(arena, id, None);
+        } else if of_text(&t) && build == Some(false) {
+            if seen.insert((t.spid.clone(), group)) {
+                aim(arena, id, Some(AnimTarget { spid: t.spid, ..AnimTarget::default() }));
+            } else if let Some(n) = arena.nodes.get_mut(id.0 as usize) {
+                *n = TimeNode { tag: n.tag.clone(), st: std::mem::take(&mut n.st), ..TimeNode::default() };
+            }
+        } else if all_text(&t) {
+            aim(arena, id, Some(AnimTarget { spid: t.spid, ..AnimTarget::default() }));
+        } else if by_text.contains(&t.spid) && whole_shape(&t) && arena.node(id).ctn_x().iterate.is_none() {
+            aim(arena, id, Some(AnimTarget { spid: t.spid, sub: Some("bg".into()), ..AnimTarget::default() }));
+        }
+    }
+}
+
+/// Puts a target on all the behaviours of an effect.
+fn aim(arena: &mut TimeArena, effect: NodeId, target: Option<AnimTarget>) {
+    let mut stack = vec![effect];
+    while let Some(id) = stack.pop() {
+        stack.extend_from_slice(arena.kids(arena.node(id)));
+        if let Some(n) = arena.nodes.get_mut(id.0 as usize)
+            && n.bhvr().target.is_some()
+        {
+            n.bhvr_mut().target.clone_from(&target);
+        }
     }
 }
 
@@ -636,18 +686,29 @@ pub fn parse_slide_timing(sld: Element<'_>, inp: &TimingInputs<'_>, limits: &Lim
         model.nodes = arena;
         return model;
     };
-    if !arena.ts {
+    if arena.ts {
+        // 0.9 read all the text of a `.ppt` as the whole shape
+        for t in arena.nodes.iter_mut().filter(|n| n.bhvr().target.is_some()).filter_map(|n| n.bhvr_mut().target.as_mut()) {
+            t.char_range = t.char_range.filter(|(st, _)| *st < f64::from(u32::MAX));
+        }
+    } else {
         bounce_in_behaviours(&mut arena);
     }
     // shapes that animate the BACKGROUND with the text (bldLst)
     let mut bg_set: HashSet<String> = HashSet::new();
+    let mut builds: HashMap<(&str, &str), bool> = HashMap::new();
     if let Some(bld) = timing.and_then(|t| t.first_child("p:bldLst")) {
         for b in bld.children_named("p:bldP") {
+            let by_text = b.attr("build").is_some_and(|v| v != "whole");
+            builds.insert((b.attr("spid").unwrap_or_default(), b.attr("grpId").unwrap_or("0")), by_text);
             if flag(b.attr("animBg")) {
                 // `${spid}|${grpId ?? '0'}` (an absent spid prints as "undefined")
                 bg_set.insert(format!("{}|{}", b.attr("spid").unwrap_or("undefined"), b.attr("grpId").unwrap_or("0")));
             }
         }
+    }
+    if !arena.ts {
+        fit_to_builds(&mut arena, &builds);
     }
     let anim_bg = |spid: &str, grp: Option<&str>| -> bool {
         match inp.has_background {
@@ -736,8 +797,8 @@ pub fn parse_slide_timing(sld: Element<'_>, inp: &TimingInputs<'_>, limits: &Lim
                 let mut cur_auto = true;
                 for (i, c) in arena.kids(sn).iter().enumerate() {
                     let cn = arena.node(*c);
-                    // automatic only the 1st step with onBegin; the rest is click (the application ignores
-                    // a numeric delay on a mainSeq child — measured on the showcase)
+                    // automatic only the 1st step with onBegin; the rest is click, also with a time of their own
+                    // (`AnimStep::delay_ms`, which 0.9 passed over)
                     let auto = i == 0 && cn.st.iter().any(|k| k.evt.as_deref() == Some("onBegin"));
                     if !auto {
                         if !cur.is_empty() {
@@ -748,7 +809,9 @@ pub fn parse_slide_timing(sld: Element<'_>, inp: &TimingInputs<'_>, limits: &Lim
                     }
                     cur.push((*c, if auto { begin_offset(cn).unwrap_or(0.0) } else { 0.0 }));
                     if !auto {
-                        steps.push(step_from(&arena, &cur, cur_auto, &ctx));
+                        let mut step = step_from(&arena, &cur, cur_auto, &ctx);
+                        step.delay_ms = begin_offset(cn).filter(|d| !arena.ts && !cn.st.is_empty() && d.is_finite());
+                        steps.push(step);
                         cur.clear();
                     }
                 }
@@ -757,7 +820,7 @@ pub fn parse_slide_timing(sld: Element<'_>, inp: &TimingInputs<'_>, limits: &Lim
                 }
                 // what the last effect does "on the next click" is a click of its own (measured: its wait counts too)
                 if steps.last().is_some_and(|s| waits_for_next(&arena, s)) {
-                    steps.push(AnimStep { auto: false, dur_ms: 0.0, has_indefinite: false, effects: Vec::new() });
+                    steps.push(AnimStep { auto: false, delay_ms: None, dur_ms: 0.0, has_indefinite: false, effects: Vec::new() });
                 }
             }
             Some("interactiveSeq") => {
