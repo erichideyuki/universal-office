@@ -139,14 +139,22 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Formulas (`calc/`)
 
-- The bar shows ='TRUE'!A1 where Portuguese Excel has =TRUE!A1: the quotes follow the language: entry/rewrite.
-- entry/table-spaces: Excel keeps spaces around the brackets of a column (`Tbl[ [ A] ]`, `Tbl[ @B ]`); the engine drops some.
-- entry/spill-corner: Excel applies the # of B2:A1# to the whole range (#REF!), the engine to A1 alone.
-- The 15th digit of some statistical, complex and financial functions (order of the operations): stat-dist, eng/IMCSC,
-  fin/PPMT.
-- XIRR: Excel ends at a value `guess * n / 2^k` 1E-9 to 6E-9 from the root, so it halves an interval; when it stops was not
-  found: rates/XIRR, fin/XIRR. RATE, IRR and YIELD stop before full convergence too.
-- COUPDAYS on basis 1 with four coupons a year, settled on 31 August: 92 days in Excel: fin/COUPDAYS.
+Outside the ETS models, IMCSC and IMCOT near 0 and the statistics of LINEST and LOGEST with collinear columns, every value agrees
+to 11 digits or more. What is left is the last digits, of an algorithm that was not identified (`docs/modules/uo-calc.md`,
+"Excel's numeric helpers", says what was measured):
+
+- The incomplete gamma and beta functions: Q of a half-integer over the mean, the expansion near a large mean, the steps and the
+  continued fraction of the beta function: CHISQ.DIST.RT, BETA.DIST, T.DIST*, F.DIST*, BINOM.DIST*, NEGBINOM.DIST, T.TEST, F.TEST.
+- The error function: ERFC of a small negative number, NORM.S.DIST under -10, Z.TEST. GAMMA of a fraction and over 100.
+- The search of the inverses (`*.INV`, CONFIDENCE.T, NORM.S.INV of 0.2): Excel ends on a value whose probability is exact.
+- HYPGEOM.DIST; LINEST, LOGEST, TREND and GROWTH (the order of the sums of the decomposition); MINVERSE of an ill-conditioned
+  matrix; BESSELK; CUMIPMT of 10.5 periods; a YIELD of 0.4%; IMTAN, IMCOT, IMCSC, IMCSCH and IMLOG2, one or two digits.
+- IMCSC and IMCOT near 0 lose up to 8 digits in Excel, in a subtraction; the engine loses fewer in IMCSC.
+- stat-ets: the initial states and the optimiser of FORECAST.ETS are not documented; exact series agree, noisy ones do not.
+- fix-elapsed: with less than 1E-6 s to half a second, `s [h]` rounds up in Excel, and `ss,00 [h]` only from 1E-10 s.
+- entry/table-brackets-lost: `Tbl[ [#All] ]` comes back as `Tbl [#All] `, a defect of Excel that is not copied.
+- XIRR answers 2.98E-09 when the first flow is 0, and ODDFPRICE loses a coupon when the first one is at the end of some
+  months: defects of Excel that are not copied (no document has them).
 
 ## Other formats and saving (`files/`)
 

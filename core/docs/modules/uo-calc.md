@@ -1952,8 +1952,12 @@ upper case; `-0` as `0`. Spaces and parentheses stay. A formula of the file that
   at an end keeps its brackets (`Tbl[[ A]]`); after `@`, brackets for spaces, punctuation and `_` (`Tbl[@[a_b]]`), none for
   `|`, `€`, a no-break space or a first digit (`row_col_special`; the local form uses the same rule).
 - `B3:A1:C2` and `B3:A1#` have their first two corners put in order too.
-- Left: `='TRUE'!A1` is `=TRUE!A1` in the Portuguese bar (the quotes follow the language); names of the workbook keep the case
-  they were typed in.
+- A sheet named as a boolean has quotes only in the language where the name is one: `='TRUE'!A1` is `=TRUE!A1` in the Portuguese
+  bar, and `=VERDADEIRO!A1` is `='VERDADEIRO'!A1` (`entry/sheet-booleans`, `Translator::sheet_boolean`).
+- Of the spaces typed in a table reference the token keeps two facts (`entry/table-brackets`): one at an end of the brackets or
+  after the `@` gives one at both ends, `Tbl[ [A]]` = `Tbl[ A ]`; one after a comma gives one after every comma.
+- The `#` of `A1:B2#` is of the area, so `#REF!` unless it is one cell (`ParseOptions::ts_corner_spill` keeps the TS).
+- Left: names of the workbook keep the case they were typed in.
 
 ## Values that differed from Excel (2026-12, `calc/bank`, `calc/rates`, `sheet/open`)
 
@@ -1965,3 +1969,48 @@ upper case; `-0` as `0`. Spaces and parentheses stay. A formula of the file that
 - CEILING.MATH, FLOOR.MATH, CEILING.PRECISE, ISO.CEILING and FLOOR.PRECISE: only an OMITTED significance is 1; a reference to an
   empty cell is 0, and the result 0.
 - `tests/a4.rs` `DIVERGENCES` lists the captured calls of the TS that these change.
+
+## Excel's numeric helpers (2026-12, the conformance corpus)
+
+`src/xlnum.rs`. Each algorithm was found by asking Excel 365 for some thousands of values, one unknown at a time, and keeping the
+one form that gives all of them; the numbers below are "bit for bit of asked". 0.9 had the same functions with other roundings, so
+`tests/a4.rs` accepts their last digits (`LAST_DIGITS`); that the digits are Excel's is what the corpus checks.
+
+- EXP is the x87 `2^(x·log2 e)` rounded twice, to 64 bits and to 53 (2,000 values).
+- `log1p`: `2(y + y·s)`, `y = x/(2 + x)`, under 0.375, else the logarithm of `1 + x`. `expm1`: `(u − 1)·x/ln u` under 1.
+- COMBIN multiplies `(n − k + i)/(i + 1)` and the `n` last (4,032/4,032). MULTINOMIAL adds decimal logarithms (1,688/1,688).
+- Densities (`LogSum`): sums of logarithms whose rounding errors are added up and corrected at the end; Stirling's error from a
+  table of 16 decimals for 1 to 6 and a series of 10 terms over 6; Loader's deviance by its series when `|x − m| ≤ 0.2(x + m)`.
+  LOGNORM.DIST enters the correction with the wrong sign (1,000/1,000).
+- P of the incomplete gamma function: the series up to the mean; for a whole `a` and x < 31 the finite sum with a table of `1/k!`.
+  The incomplete beta function: the power series where ACM algorithm 708 uses it. The binomial distributions come from it:
+  BINOM.DIST.RANGE is a difference of lower tails, of upper ones when the first is over 0.9 (576/576).
+- Tried for the rest and not Excel: Cody, fdlibm, Cephes and Boost for ERF/ERFC; Temme's expansion, `bup`, `bgrat` and `bfrac` of
+  ACM 708 with the usual constants; AS 241 and Acklam with one to three steps of Newton or Halley for NORM.S.INV.
+
+## Excel's financial functions (2026-12, the conformance corpus)
+
+- PMT, IPMT, PPMT: parts of `(pv + fv)/((1 + r)^−n − 1)` from `expm1(−n·log1p(r))` (`Loan`); CUMIPMT is the payments less
+  CUMPRINC. The bond functions take every power through the logarithm (`log_pow`), RATE by squaring.
+- RATE and IRR (`excel_secant`): a secant from the guess and 0.001 beside it, on the side where the function falls, until the last
+  step and the function are both under 1E−7, 200 steps. RATE's unknown is the rate and its function the balance at the end (457/467
+  bit for bit); IRR's is the discount `1/(1 + r)` and the value of the flows (745/745 to 14 digits).
+- XIRR (`xirr_of`): halves an interval; the sign of the sum of the flows says on which side of 0. `0..guess`, then doubled; or
+  `−guess..0`, then half of the way to −1. It ends when half the interval is under `1E−8(|r| + 0.5)`, under 0 only if the value
+  is also under 1E−8 of the size of the flows (4,500 rates).
+- YIELD and ODDFYIELD (`newton_yield`): Newton from the approximate yield weighed by the years to the maturity (`years_to`),
+  answering the last value before a step under 1E−10. ODDFYIELD's slope has a whole first coupon, so it ends up to 1E−10 away.
+- ACCRINT (`accrued_periods`): the period of the issue has its real days, the whole ones count 1, the rest is measured against the
+  period before the first coupon; `calc_method` FALSE leaves out the whole periods in between (1,700 calls).
+- VDB (`declining_to_linear`): the book period by period, a start inside a period shifting all of them (650/650). ODDFPRICE: a whole
+  quasi-coupon period counts 1; accrued interest on bases 2 and 3 in real days; the maturity has to be a coupon date.
+- COUPDAYS on basis 1 settled at the end of a month (700/700). SECOND, MINUTE and HOUR cut `x + ½ s` one after the other (96/96).
+
+## Other rules of the same pass
+
+- A number is written with 14 digits from an exponent of 99 on, so 9.99999999999999E+307 is `1E+308`.
+- CONVERT goes through the base unit. IMSIN and IMCOS take `e^−y` as `1/e^y`; IMSEC, IMCSC, IMSECH and IMCSCH have sinh and cosh
+  to the last digit.
+- A function that waits for a service (STOCKHISTORY) stops the whole formula with `#BUSY!`, ISERROR included (`Throw::Pending`).
+- CELL("address") of another sheet names a workbook that was never saved without an extension; CELL("filename") is then empty.
+- TEXT: `,0` after any part of a date is a fraction of a second (`h,00`).
