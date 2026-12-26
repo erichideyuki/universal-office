@@ -426,6 +426,8 @@ fn replay_a1(path: &Path) -> (usize, uo_testkit::Report) {
                 &got,
                 "NaN payload (V8's NaN bits depend on the tier that ran the code; every NaN is the same JS value)",
             );
+        } else if got != want && support::far_exponent_digits(&got, want) {
+            rep.accept(key, "out", &got, "calc/fix-text/TEXT: 14 digits from an exponent of 99");
         } else {
             rep.check(key, "out", &got);
         }

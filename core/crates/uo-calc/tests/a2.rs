@@ -709,7 +709,12 @@ fn replay_a2(path: &Path) -> uo_testkit::Report {
                     }
                     _ => panic!("op {f}"),
                 };
-                rep.check(key, "out", &got);
+                let want = r.get("out").unwrap_or("");
+                if got != want && support::far_exponent_digits(&got, want) {
+                    rep.accept(key, "out", &got, "calc/fix-text/TEXT: 14 digits from an exponent of 99");
+                } else {
+                    rep.check(key, "out", &got);
+                }
             }
             "a" => {
                 let a = input.arr();

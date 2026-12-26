@@ -9,18 +9,21 @@
 #![expect(clippy::neg_cmp_op_on_partial_ord, reason = "the TS `!(x > y)` tests: NaN takes the negated branch")]
 
 use uo_jsnum::conv::truthy;
-use uo_jsnum::math::{abs, ceil, exp, expm1, floor, log, log1p, log10, max, min, pow, round, sign, sqrt, trunc};
+use uo_jsnum::math::{abs, ceil, floor, log, log10, max, min, pow, round, sign, sqrt, trunc};
 
 use super::daycount::{
-    Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, days_in_year, diff_date, year_frac, year_frac_parts,
+    Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, days_in_year, diff_date, edate, year_frac,
+    year_frac_parts,
 };
 use super::{F64Buf, LOOP_BUDGET, PRICE_BUDGET, Steps, type_error};
 use crate::dates::serial_to_ymd;
 use crate::fnreg::{CallArgs, FnBody, FnContext};
 use crate::functions::shared::mathu::{MAX_NUM_ARGS, NumSpec, Nums, Raw, atp_fn, atp_num, atp_raw, each_number_ref, lift_scalars, num_fn};
 use crate::functions::shared::{EMPTY, R, Stop, arg, bodies, err, len, num, num_or_err, scalar, to_num};
+use crate::libm::{cr_log, xl_exp};
 use crate::math_util::{Num, RoundMode, decimal_round, excel_power, fin};
 use crate::value::{ErrorCode, Scalar, Value};
+use crate::xlnum;
 
 /// The bodies of `financial.ts`.
 pub(super) const BODIES: &[(&str, FnBody)] = bodies![
@@ -147,27 +150,71 @@ fn annuity(r: f64, q: f64, pmt: f64, t: f64) -> f64 {
     if truthy(t) { pmt * (k * (1.0 + r)) } else { pmt * k }
 }
 
-/// `pmtOf(r, n, pv, fv, t)`.
-pub(super) fn pmt_of(r: f64, n: f64, pv: f64, fv: f64, t: f64) -> f64 {
-    if r == 0.0 {
-        return -(pv + fv) / n;
-    }
-    let l = log1p(r);
-    let v = exp(-n * l);
-    -((pv + fv * v) * r) / ((1.0 + r * t) * -expm1(-n * l))
+/// A loan with Excel's own `ln(1 + r)` and `e^x − 1` ([`crate::xlnum`]), so that a small rate keeps its digits: every
+/// payment is a part of `(pv + fv) / ((1 + r)^−n − 1)`. Bit for bit on 2,220 payments and 1,790 of their parts.
+struct Loan {
+    /// `ln(1 + r)`
+    l: f64,
+    b: f64,
+    fv: f64,
+    n: f64,
+    /// the rate; discounted a period when the payments come first
+    w: f64,
 }
 
-/// `ipmtOf(r, per, n, pv, fv, t)`.
+impl Loan {
+    /// `None` when the growth is not a number (r ≤ −1).
+    fn new(r: f64, n: f64, pv: f64, fv: f64, t: f64) -> Option<Loan> {
+        let l = xlnum::log1p(r);
+        let d = xlnum::expm1(-n * l);
+        if !l.is_finite() || !d.is_finite() {
+            return None;
+        }
+        Some(Loan { l, b: (pv + fv) / d, fv, n, w: if truthy(t) { 1.0 / (1.0 / r + 1.0) } else { r } })
+    }
+
+    fn payment(&self) -> f64 {
+        (self.fv + self.b) * self.w
+    }
+
+    /// The interest of the payment `per`.
+    fn interest(&self, per: f64) -> f64 {
+        (self.fv - self.b * xlnum::expm1((per - 1.0 - self.n) * self.l)) * self.w
+    }
+
+    /// The principal of the payment `per`.
+    fn principal(&self, per: f64) -> f64 {
+        self.b * xl_exp((per - 1.0 - self.n) * self.l) * self.w
+    }
+}
+
+/// Excel has no subnormal numbers: they are 0.
+fn no_rate(r: f64) -> bool {
+    abs(r) < f64::MIN_POSITIVE
+}
+
+/// `pmtOf(r, n, pv, fv, t)`.
+pub(super) fn pmt_of(r: f64, n: f64, pv: f64, fv: f64, t: f64) -> f64 {
+    if no_rate(r) {
+        return -(pv + fv) / n;
+    }
+    Loan::new(r, n, pv, fv, t).map_or(f64::NAN, |l| l.payment())
+}
+
+/// `ipmtOf(r, per, n, pv, fv, t)`; the first payment has no interest when it comes first.
 fn ipmt_of(r: f64, per: f64, n: f64, pv: f64, fv: f64, t: f64) -> f64 {
-    let pmt = pmt_of(r, n, pv, fv, t);
-    let ip = if per == 1.0 {
-        if truthy(t) { 0.0 } else { -pv }
-    } else if truthy(t) {
-        fv_of(r, per - 2.0, pmt, pv, 1.0) - pmt
-    } else {
-        fv_of(r, per - 1.0, pmt, pv, 0.0)
-    };
-    ip * r
+    if no_rate(r) || (truthy(t) && per == 1.0) {
+        return 0.0;
+    }
+    Loan::new(r, n, pv, fv, t).map_or(f64::NAN, |l| l.interest(per))
+}
+
+/// The principal of the payment `per`.
+fn ppmt_of(r: f64, per: f64, n: f64, pv: f64, fv: f64, t: f64) -> f64 {
+    if no_rate(r) || (truthy(t) && per == 1.0) {
+        return pmt_of(r, n, pv, fv, t);
+    }
+    Loan::new(r, n, pv, fv, t).map_or(f64::NAN, |l| l.principal(per))
 }
 
 /// `typeArg(t)`.
@@ -217,7 +264,7 @@ fn ppmt(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             return e(ErrorCode::Num);
         }
         let tt = type_arg(x.at(5));
-        Ok(num(pmt_of(r, n, p, f, tt) - ipmt_of(r, per, n, p, f, tt)))
+        Ok(num(ppmt_of(r, per, n, p, f, tt)))
     })
 }
 
@@ -240,42 +287,35 @@ fn nper(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         Ok(num(log(q) / log(1.0 + r)))
     })
 }
+/// `x^n` as RATE has it: by squaring for whole periods.
+fn power_by_squaring(x: f64, n: f64) -> f64 {
+    if n < 0.0 || n != floor(n) || !n.is_finite() {
+        return log_pow(x, n);
+    }
+    let (mut x, mut n, mut r) = (x, n, 1.0);
+    // at most 1,024 halvings
+    while n > 0.0 {
+        if n % 2.0 != 0.0 {
+            r *= x;
+        }
+        x *= x;
+        n = floor(n / 2.0);
+    }
+    r
+}
 
-/// `rateOf(n, p, v, f, t, guess)`: Newton with the analytic derivative from the guess; 20 iterations, |Δ| < 1E-7.
+/// `rateOf(n, p, v, f, t, guess)`: Excel's secant, bit for bit on 457 of 467 rates, also the ones near 0, where the balance
+/// is only rounding.
 fn rate_of(n: f64, p: f64, v: f64, f: f64, t: f64, guess: f64) -> Num {
-    let ff = |r: f64| -> f64 {
-        if abs(r) < 1e-12 {
+    let balance = |r: f64| -> f64 {
+        if r == 0.0 {
             return v + p * n + f;
         }
-        let q = pw(1.0 + r, n);
-        v * q + (p * (1.0 + r * t) * (q - 1.0)) / r + f
+        let q = power_by_squaring(1.0 + r, n);
+        v * q + p * ((q - 1.0) / r * (1.0 + r * t)) + f
     };
-    let dd = |r: f64| -> f64 {
-        if abs(r) < 1e-12 {
-            return v * n + p * (n * (n - 1.0) / 2.0 + t * n);
-        }
-        let q = pw(1.0 + r, n);
-        let q1 = pw(1.0 + r, n - 1.0);
-        v * n * q1 + (p * t * (q - 1.0)) / r + (p * (1.0 + r * t) * (n * q1 * r - (q - 1.0))) / (r * r)
-    };
-    let mut r = guess;
-    for _ in 0..20 {
-        let d = dd(r);
-        if !d.is_finite() || d == 0.0 {
-            return Err(ErrorCode::Num);
-        }
-        let rn = r - ff(r) / d;
-        if !rn.is_finite() || rn <= -1.0 {
-            return Err(ErrorCode::Num);
-        }
-        if abs(rn - r) < 1e-7 {
-            // one more Newton step leaves the result at machine precision
-            let d2 = dd(rn);
-            return Ok(if truthy(d2) && d2.is_finite() { rn - ff(rn) / d2 } else { rn });
-        }
-        r = rn;
-    }
-    Err(ErrorCode::Num)
+    // a rate of −100% loses everything in a period: it solves the equation, but is no rate
+    excel_secant(guess, true, balance).and_then(|r| if 1.0 + r > 1e-9 { Ok(r) } else { Err(ErrorCode::Num) })
 }
 
 fn rate(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -375,39 +415,47 @@ fn array_flows(v: Option<&Value>, ctx: &mut dyn FnContext, out: &mut F64Buf) -> 
         r => r,
     }
 }
+/// The secant of RATE and IRR: from `start` and 0.001 beside it, against the sign of `f` when `falls` (the side where `f`
+/// goes down) and with it otherwise. It ends when the last step and `f` are both under 1E−7 — or when `f` stops changing,
+/// with amounts whose rounding alone is over that. 198 steps are enough for Excel and 201 are not.
+fn excel_secant(start: f64, falls: bool, f: impl Fn(f64) -> f64) -> Num {
+    let (mut a, mut fa) = (start, f(start));
+    let mut b = if (fa > 0.0) == falls { a - 0.001 } else { a + 0.001 };
+    let mut fb = f(b);
+    for _ in 0..200 {
+        if !fb.is_finite() {
+            return Err(ErrorCode::Num);
+        }
+        if abs(b - a) < 1e-7 && (abs(fb) < 1e-7 || fb == fa) {
+            return Ok(b);
+        }
+        let next = b - fb * (b - a) / (fb - fa);
+        (a, fa) = (b, fb);
+        b = next;
+        fb = f(b);
+    }
+    Err(ErrorCode::Num)
+}
 
-/// `irrOf(vs, guess)`.
+/// `irrOf(vs, guess)`: the secant over the discount of a period, `1/(1 + r)` (all of 745 rates to 14 digits, two thirds
+/// bit for bit).
 fn irr_of(vs: &[f64], guess: f64) -> Num {
     if !vs.iter().any(|&x| x > 0.0) || !vs.iter().any(|&x| x < 0.0) {
         return Err(ErrorCode::Num);
     }
-    let mut r = guess;
-    for _ in 0..20 {
-        let (mut f, mut d) = (0.0, 0.0);
-        let mut i = 0.0;
-        for &v in vs {
-            let q = pw(1.0 + r, i);
-            f += v / q;
-            d -= (i * v) / (q * (1.0 + r));
-            i += 1.0;
-        }
-        if d == 0.0 || !d.is_finite() {
-            return Err(ErrorCode::Num);
-        }
-        let mut rn = r - f / d;
-        if !rn.is_finite() {
-            return Err(ErrorCode::Num);
-        }
-        if rn <= -1.0 {
-            // does not cross −100%: half way
-            rn = (r - 1.0) / 2.0;
-        }
-        if abs(rn - r) < 1e-10 {
-            return Ok(rn);
-        }
-        r = rn;
+    if guess <= -1.0 {
+        return Err(ErrorCode::Value);
     }
-    Err(ErrorCode::Num)
+    let discount = excel_secant(1.0 / (1.0 + guess), false, |v| {
+        let (mut f, mut d) = (0.0, 1.0);
+        for x in vs {
+            f += x / d;
+            d *= 1.0 / v;
+        }
+        f
+    })?;
+    // under 0 the growth is over −100%
+    if discount > 0.0 { Ok(1.0 / discount - 1.0) } else { Err(ErrorCode::Num) }
 }
 
 fn irr(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -473,7 +521,7 @@ fn atp_scalar(v: Option<&Value>, ctx: &mut dyn FnContext) -> R<Num> {
 
 /// `atpArray(v, ctx)`: the values/dates of XNPV/XIRR (measured by the TS: text, boolean or empty inside a list =
 /// `#NUM!`).
-fn atp_array(v: Option<&Value>, ctx: &mut dyn FnContext, out: &mut Vec<f64>) -> R<()> {
+fn atp_array(v: Option<&Value>, ctx: &mut dyn FnContext, items: bool, out: &mut Vec<f64>) -> R<()> {
     let one = |x: Scalar, multi: bool, ctx: &dyn FnContext, out: &mut Vec<f64>| -> R<()> {
         match x {
             Scalar::Err(c) => Err(Stop::Err(c)),
@@ -495,7 +543,7 @@ fn atp_array(v: Option<&Value>, ctx: &mut dyn FnContext, out: &mut Vec<f64>) -> 
         // a LAMBDA in a 1 × 1 matrix reaches `toNumber` (the TS `TypeError`)
         Some(Value::Lambda(_)) => Err(type_error()),
         Some(Value::Array(m)) => {
-            let multi = m.data.len() > 1;
+            let multi = m.data.len() > 1 && !items;
             m.data.iter().try_for_each(|&x| one(x, multi, ctx, out))
         }
         Some(Value::Ref(r)) => {
@@ -510,9 +558,16 @@ fn atp_array(v: Option<&Value>, ctx: &mut dyn FnContext, out: &mut Vec<f64>) -> 
 }
 
 /// `xArgs(args, ctx, vi)`: values and truncated dates (same length, every date ≥ the first and ≥ 0).
-fn x_args(a: &CallArgs<'_>, ctx: &mut dyn FnContext, vi: usize, vs: &mut Vec<f64>, ds: &mut Vec<f64>) -> R<()> {
-    atp_array(arg(a, vi), ctx, vs)?;
-    atp_array(arg(a, vi + 1), ctx, ds)?;
+fn x_args(a: &CallArgs<'_>, ctx: &mut dyn FnContext, vi: usize, xirr: bool, vs: &mut Vec<f64>, ds: &mut Vec<f64>) -> R<()> {
+    // XIRR reads the items of an array as it does a number (a text of one is the number, any other text #VALUE!), once it
+    // knows that there are as many dates; XNPV answers #NUM! to all of them
+    if let (true, Some(Value::Array(v)), Some(Value::Array(d))) = (xirr, arg(a, vi), arg(a, vi + 1))
+        && v.data.len() != d.data.len()
+    {
+        return Err(Stop::Err(ErrorCode::Num));
+    }
+    atp_array(arg(a, vi), ctx, xirr, vs)?;
+    atp_array(arg(a, vi + 1), ctx, xirr, ds)?;
     if vs.len() != ds.len() {
         return Err(Stop::Err(ErrorCode::Num));
     }
@@ -532,7 +587,7 @@ fn xnpv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         Err(c) => return e(c),
     };
     let (mut vs, mut ds) = (Vec::new(), Vec::new());
-    if let Some(x) = err_value(x_args(a, ctx, 1, &mut vs, &mut ds))? {
+    if let Some(x) = err_value(x_args(a, ctx, 1, false, &mut vs, &mut ds))? {
         return Ok(x);
     }
     // measured by the TS: XNPV(0;…) and a negative rate = #NUM!
@@ -546,38 +601,76 @@ fn xnpv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     finv(s)
 }
 
-/// `xirrOf(vs, ds, guess)`.
+/// Doublings of the guess, and halvings of the distance to −1, before XIRR gives up.
+const XIRR_BRACKETS: u32 = 1100;
+
+/// Excel halves an interval (3,940 rates of 4,526 bit for bit, the rest an edge of the search). The sign of the plain sum
+/// of the flows says on which side of 0 the rate is: over it the intervals are `0..guess`, then the guess doubled each
+/// time; under it `−guess..0`, then half of what is left to −1. The last middle is the result when half the interval is
+/// under `1E−8·(|r| + 0.5)`, so it is up to 6E−9 away from the root of a usual rate.
 fn xirr_of(vs: &[f64], ds: &[f64], guess: f64) -> Num {
     if !vs.iter().any(|&x| x > 0.0) || !vs.iter().any(|&x| x < 0.0) {
         return Err(ErrorCode::Num);
     }
-    let mut r = guess;
-    for _ in 0..100 {
-        let (mut f, mut d) = (0.0, 0.0);
+    // an investment is negative first; a loan is the same rate with the signs changed. (Excel answers 2.98E−09 when the
+    // first flow is 0, a known error that is not copied: the first flow that is not 0 counts.)
+    let sign = if vs.iter().find(|&&x| x != 0.0).is_some_and(|&x| x > 0.0) { -1.0 } else { 1.0 };
+    // the value of the flows at a rate, and the sum of their sizes
+    let value = |r: f64| {
+        let (mut f, mut size) = (0.0, 0.0);
         for (v, dt) in vs.iter().zip(ds) {
-            let ex = (dt - ds[0]) / 365.0;
-            let q = pw(1.0 + r, ex);
-            f += v / q;
-            d -= (ex * v) / (q * (1.0 + r));
+            let x = v / pw(1.0 + r, (dt - ds[0]) / 365.0);
+            f += x;
+            size += abs(x);
         }
-        if d == 0.0 || !d.is_finite() {
-            return Err(ErrorCode::Num);
-        }
-        let rn = r - f / d;
-        if !rn.is_finite() {
-            return Err(ErrorCode::Num);
-        }
-        if abs(rn - r) < 1e-10 {
-            return Ok(rn);
-        }
-        r = if rn <= -1.0 { (r - 1.0) / 2.0 } else { rn };
+        (f * sign, size)
+    };
+    let guess = if guess == 0.0 { 1e-5 } else { guess };
+    let total = vs.iter().sum::<f64>() * sign;
+    let up = total > 0.0 || (total == 0.0 && guess > 0.0);
+    let (mut lo, mut hi) = if up { (0.0, guess) } else { (-abs(guess), 0.0) };
+    if hi < lo || lo <= -1.0 {
+        return Err(ErrorCode::Num);
     }
-    Err(ErrorCode::Num)
+    let mut brackets = Steps::new(XIRR_BRACKETS);
+    loop {
+        let (f, _) = value(if up { hi } else { lo });
+        if f.is_nan() {
+            return Err(ErrorCode::Num);
+        }
+        if (f > 0.0) != up {
+            break;
+        }
+        brackets.tick()?;
+        if up {
+            (lo, hi) = (hi, hi * 2.0);
+        } else {
+            (lo, hi) = (lo - (1.0 + lo) / 2.0, lo);
+        }
+        if !hi.is_finite() || lo <= -1.0 {
+            return Err(ErrorCode::Num);
+        }
+    }
+    loop {
+        let half = (hi - lo) / 2.0;
+        let mid = hi - half;
+        let (f, size) = value(mid);
+        let near = half <= 1e-8 * (abs(mid) + 0.5);
+        // under 0, where the value is steep, it has to be small as well
+        if near && (up || abs(f) <= 1e-8 * size) || mid == hi || mid == lo {
+            return Ok(mid);
+        }
+        if f > 0.0 {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
 }
 
 fn xirr(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     let (mut vs, mut ds) = (Vec::new(), Vec::new());
-    if let Some(x) = err_value(x_args(a, ctx, 0, &mut vs, &mut ds))? {
+    if let Some(x) = err_value(x_args(a, ctx, 0, true, &mut vs, &mut ds))? {
         return Ok(x);
     }
     let mut g = 0.1;
@@ -653,50 +746,35 @@ fn cum_periods(s: f64, e: f64, mut f: impl FnMut(f64)) -> Result<(), ErrorCode> 
     Ok(())
 }
 
-fn cumipmt(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
+/// The sum of the principal of the payments, or their interest: the payments less that sum.
+fn cumulative(a: &CallArgs<'_>, ctx: &mut dyn FnContext, interest: bool) -> R<Value> {
     atp_fn(a, ctx, &NumSpec::new(6, 6), |x, _| {
         if let Some(c) = cum_args(x) {
             return e(c);
         }
         let (r, n, v, t) = (x.at(0), x.at(1), x.at(2), x.at(5));
         // measured by the TS: CUMIPMT(…;1,5;3,7;…) = periods 2 and 3
-        let mut s = ceil(x.at(3));
-        let en = trunc(x.at(4));
-        let p = pmt_of(r, n, v, 0.0, t);
-        let mut z = 0.0;
-        if s == 1.0 {
-            if t <= 0.0 {
-                z = -v;
-            }
-            s += 1.0;
+        let (start, end) = (ceil(x.at(3)), trunc(x.at(4)));
+        let loan = if no_rate(r) { None } else { Loan::new(r, n, v, 0.0, t) };
+        if loan.is_none() && !no_rate(r) {
+            return e(ErrorCode::Num);
         }
-        if let Err(c) = cum_periods(s, en, |i| z += if t > 0.0 { fv_of(r, i - 2.0, p, v, 1.0) - p } else { fv_of(r, i - 1.0, p, v, 0.0) }) {
+        let pmt = pmt_of(r, n, v, 0.0, t);
+        let mut z = 0.0;
+        let step = |i: f64| z += loan.as_ref().filter(|_| !truthy(t) || i != 1.0).map_or(pmt, |l| l.principal(i));
+        if let Err(c) = cum_periods(start, end, step) {
             return e(c);
         }
-        Ok(num(z * r))
+        Ok(num(if interest { pmt * (end - start + 1.0) - z } else { z }))
     })
 }
 
+fn cumipmt(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
+    cumulative(a, ctx, true)
+}
+
 fn cumprinc(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    atp_fn(a, ctx, &NumSpec::new(6, 6), |x, _| {
-        if let Some(c) = cum_args(x) {
-            return e(c);
-        }
-        let (r, n, v, t) = (x.at(0), x.at(1), x.at(2), x.at(5));
-        let mut s = ceil(x.at(3));
-        let en = trunc(x.at(4));
-        let p = pmt_of(r, n, v, 0.0, t);
-        let mut k = 0.0;
-        if s == 1.0 {
-            k = if t <= 0.0 { p + v * r } else { p };
-            s += 1.0;
-        }
-        let step = |i: f64| if t > 0.0 { p - (fv_of(r, i - 2.0, p, v, 1.0) - p) * r } else { p - fv_of(r, i - 1.0, p, v, 0.0) * r };
-        if let Err(c) = cum_periods(s, en, |i| k += step(i)) {
-            return e(c);
-        }
-        Ok(num(k))
-    })
+    cumulative(a, ctx, false)
 }
 
 fn effect(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -809,38 +887,33 @@ fn ddb(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     })
 }
 
-/// `interVdb(c, s, l, l1, per, f)` (`#NUM!` past the step budget).
-fn inter_vdb(c: f64, s: f64, l: f64, l1: f64, per: f64, f: f64, steps: &mut Steps) -> Num {
-    let (mut vdb, mut sln, mut now) = (0.0, 0.0, false);
-    let int_end = ceil(per);
-    if !steps.fits(int_end) {
+/// The declining balance from `st` to `en` that turns to the straight line when this gives more, period by period from the
+/// book value: bit for bit on 650 calls. A start inside a period shifts them all: its fraction is the first, and the
+/// periods of one follow. `#NUM!` past the step budget.
+fn declining_to_linear(c: f64, s: f64, l: f64, st: f64, en: f64, f: f64, steps: &mut Steps) -> Num {
+    if !steps.fits(ceil(en)) {
         return Err(ErrorCode::Num);
     }
-    let mut rest = c - s;
-    let mut i = 1.0;
-    while i <= int_end {
-        steps.tick()?;
-        let mut term;
-        if now {
-            term = sln;
-        } else {
-            let d = ddb_of(c, s, l, i, f);
-            sln = rest / (l1 - (i - 1.0));
-            if sln > d {
-                term = sln;
-                now = true;
-            } else {
-                term = d;
-                rest -= d;
-            }
-        }
-        if i == int_end {
-            term *= per + 1.0 - int_end;
-        }
-        vdb += term;
-        i += 1.0;
+    let rate = f / l;
+    let (mut book, mut at, mut sum) = (c, st - floor(st), 0.0);
+    // a salvage over the cost is written off, with the sign it has, in the first whole period
+    if at > 0.0 && book > s {
+        book -= max(min(book * rate, book - s), (book - s) / l) * at;
     }
-    Ok(vdb)
+    while at < en {
+        steps.tick()?;
+        let declining = min(book * rate, book - s);
+        let linear = (book - s) / max(1.0, l - at);
+        if linear > declining && book > s {
+            return Ok(sum + linear * (en - max(st, at)));
+        }
+        book -= declining;
+        if at >= st {
+            sum += declining * min(1.0, en - at);
+        }
+        at += 1.0;
+    }
+    Ok(sum)
 }
 
 fn vdb(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -859,7 +932,7 @@ fn vdb(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             Err(c) => return e(c),
         };
     }
-    let [mut c, s, l, mut st, mut en, f, ns] = xs;
+    let [c, s, l, st, en, f, ns] = xs;
     if st < 0.0 || en < st || en > l || c < 0.0 || s < 0.0 || f < 0.0 || l <= 0.0 {
         return e(ErrorCode::Num);
     }
@@ -888,18 +961,7 @@ fn vdb(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         }
         return finv(res);
     }
-    let mut l1 = l;
-    if st != floor(st) && f > 1.0 && st >= l / 2.0 {
-        let part = st - l / 2.0;
-        st = l / 2.0;
-        en -= part;
-        l1 += 1.0;
-    }
-    match inter_vdb(c, s, l, l1, st, f, &mut steps) {
-        Ok(x) => c -= x,
-        Err(c) => return e(c),
-    }
-    match inter_vdb(c, s, l, l - st, en - st, f, &mut steps) {
+    match declining_to_linear(c, s, l, st, en, f, &mut steps) {
         Ok(x) => finv(x),
         Err(c) => e(c),
     }
@@ -1156,6 +1218,11 @@ impl Coupons {
 }
 
 /// `priceOf(b, rate, yld, red)` (Excel's help; measured by the TS: DSC = E − A). `pws` counts the powers computed.
+/// The power of the bond functions: always through the logarithm, unlike POWER (249 of 250 zero-coupon prices).
+fn log_pow(x: f64, y: f64) -> f64 {
+    xl_exp(y * cr_log(x))
+}
+
 fn price_of(f: f64, c: &Coupons, rate: f64, yld: f64, red: f64, pws: &mut f64) -> f64 {
     let (e, n, a) = (c.e, c.n, c.a);
     let dsc = e - a;
@@ -1164,19 +1231,87 @@ fn price_of(f: f64, c: &Coupons, rate: f64, yld: f64, red: f64, pws: &mut f64) -
         return (red + t1) / (1.0 + (dsc / e) * yld / f) - (t1 * a) / e;
     }
     let t2 = 1.0 + yld / f;
-    let mut p = red / pw(t2, n - 1.0 + dsc / e);
+    let mut coupons = 0.0;
     let mut k = 1.0;
     // N coupons: bounded by the JS `Date` range (≈ 1.1M)
     while k <= n {
-        p += t1 / pw(t2, k - 1.0 + dsc / e);
+        coupons += t1 / log_pow(t2, k - 1.0 + dsc / e);
         k += 1.0;
     }
     *pws += n + 1.0;
-    p - (t1 * a) / e
+    red / log_pow(t2, n - 1.0 + dsc / e) + coupons - (t1 * a) / e
 }
 
-/// `yieldOf(b, rate, pr, red)`: the ATP secant/bisection (stops when the price equals the asked one within 2^-48).
-/// The powers computed are budgeted ([`PRICE_BUDGET`]: never reached by dates up to 9999).
+/// A bond as its yield sees it: `slope` is the derivative of the price Excel uses, and `years` the time to the redemption.
+struct Quote<'a> {
+    rate: f64,
+    price: f64,
+    years: f64,
+    freq: f64,
+    value: &'a mut dyn FnMut(f64) -> Num,
+    slope: &'a dyn Fn(f64) -> f64,
+}
+
+/// The years from the settlement to the maturity as [`newton_yield`] starts from: the whole ones, and the days after the
+/// last anniversary over those of the year of the basis (which is not YEARFRAC). 30/360 in bases 0 and 4.
+fn years_to(s: f64, m: f64, basis: f64, d1904: bool) -> f64 {
+    if basis == 0.0 || basis == 4.0 {
+        return year_frac(s, m, basis, d1904);
+    }
+    let at = |y: f64| edate(s, 12.0 * y, d1904);
+    let mut y = max(0.0, floor((m - s) / 366.0));
+    // at most the leap days of the span away
+    while at(y + 1.0) <= m {
+        y += 1.0;
+    }
+    let last = at(y);
+    let year = if basis == 1.0 {
+        at(y + 1.0) - last
+    } else if basis == 3.0 {
+        365.0
+    } else {
+        360.0
+    };
+    y + (m - last) / year
+}
+
+/// Newton's method as in YIELD and ODDFYIELD, found on 1,900 yields (all but 8 of them to 15 digits, 9 of 10 bit for bit).
+/// It starts at the approximate yield that weighs the price and the par (always 100) by the time to the redemption, and
+/// answers the yield whose next step would be under 1E−10, without that step.
+fn newton_yield(q: &mut Quote<'_>) -> Num {
+    let (p, t) = (q.price, q.years);
+    let mut y = (q.rate * t * 100.0 + (100.0 - p)) / (100.0 * t + (p - 100.0) * (0.5 * t + 0.25));
+    for _ in 0..100 {
+        // the discount of a period has no logarithm under this
+        if !(1.0 + y / q.freq > 0.0) {
+            return Err(ErrorCode::Num);
+        }
+        let step = ((q.value)(y)? - p) / (q.slope)(y);
+        if !step.is_finite() {
+            return Err(ErrorCode::Num);
+        }
+        if abs(step) < 1e-10 {
+            return Ok(y);
+        }
+        y -= step;
+    }
+    Err(ErrorCode::Num)
+}
+
+/// The slope of a price: the redemption at the time of the coupon `n`, and the coupons `t` from `first` to `n`, the
+/// coupon `k` at the time `at(k)` in periods.
+fn price_slope(f: f64, y: f64, t: f64, red: f64, first: f64, n: f64, at: impl Fn(f64) -> f64) -> f64 {
+    let q = 1.0 + y / f;
+    let mut coupons = 0.0;
+    let mut k = first;
+    while k <= n {
+        coupons += at(k) * t / f / log_pow(q, at(k) + 1.0);
+        k += 1.0;
+    }
+    -(red * at(n) / f / log_pow(q, at(n) + 1.0) + coupons)
+}
+
+/// `yieldOf(b, rate, pr, red)`. The powers computed are budgeted ([`PRICE_BUDGET`]: never reached by dates up to 9999).
 fn yield_of(b: &Bond, rate: f64, pr: f64, red: f64) -> Num {
     let f = b.freq;
     let n = coup_num(b).ok_or(ErrorCode::Num)?;
@@ -1188,51 +1323,24 @@ fn yield_of(b: &Bond, rate: f64, pr: f64, red: f64) -> Num {
         return Ok(((red / 100.0 + rate / f - (pr / 100.0 + t)) / (pr / 100.0 + t)) * ((f * e) / dsr));
     }
     let c = Coupons::of(b).ok_or(ErrorCode::Num)?;
+    let x = (c.e - c.a) / c.e;
+    let t = (100.0 * rate) / f;
     let mut pws = 0.0;
-    let mut price = |y: f64| -> Num {
+    let mut value = |y: f64| -> Num {
         if pws > PRICE_BUDGET {
             return Err(ErrorCode::Num);
         }
         Ok(price_of(f, &c, rate, y, red, &mut pws))
     };
-    let eq = |a: f64, c: f64| a == c || abs(a - c) < abs(a) * 3.552_713_678_800_501e-15;
-    let (mut y1, mut y2) = (0.0, 1.0);
-    let mut p1 = price(y1)?;
-    let mut p2 = price(y2)?;
-    let mut pn = 0.0;
-    let mut yn = (y2 - y1) * 0.5;
-    let mut it = 0;
-    while it < 100 && !eq(pn, pr) {
-        pn = price(yn)?;
-        if eq(pr, p1) {
-            return Ok(y1);
-        }
-        if eq(pr, p2) {
-            return Ok(y2);
-        }
-        if eq(pr, pn) {
-            return Ok(yn);
-        }
-        if pr < p2 {
-            y2 *= 2.0;
-            p2 = price(y2)?;
-            yn = (y2 - y1) * 0.5;
-        } else {
-            if pr < pn {
-                y1 = yn;
-                p1 = pn;
-            } else {
-                y2 = yn;
-                p2 = pn;
-            }
-            yn = y2 - (y2 - y1) * ((pr - p2) / (p1 - p2));
-        }
-        it += 1;
-    }
-    if abs(pr - pn) > pr / 100.0 {
-        return Err(ErrorCode::Num);
-    }
-    Ok(yn)
+    let slope = |y: f64| price_slope(f, y, t, red, 1.0, c.n, |k| k - 1.0 + x);
+    newton_yield(&mut Quote {
+        rate,
+        price: pr,
+        years: years_to(b.settle, b.mat, b.basis, b.d1904),
+        freq: f,
+        value: &mut value,
+        slope: &slope,
+    })
 }
 
 const BOND7: NumSpec = NumSpec::new(6, 7).defaults(&[0.0]);
@@ -1279,12 +1387,14 @@ fn duration_of(b: &Bond, coup: f64, yld: f64) -> Num {
     let mut k = 1.0;
     while k <= n {
         let t = k - 1.0 + x;
-        let v = (if k == n { cf + 100.0 } else { cf }) / pow(y, t);
+        let v = cf / log_pow(y, t);
         nu += t * v;
         den += v;
         k += 1.0;
     }
-    Ok(nu / den / b.freq)
+    // the redemption at the end (bit for bit on 693 of 700)
+    let v = log_pow(y, n - 1.0 + x);
+    Ok((nu + (x + n - 1.0) * 100.0 / v) / (den + 100.0 / v) / b.freq)
 }
 
 fn duration(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -1521,41 +1631,55 @@ fn accrint(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         if r <= 0.0 || par <= 0.0 || is >= ss || is <= 0.0 || fi <= 0.0 {
             return e(ErrorCode::Num);
         }
-        let d1904 = ctx.date1904();
-        let months = 12.0 / f;
-        // quasi-coupons: dates anchored on the first coupon (with the end-of-month rule)
-        let anchor = CDate::of(fi, basis, d1904);
-        let at = |k: f64| quasi_at(&anchor, k, months, d1904);
-        let mut steps = Steps::new(QUASI_CAP);
-        // `at(k)` is a pure function of k: each date is computed once (the TS computes it up to three times)
-        let mut k = 0.0;
-        let mut cur = at(k);
-        while cur > is {
-            if let Err(c) = steps.tick() {
-                return e(c);
-            }
-            k -= 1.0;
-            cur = at(k);
+        match accrued_periods(is, fi, ss, f, basis, x[7] != 0.0, ctx.date1904()) {
+            Ok(n) => finv(((par * r) / f) * n),
+            Err(c) => e(c),
         }
-        let mut sum = 0.0;
-        while cur < ss {
-            if let Err(c) = steps.tick() {
-                return e(c);
-            }
-            let st = cur;
-            let en = at(k + 1.0);
-            cur = en;
-            let nl = if basis == 1.0 { en - st } else { (if basis == 3.0 { 365.0 } else { 360.0 }) / f };
-            let from = max(st, is);
-            let to = min(en, ss);
-            if to > from {
-                // measured by the TS: 30/360 days with the DAYS360 rule (31 → 30)
-                sum += day_count(basis, d1904, from, to) / nl;
-            }
-            k += 1.0;
-        }
-        finv(((par * r) / f) * sum)
     })
+}
+
+/// The coupon periods of ACCRINT, measured on 1,700 calls. The periods are counted from the first coupon: the one of the
+/// issue has the days it really has (in 30/360 days too, so 181 from 28 February to 30 August), the whole ones after it
+/// count 1 each, and the rest is a part of a period as long as the one before the first coupon. With `calc_method` FALSE
+/// the whole periods between the issue's own and the one before the first coupon do not count.
+fn accrued_periods(issue: f64, first: f64, settle: f64, f: f64, basis: f64, from_issue: bool, d1904: bool) -> Num {
+    let months = 12.0 / f;
+    let anchor = CDate::of(first, basis, d1904);
+    let at = |k: f64| quasi_at(&anchor, k, months, d1904);
+    let days = |x: f64, z: f64| if z < x { -day_count(basis, d1904, z, x) } else { day_count(basis, d1904, x, z) };
+    let nominal = (if basis == 3.0 { 365.0 } else { 360.0 }) / f;
+    let last = at(-1.0);
+    let period = if basis == 1.0 { first - last } else { nominal };
+    // the period of the issue, at(k) < issue <= at(k + 1)
+    let mut steps = Steps::new(QUASI_CAP);
+    let mut k = 0.0;
+    while at(k) >= issue {
+        steps.tick()?;
+        k -= 1.0;
+    }
+    while at(k + 1.0) < issue {
+        steps.tick()?;
+        k += 1.0;
+    }
+    let next = at(k + 1.0);
+    if issue >= last && (settle <= next || !from_issue) {
+        return Ok(days(issue, settle) / period);
+    }
+    let own = if basis == 2.0 || basis == 3.0 { nominal } else { days(at(k), next) };
+    let part = days(issue, next) / own;
+    if !from_issue {
+        return Ok(part + days(last, settle) / period);
+    }
+    if settle < first {
+        return Ok(part + ((-2.0 - k) + days(last, settle) / period));
+    }
+    let mut j = 0.0;
+    while at(j + 1.0) < settle {
+        steps.tick()?;
+        j += 1.0;
+    }
+    let (before, after) = (max(0.0, -(k + 1.0)), j - max(0.0, k + 1.0));
+    Ok(part + (before + (after + days(at(j), settle) / period)))
 }
 
 /// `tbillDays(s, m)`: actual days, more than a year = `#NUM!`.
@@ -1716,7 +1840,9 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
     let anchor = CDate::of(first, basis, d1904);
     let at = |k: f64| quasi_at(&anchor, (k * 12.0) / f, 1.0, d1904);
     let dc = |x: f64, z: f64| day_count(basis, d1904, x, z);
-    let nl_of = |st: f64, en: f64| if basis == 1.0 || basis == 3.0 { en - st } else { 360.0 / f };
+    let actual = basis == 2.0 || basis == 3.0;
+    let nominal = (if basis == 3.0 { 365.0 } else { 360.0 }) / f;
+    let nl_of = |st: f64, en: f64| if basis == 1.0 { en - st } else { nominal };
     let (mut sdc, mut sa, mut nq, mut dsc, mut nl) = (0.0, 0.0, 0.0, 0.0, 0.0);
     // every finite quasi-coupon lies after the first day of the JS `Date` range (serial ≈ −99,974,000 in both systems):
     // an issue before it is never reached and the TS walk never ends
@@ -1734,9 +1860,10 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
             break;
         }
         let from = max(st, iss);
-        sdc += dc(from, en) / len;
-        if s > from {
-            sa += dc(from, min(en, s)) / len;
+        // a whole period is 1, also where its real days are not those of the nominal one (measured on 570 prices)
+        sdc += if st >= iss { 1.0 } else { dc(from, en) / len };
+        if s > from && !actual {
+            sa += if st >= iss && s >= en { 1.0 } else { dc(from, min(en, s)) / len };
         }
         if s >= st && s < en {
             dsc = dc(s, en);
@@ -1753,6 +1880,9 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
         k -= 1.0;
         en = st;
     }
+    if actual {
+        sa = (s - iss) / nominal;
+    }
     let mut n = 0.0;
     while at(n) < m {
         steps.tick()?;
@@ -1765,17 +1895,14 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
 fn oddf_price(o: &OddF, rate: f64, yld: f64, red: f64, f: f64, pws: &mut f64) -> f64 {
     let t = (100.0 * rate) / f;
     let q = 1.0 + yld / f;
-    let mut p = (t * o.sdc) / pw(q, o.x);
+    let mut coupons = 0.0;
     let mut k = 1.0;
     while k <= o.n {
-        p += (if k == o.n { red + t } else { t }) / pw(q, o.x + k);
+        coupons += t / log_pow(q, o.x + k);
         k += 1.0;
     }
-    if o.n == 0.0 {
-        p += red / pw(q, o.x);
-    }
     *pws += o.n + 2.0;
-    p - t * o.sa
+    red / log_pow(q, o.x + o.n) + t * o.sdc / log_pow(q, o.x) + coupons - t * o.sa
 }
 
 const ODDF: NumSpec = NumSpec::new(8, 9).defaults(&[0.0]);
@@ -1818,24 +1945,23 @@ fn oddfyield(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             Ok(o) => o,
             Err(c) => return e(c),
         };
-        let mut y = if truthy(r) { r } else { 0.1 };
+        let t = (100.0 * r) / f;
         let mut pws = 0.0;
-        for _ in 0..100 {
+        let mut value = |y: f64| -> Num {
             if pws > PRICE_BUDGET {
-                return e(ErrorCode::Num);
+                return Err(ErrorCode::Num);
             }
-            let p = oddf_price(&o, r, y, red, f, &mut pws) - pr;
-            let h = 1e-7;
-            let d = (oddf_price(&o, r, y + h, red, f, &mut pws) - (p + pr)) / h;
-            if !truthy(d) || !d.is_finite() {
-                return e(ErrorCode::Num);
-            }
-            let yn = y - p / d;
-            if abs(yn - y) < 1e-12 {
-                return Ok(num(yn));
-            }
-            y = yn;
-        }
-        e(ErrorCode::Num)
+            Ok(oddf_price(&o, r, y, red, f, &mut pws))
+        };
+        // Excel's slope has a whole first coupon, whatever its length: the steps end a little before the root
+        let slope = |y: f64| price_slope(f, y, t, red, 0.0, o.n, |k| o.x + k);
+        val(newton_yield(&mut Quote {
+            rate: r,
+            price: pr,
+            years: years_to(ss, mm, basis, ctx.date1904()),
+            freq: f,
+            value: &mut value,
+            slope: &slope,
+        }))
     })
 }

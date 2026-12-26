@@ -8,7 +8,7 @@
 #![expect(clippy::neg_cmp_op_on_partial_ord, reason = "the TS `!(x > y)` tests: NaN takes the negated branch")]
 #![expect(clippy::approx_constant, reason = "the TS literals, digit for digit (high halves of exact double-doubles)")]
 
-use uo_jsnum::math::{floor, log2, pow, round, sqrt, trunc};
+use uo_jsnum::math::{abs, floor, log2, pow, round, sqrt, trunc};
 
 /// A double-double `(hi, lo)`.
 type Dd = (f64, f64);
@@ -333,7 +333,8 @@ pub fn xl_exp(x: f64) -> f64 {
     if x < -745.133_219_101_941_2 {
         return 0.0;
     }
-    if x == 0.0 {
+    // under this the result is 1, and the products below would run into the subnormals
+    if abs(x) < 1e-30 {
         return 1.0;
     }
     let (h, l) = two_prod(x, L2E64_H);
@@ -344,6 +345,8 @@ pub fn xl_exp(x: f64) -> f64 {
     let (h, l) = dd_mul(h, l, LN2_H, LN2_L); // f·ln 2
     let (h, l) = expm1_small(h, l);
     let (h, l) = dd_add(h, l, 1.0, 0.0);
+    // the x87 has the result in 64 bits before it is stored: a tie of those goes to the even double
+    let (h, l) = round64(h, l);
     scale2(h + l, n)
 }
 

@@ -12,6 +12,7 @@
 #![expect(clippy::excessive_precision, reason = "the TS literals, digit for digit")]
 #![expect(clippy::approx_constant, reason = "the TS literals, digit for digit")]
 
+use crate::libm::xl_exp;
 use uo_jsnum::math::{exp, expm1, floor, log, log1p, max, min, sin, sqrt, trunc};
 
 /// Iteration cap of the unbounded TS loops (declared A1-3).
@@ -370,7 +371,7 @@ const ERF_Q: [f64; 5] =
 const SQRPI: f64 = 5.6418958354775628695e-1;
 
 /// CALERF: `erfc` when `complement`, else `erf`.
-fn calerf(x: f64, complement: bool) -> f64 {
+fn calerf(x: f64, complement: bool, exp: fn(f64) -> f64) -> f64 {
     let y = x.abs();
     let mut result;
     if y <= 0.46875 {
@@ -417,13 +418,26 @@ fn calerf(x: f64, complement: bool) -> f64 {
 /// `erf(x)` (Cody).
 #[must_use]
 pub fn erf(x: f64) -> f64 {
-    calerf(x, false)
+    calerf(x, false, exp)
+}
+
+/// [`erf`] with Excel's `EXP`.
+#[must_use]
+pub fn erf_xl(x: f64) -> f64 {
+    calerf(x, false, xl_exp)
 }
 
 /// `erfc(x)` (Cody).
 #[must_use]
 pub fn erfc(x: f64) -> f64 {
-    calerf(x, true)
+    calerf(x, true, exp)
+}
+
+/// [`erfc`] with Excel's `EXP`: 92% of its values to the 15th digit (the rational approximation of the others was not
+/// identified).
+#[must_use]
+pub fn erfc_xl(x: f64) -> f64 {
+    calerf(x, true, xl_exp)
 }
 
 /// `normCdfXl(x)`: Φ(x) as Excel's `NORM.S.DIST`: `½·erfc(−x·(1/√2))`.
@@ -748,7 +762,8 @@ fn pd_lower_cf(y: f64, d: f64) -> f64 {
     f
 }
 
-fn pd_lower_series(lambda: f64, y: f64) -> f64 {
+/// `Σ y(y−1)…/λᵏ`, k ≥ 1: `Q(y + 1, λ)` over its first term, less 1.
+pub(crate) fn pd_lower_series(lambda: f64, y: f64) -> f64 {
     let mut y = y;
     let mut term = 1.0;
     let mut sum = 0.0;

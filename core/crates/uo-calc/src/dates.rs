@@ -232,12 +232,21 @@ pub fn split_serial(serial: f64, date1904: bool) -> Option<(f64, f64)> {
     if !(serial >= 0.0) {
         return None;
     }
-    let total = round(serial * 86400.0);
-    let day = floor(total / 86400.0);
+    // Excel adds half a second to the serial and takes the hours, the minutes and the seconds from the rest one after the
+    // other: 2.5 s are 2 and 3.5 s are 4 (96 halves of a second measured)
+    let t = serial + 0.5 / 86400.0;
+    let day = floor(t);
+    let hours = (t - day) * 24.0;
+    let h = floor(hours);
+    let minutes = (hours - h) * 60.0;
+    let m = floor(minutes);
+    let s = floor((minutes - m) * 60.0);
+    let total = h * 3600.0 + m * 60.0 + s;
+    let (day, total) = if total >= 86400.0 { (day + 1.0, total - 86400.0) } else { (day, total) };
     if day > max_serial(date1904) {
         return None;
     }
-    Some((day, total - day * 86400.0))
+    Some((day, total))
 }
 
 /// `excelDate(year, month, day, date1904)` = `DATE`: parts floored, year < 1900 adds 1900, out-of-range year/month

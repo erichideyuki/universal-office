@@ -3,7 +3,7 @@
 //! A1 ([`crate::special`]); the inverses use the TS root finder ([`solve`], ≤ 500 steps) and bracket search
 //! (≤ 3,000 doublings), so they stop where the TS stops.
 
-use uo_jsnum::math::{abs, exp, expm1, floor, log, log1p, max, min, pow, sqrt, trunc};
+use uo_jsnum::math::{abs, floor, max, min, pow, sqrt, trunc};
 
 use super::{PLAIN, absent, an, collect, nf, pairs};
 use crate::coerce::bool_name;
@@ -11,11 +11,14 @@ use crate::fnreg::{CallArgs, FnBody, FnContext};
 use crate::functions::shared::statw::zip_cells;
 use crate::functions::shared::{EMPTY, R, Stop, arg, bodies, num_or_err, scalar, view};
 use crate::jstext::{js_trim, upper, with_u16};
-use crate::special::{bd0, beta_inc, dbinom_raw, dnorm, dpois_raw, gamma, lbeta, lgamma, norm_cdf_xl, pgamma, qnorm, stirlerr};
+use crate::libm::{cr_log, xl_exp};
+use crate::special::{self, dbinom_raw, dnorm, gamma, qnorm};
 use crate::stats::{mean, stat_num, variance};
 use crate::value::{ErrorCode, Scalar, ScalarView, Value};
-
-use core::f64::consts::PI;
+use crate::xlnum::{
+    INV_SQRT_2PI, beta_density, beta_inc, binomial_density, expm1, f_density, gamma_density, gamma_inc, gammaln as ln_gamma,
+    lognormal_density, negative_binomial_density, normal_cdf, poisson_density, t_density,
+};
 
 /// The bodies of `distributions.ts`.
 pub(super) const BODIES: &[(&str, FnBody)] = bodies![
@@ -246,7 +249,7 @@ fn normal(a: &CallArgs<'_>, ctx: &dyn FnContext, x: f64, m: f64, s: f64, cum_at:
         return Err(ErrorCode::Num);
     }
     let z = (x - m) / s;
-    fin(if cum { norm_cdf_xl(z) } else { dnorm(z) / s })
+    fin(if cum { normal_cdf(z) } else { xl_exp(-(z * z) / 2.0) / s * INV_SQRT_2PI })
 }
 
 fn norm_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -259,7 +262,7 @@ fn norm_s_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 
 fn normsdist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     // `normDist([a[0] ?? null, true], c, true)`
-    out(nums::<1>(a, ctx).and_then(|[x]| fin(norm_cdf_xl(x))))
+    out(nums::<1>(a, ctx).and_then(|[x]| fin(normal_cdf(x))))
 }
 
 fn norm_inv_of(p: f64, m: f64, s: f64) -> N {
@@ -283,8 +286,7 @@ fn lognormal(a: &CallArgs<'_>, ctx: &dyn FnContext, legacy: bool) -> N {
     if x <= 0.0 || s <= 0.0 {
         return Err(ErrorCode::Num);
     }
-    let z = (log(x) - m) / s;
-    fin(if cum { norm_cdf_xl(z) } else { dnorm(z) / (x * s) })
+    fin(if cum { normal_cdf((cr_log(x) - m) / s) } else { lognormal_density(x, m, s) })
 }
 
 fn lognorm_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -300,12 +302,12 @@ fn lognorm_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         if p <= 0.0 || p >= 1.0 || s <= 0.0 {
             return Err(ErrorCode::Num);
         }
-        fin(exp(m + s * qnorm(p)))
+        fin(xl_exp(m + s * qnorm(p)))
     }))
 }
 
 fn gauss(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    out(nums::<1>(a, ctx).and_then(|[x]| fin(norm_cdf_xl(x) - 0.5)))
+    out(nums::<1>(a, ctx).and_then(|[x]| fin(normal_cdf(x) - 0.5)))
 }
 
 fn phi(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -321,7 +323,7 @@ fn expon_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         if x < 0.0 || l <= 0.0 {
             return Err(ErrorCode::Num);
         }
-        fin(if cum { -expm1(-l * x) } else { l * exp(-l * x) })
+        fin(if cum { -expm1(-l * x) } else { l * xl_exp(-l * x) })
     };
     out(f())
 }
@@ -333,38 +335,32 @@ fn weibull_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         if x < 0.0 || al <= 0.0 || be <= 0.0 {
             return Err(ErrorCode::Num);
         }
-        let t = pow(x / be, al);
+        // always by the logarithm, unlike POWER
+        let pw = |x: f64, y: f64| xl_exp(y * cr_log(x));
+        let t = if x == 0.0 { 0.0 } else { pw(x / be, al) };
         if cum {
             return fin(-expm1(-t));
         }
         if x == 0.0 {
             return Ok(0.0);
         }
-        fin((al / pow(be, al)) * pow(x, al - 1.0) * exp(-t))
+        fin(al / pw(be, al) * pw(x, al - 1.0) * xl_exp(-t))
     };
     out(f())
 }
 
 // ---------------------------------------------------------------- gamma and chi-squared
 
-/// `gammaPdf(x, a, b)`: direct, else Loader's form.
 fn gamma_pdf(x: f64, a: f64, b: f64) -> f64 {
     if x == 0.0 {
         return if a <= 1.0 { f64::NAN } else { 0.0 };
     }
-    let direct = pow(x, a - 1.0) * exp(-x / b) / (pow(b, a) * exp(lgamma(a)));
-    if direct.is_finite() && direct > 1e-300 {
-        return direct;
-    }
-    let y = x / b;
-    if a >= 1.0 {
-        return dpois_raw(a - 1.0, y) / b;
-    }
-    dpois_raw(a, y) * a / x
+    gamma_density(x, a, b)
 }
 
 fn gamma_cdf(x: f64, a: f64, b: f64, lower: bool) -> f64 {
-    pgamma(x / b, a, lower)
+    let (p, q) = gamma_inc(a, x / b);
+    if lower { p } else { q }
 }
 
 fn gamma_quantile(p: f64, a: f64, b: f64) -> f64 {
@@ -396,7 +392,7 @@ fn gamma_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 }
 
 fn gammaln(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    out(nums::<1>(a, ctx).and_then(|[x]| if x <= 0.0 { Err(ErrorCode::Num) } else { fin(lgamma(x)) }))
+    out(nums::<1>(a, ctx).and_then(|[x]| if x <= 0.0 { Err(ErrorCode::Num) } else { fin(ln_gamma(x)) }))
 }
 
 fn gamma_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -469,7 +465,7 @@ fn chisq_inv_of(a: &CallArgs<'_>, ctx: &dyn FnContext, rt: bool) -> N {
     if p == 0.0 {
         return Ok(0.0);
     }
-    fin(gamma_quantile(p, df / 2.0, 2.0))
+    fin(quantile_pos(&|x, lo| special::pgamma(x / 2.0, df / 2.0, lo), p, df, None))
 }
 
 fn chisq_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -495,10 +491,7 @@ fn beta_pdf(x: f64, a: f64, b: f64) -> f64 {
             0.0
         };
     }
-    if a <= 2.0 || b <= 2.0 {
-        return exp((a - 1.0) * log(x) + (b - 1.0) * log1p(-x) - lbeta(a, b));
-    }
-    (a + b - 1.0) * dbinom_raw(a - 1.0, a + b - 2.0, x, 1.0 - x)
+    beta_density(x, a, b)
 }
 
 /// `betaBounds(a, i, ctx)`: the optional A and B.
@@ -548,6 +541,13 @@ fn beta_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 
 /// `tUpper(t, df)`: `P(T > t)` for `t ≥ 0`.
 pub(super) fn t_upper(t: f64, df: f64) -> f64 {
+    t_upper_by(beta_inc, t, df)
+}
+
+/// `(I_x(a, b), 1 − I_x(a, b))`.
+type BetaInc = fn(f64, f64, f64) -> (f64, f64);
+
+fn t_upper_by(beta_inc: BetaInc, t: f64, df: f64) -> f64 {
     if t == 0.0 {
         return 0.5;
     }
@@ -566,20 +566,13 @@ fn t_cdf(t: f64, df: f64, lower: bool) -> f64 {
     if (t >= 0.0) == lower { 1.0 - u } else { u }
 }
 
-/// `tPdf(t, n)`: Loader's density.
-fn t_pdf(t: f64, n: f64) -> f64 {
-    let tt = -bd0(n / 2.0, (n + 1.0) / 2.0) + stirlerr((n + 1.0) / 2.0) - stirlerr(n / 2.0);
-    let x2n = t * t / n;
-    let u = if t * t > 0.2 * n { log(1.0 + x2n) * n / 2.0 } else { -bd0(n / 2.0, (n + t * t) / 2.0) + t * t / 2.0 };
-    exp(tt - u) / sqrt(2.0 * PI * (1.0 + x2n))
-}
-
 /// `tUpperQuantile(q, df)`: `t ≥ 0` with `P(T > t) = q`.
 fn t_upper_quantile(q: f64, df: f64) -> f64 {
     if q >= 0.5 {
         return 0.0;
     }
-    let f = |t: f64| -t_upper(t, df);
+    // Excel's search was not identified, and the last digits are those of its steps: the function of 0.9
+    let f = |t: f64| -t_upper_by(special::beta_inc, t, df);
     let mut hi = 1.0;
     let mut i = 0;
     while i < 3000 && f(hi) < -q {
@@ -603,7 +596,7 @@ fn t_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         let [x, d] = nums::<2>(a, ctx)?;
         let cum = logical(ctx, scalar(a, 2))?;
         let df = t_df(d)?;
-        fin(if cum { t_cdf(x, df, true) } else { t_pdf(x, df) })
+        fin(if cum { t_cdf(x, df, true) } else { t_density(x, df) })
     };
     out(f())
 }
@@ -662,6 +655,10 @@ fn t_inv_2t(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 // ---------------------------------------------------------------- Snedecor's F
 
 fn f_cdf(x: f64, d1: f64, d2: f64, lower: bool) -> f64 {
+    f_cdf_by(beta_inc, x, d1, d2, lower)
+}
+
+fn f_cdf_by(beta_inc: BetaInc, x: f64, d1: f64, d2: f64, lower: bool) -> f64 {
     if x <= 0.0 {
         return if lower { 0.0 } else { 1.0 };
     }
@@ -681,7 +678,7 @@ fn f_pdf(x: f64, d1: f64, d2: f64) -> f64 {
             0.0
         };
     }
-    exp(0.5 * d1 * log(d1 * x) + 0.5 * d2 * log(d2) - 0.5 * (d1 + d2) * log(d1 * x + d2) - log(x) - lbeta(d1 / 2.0, d2 / 2.0))
+    f_density(x, d1, d2)
 }
 
 /// `fArgs(a, ctx)`: x and the truncated degrees of freedom in `[1, 10^10)`.
@@ -731,7 +728,7 @@ fn f_inv_of(a: &CallArgs<'_>, ctx: &dyn FnContext, rt: bool) -> N {
     if p == 0.0 {
         return Ok(0.0);
     }
-    fin(quantile_pos(&cdf, p, 1.0, None))
+    fin(quantile_pos(&|x, lo| f_cdf_by(special::beta_inc, x, d1, d2, lo), p, 1.0, None))
 }
 
 fn f_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -745,7 +742,10 @@ fn f_inv_rt(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 // ---------------------------------------------------------------- discrete: binomial, negative binomial, hypergeometric, Poisson
 
 fn binom_pmf(k: f64, n: f64, p: f64) -> f64 {
-    dbinom_raw(k, n, p, 1.0 - p)
+    if p == 0.0 || p == 1.0 {
+        return if k == n * p { 1.0 } else { 0.0 };
+    }
+    binomial_density(k, n, p)
 }
 
 /// `MAX_N`: n (or the population) ≥ 2^31 − 1 → `#NUM!` (measured).
@@ -755,19 +755,21 @@ const MAX_N: f64 = 2_147_483_647.0;
 const MAX_TERMS: f64 = 5000.0;
 
 fn binom_cdf(k: f64, n: f64, p: f64) -> f64 {
+    binom_tails(k, n, p).0
+}
+
+/// `(P(X ≤ k), P(X > k))`, k ≥ 0.
+fn binom_tails(k: f64, n: f64, p: f64) -> (f64, f64) {
     if k >= n {
-        return 1.0;
+        return (1.0, 0.0);
     }
-    if k > MAX_TERMS {
-        return beta_inc(1.0 - p, n - k, k + 1.0).0;
+    if k == 0.0 && p < 1.0 {
+        let c = binom_pmf(0.0, n, p);
+        return (c, 1.0 - c);
     }
-    let mut s = 0.0;
-    let mut i = 0.0;
-    while i <= k {
-        s += binom_pmf(i, n, p);
-        i += 1.0;
-    }
-    min(s, 1.0)
+    let (upper, lower) = beta_inc(p, k + 1.0, n - k);
+    // the smaller of the two is the exact one
+    if lower < 0.5 { (beta_inc(1.0 - p, n - k, k + 1.0).0, upper) } else { (lower, upper) }
 }
 
 fn binom_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -794,16 +796,15 @@ fn binom_dist_range(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         if n < 0.0 || !(0.0..=1.0).contains(&p) || s < 0.0 || s > n || s2 < s || s2 > n || n >= MAX_N {
             return Err(ErrorCode::Num);
         }
-        if s2 - s > MAX_TERMS {
-            return fin(binom_cdf(s2, n, p) - if s > 0.0 { binom_cdf(s - 1.0, n, p) } else { 0.0 });
+        if s == s2 {
+            return fin(binom_pmf(s, n, p));
         }
-        let mut t = 0.0;
-        let mut k = s;
-        while k <= s2 {
-            t += binom_pmf(k, n, p);
-            k += 1.0;
+        if s == 0.0 {
+            return fin(binom_cdf(s2, n, p));
         }
-        fin(t)
+        // the difference of the lower tails, or of the upper ones when the lower are near 1 (measured on 576 ranges)
+        let (from, to) = (binom_tails(s - 1.0, n, p), binom_tails(s2, n, p));
+        fin(if from.0 > 0.9 { from.1 - to.1 } else { to.0 - from.0 })
     };
     out(f())
 }
@@ -841,7 +842,7 @@ fn binom_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 }
 
 fn negbinom_pmf(f: f64, s: f64, p: f64) -> f64 {
-    p * dbinom_raw(s - 1.0, f + s - 1.0, p, 1.0 - p)
+    negative_binomial_density(f, s, p)
 }
 
 fn negbinom_of(a: &CallArgs<'_>, ctx: &dyn FnContext, legacy: bool) -> N {
@@ -854,16 +855,7 @@ fn negbinom_of(a: &CallArgs<'_>, ctx: &dyn FnContext, legacy: bool) -> N {
     if !cum {
         return fin(negbinom_pmf(f, s, p));
     }
-    if f > MAX_TERMS {
-        return fin(beta_inc(p, s, f + 1.0).0);
-    }
-    let mut t = 0.0;
-    let mut i = 0.0;
-    while i <= f {
-        t += negbinom_pmf(i, s, p);
-        i += 1.0;
-    }
-    fin(min(t, 1.0))
+    fin(beta_inc(p, s, f + 1.0).0)
 }
 
 fn negbinom_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -929,9 +921,15 @@ fn poisson_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             return Err(ErrorCode::Num);
         }
         if !cum {
-            return fin(dpois_raw(x, l));
+            return fin(if l == 0.0 {
+                if x == 0.0 { 1.0 } else { 0.0 }
+            } else if x == 0.0 {
+                xl_exp(-l)
+            } else {
+                poisson_density(x, l)
+            });
         }
-        fin(if l == 0.0 { 1.0 } else { pgamma(l, x + 1.0, false) })
+        fin(if l == 0.0 { 1.0 } else { gamma_inc(x + 1.0, l).1 })
     };
     out(f())
 }
@@ -992,7 +990,7 @@ fn z_test(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         t
     };
     // 1 − Φ(z) as Φ(−z)
-    out(fin(norm_cdf_xl(-(mean(&xs) - x) / (s / sqrt(n)))))
+    out(fin(normal_cdf(-(mean(&xs) - x) / (s / sqrt(n)))))
 }
 
 fn t_test(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -1115,5 +1113,5 @@ fn chisq_test(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     if df < 1 {
         return out(Err(ErrorCode::NA));
     }
-    out(fin(pgamma(chi / 2.0, crate::cast::u53_to_f64(df) / 2.0, false)))
+    out(fin(gamma_inc(crate::cast::u53_to_f64(df) / 2.0, chi / 2.0).1))
 }

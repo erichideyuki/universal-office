@@ -157,7 +157,12 @@ impl Calc {
     /// The workbook with the formula, calculated.
     fn calculate(&self, book: &Book, f: &Formula<'_>) -> Result<Ours, String> {
         let (mut store, input) = book.build(f)?;
-        let options = EngineOptions { excel_circular: true, ..EngineOptions::new(self.locale.clone()) };
+        let options = EngineOptions {
+            excel_circular: true,
+            // the name Excel gave the workbook it was asked in: CELL("address") shows it
+            file_name: Some(js("Pasta1")),
+            ..EngineOptions::new(self.locale.clone())
+        };
         let mut e = Engine::new(&mut store, &input, &options, None).map_err(|e| format!("{e:?}"))?;
         let mut random = RandomSource::sequence(vec![0.5; 256]);
         e.recalc(&mut store, Clock { now_serial: NOW }, &mut random).map_err(|e| format!("{e:?}"))?;

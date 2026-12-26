@@ -55,6 +55,8 @@ struct Tally {
     compared: usize,
     equal: usize,
     nan: usize,
+    /// Equal but for last digits that follow Excel now (`LAST_DIGITS`).
+    last_digits: usize,
     deferred: usize,
     /// Legacy formulas the TS rewrites with `@` (frontier A5): compared now / deferred because the rewrite reaches
     /// `SINGLE` (A4e).
@@ -73,10 +75,11 @@ struct Tally {
 impl Tally {
     fn report(&self, what: &str) -> String {
         format!(
-            "{what}: compared {} equal {} (NaN payload accepted {}) deferred {} (legacy @ cases, A5: {} compared, {} deferred by SINGLE (A4e); {} whole-column calls skipped in debug) | TS timeouts answered {} (slowest {:.1} ms) | random records {} | mismatch {}",
+            "{what}: compared {} equal {} (NaN payload accepted {}, last digits of Excel {}) deferred {} (legacy @ cases, A5: {} compared, {} deferred by SINGLE (A4e); {} whole-column calls skipped in debug) | TS timeouts answered {} (slowest {:.1} ms) | random records {} | mismatch {}",
             self.compared,
             self.equal,
             self.nan,
+            self.last_digits,
             self.deferred,
             self.legacy_compared,
             self.deferred_a5,
@@ -102,7 +105,13 @@ impl Tally {
         } else if is_nan_text(&ours) && is_nan_text(ts) {
             self.nan += 1;
             e.1 += 1;
-        } else if DIVERGENCES.iter().any(|(k, _)| key.starts_with(k)) {
+        } else if DIVERGENCES.iter().any(|(k, _)| key.starts_with(k)) || support::far_exponent_digits(&ours, ts) {
+            e.1 += 1;
+        } else if LAST_DIGITS
+            .iter()
+            .any(|(n, relative, absolute, _)| n.split(' ').any(|n| n == f) && support::last_digits(&ours, ts, *relative, *absolute))
+        {
+            self.last_digits += 1;
             e.1 += 1;
         } else {
             self.mismatch.push(format!("{key}: rust {ours} ts {ts}"));
@@ -372,6 +381,37 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("fin-coupdaysnc-224", "calc/fin/COUPDAYSNC: settlement on day 0"),
     ("fin-coupnum-224", "calc/fin/COUPNUM: settlement on day 0"),
     ("fin-couppcd-224", "calc/fin/COUPPCD: settlement on day 0"),
+    ("fin-coupdays-72", "calc/fin/COUPDAYS: the quarter of a settlement on 31 August"),
+    ("date-second-390", "calc/date/SECOND: hours, minutes and seconds are cut one after the other"),
+    // the true value; 0.9 lost it in a cancellation or stopped the search early
+    ("CUMPRINC#p0", "calc/fin/CUMPRINC: a rate over 100%"),
+    ("BINOM.INV#p0", "BINOM.INV(7,0.5,0.5) is 3: its cumulative probability is 0.5 exactly"),
+    ("BETAINV#p2/e21", "BETAINV(0.95,2.5,1E+21) is 5.5E-21"),
+    ("BETAINV#p2/p53p", "BETAINV(0.95,2.5,2^53) is 6.1E-16"),
+    ("GAMMAINV#p0/denorm", "GAMMAINV(5E-324,2.5,2) is 1.8E-129"),
+    ("LOGNORM.DIST#p0/denorm", "LOGNORM.DIST(5E-324,...): the density is 0, not an error"),
+    ("fix-text-756", "calc/fix-text/TEXT: a time with only fractions of a second"),
+    ("text-concatenate-27", "calc/text/CONCATENATE: 14 digits from an exponent of 99"),
+    // e to a power under 1E-308 is 1; 0.9 had an error
+    ("EXP#p0/denorm", "EXP(5E-324) is 1"),
+    ("COSH#p0/denorm", "COSH(5E-324) is 1"),
+    ("TANH#p0/denorm", "TANH(5E-324) is 0"),
+    ("SECH#p0/denorm", "SECH(5E-324) is 1"),
+    ("IMPOWER#p1/denorm", "IMPOWER(x,5E-324) is 1"),
+    // parts of a number text, which has 14 digits from an exponent of 99
+    ("LEN#p0/denorm", "calc/text/CONCATENATE"),
+    ("LENB#p0/denorm", "calc/text/CONCATENATE"),
+    ("LOWER#p0/denorm", "calc/text/CONCATENATE"),
+    ("MIDB#p0/denorm", "calc/text/CONCATENATE"),
+    ("REPLACE#p0/denorm", "calc/text/CONCATENATE"),
+    ("REPLACEB#p0/denorm", "calc/text/CONCATENATE"),
+    ("TEXTSPLIT#p0/denorm", "calc/text/CONCATENATE"),
+    ("ENCODEURL#p0/denorm", "calc/text/CONCATENATE"),
+    // a NaN is not a value a cell can have
+    ("MULTINOMIAL#p0/nan", "no NaN in Excel"),
+    ("MULTINOMIAL#p1/nan", "no NaN in Excel"),
+    ("MULTINOMIAL#p2/nan", "no NaN in Excel"),
+    ("MULTINOMIAL#p3/nan", "no NaN in Excel"),
     ("COUPDAYBS#p0", "calc/fin/COUPDAYBS: settlement on day 0"),
     ("COUPDAYS#p0", "calc/fin/COUPDAYS: the 29 February 1900 is not a day of the period"),
     ("COUPDAYSNC#p0", "calc/fin/COUPDAYSNC: settlement on day 0"),
@@ -398,6 +438,27 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("math-floor.precise-15", "calc/math/FLOOR.PRECISE: an empty cell as the significance is 0"),
     ("FLOOR.PRECISE#p1/null", "calc/math/FLOOR.PRECISE: an empty cell as the significance is 0"),
     ("FLOOR.PRECISE#p1/rEmpty", "calc/math/FLOOR.PRECISE: an empty cell as the significance is 0"),
+];
+
+/// The functions whose value is computed in Excel's own order now, how far 0.9 was from it (relative, absolute) and where
+/// Excel's digits are compared: the corpus, not this replay, says that they are Excel's.
+const LAST_DIGITS: &[(&str, f64, f64, &str)] = &[
+    ("COMBIN COMBINA MULTINOMIAL EXP", 2.5e-13, 0.0, "calc/math"),
+    ("PMT IPMT CUMIPMT CUMPRINC", 1e-13, 0.0, "calc/fin"),
+    // 0.9 subtracted the interest from the payment
+    ("PPMT", 1e-13, 1e-9, "calc/fin/PPMT"),
+    (
+        "NORM.DIST NORMDIST NORM.S.DIST GAMMALN LOGNORM.DIST LOGNORMDIST LOGNORM.INV LOGINV EXPON.DIST EXPONDIST",
+        2.5e-13,
+        0.0,
+        "calc/stat-dist",
+    ),
+    ("WEIBULL.DIST WEIBULL GAMMA.DIST GAMMADIST GAMMA.INV GAMMAINV POISSON.DIST POISSON", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("CHISQ.TEST CHISQ.DIST CHISQ.DIST.RT CHIDIST CHISQ.INV.RT CHIINV", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("BETA.DIST BETADIST BETA.INV BETAINV T.DIST T.DIST.RT T.DIST.2T TDIST", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("F.DIST F.DIST.RT FDIST F.INV.RT FINV", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("BINOM.DIST BINOMDIST BINOM.DIST.RANGE NEGBINOM.DIST NEGBINOMDIST", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("Z.TEST ZTEST T.TEST TTEST F.TEST FTEST", 2.5e-13, 0.0, "calc/stat-dist"),
 ];
 
 /// The bank (35,299 cases in pt-BR): every case of a function with a body equal.
