@@ -210,6 +210,20 @@ pub fn horiz_ref(from: &str, g: &SectGeom, col_x: f64, col_w: f64) -> (f64, f64)
     }
 }
 
+/// An object aligned to the left or the right of the PAGE and no wider than that margin: Word puts it in the margin beside the
+/// text, not at the edge of the paper, in modes ≤ 14 and for a frame in every mode (`position/pg-*`, `lab/hdr-ind`). "inside"
+/// and "outside" stay at the edge.
+fn beside_text(anchor: &DrawingAnchor, g: &SectGeom, wide: f64) -> Option<(f64, f64, &'static str)> {
+    if &*anchor.pos_h.relative_from != "page" {
+        return None;
+    }
+    match anchor.pos_h.align.as_deref()? {
+        "left" if wide <= g.mar_l => Some((0.0, g.mar_l, "right")),
+        "right" if wide <= g.mar_r => Some((g.page_w - g.mar_r, g.mar_r, "left")),
+        _ => None,
+    }
+}
+
 /// `vertRef(from, g, ps, paraTop)` (engine.ts:3782): `(y, h)`.
 fn vert_ref(from: &str, g: &SectGeom, body_top: f64, para_top: f64) -> (f64, f64) {
     match from {
@@ -1125,7 +1139,8 @@ impl Engine {
                 inner = w;
             }
             if tb.no_wrap == Some(true) {
-                // text without wrapping: the longest line; with auto fit the box takes it (Word)
+                // text without wrapping: the longest line. The box takes its width, with auto fit or without, which is about
+                // the height (`position/pg-nofit`)
                 let probe = self.pure_static(cx, |e, cx| e.static_at(cx, &blocks, 31680.0, &env, &txbx, None, Some(ps), 0.0))?;
                 // the paragraph's indents count: Word never wraps such text, also when the paragraph has a right
                 // indent (corpus: a classification label "Interna" whose Normal style indents 243 tw on the right
@@ -1143,7 +1158,7 @@ impl Engine {
                     };
                     jm::max(m, need)
                 });
-                if tb.auto_fit == Some(true) {
+                if tb.auto_fit == Some(true) || !cx.opts.ts_drawings {
                     w = natural + ins.l + ins.r;
                     inner = natural;
                 } else {
@@ -1192,7 +1207,13 @@ impl Engine {
         } else {
             let hf = side_of(anchor.map(|a| &*a.pos_h.relative_from), even, true).unwrap_or("column");
             let (hx, hw) = horiz_ref(hf, &g, col_x, col_w);
-            x = align_pos(h_align, off_h, hx, hw, w, pct_h, g.page_w, ee_l, ee_r);
+            let frame = textbox
+                .and_then(|tb| cx.ldoc.textboxes.get(cx.ldoc.tb_of_drawing.get(&tb.drawing)?.ix()))
+                .is_some_and(|t| t.frame.is_some());
+            let margin =
+                anchor.filter(|_| !cx.opts.ts_drawings && (compat < 15.0 || frame)).and_then(|a| beside_text(a, &g, w + ee_l + ee_r));
+            let (hx, hw, side) = margin.map_or((hx, hw, h_align), |(x, w, side)| (x, w, Some(side)));
+            x = align_pos(side, off_h, hx, hw, w, pct_h, g.page_w, ee_l, ee_r);
             let pin = self.pinned_floats.get(&rk).copied();
             if let Some(pin) = pin.filter(|p| p.ps == ps) {
                 y = pin.y;

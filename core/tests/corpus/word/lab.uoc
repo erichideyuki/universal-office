@@ -2152,7 +2152,6 @@ o path 85.1 442.87 = 443.35
 o path 84.38 456.07 = 456.55
 
 === hdr-aptos
-@ why comparison: the 10 pt of this answer cannot be made again: Word does not open this file, and gives 12 pt for the same text in hdr-ind
 @ needs-font Aptos
 --- [Content_Types].xml < B-b1-hdr-tight-behind
 @@ 5 1
@@ -2233,7 +2232,6 @@ o path 84.38 456.07 = 456.55
 </wps:txbx>
 <wps:bodyPr rot="0" vert="horz" wrap="none" lIns="254000" tIns="190500" rIns="0" bIns="0" anchor="t" anchorCtr="0">
 <a:noAutofit/>
-<a:spAutoFit/>
 </wps:bodyPr>
 </wps:wsp>
 </a:graphicData>
@@ -2247,12 +2245,12 @@ o path 84.38 456.07 = 456.55
 </w:hdr>
 --- !office
 look
-page 595.3 841.9
-l 24.39 20 50.04 9.96 Interna
-l 80.19 85.05 108.51 = Body.
+page 595.32 841.92
+l 24.48 54.36 84.42 9.96 Interna
+l 82.08 85.1 112.66 12 Body.
 
 === hdr-arial
-@ why comparison: the 10 pt of this answer cannot be made again: Word does not open this file, and gives 12 pt for the same text in hdr-ind
+@ needs-font Aptos
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
@@ -2260,13 +2258,14 @@ l 80.19 85.05 108.51 = Body.
 --- word/header1.xml < hdr-aptos
 @@ 46 1
 <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 55 1
+<a:spAutoFit/>
 --- !office < hdr-aptos
 @@ 3 1
-l 24.38 20 50.69 9.96 Interna
+l 24.36 53.88 84.43 9.96 Interna
 
 === hdr-ind-fill
 @ needs-font Aptos
-@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
@@ -2279,16 +2278,15 @@ l 24.38 20 50.69 9.96 Interna
 @@ 43 0
 <w:ind w:left="10" w:right="243" w:hanging="10"/>
 @@ 55 1
---- !office
-look
-page 595.32 841.92
+<a:spAutoFit/>
+--- !office < hdr-arial
+@@ 3 1
 l 24.48 42.12 72.18 9.96 Interna
-l 82.08 85.1 112.66 12 Body.
+@@ 5 0
 o path 22.15 -0 85.05 29.15 FFFF00
 
 === hdr-ind
 @ needs-font Aptos
-@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
@@ -2301,16 +2299,13 @@ o path 22.15 -0 85.05 29.15 FFFF00
 
 === hdr-noind
 @ needs-font Aptos
-@ why engine: as hdr-ind
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
 --- word/document.xml = hdr-aptos
 --- word/header1.xml < hdr-ind
 @@ 43 1
---- !office < hdr-ind
-@@ 3 1
-l 24.48 54.36 84.42 9.96 Interna
+--- !office = hdr-aptos
 
 === lab-image
 @ needs-font Aptos

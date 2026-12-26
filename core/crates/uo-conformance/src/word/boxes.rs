@@ -817,6 +817,15 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
             tally(&mut counts[n], o.rules, o.squares, o.fills, has_looks);
         }
     }
+    // the sizes of the shapes that are as large as their text: Word's is between them
+    let varying = classes.iter().filter(|c| c.exact && c.of.contains(&0));
+    let between = varying.fold(None, |b: Option<(Rect, Rect)>, c| {
+        let s = c.size;
+        let (a, b) = b.unwrap_or((s, s));
+        let to = |a: &Rect, f: fn(f64, f64) -> f64| Rect { x0: 0.0, y0: 0.0, x1: f(a.x1, s.x1), y1: f(a.y1, s.y1) };
+        Some((to(&a, jm::min), to(&b, jm::max)))
+    });
+    let of_text = |r: &Rect| between.is_some_and(|(a, b)| r.sized().between(&a, &b) <= EDGE);
     let mut left: Vec<(usize, Rect, bool)> = Vec::new();
     let mut theirs_ = Tally::new();
     for (i, p) in word.iter().enumerate() {
@@ -824,7 +833,7 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
         on_page(&mut r.rules, p.w, p.h);
         left.extend(r.boxes.into_iter().map(|(r, path)| (i, r, path)));
         // a plain shape is a fill of Word's: one of ours has its size
-        let (shapes, fills): (Vec<_>, Vec<_>) = r.fills.into_iter().partition(|(r, _)| classes.iter().any(|c| c.is(r)));
+        let (shapes, fills): (Vec<_>, Vec<_>) = r.fills.into_iter().partition(|(r, _)| classes.iter().any(|c| c.is(r)) || of_text(r));
         left.extend(shapes.into_iter().map(|(r, _)| (i, r, true)));
         tally(&mut theirs_, r.rules, r.squares, fills, has_looks);
     }

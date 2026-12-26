@@ -5420,3 +5420,16 @@ the top the text hangs under it, out of the line (`textrules/tr-align-*`; modes 
 **The suite** (`uo-conformance` `word/fonts.rs`): a font that cannot be here is laid out in three widths, and what the three agree on
 is compared. An ideograph took the glyph of an x, so even the "wider" one was narrower than any real font, and the three agreed on a
 break Word does not have (22 documents of `cjkbreak`, all equal with the installed fonts). It takes the em dash now.
+
+**Left or right of the page** (`engine/floats.rs` `beside_text`; behind `ts_drawings`). An object aligned to the left (or the right) of
+the PAGE and no wider than that margin stands in the margin beside the text, not at the edge of the paper: in modes 12 and 14, in the
+body and in a header, whatever its wrapping; a `w:framePr` in every mode. A wider one, `inside`, `outside` and `leftMargin` stay at the
+edge (`position/pg-*`, `lab/hdr-ind`).
+
+**A text box without wrapping** (`wrap="none"`) is as wide as its text with and without auto fit; auto fit is only about its height
+(`position/pg-nofit*`). `lab/hdr-aptos` and `lab/hdr-arial` named two kinds of auto fit at once, which Word refuses to open, and their
+answers were of another file: they name one now and were asked again.
+
+**The suite, without the font of a document** (`word/boxes.rs` `compare_free`, `word/lines.rs`): a filled box that is as large as its
+text is a box when Word's size is between those of the three layouts (it counted as the shading of a text); the signs of Segoe UI Emoji,
+which are coloured outlines and no text in both PDFs with the font, are not text with its stand-in either.

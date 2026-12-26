@@ -503,7 +503,6 @@ word/hftpl	documents=31
 word/hidden	documents=29
 word/hidemark	documents=7
 word/hidetext	documents=33 in-part=3
-word/hidetext/emoji	sequence=1
 word/hlink	documents=6
 word/hrfont	documents=7
 word/hrind	documents=22
@@ -551,9 +550,6 @@ word/lab	documents=87 in-part=27
 word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
 word/lab/A-a9-mergefield-5en	dy=11
 word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
-word/lab/hdr-aptos	font-size=2.04
-word/lab/hdr-arial	dy=2.09 end=2.49 font-size=2.04
-word/lab/hdr-ind-fill	fills=1
 word/lab/tblind	rules=8.49
 word/latefloat	documents=5
 word/liftref	documents=7
@@ -724,9 +720,6 @@ word/wc-fields22	documents=16
 word/wc-floatflow	documents=27
 word/wc-fltanchor	documents=7
 word/wc-fonts_sys	documents=113 in-part=60
-word/wc-fonts_sys/c2x-segoe_ui_baltic	dy=3.88 extra=3 lines=3
-word/wc-fonts_sys/c2y-segoe_ui_baltic-notable	dy=5.62 extra=3 lines=3
-word/wc-fonts_sys/c2y-segoe_ui_ce	dy=3.88 extra=3 lines=3
 word/wc-fonts_sys/c5-bahnschrift	lost=18
 word/wc-fonts_sys/c5-bahnschrift_light	lost=18
 word/wc-formula25	documents=2

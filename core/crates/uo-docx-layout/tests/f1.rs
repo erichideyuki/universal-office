@@ -497,7 +497,7 @@ fn the_resolver_cache_is_per_call_and_identity_is_the_answer() {
     assert!(fr.bytes.is_some() && fr.face.is_some());
     // two answers over the same file are two faces
     let other = answer(&cache, "Arial", false, false, false);
-    let id = ft.intern(&other, &mut res).unwrap();
+    let id = ft.intern(&other, &mut res, false).unwrap();
     assert_ne!(id, a);
     assert_eq!(ft.metrics(id), ft.metrics(a));
 }

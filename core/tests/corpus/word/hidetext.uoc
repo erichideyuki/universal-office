@@ -188,7 +188,6 @@ l 875.64 20.04 346.99 39.96 B0B1B2B3B4
 
 === emoji
 @ needs-font Segoe UI Emoji, Segoe UI Symbol
-@ why font: Word draws the sign with the colour glyph of Segoe UI Emoji, which is not text of the PDF
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

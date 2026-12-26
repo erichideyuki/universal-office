@@ -672,3 +672,363 @@ l 164.3 = 490.69 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecu�
 l 177.02 = 424.8 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
 l 189.62 = 137.95 = DepoisHxg
 l 202.22 = 124.49 = FimHxg
+
+=== pg-fr-left-15
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+--- word/styles.xml
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="en-US"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+</w:style>
+</w:styles>
+--- word/settings.xml
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<w:compat>
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+</w:compat>
+</w:settings>
+--- word/document.xml
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<w:body>
+<w:p>
+<w:pPr>
+<w:framePr w:w="1000"  w:vAnchor="page" w:hAnchor="page" w:xAlign="left" w:y="6000"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">Interna</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+@+ 6 4
+<w:t xml:space="preserve">Body.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 112.3 11.04 Body.
+l 310.37 35.04 68.91 = Interna
+
+=== pg-fr-right-12
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml < pg-fr-left-15
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+--- word/document.xml < pg-fr-left-15
+@@ 5 1
+<w:framePr w:w="1000"  w:vAnchor="page" w:hAnchor="page" w:xAlign="right" w:y="6000"/>
+--- !office < pg-fr-left-15
+@@ 4 1
+l 310.37 510.34 544.21 = Interna
+
+=== pg-in-14
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml < pg-fr-right-12
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="14"/>
+--- word/document.xml < pg-fr-right-12
+@@ 5 1
+@@ 10 1
+<w:t xml:space="preserve">Body.</w:t>
+@@ 12 1
+<w:r>
+<mc:AlternateContent>
+<mc:Choice Requires="wps">
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:align>inside</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1905000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="798830" cy="350520"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="1" name="Caixa 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="798830" cy="350520"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:srgbClr val="FF0000"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 17 3
+<w:t>Interna</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="254000" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</mc:Choice>
+</mc:AlternateContent>
+--- !office < pg-fr-right-12
+@@ 4 1
+l 160.58 20.28 54.15 = Interna
+o path -0.5 149.5 63.4 178.1 /FF0000
+
+=== pg-sq-left-14
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-in-14
+--- word/document.xml < pg-in-14
+@@ 18 1
+<wp:align>left</wp:align>
+--- !office < pg-in-14
+@@ 4 2
+l 160.58 42.36 76.23 = Interna
+o path 21.65 149.5 85.55 178.1 /FF0000
+
+=== pg-sq-left-15
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml = pg-sq-left-14
+--- !office < pg-in-14
+@@ 4 1
+l 160.7 20.28 54.15 = Interna
+
+=== pg-sq-right-14
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-in-14
+--- word/document.xml < pg-sq-left-14
+@@ 18 1
+<wp:align>right</wp:align>
+--- !office < pg-sq-left-15
+@@ 4 2
+l 160.58 530.62 564.49 = Interna
+o path 509.75 149.5 573.65 178.1 /FF0000
+
+=== pg-wide-left-14
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-in-14
+--- word/document.xml < pg-sq-left-14
+@@ 23 1
+<wp:extent cx="1270000" cy="350520"/>
+@@ 35 1
+<a:ext cx="1270000" cy="350520"/>
+--- !office < pg-in-14
+@@ 5 1
+o path -0.5 149.5 100.5 178.1 /FF0000
+
+=== pg-wsq-left-12
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-right-12
+--- word/document.xml < pg-sq-left-14
+@@ 25 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office = pg-sq-left-14
+
+=== pg-fit-big
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-wide-left-14
+@@ 17 2
+<wp:positionH relativeFrom="column">
+<wp:posOffset>914400</wp:posOffset>
+@@ 23 1
+<wp:extent cx="2000000" cy="350520"/>
+@@ 35 1
+<a:ext cx="2000000" cy="350520"/>
+@@ 58 2
+<wps:bodyPr rot="0" vert="horz" wrap="none" lIns="254000" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+<a:spAutoFit/>
+--- !office < pg-wide-left-14
+@@ 4 2
+l 160.58 177.38 211.25 = Interna
+o path 156.55 149.5 212.3 163.65 /FF0000
+
+=== pg-fit-jcc
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-big
+@@ 23 1
+<wp:extent cx="300000" cy="350520"/>
+@@ 35 1
+<a:ext cx="300000" cy="350520"/>
+@@ 51 0
+<w:jc w:val="center"/>
+--- !office = pg-fit-big
+
+=== pg-fit-jcr
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-big
+@@ 51 0
+<w:jc w:val="right"/>
+--- !office = pg-fit-big
+
+=== pg-fit-long
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-big
+@@ 23 1
+<wp:extent cx="798830" cy="350520"/>
+@@ 35 1
+<a:ext cx="798830" cy="350520"/>
+@@ 53 1
+<w:t>Interna bem mais comprida que as outras</w:t>
+--- !office < pg-fit-big
+@@ 4 2
+l 160.58 177.38 380.03 = Internabemmaiscompridaqueasoutras
+o path 156.55 149.5 381.05 163.65 /FF0000
+
+=== pg-fit
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-long
+@@ 53 1
+<w:t>Interna</w:t>
+--- !office = pg-fit-big
+
+=== pg-nofit-big
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-big
+@@ 59 1
+<a:noAutofit/>
+--- !office < pg-fit-long
+@@ 4 2
+l 160.7 177.38 211.25 = Interna
+o path 156.55 149.5 212.3 178.1 /FF0000
+
+=== pg-nofit-jcc
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-jcc
+@@ 60 1
+<a:noAutofit/>
+--- !office = pg-nofit-big
+
+=== pg-nofit-jcr
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-jcr
+@@ 60 1
+<a:noAutofit/>
+--- !office = pg-nofit-big
+
+=== pg-nofit-long
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit-long
+@@ 59 1
+<a:noAutofit/>
+--- !office < pg-nofit-big
+@@ 4 2
+l 160.7 177.38 380.03 = Internabemmaiscompridaqueasoutras
+o path 156.55 149.5 381.05 178.1 /FF0000
+
+=== pg-nofit
+--- [Content_Types].xml = pg-fr-left-15
+--- _rels/.rels = pg-fr-left-15
+--- word/_rels/document.xml.rels = pg-fr-left-15
+--- word/styles.xml = pg-fr-left-15
+--- word/settings.xml = pg-fr-left-15
+--- word/document.xml < pg-fit
+@@ 59 1
+<a:noAutofit/>
+--- !office = pg-nofit-big

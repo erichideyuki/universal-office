@@ -162,6 +162,8 @@ fn page(layout: &Layout, page: &uo_render::Page, split: bool, margins: usize) ->
         let symbol = super::fonts::is_symbol(&family);
         let font = res.and_then(|f| f.face.as_ref());
         let lower = uo_jsnum::text::to_lowercase(&family);
+        // the signs of Segoe UI Emoji are such outlines, in Word and in ours; what stands in for it here has no colours
+        let emoji = lower == "segoe ui emoji" && !font.is_some_and(uo_fonts::Face::has_color_glyphs);
         let look = Look {
             // (the record has it of the name of the font, and these have it in every style)
             bold: res.is_some_and(|f| f.bold)
@@ -182,7 +184,7 @@ fn page(layout: &Layout, page: &uo_render::Page, split: bool, margins: usize) ->
             let cp = cols.cp[k];
             let ch = norm_char(cp, symbol);
             // beyond the BMP pdfium answers surrogates, which the extraction drops
-            if ch.is_empty() || ch.chars().all(uo_jsnum::text::is_js_space) || cp > 0xffff {
+            if ch.is_empty() || ch.chars().all(uo_jsnum::text::is_js_space) || cp > 0xffff || (emoji && cp > 0x2000) {
                 continue;
             }
             let (x, y) = apply(&at.now, cols.x[k], *y);

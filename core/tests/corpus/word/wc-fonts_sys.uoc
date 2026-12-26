@@ -884,7 +884,7 @@ l 123.86 = 208.44 = jumpsoverthelazydog.
 l 136.94 = 126.93 11.04 AfterHxg
 
 === c2x-segoe_ui_baltic
-@ why font: ours takes Segoe UI too, as Word, but no open font has its widths; equal with UO_CONF_INSTALLED=1
+@ needs-font Segoe UI
 --- word/fontTable.xml < c2x-calibri_ce
 @@ 15 2
 <w:font w:name="Segoe UI Baltic">
@@ -966,7 +966,7 @@ l 142.58 = 126.93 11.04 AfterHxg
 --- !office = c2x-calibri_ce
 
 === c2y-segoe_ui_baltic-notable
-@ why font: ours takes Segoe UI too, as Word, but no open font has its widths; equal with UO_CONF_INSTALLED=1
+@ needs-font Segoe UI
 --- word/fontTable.xml = @fontTable.xml-1
 --- [Content_Types].xml = @[Content_Types].xml-5
 --- _rels/.rels = @.rels-1
@@ -977,7 +977,7 @@ l 142.58 = 126.93 11.04 AfterHxg
 --- !office = c2x-segoe_ui_baltic
 
 === c2y-segoe_ui_ce
-@ why font: ours takes Segoe UI too, as Word, but no open font has its widths; equal with UO_CONF_INSTALLED=1
+@ needs-font Segoe UI
 --- word/fontTable.xml < c2x-calibri_ce
 @@ 15 1
 <w:font w:name="Segoe UI CE">
