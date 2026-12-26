@@ -133,7 +133,9 @@ What it does not answer, or answers with care:
 - **Missing fonts** (`word/wc-fonts_sys`, `word/fallback`): add `--fresh`. Word remembers a substitution for its whole
   session, and the answer then depends on the document before.
 - **Measured in a lab, not read from a PDF** (`slides/links`, `fallback`, `rtl`, `bidi`, `dates`): `pptx-oracles.py` made
-  these records from the measurements in `core/tests/fixtures`. Do not ask `office.mjs` for them.
+  these records from the measurements in `core/tests/fixtures`. Do not ask `office.mjs` for them: its answer has no `e` lines, where each
+  piece of a line stands. (`bidi/ctl-lri` and `bidi/digits-persian` have the answer of the whole page, for the lab's contradicted it;
+  `rtl/bullets` too, with the `e` lines of the lab but the one of `a.`, which was measured in another font.)
 - **`without FONT` in a record of `slides/fallback`**: a font the measured machine did not have, with its spaces as `_`. Office's
   cloud fonts (MS Mincho, PMingLiU) load only for a run that names them, so a character that falls back to one is drawn in the
   next font of the engine's list, and the suite passes over the font and its open stand-in; a run whose slot names the font

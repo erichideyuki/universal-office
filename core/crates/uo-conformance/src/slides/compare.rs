@@ -739,14 +739,17 @@ impl Plain {
     }
 
     /// How far the numbers of the shapes are from each other: 0 within [`FORM`]. Of less ink than one of the rows a shape is read along,
-    /// only the amount is compared: a hairline is on one of them or between two, so where its ink is is chance.
+    /// only the amount is compared, and that it does not follow the other diagonal: a hairline is on one of them or between two, so where
+    /// its ink is is chance.
     fn form(&self, o: &Plain) -> f64 {
         let small = |p: &Plain| p.thin || min(p.b[2] - p.b[0], p.b[3] - p.b[1]) < NARROW;
         if small(self) || small(o) || edges(&self.shape, &o.shape) <= FORM {
             return 0.0;
         }
         let hair = |p: &Plain| p.kind != Kind::Image && p.shape[0] * (super::shape::ROWS as f64) < 100.0;
-        if hair(self) && hair(o) && abs(self.shape[0] - o.shape[0]) <= FORM {
+        let (a, b) = (self.shape[3], o.shape[3]);
+        let turned = a * b < 0.0 && min(abs(a), abs(b)) > 2.0 * FORM;
+        if hair(self) && hair(o) && !turned && abs(self.shape[0] - o.shape[0]) <= FORM {
             return 0.0;
         }
         total(&self.shape, &o.shape)

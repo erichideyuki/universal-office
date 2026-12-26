@@ -6180,7 +6180,7 @@ playback state machines are exported as handles and tested but not yet wired to 
 `emit(view, i, scale, ox, oy)` returns status 0 (flags, chart frames, the `SlidesList` message), 12 (the measurement requests) or an error status
 (3 deck or slide unreadable, 4 limit, 5 bad argument, 6 no such slide, 10 did not encode). The shell answers a status 12 with one `f64` group per request
 (`CharAt1000`, `KernAt1000`, `Width`, `Metrics`, `FontAvailable`, `ImageSize` carrying the part name, and B5b's `MetaText` (a raw CSS font) and `MetaDecode` (compressed EMF+ bitmap bytes)) through `answer` and emits again: the two-phase
-protocol of B3, at most `MAX_ROUNDS` (8) passes; a fresh table takes 2 or more, one once the table has the slide's advances. `slides-engine.ts` answers with the
+protocol of B3, at most `MAX_ROUNDS` (16) passes; a fresh table takes 2 or more, one once the table has the slide's advances. `slides-engine.ts` answers with the
 browser canvas (`measureText`) using exactly the TS font strings (`layoutFontStr`: `[italic ]{700|400} {px}px {fontStack}`, `fontKerning` and
 `letterSpacing` set as the TS sites set them, the `Current` state being the default `auto` of a scratch context); an `ImageSize` for a picture still
 decoding is answered 0 x 0 and corrected by `imageReady(part, img)` (`set_image_size`) when it loads, then the viewer repaints. Canvas capabilities

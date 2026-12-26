@@ -60,6 +60,10 @@ the line and the `@ why`.
   ones of its file.
 - slides/charts/pie-labels, pie-labels2, pie-labels3: a label PowerPoint puts where it fits best (no position, `bestFit`) and the
   labels in the end of six equal slices are up to 4 pt off.
+- slides/holdout: decks made to try the rules of the charts, lines and shadows on fonts, sizes and frames they were not found with. The
+  labels of a radar are cut earlier than ours (`radar-hold`, `radar-cut`); one step less on the axis over turned labels (`cut-hold`,
+  `cut-hold2`); labels inside of a pie up to 1.2 pt off, and one broken two letters earlier (`pie-hold`, `pie-cut`); the shadow of a rounded, a
+  star or a slanted form up to 3 pt larger (`shadow-hold`).
 - b5b/0016, b5b/0036: a pen without a width in a WMF that maps no window is about twice as wide here.
 - c1d/0041: PowerPoint draws nothing of the chart: it refuses a part whose `c:dLbl` has a `c:layoutTarget` in its layout. Ours does.
 - b1a/0061, b1a/0175, slides/draw/lines: the dashes of a compound line on an ellipse or a heart are up to 2 pt further along.

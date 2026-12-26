@@ -303,7 +303,8 @@ the font generation. `Canon::layout` (feature `canon`) prints a result as the TS
   kerning, or the current state without the capability; the plain measurer always the current state (`Kerning::Current`).
 - A pass with misses counts each missing answer as 0 and goes on, so one pass collects them all; while any A1 advance is
   missing only the A1 questions are returned (the advances decide the breaks that decide the A2/A3 strings), then the rest.
-  Measured over the replays: at most **6 rounds** (b3a), 2 on the samples; `MAX_ROUNDS = 8`.
+  Measured over the replays: at most **6 rounds** (b3a), 2 on the samples; with the rules of PowerPoint 8 (b3a/0005 and 0075, 2026-12), so
+  `MAX_ROUNDS` is 16: a slide past it is not drawn at all.
 - Caps (M5): 65,536 answers or 8 MiB per table (an insert past either clears the table first; the TS clears per paint, so
   no value depends on it); `set_generation` (a `FontFace` loaded) empties it.
 
@@ -979,9 +980,10 @@ the preset shapes themselves are in `uo-drawingml.md`.
 - **Joints** (`LineJoint`): what the line says, else its style (`lnRef`), else round, and pointed in 31 presets (`POINTED` in `read.rs`:
   the 187 presets were asked twice, in two sizes; `joins`).
 - **Dashes with ends:** round ones are part of the dash (a dot has no length left and is a circle); a square one adds nothing to a dash,
-  only to the ends of the line. On a closed shape the dashes of a filled line start with the side that closes it; an ellipse starts on
+  only to the ends of the line (`holdout/caps-hold`). On a closed shape the dashes of a filled line start with the side that closes it; an ellipse starts on
   the left (`lines`, `arrow-caps`).
-- **The shadow of a shape** is one picture of the shape with its line; nothing of it is under an opaque shape that has a line; a shape
+- **The shadow of a shape** is one picture of the shape with its line; nothing of it is under an opaque shape that has a line (it shows
+  through a gradient that is transparent somewhere, `holdout/shadow-hold`); a shape
   without a fill has the shadow of its line. In the PDF it is as large as PowerPoint's: the blur radius + 0.18 on the left and above,
   0.94 of it + 0.04 on the right and below (`shadow-lab`, `shadow-line`).
 - **`a:scrgbClr` beyond 0…100 %** counts in `tint`, `shade` and the channel modifiers; the others begin with the colour cut
@@ -1075,6 +1077,8 @@ of its level. What the language decides:
 - **Signs** (`asian_sign`): `§ ¨ ° ± ´ × ÷` and the quotes are drawn with the East Asian font in an East Asian run, as the ambiguous
   symbols; box drawing is not. Which sign comes from Cambria Math, Segoe UI Symbol, MS Gothic or Arial when the font lacks it was read
   for some 900 signs (`fallback.rs`).
+- What a piece says of its direction (`PlacedRun::mark`: U+202D, U+202E) is not in its text, only in the text of the display list, before
+  every word of a justified line too: a mark is no letter that spacing goes to, that an animation by letters counts or that a link has.
 - **Justified East Asian text** (`algn="just"` only, not `thaiDist` or `justLow`): the spaces of the line take up to a quarter of the
   size each, all its letters share the rest.
 - **Hangul** is in no Japanese or Chinese font: it is drawn, and its line measured, with Malgun Gothic.
