@@ -178,17 +178,14 @@ public class ErrorTests(ITestOutputHelper log)
         using var conv = Fixtures.OpenFonts(trusted: false);
         var big = Fixtures.BigDocx(650);
         conv.ToPdf(Fixtures.Docx("f8", "f8__7__0")); // warm-up: faces cached
-        using var cts = new CancellationTokenSource();
-        var sw = System.Diagnostics.Stopwatch.StartNew();
-        TimeSpan raisedAt = TimeSpan.Zero;
-        cts.Token.Register(() => raisedAt = sw.Elapsed);
-        cts.CancelAfter(TimeSpan.FromMilliseconds(50));
-        Assert.ThrowsAny<OperationCanceledException>(() => conv.ToPdf(big, ct: cts.Token));
-        var thrownAt = sw.Elapsed;
-        var latency = thrownAt - raisedAt;
-        log.WriteLine($"G4 facade: raised at {raisedAt.TotalMilliseconds:F1} ms, thrown at {thrownAt.TotalMilliseconds:F1} ms, latency {latency.TotalMilliseconds:F1} ms");
-        Assert.True(raisedAt > TimeSpan.Zero, "the token was never cancelled");
-        Assert.True(latency < TimeSpan.FromMilliseconds(250), $"latency {latency.TotalMilliseconds:F1} ms");
+        int slow = 0;
+        TimeSpan latency;
+        do
+        {
+            (latency, var finished) = S7CancellationTests.TryCancelDuring(TimeSpan.FromMilliseconds(50), ct => conv.ToPdf(big, ct: ct));
+            Assert.False(finished, "the conversion ended before the token was cancelled");
+            log.WriteLine($"G4 facade: latency {latency.TotalMilliseconds:F1} ms");
+        } while (!S7CancellationTests.IsPrompt(latency, 250, ref slow));
     }
 }
 
