@@ -266,6 +266,7 @@ pub fn ppt_to_pptx_parts<'a>(
         charts: 0,
         ts_ppt_charts: opts.ts_ppt_charts,
         ts_master_subtitle: opts.ts_master_subtitle,
+        ts_table_lines: opts.ts_table_lines,
         text_budget: TEXT_BUDGET,
         complex_media: OMap::new(),
         recolor_media: OMap::new(),

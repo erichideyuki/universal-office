@@ -315,8 +315,9 @@ fn what_is_compared_in_part_says_so() {
         assert!(group(g).iter().all(|c| check(c).in_part), "{g}");
     }
     for g in ["rtl", "samples"] {
-        // the arrows of this deck are emoji in PowerPoint's file
-        assert!(group(g).iter().all(|c| check(c).in_part == (c.name == "pb-trajetorias")), "{g}");
+        // the arrows of one deck are emoji in PowerPoint's file, the turned labels of a chart are outlines, and so are the letters
+        // of a text that begins past the edge of the page
+        assert!(group(g).iter().all(|c| check(c).in_part == matches!(&*c.name, "pb-trajetorias" | "stress-shapes" | "stress-text")), "{g}");
     }
     // the lab has only where each element starts: the end of the last one is not known
     assert!(check(case("bidi/heb-in-ltr")).in_part);

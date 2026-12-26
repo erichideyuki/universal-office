@@ -33,11 +33,14 @@ pub struct ConvertOptions {
     /// true = TS: a subtitle placeholder of a main master is one of the master's, whose prompt is not drawn. PowerPoint knows
     /// none there (LibreOffice writes them): it is a shape of the master as any other, and its text is on every slide.
     pub ts_master_subtitle: bool,
+    /// true = TS: the lines of a table end where the file has them. PowerPoint draws each one over half of the thickness of the lines
+    /// it meets (`ppt/pb-midia` of the conformance corpus).
+    pub ts_table_lines: bool,
 }
 
 impl Default for ConvertOptions {
     fn default() -> Self {
-        ConvertOptions { use_round_trip: true, today: None, ts_ppt_charts: false, ts_master_subtitle: false }
+        ConvertOptions { use_round_trip: true, today: None, ts_ppt_charts: false, ts_master_subtitle: false, ts_table_lines: false }
     }
 }
 
@@ -45,7 +48,7 @@ impl ConvertOptions {
     /// The frozen TS converter (the B2 byte-parity replays and every TS-parity harness that converts a `.ppt`).
     #[must_use]
     pub fn ts_strict() -> ConvertOptions {
-        ConvertOptions { ts_ppt_charts: true, ts_master_subtitle: true, ..ConvertOptions::default() }
+        ConvertOptions { ts_ppt_charts: true, ts_master_subtitle: true, ts_table_lines: true, ..ConvertOptions::default() }
     }
 }
 
@@ -187,6 +190,8 @@ pub struct ConvCtx<'a> {
     pub ts_ppt_charts: bool,
     /// `ConvertOptions::ts_master_subtitle`
     pub ts_master_subtitle: bool,
+    /// `ConvertOptions::ts_table_lines`
+    pub ts_table_lines: bool,
     /// Budget of converted TEXT characters (all the shapes, repeated ones included): a large
     /// block referenced by thousands of shapes (OutlineTextRefAtom) multiplied the output without limit.
     pub text_budget: f64,

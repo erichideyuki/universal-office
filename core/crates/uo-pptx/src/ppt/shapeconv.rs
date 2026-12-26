@@ -2241,7 +2241,7 @@ fn group_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) -> R {
     }
     let doc: &PptDocument<'_> = pc.conv.doc;
     let mut kids = String::new();
-    let edges = if is_table { TableEdges::of(&doc.shapes.kids(sh)) } else { TableEdges::default() };
+    let edges = if is_table && !pc.conv.ts_table_lines { TableEdges::of(&doc.shapes.kids(sh)) } else { TableEdges::default() };
     for c in doc.shapes.kids(sh) {
         let longer = edges.longer(c);
         let x = shape_xml(longer.as_ref().unwrap_or(c), pc, ShapeOpts { in_group: true, ..opts });
