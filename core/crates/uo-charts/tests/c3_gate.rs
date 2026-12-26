@@ -367,7 +367,7 @@ fn m2_soak_over_every_family() {
 #[test]
 fn long_labels_need_few_rounds() {
     let (words, one) = ("Receita operacional ".repeat(30), "Pneumoultramicroscopicossilicovulcanoconiótico".repeat(12));
-    let cats: String = [words.trim(), &one, "um", "dois três", &one[1..]]
+    let cats: String = [words.trim_end_matches(' '), &one, "um", "dois três", &one[1..]]
         .iter()
         .enumerate()
         .map(|(i, c)| format!("<c:pt idx=\"{i}\"><c:v>{c}</c:v></c:pt>"))

@@ -140,7 +140,8 @@ mod tests {
         let words: std::collections::BTreeSet<Vec<u8>> = list
             .lines()
             .filter(|l| !l.starts_with('#'))
-            .flat_map(str::split_whitespace)
+            .flat_map(|l| l.split(' '))
+            .filter(|w| !w.is_empty())
             .map(|w| w.chars().map(|c| (u32::from(c) - 0xE00) as u8).collect())
             .collect();
         for w in &words {

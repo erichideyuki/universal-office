@@ -247,7 +247,7 @@ pub fn set_wrap_prefetch(on: bool) {
 }
 
 /// The lines of a label of a pie or a radar, at most, whatever the height of the chart.
-const LABEL_LINES: usize = 32;
+const LABEL_LINES: f64 = 32.0;
 /// What the box of such a label takes over and under its lines, and beside them, together (pt): 2.65 to 3.0 and 5.87 to 5.99 by the numbers of
 /// `pie-wrap`, `pie-hold` and `pie-cut`.
 const LABEL_INSET: f64 = 2.8;
@@ -542,8 +542,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     pub fn letter_widths(&mut self, text: &str, t: &ResolvedText) -> HashMap<char, f64> {
         let mut out = HashMap::new();
         for c in text.chars() {
-            if !out.contains_key(&c) {
-                out.insert(c, self.measure(c.encode_utf8(&mut [0; 4]), t));
+            if let std::collections::hash_map::Entry::Vacant(v) = out.entry(c) {
+                v.insert(self.measure(c.encode_utf8(&mut [0; 4]), t));
             }
         }
         out
@@ -554,7 +554,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     /// the last line ends with `…` (`pie-cut`: 57 labels in four fonts; a radar has less room beside its corners, `radar-cut`).
     pub fn label_lines(&mut self, text: &str, t: &ResolvedText, max_w: f64) -> Vec<String> {
         let line_h = self.line_h(t) + self.lead(t);
-        let most = max(1.0, min(LABEL_LINES as f64, floor((self.area.h / 2.0 - LABEL_INSET * self.s) / line_h))) as usize;
+        let fit = floor((self.area.h / 2.0 - LABEL_INSET * self.s) / line_h);
+        let most = usize::try_from(uo_jsnum::conv::to_uint32(max(1.0, min(LABEL_LINES, fit)))).unwrap_or(1).max(1);
         let wide = self.letter_widths(text, t);
         let of = |c: char| wide.get(&c).copied().unwrap_or(0.0);
         let mut out: Vec<String> = Vec::new();
