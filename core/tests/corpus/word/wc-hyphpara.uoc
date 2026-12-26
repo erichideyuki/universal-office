@@ -1318,7 +1318,6 @@ l 762.22 = 534.93 = am,Flugtüchtigerschöpftemabdichtbarersinngerechtendiemitem
 l 774.82 = 224.57 = saltgrauenschachtröhrenbereichs.
 
 === hp-de-caps
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -6123,7 +6122,7 @@ l 439.87 = 525.46 = 1587kreditgetriebenJungenhaftereinedesaufeineschulscharfsubj
 l 452.59 = 130.34 = undmaxiröcke.
 
 === hp-de-serif
-@ why engine: a page of 11.5 pt lines (Times New Roman) holds one line more than Word's; some words are also divided at another point
+@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -9484,7 +9483,6 @@ l 717.58 = 534.09 = shushed1056may.theirgoingtheirallwillfacilitateappraiseboard
 l 730.18 = 495.29 = consistentsploshforwithhasFLASHitcan.451itsotherchangescullsKeeningpalmetto.
 
 === hp-en-both15
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -18771,7 +18769,6 @@ l 123.62 = 533.67 = yincorporados,losenraméisblandearaisunestayasumásqueseabar
 l 136.34 = 353.43 = narías,sinparaobjetivodescalificarles,leentreapenaseste.
 
 === hp-es-lim1
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -42830,7 +42827,7 @@ l 672.94 = 524.93 = uitvindopbindspinellenslipsteek-pittenzakmasserendegelensdmi
 l 685.66 = 406.21 = blancovolmachtopspoeldeoplappingcompetitiviteitbibliotheekspiesen.
 
 === hp-nl-serif
-@ why engine: a page of 11.5 pt lines (Times New Roman) holds one line more than Word's; some words are also divided at another point
+@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13

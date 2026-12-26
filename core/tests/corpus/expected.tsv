@@ -725,7 +725,6 @@ word/wc-hyphen/hw-en-16	extra=2 lines=2
 word/wc-hyphen/hw-en-19	extra=2 lines=2
 word/wc-hyphpara	documents=96
 word/wc-hyphpara/hp-de-both15	dy=38.11 dy-n=373 dy-sum=9038.27 extra=21 lines=22 moved=11
-word/wc-hyphpara/hp-de-caps	extra=2 lines=2
 word/wc-hyphpara/hp-de-capson	dy=12.81 dy-n=181 dy-sum=2301 extra=14 lines=15 moved=1
 word/wc-hyphpara/hp-de-left14	extra=2 lines=2
 word/wc-hyphpara/hp-de-left14z	extra=8 lines=8
@@ -733,9 +732,7 @@ word/wc-hyphpara/hp-de-left15	extra=2 lines=2
 word/wc-hyphpara/hp-de-lim2	extra=2 lines=2
 word/wc-hyphpara/hp-de-serif	extra=2 lines=2
 word/wc-hyphpara/hp-de-shy	extra=5 lines=5
-word/wc-hyphpara/hp-en-both15	extra=4 lines=4
 word/wc-hyphpara/hp-es-capson	extra=2 lines=2
-word/wc-hyphpara/hp-es-lim1	dy=12.81 dy-n=82 dy-sum=1042.96 extra=7 lines=8 moved=1
 word/wc-hyphpara/hp-fr-both15	extra=5 lines=5
 word/wc-hyphpara/hp-fr-lim1	extra=2 lines=2
 word/wc-hyphpara/hp-nl-both15	extra=2 lines=2

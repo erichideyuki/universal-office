@@ -591,7 +591,12 @@ pub fn choose_hyphenation_with<E: crate::lines::LineEnv + ?Sized>(
                 return Ok(Some(HyphenChoice { k, w: hyphen_w(env, k)? }));
             }
         } else {
-            let slack = u.right - u.content_end;
+            let mut slack = u.right - u.content_end;
+            // Word: against the word going down whole, the hyphen counts for one space of that slack (`wc-hyphpara/*-both15`,
+            // `*-caps`, `*-lim*`: 41 lines at the limit)
+            if s.word.text && !dist {
+                slack -= u.spaces_w / u.n_spaces;
+            }
             if u.line_start
                 || u.rest_w <= 0.0
                 || ov / u.spaces_w <= (shrink.expand_ratio * slack * f) / u.rest_w + sp_tol * u.n_spaces / u.spaces_w
