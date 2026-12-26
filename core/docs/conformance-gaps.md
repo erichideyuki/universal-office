@@ -130,6 +130,9 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   Arial and Times at 32 and 36 pt one or two.
 - An oblique text in another size than 11 pt stands up to 2 pt away, and one that wraps goes on one line: Excel breaks it where the
   height of the row allows, letter by letter in an automatic row (not in the corpus).
+- sheet/random (random workbooks, asked after the rules were written): turned: oblique texts of 9 and 14 pt are 0.5 to 1.7 pt off;
+  turned-wrap: a few of 70 texts break a word sooner or later than in Excel; borders, borders-grid: up to 0.3 pt of a line where three
+  styles meet; fonts-zoom: one text of 70 is 0.7 pt off.
 - The circular references of files/xls/b-book and sheet/values/b-book move on at every calculation.
 
 ## Formulas (`calc/`)

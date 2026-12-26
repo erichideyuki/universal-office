@@ -156,6 +156,12 @@ sheet/print/dr-pic-offsets	p1:pictures=4 p1:pictures-by=38.18
 sheet/print/dr-scale150	p4:drawing-far=0.65 p4:drawing-font=0.71 p4:drawing-moved=0.65 p7:drawing-font=0.17
 sheet/print/dr-shapes	p1:pictures=2 p1:pictures-lost=2 p2:pictures=1 p2:pictures-lost=1
 sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=64.5 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.66 p2:moved=0.66 p3:far=5.78 p3:moved=21.65 p4:far=2.61 p4:moved=3.88
+sheet/random	documents=8 in-part=3
+sheet/random/borders	p1:edge-look=2.55 p1:edges=0.19
+sheet/random/borders-grid	p1:edge-look=1.72 p1:edges=0.27
+sheet/random/fonts-zoom	p1:far=0.74 p1:moved=0.74
+sheet/random/turned	p1:far=1.7 p1:moved=14.52 p2:far=1.6 p2:moved=16.3
+sheet/random/turned-wrap	p1:extra=18 p1:far=350.3 p1:look=1 p1:lost=21 p1:moved=54.42 p2:extra=5 p2:far=13.73 p2:lost=6 p2:moved=13.73
 sheet/text	documents=4
 sheet/values	documents=12 in-part=2
 sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1

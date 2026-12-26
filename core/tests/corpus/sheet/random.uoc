@@ -1,0 +1,4755 @@
+uo-corpus 1
+
+=== borders-grid
+@ why 0.3 pt of a line where three styles meet, and where a dashed line of one colour goes on in another style
+@ ext xlsx
+--- [Content_Types].xml < @[Content_Types].xml-9
+@@ 1 1
+@@ 5 4
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+--- xl/workbook.xml
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets>
+<sheet name="S" sheetId="1" r:id="r1"/>
+</sheets>
+</workbook>
+--- xl/_rels/workbook.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetData>
+<row r="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+<c r="B1" s="2" t="inlineStr">
+@+ 5 4
+<c r="C1" s="3" t="inlineStr">
+@+ 10 4
+<c r="D1" s="4" t="inlineStr">
+@+ 15 4
+<c r="E1" s="5" t="inlineStr">
+@+ 20 4
+<c r="F1" s="6" t="inlineStr">
+@+ 25 4
+</row>
+<row r="2">
+<c r="A2" s="7" t="inlineStr">
+@+ 30 4
+<c r="B2" s="8" t="inlineStr">
+@+ 37 4
+<c r="D2" s="9" t="inlineStr">
+@+ 42 4
+<c r="E2" s="10" t="inlineStr">
+@+ 47 4
+<c r="F2" s="11" t="inlineStr">
+@+ 30 5
+<row r="3">
+<c r="A3" s="12" t="inlineStr">
+@+ 57 4
+<c r="B3" s="13" t="inlineStr">
+@+ 64 4
+<c r="C3" s="14" t="inlineStr">
+@+ 69 4
+<c r="F3" s="15" t="inlineStr">
+@+ 57 5
+<row r="4">
+<c r="A4" s="16" t="inlineStr">
+@+ 79 4
+<c r="B4" s="17" t="inlineStr">
+@+ 86 4
+<c r="C4" s="18" t="inlineStr">
+@+ 91 4
+<c r="D4" s="19" t="inlineStr">
+@+ 96 4
+<c r="E4" s="20" t="inlineStr">
+@+ 101 4
+<c r="F4" s="21" t="inlineStr">
+@+ 79 5
+<row r="5">
+<c r="A5" s="22" t="inlineStr">
+@+ 111 4
+<c r="B5" s="23" t="inlineStr">
+@+ 118 4
+<c r="C5" s="24" t="inlineStr">
+@+ 111 5
+<row r="6">
+<c r="A6" s="25" t="inlineStr">
+@+ 128 4
+<c r="B6" s="26" t="inlineStr">
+@+ 135 4
+<c r="C6" s="27" t="inlineStr">
+@+ 140 4
+<c r="D6" s="28" t="inlineStr">
+@+ 145 4
+<c r="E6" s="29" t="inlineStr">
+@+ 150 4
+<c r="F6" s="30" t="inlineStr">
+@+ 128 5
+<row r="7">
+<c r="B7" s="31" t="inlineStr">
+@+ 160 4
+<c r="C7" s="32" t="inlineStr">
+@+ 167 4
+<c r="D7" s="33" t="inlineStr">
+@+ 172 4
+<c r="E7" s="34" t="inlineStr">
+@+ 177 4
+<c r="F7" s="35" t="inlineStr">
+@+ 160 5
+<row r="8">
+<c r="A8" s="36" t="inlineStr">
+@+ 187 4
+<c r="B8" s="37" t="inlineStr">
+@+ 194 4
+<c r="C8" s="38" t="inlineStr">
+@+ 199 4
+<c r="E8" s="39" t="inlineStr">
+@+ 204 4
+<c r="F8" s="40" t="inlineStr">
+@+ 187 5
+<row r="9">
+<c r="A9" s="41" t="inlineStr">
+@+ 214 4
+<c r="B9" s="42" t="inlineStr">
+@+ 221 4
+<c r="D9" s="43" t="inlineStr">
+@+ 226 4
+<c r="E9" s="44" t="inlineStr">
+@+ 231 4
+<c r="F9" s="45" t="inlineStr">
+@+ 214 5
+<row r="10">
+<c r="A10" s="46" t="inlineStr">
+@+ 241 4
+<c r="B10" s="47" t="inlineStr">
+@+ 248 4
+<c r="C10" s="48" t="inlineStr">
+@+ 253 4
+<c r="E10" s="49" t="inlineStr">
+@+ 258 4
+<c r="F10" s="50" t="inlineStr">
+@+ 241 5
+<row r="11">
+<c r="A11" s="51" t="inlineStr">
+@+ 268 4
+<c r="C11" s="52" t="inlineStr">
+@+ 275 4
+<c r="D11" s="53" t="inlineStr">
+@+ 280 4
+<c r="E11" s="54" t="inlineStr">
+@+ 285 4
+<c r="F11" s="55" t="inlineStr">
+@+ 268 5
+<row r="12">
+<c r="A12" s="56" t="inlineStr">
+@+ 295 4
+<c r="C12" s="57" t="inlineStr">
+@+ 302 4
+<c r="E12" s="58" t="inlineStr">
+@+ 307 4
+<c r="F12" s="59" t="inlineStr">
+@+ 295 5
+<row r="13">
+<c r="A13" s="60" t="inlineStr">
+@+ 317 4
+<c r="B13" s="61" t="inlineStr">
+@+ 324 4
+<c r="C13" s="62" t="inlineStr">
+@+ 329 4
+<c r="D13" s="63" t="inlineStr">
+@+ 334 4
+<c r="E13" s="64" t="inlineStr">
+@+ 317 5
+<row r="14">
+<c r="A14" s="65" t="inlineStr">
+@+ 344 4
+<c r="B14" s="66" t="inlineStr">
+@+ 351 4
+<c r="C14" s="67" t="inlineStr">
+@+ 356 4
+<c r="D14" s="68" t="inlineStr">
+@+ 361 4
+<c r="E14" s="69" t="inlineStr">
+@+ 366 4
+<c r="F14" s="70" t="inlineStr">
+@+ 344 5
+</sheetData>
+<printOptions gridLines="1"/>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="100"/>
+</worksheet>
+--- xl/styles.xml
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="1">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="71">
+<border/>
+<border>
+<left/>
+<right/>
+<top style="thin">
+<color rgb="FF2060A0"/>
+</top>
+<bottom/>
+</border>
+@+ 18 3
+<top style="slantDashDot">
+<color rgb="FF000000"/>
+</top>
+<bottom style="thick">
+<color rgb="FF000000"/>
+</bottom>
+</border>
+<border>
+<left style="mediumDashDotDot">
+<color rgb="FFC00000"/>
+</left>
+<right style="mediumDashDotDot">
+<color rgb="FFC00000"/>
+</right>
+<top style="medium">
+<color rgb="FFC00000"/>
+@+ 23 6
+<top style="dotted">
+@+ 30 2
+<bottom style="dotted">
+<color rgb="FF2060A0"/>
+@+ 34 3
+<left/>
+<right style="medium">
+@+ 41 2
+<top/>
+<bottom style="hair">
+@+ 33 4
+<left/>
+<right style="double">
+<color rgb="FF000000"/>
+</right>
+<top/>
+<bottom style="dashDotDot">
+<color rgb="FFC00000"/>
+@+ 66 3
+<left style="mediumDashed">
+@+ 38 2
+<right/>
+<top style="mediumDashed">
+@+ 22 5
+<left style="hair">
+<color rgb="FF2060A0"/>
+</left>
+<right/>
+<top/>
+@+ 46 4
+<right style="thick">
+@+ 71 3
+@+ 94 3
+<left style="thick">
+@+ 80 2
+<right style="medium">
+@+ 99 6
+<left style="mediumDashDot">
+@+ 106 2
+<right style="thick">
+@+ 61 3
+<bottom style="mediumDashed">
+@+ 75 4
+<left/>
+<right/>
+<top style="mediumDashDot">
+@+ 44 6
+<right style="double">
+@+ 119 3
+@+ 102 6
+<right style="hair">
+@+ 137 2
+@+ 21 3
+<bottom style="medium">
+@+ 65 4
+<left style="mediumDashDot">
+<color rgb="FF000000"/>
+</left>
+<right/>
+<top/>
+<bottom style="mediumDashDot">
+@+ 55 5
+<right/>
+<top style="double">
+@+ 150 2
+<bottom style="dotted">
+@+ 65 5
+<right style="dashDot">
+@+ 137 3
+<bottom style="mediumDashDot">
+@+ 173 5
+@+ 92 5
+<left style="slantDashDot">
+@+ 90 2
+<right style="dashDot">
+@+ 109 6
+<left/>
+<right style="mediumDashDot">
+@+ 197 7
+<right style="slantDashDot">
+<color rgb="FF2060A0"/>
+</right>
+<top/>
+<bottom style="thin">
+@+ 183 7
+<bottom style="dashDot">
+@+ 163 4
+<left style="thin">
+@+ 158 4
+@+ 208 3
+<left style="mediumDashed">
+@+ 230 2
+<right style="mediumDashed">
+@+ 205 7
+<right style="thick">
+@+ 213 2
+@+ 169 3
+@+ 140 4
+@+ 90 4
+<bottom style="mediumDashDotDot">
+@+ 163 5
+<right style="dotted">
+@+ 241 3
+<bottom style="thick">
+@+ 263 5
+@+ 70 4
+<bottom style="mediumDashDotDot">
+@+ 217 4
+<left style="dotted">
+@+ 238 2
+<right style="mediumDashDot">
+@+ 213 3
+@+ 46 5
+@+ 181 2
+@+ 123 6
+@+ 63 6
+@+ 287 3
+<right/>
+<top style="dashDotDot">
+@+ 252 5
+<left style="dashDotDot">
+@+ 314 3
+@+ 51 3
+@+ 320 3
+<left style="dashed">
+@+ 80 3
+<top/>
+<bottom style="medium">
+@+ 273 4
+@+ 115 3
+@+ 28 4
+@+ 330 3
+<left style="dashDot">
+@+ 344 2
+@+ 240 7
+<left style="medium">
+@+ 90 8
+<right/>
+@+ 73 2
+@+ 163 6
+<top style="dashDot">
+@+ 318 5
+<left style="thin">
+@+ 364 2
+<right style="slantDashDot">
+@+ 99 9
+<right style="mediumDashDotDot">
+@+ 391 2
+<top style="mediumDashDotDot">
+@+ 348 5
+<left style="hair">
+@+ 324 2
+<right style="dashed">
+@+ 291 2
+<top style="dashDotDot">
+@+ 130 2
+<bottom style="dashed">
+@+ 301 4
+<left style="dashDotDot">
+@+ 398 2
+@+ 178 3
+@+ 251 6
+<left/>
+<right style="thin">
+@+ 427 2
+@+ 327 3
+<bottom style="slantDashDot">
+@+ 419 4
+<left style="medium">
+@+ 334 4
+@+ 282 5
+<left/>
+@+ 316 4
+@+ 338 5
+@+ 435 4
+@+ 459 3
+@+ 162 5
+@+ 409 3
+@+ 212 4
+@+ 442 5
+@+ 203 2
+@+ 137 6
+<left/>
+@+ 40 3
+<top style="dashed">
+@+ 130 6
+<right style="mediumDashed">
+@+ 501 2
+<top style="dashDot">
+@+ 404 5
+@+ 187 6
+@+ 509 2
+@+ 213 8
+@+ 479 3
+@+ 492 3
+<top style="mediumDashed">
+@+ 504 2
+<bottom style="thin">
+@+ 463 5
+@+ 426 3
+<top style="hair">
+@+ 52 3
+@+ 487 5
+@+ 60 3
+<top style="slantDashDot">
+@+ 472 2
+<bottom style="dashed">
+@+ 33 5
+@+ 230 4
+@+ 556 5
+@+ 157 3
+@+ 412 3
+@+ 367 6
+@+ 381 6
+<left style="mediumDashed">
+@+ 364 3
+<top style="mediumDashed">
+@+ 440 3
+@+ 309 5
+@+ 364 7
+@+ 601 4
+@+ 293 13
+<right style="mediumDashDotDot">
+@+ 587 7
+@+ 204 7
+@+ 423 3
+@+ 168 2
+@+ 606 2
+<bottom style="mediumDashDotDot">
+@+ 301 7
+@+ 152 5
+@+ 519 7
+<right style="dotted">
+@+ 639 2
+@+ 403 6
+@+ 673 5
+</borders>
+<cellStyleXfs count="1">
+<xf/>
+</cellStyleXfs>
+<cellXfs count="71">
+<xf/>
+<xf fontId="0" fillId="0" borderId="1" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="2" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="3" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="4" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="5" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="6" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="7" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="8" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="9" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="10" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="11" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="12" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="13" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="14" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="15" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="16" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="17" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="18" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="19" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="20" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="21" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="22" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="23" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="24" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="25" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="26" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="27" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="28" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="29" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="30" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="31" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="32" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="33" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="34" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="35" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="36" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="37" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="38" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="39" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="40" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="41" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="42" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="43" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="44" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="45" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="46" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="47" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="48" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="49" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="50" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="51" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="52" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="53" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="54" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="55" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="56" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="57" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="58" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="59" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="60" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="61" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="62" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="63" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="64" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="65" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="66" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="67" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="68" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="69" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="0" borderId="70" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+</cellXfs>
+</styleSheet>
+--- !print
+page 595.32 841.92
+47.4 11.04	38.4 b	90.02 b	141.62 b	193.25 b	244.85 b	296.45 b
+61.92 11.04	= b	= b	193.25 b	244.85 b	296.45 b
+76.44 11.04	= b	= b	141.62 b	296.45 b
+90.98 11.04	= b	= b	= b	193.25 b	244.85 b	296.45 b
+105.5 11.04	= b	= b	= b
+120.02 11.04	= b	= b	= b	193.25 b	244.85 b	296.45 b
+134.54 11.04	90.02 b	141.62 b	193.25 b	244.85 b	296.45 b
+149.06 11.04	38.4 b	90.02 b	141.62 b	= b	= b
+163.58 11.04	= b	= b	193.25 b	= b	= b
+178.1 11.04	= b	= b	141.62 b	= b	= b
+192.62 11.04	= b	141.62 b	193.25 b	= b	= b
+207.14 11.04	= b	= b	244.85 b	296.45 b
+221.66 11.04	= b	90.02 b	141.62 b	193.25 b	244.85 b
+236.18 11.04	= b	= b	= b	= b	= b	296.45 b
+h 0.4 dashed	88.2 137.4	37.2
+v 0.4	37 37.4	138.5
+h 0.5 c00000	138.7 192.3	37.2
+h 1.9 2060a0	37.4 88.1	51
+h 2.9	88.1 140.7	51
+h 0.1	140.7 190.4	51.1
+h 0.1	244.4 293.6	51.1 123.7
+v 1.9 c00000	40.3 51.5	191.3
+v 0.1	37 50.5	243
+v 0.1	65.6 80	243
+v 0.1	94.7 109.1	243
+v 0.1	139.1 151.2	243
+v 0.1	168.1 180.7	243
+v 0.1	210.9 239.9	243
+h 1 g	192.3 241.5	51
+v 1.9 c00000	37 50.5	294.5
+v 1.9 c00000	122.7 135.4	294.5
+v 1.9 c00000	152.2 168.1	294.5
+v 1.9 dashed c00000	172.8 196.7	294.5
+v 1	37 50.5	345.2
+v 0.5 c00000	50 66.2	37.2
+h 1.9 dashed c00000	37.4 83.5	65.5
+h 1.9 c00000	299.6 342.8	65.5
+v 1.8 c00000	64.6 66.5	87.3
+v 0.1	37.4 93.6	88.2
+v 0.1	124.6 138.1	88.2
+v 0.1	167.7 180.7	88.2
+h 0.1	88.2 138.3	65.6 80.1
+h 0.1	191.4 293.6	65.6
+v 1.9 c00000	40.3 49.6	139.7
+v 0.1	52.4 65	139.8
+v 0.1	109.2 122.2	139.8
+v 0.1	138.3 152.2	139.8
+v 0.1	182.7 196.2	139.8
+v 0.1	226.7 238.8	139.8
+h 1 2060a0	138.3 191.4	65.5
+v 0.1	51.5 79.1	191.4
+v 0.1	138.3 151.2	191.4
+v 0.1	182.7 238.8	191.4
+v 2.9	50.5 65.6	242.9
+v 1.9	50.5 95.1	294.5
+v 1.9 c00000	51.5 66.5	345.7
+h 1 2060a0	37 88.2	79.1 81
+h 0.1	192.3 293.6	80.1
+v 1 c00000	66 79.1	138.7 140.7
+h 1.9	138.3 192.3	80
+v 0.1	66.5 79.1	346.2
+v 0.1	95.1 138.1	346.2
+v 0.1	152.8 166.2	346.2
+v 0.1	196.7 239.9	346.2
+h 1 g	37 87.6	94.6
+h 1.9 dashed	87.6 135.4	94.6
+v 0.5	93.6 95.5	138.5
+v 1 c00000	81 93.6	139.7
+v 1 c00000	166.7 180.7	139.7
+h 0.1	140.7 293.6	94.6
+v 1.8 2060a0	81.1 94.5	191.3
+v 1.8 2060a0	167.2 180.7	191.3
+v 1	80.6 94.7	242.9
+v 1.4 2060a0	81.1 95	345.9
+v 1	95.5 107.7	88.1
+h 1 2060a0	37 86.7	108.1 110.1
+h 0.1	89.5 346.3	109.2
+v 1.9	93.6 109.2	139.7
+v 1.9 dashed	196.2 210.3	139.7
+v 1.9	94.6 109.2	191.3
+v 0.1	95.1 109.1	294.6
+v 2.9 2060a0	107.7 124.6	88.1
+h 0.1	37 86.7	123.7
+h 1.9 dashed 2060a0	92.2 135.4	123.6
+v 1 2060a0	122.7 124.6	138.7
+h 2.9 2060a0	139.2 191.8	123.6
+v 1	109.1 122.7	242 243.9
+v 1.2	122.7 124.6	192.4
+h 1.9 dashed	195.9 244.4	123.6
+v 1.9 2060a0	109.1 118.1	294.5
+v 1.9 2060a0	210.7 221.8	294.5
+h 1.7 2060a0	293.6 295.5	121.8
+h 0.1	37 242.4	138.2
+h 0.1	295.5 345.2	138.2 152.7 181.8
+v 1 g	125.1 138.3	139.7
+v 1 g	109.2 122.2	191.3
+v 1	126.7 135.4	191.3
+v 1 dashed c00000	125.1 137.7	242.9
+v 1 c00000	151.2 164.2	242.9
+h 1.9 2060a0	242.4 295.5	138.1
+h 1.9 dashed	40.3 83.5	152.7
+v 0.7	151.7 153.6	86.8
+v 1.9 2060a0	138.1 153.6	88.1
+h 1 dashed c00000	92.2 139.2	152.7
+v 0.2 c00000	152.2 153.1	89.2
+v 0.2 c00000	238.8 240.3	89.2
+h 1 dashed 2060a0	140.2 190.8	152.7
+h 1 2060a0	191.8 242.4	151.7 153.6
+h 1 g	243.4 293.6	152.7
+v 1 2060a0	139.1 152.2	294.5
+v 1 dashed 2060a0	197.2 210.7	294.5
+v 1.4	138.3 152.7	345.9
+v 1 c00000	151.7 167.7	37.4
+h 1 dashed 2060a0	40.3 83.5	167.2
+v 0.7 2060a0	166.7 167.7	86.8
+v 1.9	155.5 167.7	88.1
+v 1.9	224.7 239.1	88.1
+h 1 dashed c00000	89.5 139.7	167.2
+h 0.5 2060a0	139.2 140.2	152.9
+v 1 dashed 2060a0	154.1 167.2	139.7
+h 0.1	140.2 242.4	167.2
+v 1 dashed c00000	151.2 167.2	191.3
+h 1.8 dashed c00000	242.5 292.9	167.2
+h 1.9 2060a0	37 140.2	181.7
+h 1.9 c00000	140.2 148.9	181.6
+h 1.8 dashed c00000	149.8 192.2	181.7
+h 0.1	192.3 242	181.8
+h 1.9 c00000	242 295.5	181.7
+h 1.8 c00000	293.6 295.5	169
+v 1.4 dashed c00000	168.1 181.5	345.9
+h 1.9 2060a0	37 45.2	196.2
+h 1.8 dashed 2060a0	46.1 85.5	196.2
+v 0.6 2060a0	195.9 197.1	86.8
+v 1.9 c00000	184.3 211.7	88.1
+h 0.1	89.1 191.3	196.3
+h 1	191.3 242	196.2
+v 1.9 2060a0	184.3 193	242.9
+h 0.8 2060a0	242 243.9	196.3
+h 1 2060a0	243.9 293.6	196.2
+v 1 c00000	184.3 195.7	346.1
+h 1.9	37 87.1	210.7
+h 0.1	89.1 138.7	210.8
+h 0.1	191.4 346.3	210.8 239.8
+h 1 g	140.7 191.4	210.7
+v 1.9 dashed	196.7 210.9	242.9
+v 0.5 2060a0	211.7 226.2	37.2
+h 1.8 dashed	37.5 85.5	225.3
+v 0.6	225 226.2	86.8
+v 1 g	211.7 223.8	88.1
+h 1	89.1 138.7	224.3 226.2
+h 0.1	140.7 191.3	225.3
+h 0.1	295.5 346.3	225.3
+h 1.9 dashed c00000	191.3 239.1	225.3
+v 1.1 c00000	224.3 226.2	242.5
+h 1.9 dashed	247.7 290.9	225.3
+v 1.8	224.3 226.2	244
+v 1.7	224.3 226.2	294.6
+h 0.1	37 87.1	239.8
+h 1.4 dashed c00000	92.2 139.7	239.5
+v 1.9 2060a0	210.3 226.7	139.7
+h 1.4	139.7 191.4	239.5
+v 1 g	226.2 239.9	294.5
+h 1 dashed c00000	295.5 346.6	51
+v 1.2 c00000	64.6 66.5	296.1
+h 1.9 dashed 2060a0	295.5 342.8	80
+v 1 2060a0	79.1 81	346.1
+h 1	295.5 345.2	94.6
+h 1.9 dashed c00000	295.5 342.8	123.6
+v 0.6 c00000	122.7 124.6	346
+h 1.9 dashed	299.6 342.8	167.2
+v 1	36 240.3	36.5 346.1
+v 1.2	166.2 168.1	296.1
+h 1 g	295.5 346.6	196.2
+h 1	36 346.6	36.5 239.8
+
+=== borders
+@ why 0.2 pt of a line where three styles meet, and where a dashed line of one colour goes on in another style
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml < borders-grid
+@@ 4 6
+<c r="B1" s="1" t="inlineStr">
+@@ 14 1
+<c r="D1" s="2" t="inlineStr">
+@@ 19 1
+<c r="E1" s="3" t="inlineStr">
+@@ 24 1
+<c r="F1" s="4" t="inlineStr">
+@@ 29 1
+</row>
+<row r="2">
+<c r="A2" s="5" t="inlineStr">
+@@ 34 3
+<c r="B2" s="6" t="inlineStr">
+@@ 41 1
+<c r="C2" s="7" t="inlineStr">
+@@ 46 1
+<c r="D2" s="8" t="inlineStr">
+@@ 51 1
+<c r="E2" s="9" t="inlineStr">
+@@ 56 1
+<c r="F2" s="10" t="inlineStr">
+@@ 63 1
+<c r="B3" s="11" t="inlineStr">
+@@ 68 1
+<c r="C3" s="12" t="inlineStr">
+@@ 73 1
+<c r="D3" s="13" t="inlineStr">
+@@ 78 1
+<c r="E3" s="14" t="inlineStr">
+@@ 85 1
+<c r="A4" s="15" t="inlineStr">
+@@ 90 1
+<c r="B4" s="16" t="inlineStr">
+@@ 95 1
+<c r="C4" s="17" t="inlineStr">
+@@ 100 1
+<c r="D4" s="18" t="inlineStr">
+@@ 105 1
+<c r="E4" s="19" t="inlineStr">
+@@ 110 1
+<c r="F4" s="20" t="inlineStr">
+@@ 117 1
+<c r="A5" s="21" t="inlineStr">
+@@ 122 1
+<c r="D5" s="22" t="inlineStr">
+@@ 127 1
+<c r="E5" s="23" t="inlineStr">
+@@ 132 3
+<c r="F5" s="24" t="inlineStr">
+@@ 139 1
+@+ 132 3
+@@ 144 1
+<c r="B6" s="26" t="inlineStr">
+@@ 149 1
+<c r="D6" s="27" t="inlineStr">
+@@ 154 1
+<c r="E6" s="28" t="inlineStr">
+@@ 159 1
+<c r="F6" s="29" t="inlineStr">
+@@ 166 6
+<c r="A7" s="30" t="inlineStr">
+@@ 176 1
+<c r="B7" s="31" t="inlineStr">
+@@ 181 1
+<c r="C7" s="32" t="inlineStr">
+@@ 186 1
+<c r="E7" s="33" t="inlineStr">
+@@ 193 1
+<c r="A8" s="34" t="inlineStr">
+@@ 198 1
+<c r="B8" s="35" t="inlineStr">
+@@ 203 1
+<c r="C8" s="36" t="inlineStr">
+@@ 208 1
+<c r="E8" s="37" t="inlineStr">
+@@ 213 1
+<c r="F8" s="38" t="inlineStr">
+@@ 220 1
+<c r="A9" s="39" t="inlineStr">
+@@ 225 1
+<c r="B9" s="40" t="inlineStr">
+@@ 230 1
+<c r="C9" s="41" t="inlineStr">
+@@ 235 1
+<c r="D9" s="42" t="inlineStr">
+@@ 240 1
+<c r="E9" s="43" t="inlineStr">
+@@ 245 0
+<c r="F9" s="44" t="inlineStr">
+@+ 376 4
+@@ 247 1
+<c r="A10" s="45" t="inlineStr">
+@@ 252 1
+<c r="B10" s="46" t="inlineStr">
+@@ 257 1
+<c r="C10" s="47" t="inlineStr">
+@@ 262 1
+<c r="D10" s="48" t="inlineStr">
+@@ 267 1
+<c r="F10" s="49" t="inlineStr">
+@@ 274 1
+<c r="A11" s="50" t="inlineStr">
+@@ 279 0
+<c r="B11" s="51" t="inlineStr">
+@+ 376 4
+@@ 306 1
+<c r="B12" s="57" t="inlineStr">
+@@ 311 1
+<c r="C12" s="58" t="inlineStr">
+@@ 316 1
+<c r="D12" s="59" t="inlineStr">
+@@ 321 3
+<c r="E12" s="60" t="inlineStr">
+@@ 328 1
+<c r="F12" s="61" t="inlineStr">
+@@ 333 1
+</row>
+<row r="13">
+<c r="A13" s="62" t="inlineStr">
+@@ 338 1
+<c r="B13" s="63" t="inlineStr">
+@@ 343 1
+<c r="D13" s="64" t="inlineStr">
+@@ 348 3
+<c r="F13" s="65" t="inlineStr">
+@@ 355 0
+</row>
+<row r="14">
+@@ 375 5
+@@ 382 1
+--- xl/styles.xml < borders-grid
+@@ 16 1
+<borders count="70">
+@@ 21 2
+@+ 683 2
+@@ 29 2
+@+ 503 2
+@@ 32 3
+<bottom/>
+@@ 37 1
+<left style="hair">
+@@ 40 2
+<right/>
+@+ 485 2
+@+ 339 5
+@+ 622 2
+<right style="thin">
+<color rgb="FF2060A0"/>
+@@ 43 2
+<top style="mediumDashDotDot">
+<color rgb="FF2060A0"/>
+@@ 46 1
+@+ 32 3
+@@ 51 4
+@+ 223 2
+@@ 60 3
+<right/>
+@@ 64 3
+<bottom/>
+@@ 70 1
+@+ 146 4
+@@ 72 0
+@+ 319 5
+@+ 622 2
+@+ 510 2
+@@ 74 2
+@+ 544 2
+@@ 79 1
+<left style="mediumDashDotDot">
+@@ 83 1
+<top style="thin">
+@@ 89 3
+<left/>
+@@ 94 1
+@+ 544 3
+@@ 98 2
+@+ 680 2
+@@ 102 1
+<bottom style="dashDotDot">
+@+ 669 2
+@@ 105 4
+@+ 211 2
+@@ 111 1
+@+ 347 3
+@@ 115 2
+<left style="thick">
+<color rgb="FF000000"/>
+@@ 118 10
+@@ 129 2
+<top style="medium">
+<color rgb="FF2060A0"/>
+@@ 136 2
+@+ 482 2
+@@ 139 5
+<top style="dashDot">
+@@ 145 2
+@+ 567 2
+@@ 148 2
+@+ 274 5
+@@ 151 0
+@+ 502 2
+<color rgb="FF000000"/>
+@@ 152 1
+<bottom style="double">
+@@ 157 2
+@+ 387 2
+@@ 160 1
+@+ 268 3
+@@ 169 2
+@+ 129 2
+@@ 172 1
+<bottom style="mediumDashDotDot">
+@@ 177 2
+<left style="dashDot">
+@@ 180 1
+</left>
+<right/>
+@@ 182 1
+<bottom style="dashDotDot">
+@@ 189 2
+<top style="dotted">
+@+ 566 5
+@@ 196 1
+@+ 594 4
+<bottom style="double">
+@@ 198 0
+@+ 34 6
+<right style="hair">
+<color rgb="FF000000"/>
+@@ 199 1
+<top style="slantDashDot">
+@+ 542 2
+<bottom style="thick">
+@+ 661 6
+<top style="mediumDashDotDot">
+@+ 596 2
+@@ 204 1
+<right style="dashDotDot">
+@@ 212 2
+<right style="dashDotDot">
+<color rgb="FFC00000"/>
+@@ 215 2
+<top style="thin">
+@@ 218 1
+</top>
+<bottom/>
+@@ 224 2
+@+ 608 2
+@@ 229 2
+@+ 621 2
+@@ 237 4
+<left/>
+<right/>
+<top style="hair">
+@+ 542 2
+<bottom style="double">
+@@ 242 3
+</bottom>
+@@ 248 2
+@+ 108 2
+@@ 251 1
+<top style="mediumDashDotDot">
+@@ 257 1
+<left style="hair">
+@@ 260 1
+@+ 278 3
+@@ 263 1
+<color rgb="FF000000"/>
+@@ 268 0
+@+ 188 6
+@+ 584 2
+@@ 271 3
+<top style="thick">
+@+ 684 2
+@+ 418 2
+@@ 277 2
+@+ 387 3
+<right style="mediumDashed">
+@@ 281 2
+<top style="dotted">
+@@ 284 1
+</top>
+<bottom/>
+@@ 287 2
+<left style="mediumDashDotDot">
+<color rgb="FF2060A0"/>
+@@ 290 0
+@+ 20 2
+@+ 504 6
+@@ 291 1
+<color rgb="FFC00000"/>
+@@ 298 1
+@+ 98 3
+@@ 300 1
+<bottom style="mediumDashDotDot">
+@@ 308 1
+<bottom style="dashed">
+@@ 313 7
+<left/>
+@+ 146 3
+<top/>
+@@ 323 3
+<left/>
+@@ 327 3
+<top/>
+@@ 336 1
+@+ 468 3
+@@ 338 3
+<bottom/>
+@@ 343 1
+@+ 679 2
+@@ 345 1
+@+ 640 6
+@@ 347 1
+<top style="medium">
+@@ 353 4
+<left/>
+<right style="dashDotDot">
+@@ 363 2
+@+ 353 2
+@@ 371 4
+<left style="thin">
+@+ 654 2
+<right style="slantDashDot">
+@@ 376 1
+@+ 648 3
+@@ 381 12
+@@ 397 1
+<left style="thin">
+@@ 400 6
+<right/>
+<top/>
+@@ 409 1
+<left style="mediumDashDotDot">
+@@ 412 1
+<right/>
+<top/>
+<bottom style="double">
+@@ 414 6
+@@ 424 1
+<color rgb="FF2060A0"/>
+@@ 426 1
+@+ 674 5
+<left style="dotted">
+@@ 428 0
+</left>
+<right style="thin">
+<color rgb="FF000000"/>
+@@ 429 2
+@+ 129 2
+@@ 432 1
+<bottom style="mediumDashed">
+@+ 545 2
+@@ 436 1
+<right/>
+<top style="hair">
+@@ 438 3
+@@ 442 1
+<bottom style="medium">
+@@ 447 2
+@+ 237 2
+@@ 452 3
+<bottom/>
+@@ 457 6
+<left style="thick">
+@@ 464 0
+</left>
+<right/>
+@+ 529 3
+@@ 468 4
+@+ 20 2
+@@ 474 9
+<bottom style="mediumDashDotDot">
+@@ 484 4
+@@ 492 3
+<right/>
+@@ 500 4
+@+ 128 2
+@@ 509 2
+<left style="hair">
+@@ 512 0
+@+ 117 2
+<color rgb="FF2060A0"/>
+@@ 513 2
+@+ 565 2
+@@ 519 23
+<left style="slantDashDot">
+@@ 543 2
+@+ 145 2
+@@ 546 6
+@@ 553 1
+<top style="mediumDashDot">
+@@ 556 3
+<bottom/>
+@@ 561 2
+<left style="slantDashDot">
+@@ 564 11
+@@ 578 6
+<bottom style="hair">
+@@ 585 6
+</bottom>
+@@ 595 1
+<top style="dotted">
+@@ 601 3
+<left/>
+@@ 605 2
+<top style="double">
+<color rgb="FFC00000"/>
+@@ 608 10
+@@ 621 4
+@+ 561 2
+@+ 647 2
+@@ 626 1
+@+ 544 3
+@@ 631 1
+@+ 439 3
+@@ 638 1
+<right/>
+<top style="mediumDashDotDot">
+@@ 640 2
+</top>
+@@ 646 2
+<right style="thin">
+<color rgb="FF2060A0"/>
+@@ 653 1
+<left style="hair">
+@@ 657 4
+@+ 223 2
+@@ 667 4
+@+ 317 4
+@@ 676 1
+@+ 74 3
+@@ 680 2
+@+ 510 2
+@@ 683 1
+<top/>
+<bottom style="double">
+@@ 685 2
+</bottom>
+@@ 689 1
+@+ 313 3
+@@ 692 1
+@+ 568 3
+@@ 698 1
+<cellXfs count="70">
+@@ 837 2
+--- !print
+page 595.32 841.92
+47.4 11.04	90.02 b	193.25 b	244.85 b	296.45 b
+61.92 11.04	38.4 b	90.02 b	141.62 b	193.25 b	244.85 b	296.45 b
+76.44 11.04	90.02 b	141.62 b	193.25 b	244.85 b
+90.98 11.04	38.4 b	90.02 b	141.62 b	193.25 b	244.85 b	296.45 b
+105.5 11.04	= b	193.25 b	244.85 b	296.45 b
+120.02 11.04	= b	90.02 b	193.25 b	244.85 b	296.45 b
+134.54 11.04	= b	= b	141.62 b	= b
+149.06 11.04	= b	= b	= b	= b	296.45 b
+163.58 11.04	= b	= b	= b	193.25 b	244.85 b	296.45 b
+178.1 11.04	= b	= b	= b	= b	296.45 b
+192.62 11.04	= b	= b	= b	= b	244.85 b	296.45 b
+207.14 11.04	= b	= b	= b	= b	= b	= b
+221.66 11.04	= b	= b	193.25 b	296.45 b
+236.18 11.04	90.02 b	141.62 b	= b	244.85 b
+h 1.9 dashed	92.2 135.4	36.5
+v 1.6	35.5 37.4	139
+v 1.2	35.5 37.4	88.7
+h 1 dashed c00000	192.5 243.5	36.5
+h 1	139.7 191.8	51
+v 0.1	37 50	243
+h 1.9 2060a0	243.9 252.6	50.9
+h 1.8 dashed 2060a0	253.6 292.9	51
+h 1 dashed 2060a0	36.5 88.2	65.5
+h 1 2060a0	295.5 346.3	65.5
+v 1 dashed 2060a0	51.5 64.6	191.3
+v 1 dashed 2060a0	167.2 181.5	191.3
+h 1.8 dashed	139.3 189.2	65.5
+h 1.9 2060a0	192.8 243.9	65.5
+h 1 dashed c00000	243.9 290.9	65.5
+v 1.9 2060a0	35.5 49	294.5
+h 1 dashed	37 139.2	80
+v 1 g	66.5 93.6	139.7
+v 1 g	153.6 167.2	139.7
+v 2.9	64.6 81	191.3
+h 1.9 dashed c00000	139.2 187.2	80
+h 1 dashed c00000	243.4 294.1	80
+h 1	37.4 87.6	93.6
+h 1	295.5 345.7	93.6 95.5
+h 1	37.4 89.5	95.5
+h 1.9 dashed 2060a0	89.5 140.2	94.6
+h 1.9 dashed 2060a0	195.9 239.1	94.6 196.2
+h 1.9 dashed	140.2 191.8	94.6
+v 1.2 2060a0	93.6 95.5	192.4
+v 1.1 2060a0	93.6 95.5	242.5
+v 1.1 2060a0	195.3 197.2	242.5
+h 1 dashed	243.5 294.1	94.6
+v 1 2060a0	35.5 49.6	346.1
+v 1 2060a0	180.7 182.7	346.1
+v 1 2060a0	80.5 93.1	87.1
+v 1 2060a0	80.5 95.1	89.1
+h 2.9 c00000	35.5 89.1	109.1
+h 0.1	191.3 242.9	109.2
+v 1.8 dashed 2060a0	65.1 96	294.5
+v 1	96 106.6	294.5
+v 1 c00000	93.1 106.6	346.1
+h 1.9	36.5 45.2	123.6
+h 1.9 dashed	299.6 347.6	123.6
+h 1.8 dashed	46.1 85.5	123.6
+v 0.6	123.3 124.5	86.8
+v 0.1	96 107.7	88.2
+h 2.9	87.1 140.2	123.6
+h 1 g	140.2 190.4	123.6
+v 1 c00000	81 93.6	191.3
+h 1	192.3 242	122.7 124.6
+v 1.9 c00000	50 64.6	242.9
+v 1.9 c00000	225.3 239.1	242.9
+h 1 c00000	243.9 293.6	123.6
+h 1.8 2060a0	87.1 89.1	111.4
+v 1.9 2060a0	115.2 122.2	88.1
+v 1.8	125.1 137.4	88.1
+v 1 2060a0	125.1 137.7	139.7
+v 1.9	108.1 124.6	294.5
+v 1.9 c00000	93.1 106.6	36.5
+v 1.9 c00000	138.3 152.7	88.1
+v 2.9	137.7 153.6	139.7
+h 1.9 dashed c00000	92.2 135.4	152.7
+v 0.2 c00000	151.7 153.6	89.2
+h 1.7 2060a0	242 243.9	123
+v 1.9 2060a0	126.7 135.4	242.9
+v 0.1	138.1 152.7	294.6
+v 0.1	211.2 224.8	294.6
+v 1	109.2 122.7	345.2 347.1
+h 1.7	190.4 192.3	123
+v 1.9	126.7 135.4	191.3
+v 1 c00000	152.7 166.2	294.5
+v 1.8 2060a0	152.7 166.2	346.1
+v 1 c00000	153.6 181.7	88.1
+v 1.9	167.2 175.7	139.7
+h 1.7	138.7 140.7	179.4
+h 0.1	36.5 87.1	181.8
+h 1 2060a0	141.1 190.8	180.7 182.7
+h 1 2060a0	191.8 243.1	181.7
+v 1 dashed c00000	154.1 167.8	36.5
+v 1.9	184.3 193	88.1
+h 1.9 c00000	36.5 86.7	196.2
+v 2.9 2060a0	180.3 197.2	139.7
+h 1.9 dashed	89.5 135.4	196.2
+h 1	141.1 191.3	196.2
+v 1.7 2060a0	195.3 197.2	192.2
+v 1	168.1 180.7	346.1
+h 1 g	36.5 86.7	210.7
+h 1.9 dashed 2060a0	92.2 135.4	210.7
+v 0.5 2060a0	209.8 211.7	138.5
+v 1 c00000	155.5 164.2	242.9
+h 0.2 c00000	242.4 243.4	167.2
+h 0.1	140.7 191.4	210.8
+v 1 g	168.1 180.7	294.5
+h 1.9 dashed c00000	36.5 83.5	225.3
+v 1.8 c00000	224.3 226.2	87.3
+v 1 2060a0	210.7 225.3	242.9
+h 1 dashed 2060a0	88.2 139.8	225.3
+h 1 dashed c00000	139.7 191.4	239.8
+h 1	191.4 242	238.8 240.7
+v 1.9	196.2 211.2	346.1
+v 1.8 dashed c00000	197.2 211.6	139.7
+v 2.9 2060a0	195.3 211.7	88.1
+v 0.1	197.2 210.3	36.5
+h 1.9 dashed 2060a0	299.6 342.8	36.5
+v 1.2 2060a0	35.5 37.4	296.1
+h 2.9	293.6 346.6	51
+h 1 dashed 2060a0	295.5 342.8	80
+v 0.6 2060a0	79.6 80.5	346
+h 1.9 dashed 2060a0	242.9 290.9	109.1
+v 1.2	122.7 124.6	296.1
+h 1 dashed c00000	89.5 137.8	138.1
+h 1.9	141.1 191.4	152.7
+h 1.9 dashed c00000	294.1 342.8	167.2
+v 1.4 c00000	166.2 168.1	346.4
+h 1.9 2060a0	294.1 342.8	181.7
+h 1 c00000	243.1 294.7	195.3 197.2
+h 1 2060a0	294.5 345.2	210.7
+h 1 dashed c00000	294.5 342.8	225.3
+v 0.6 c00000	224.8 225.7	346
+h 1 dashed	244.4 295.1	239.8
+
+=== fonts-zoom
+@ why one text of 70, bold and of 16 pt, is 0.7 pt from Excel at 85 %
+@ needs-font Verdana
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetData>
+<row r="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>pjgy</t>
+</is>
+</c>
+<c r="B1" s="2" t="inlineStr">
+<is>
+<t>North region</t>
+</is>
+</c>
+<c r="C1" s="3" t="inlineStr">
+<is>
+<t>Total</t>
+</is>
+</c>
+<c r="D1" s="4" t="inlineStr">
+<is>
+<t>Amount due</t>
+</is>
+</c>
+<c r="E1" s="5" t="inlineStr">
+@+ 5 4
+<c r="F1" s="6" t="inlineStr">
+<is>
+<t>Report 12</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="A2" s="7" t="inlineStr">
+@+ 20 4
+<c r="B2" s="8" t="inlineStr">
+@+ 10 4
+<c r="C2" s="9" t="inlineStr">
+@+ 37 4
+<c r="D2" s="10" t="inlineStr">
+@+ 30 4
+<c r="E2" s="11" t="inlineStr">
+<is>
+<t>Quarter</t>
+</is>
+</c>
+<c r="F2" s="12" t="inlineStr">
+@+ 25 4
+</row>
+<row r="3">
+<c r="A3" s="13" t="inlineStr">
+<is>
+<t>x</t>
+</is>
+</c>
+<c r="B3" s="14" t="inlineStr">
+@+ 15 4
+<c r="C3" s="15" t="inlineStr">
+@+ 47 4
+<c r="D3" s="16" t="inlineStr">
+@+ 74 4
+<c r="E3" s="17" t="inlineStr">
+@+ 42 4
+<c r="F3" s="18" t="inlineStr">
+@+ 79 4
+</row>
+<row r="4" ht="52" customHeight="1">
+<c r="A4" s="19" t="inlineStr">
+@+ 69 4
+<c r="B4" s="20" t="inlineStr">
+@+ 84 4
+<c r="C4" s="21" t="inlineStr">
+@+ 52 4
+<c r="D4" s="22" t="inlineStr">
+@+ 89 4
+<c r="E4" s="23" t="inlineStr">
+@+ 106 4
+<c r="F4" s="24" t="inlineStr">
+@+ 101 4
+</row>
+<row r="5">
+<c r="A5" s="25" t="inlineStr">
+@+ 111 4
+<c r="B5" s="26" t="inlineStr">
+@+ 94 4
+<c r="D5" s="27" t="inlineStr">
+@+ 121 4
+<c r="E5" s="28" t="inlineStr">
+<is>
+<t>Ágil</t>
+</is>
+</c>
+</row>
+<row r="6">
+<c r="A6" s="29" t="inlineStr">
+@+ 138 4
+<c r="B6" s="30" t="inlineStr">
+@+ 116 4
+<c r="C6" s="31" t="inlineStr">
+@+ 133 4
+<c r="D6" s="32" t="inlineStr">
+@+ 143 4
+<c r="E6" s="33" t="inlineStr">
+@+ 148 4
+<c r="F6" s="34" t="inlineStr">
+@+ 170 4
+</row>
+<row r="7" ht="52" customHeight="1">
+<c r="B7" s="35" t="inlineStr">
+@+ 180 4
+<c r="C7" s="36" t="inlineStr">
+@+ 62 4
+<c r="D7" s="37" t="inlineStr">
+@+ 165 4
+<c r="E7" s="38" t="inlineStr">
+@+ 57 4
+<c r="F7" s="39" t="inlineStr">
+@+ 202 4
+</row>
+<row r="8">
+<c r="A8" s="40" t="inlineStr">
+@+ 197 4
+<c r="C8" s="41" t="inlineStr">
+@+ 192 4
+<c r="D8" s="42" t="inlineStr">
+@+ 214 4
+<c r="E8" s="43" t="inlineStr">
+@+ 126 4
+<c r="F8" s="44" t="inlineStr">
+@+ 148 5
+<row r="9">
+<c r="A9" s="45" t="inlineStr">
+@+ 160 4
+<c r="B9" s="46" t="inlineStr">
+@+ 207 4
+<c r="E9" s="47" t="inlineStr">
+@+ 155 4
+<c r="F9" s="48" t="inlineStr">
+@+ 180 5
+<row r="10">
+<c r="A10" s="49" t="inlineStr">
+@+ 256 4
+<c r="B10" s="50" t="inlineStr">
+@+ 246 4
+<c r="C10" s="51" t="inlineStr">
+@+ 224 4
+<c r="D10" s="52" t="inlineStr">
+@+ 241 4
+<c r="E10" s="53" t="inlineStr">
+@+ 229 4
+<c r="F10" s="54" t="inlineStr">
+@+ 126 5
+<row r="11">
+<c r="A11" s="55" t="inlineStr">
+@+ 288 4
+<c r="B11" s="56" t="inlineStr">
+@+ 234 4
+<c r="C11" s="57" t="inlineStr">
+@+ 300 4
+<c r="D11" s="58" t="inlineStr">
+@+ 295 4
+<c r="E11" s="59" t="inlineStr">
+@+ 268 4
+<c r="F11" s="20" t="inlineStr">
+@+ 234 5
+<row r="12">
+<c r="A12" s="42" t="inlineStr">
+@+ 320 4
+<c r="B12" s="60" t="inlineStr">
+@+ 273 4
+<c r="C12" s="61" t="inlineStr">
+@+ 251 4
+<c r="D12" s="62" t="inlineStr">
+@+ 278 4
+<c r="E12" s="63" t="inlineStr">
+@+ 310 4
+<c r="F12" s="64" t="inlineStr">
+@+ 207 5
+<row r="13">
+<c r="A13" s="65" t="inlineStr">
+@+ 219 4
+<c r="B13" s="66" t="inlineStr">
+@+ 342 4
+<c r="C13" s="52" t="inlineStr">
+@+ 352 4
+<c r="D13" s="31" t="inlineStr">
+@+ 364 4
+<c r="E13" s="67" t="inlineStr">
+@+ 263 4
+<c r="F13" s="68" t="inlineStr">
+@+ 30 5
+<row r="14">
+<c r="A14" s="69" t="inlineStr">
+@+ 337 4
+<c r="B14" s="70" t="inlineStr">
+@+ 359 4
+<c r="D14" s="71" t="inlineStr">
+@+ 288 5
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="85"/>
+</worksheet>
+--- xl/styles.xml
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="42">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+<font>
+<b/>
+<sz val="9"/>
+@+ 5 3
+<sz val="9"/>
+<name val="Verdana"/>
+</font>
+<font>
+<b/>
+<sz val="16"/>
+<name val="Arial"/>
+</font>
+<font>
+<sz val="14"/>
+@+ 10 3
+<sz val="12"/>
+<name val="Times New Roman"/>
+</font>
+<font>
+<sz val="18"/>
+@+ 23 3
+<sz val="14"/>
+@+ 14 5
+@+ 35 4
+<sz val="8"/>
+@+ 40 3
+<sz val="11"/>
+@+ 19 3
+<b/>
+@+ 30 4
+<sz val="10"/>
+@+ 45 3
+<sz val="16"/>
+@+ 5 4
+<sz val="16"/>
+@+ 27 3
+<b/>
+<sz val="10"/>
+@+ 49 4
+@+ 13 4
+<sz val="10"/>
+@+ 62 4
+<sz val="11"/>
+@+ 67 3
+<sz val="12"/>
+@+ 77 3
+<sz val="14"/>
+@+ 72 3
+@+ 71 5
+<sz val="18"/>
+@+ 98 4
+<sz val="14"/>
+@+ 27 4
+@+ 19 4
+@+ 86 4
+@+ 112 3
+<sz val="9"/>
+@+ 67 4
+@+ 89 4
+@+ 85 4
+<b/>
+@+ 57 4
+<sz val="8"/>
+@+ 103 4
+<sz val="8"/>
+@+ 133 4
+@+ 4 5
+@+ 141 4
+<sz val="9"/>
+@+ 94 4
+@+ 147 3
+@+ 44 4
+<sz val="8"/>
+@+ 81 5
+@+ 35 5
+@+ 173 4
+@+ 93 3
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border/>
+</borders>
+<cellStyleXfs count="1">
+<xf/>
+</cellStyleXfs>
+<cellXfs count="72">
+<xf/>
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+</xf>
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="right"/>
+</xf>
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="left"/>
+</xf>
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 211 2
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 214 2
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="center"/>
+</xf>
+<xf fontId="6" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="center"/>
+</xf>
+<xf fontId="7" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="right"/>
+@+ 209 2
+@+ 223 2
+<xf fontId="8" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="right"/>
+</xf>
+<xf fontId="9" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 232 2
+<xf fontId="10" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="left"/>
+</xf>
+<xf fontId="11" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 241 2
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 220 2
+<xf fontId="12" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 208 2
+<xf fontId="7" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 235 2
+<xf fontId="13" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 250 2
+<xf fontId="14" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 253 2
+<xf fontId="15" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 259 2
+<xf fontId="6" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 244 2
+<xf fontId="16" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 247 2
+<xf fontId="17" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 238 2
+<xf fontId="18" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 265 2
+<xf fontId="19" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 262 2
+<xf fontId="20" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 256 2
+<xf fontId="11" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 277 2
+<xf fontId="21" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 268 2
+<xf fontId="7" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="left"/>
+</xf>
+<xf fontId="22" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 283 2
+<xf fontId="16" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 271 2
+<xf fontId="23" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 229 2
+<xf fontId="24" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 265 3
+@+ 301 2
+<xf fontId="6" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 280 2
+<xf fontId="25" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 226 2
+<xf fontId="26" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 298 2
+<xf fontId="27" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 307 2
+<xf fontId="28" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 313 2
+<xf fontId="29" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 295 2
+<xf fontId="27" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 217 2
+<xf fontId="30" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 310 2
+<xf fontId="17" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 325 2
+<xf fontId="10" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 331 2
+<xf fontId="12" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 304 2
+<xf fontId="8" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 334 2
+<xf fontId="19" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 319 2
+<xf fontId="31" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 343 2
+<xf fontId="32" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 322 2
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 292 2
+<xf fontId="33" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 289 2
+<xf fontId="6" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 349 2
+<xf fontId="22" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 346 2
+<xf fontId="34" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 361 2
+<xf fontId="20" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 358 2
+<xf fontId="35" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 352 2
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 337 2
+<xf fontId="36" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 286 2
+<xf fontId="37" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 373 2
+<xf fontId="38" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 367 2
+<xf fontId="24" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 364 2
+<xf fontId="39" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 382 2
+<xf fontId="39" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 316 2
+<xf fontId="40" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 385 2
+<xf fontId="15" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 379 2
+<xf fontId="41" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 358 3
+@+ 376 2
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 394 2
+<xf fontId="21" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 328 2
+<xf fontId="28" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 370 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 355 2
+<xf fontId="24" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 340 2
+</cellXfs>
+</styleSheet>
+--- !print
+page 595.32 841.92
+47.4 7.68 b	52.32 pjgy
+44.76 7.68	73.82 North region
+49.44 9.36	126.02 Total
+50.04 13.56 b	131.3 Amount due
+49.44 11.88	214.25 pjgy
+49.44 10.2	258.17 Report 12
+68.28 15.36	20.04 Amount due
+69.24 11.88	46.8 North region
+69.24 7.68	123.14 Amount due
+68.04 13.56 b	134.18 Report 12
+69.24 6.84 b	219.77 Quarter
+66 9.36	257.93 pjgy
+87.02 15.36 b	39 x
+88.34 10.2	82.22 Total
+85.22 8.52	120.62 Amount due
+86.42 11.88	180.26 Total
+86.42 13.56	199.37 North region
+86.78 13.56 b	225.53 Amount due
+115.7 8.52 b	74.06 x
+117.98 15.36	82.94 Total
+131.06 7.68 b	126.26 Report 12
+131.06 8.52	168.62 North region
+116.06 9.36 b	213.89 Total
+116.78 10.2	291.89 x
+147.74 11.88	32.76 Report 12
+148.82 15.36 b	42.12 Amount due
+150.14 8.52	169.94 Total
+146.42 11.88	214.61 Ágil
+168.26 15.36 b	-11.52 Amount due
+168.5 7.68 b	75.26 North region
+168.5 11.88 b	115.58 Report 12
+168.14 15.36	170.9 Total
+165.74 7.68 b	214.13 Ágil
+167.9 15.36	262.73 Total
+183.74 11.88	90.26 Total
+211.94 10.2	147.74 pjgy
+196.34 7.68	175.46 Report 12
+211.94 10.2 b	209.57 Quarter
+211.94 9.36	264.17 Quarter
+222.74 7.68	48.48 Report 12
+223.94 8.52 b	136.22 pjgy
+223.58 8.52	176.42 Report 12
+224.18 9.36	249.65 x
+224.54 8.52	258.05 Ágil
+241.46 13.56 b	-19.56 North region
+240.26 10.2	82.7 Quarter
+240.26 6.84	217.37 Amount due
+240.26 6.84 b	270.77 Total
+256.34 10.2	56.88 Total
+252.62 9.36 b	82.1 Quarter
+257.9 15.36	115.82 Report 12
+257.9 15.36 b	117.38 North region
+257.9 6.84 b	250.85 x
+257.9 11.88	275.57 x
+274.61 7.68	75.14 x
+275.93 11.88	82.46 Ágil
+278.45 8.52	125.9 Ágil
+274.61 6.84	169.82 x
+278.45 6.84	223.73 Quarter
+277.13 15.36	258.65 Ágil
+290.09 8.52	66.14 Ágil
+296.09 15.36	54.24 Report 12
+296.09 9.36 b	114.62 Amount due
+294.65 9.36 b	156.98 North region
+296.09 13.56 b	247.61 x
+294.05 8.52 b	257.81 Quarter
+315.17 11.88 b	46.92 pjgy	144.26 North region
+315.17 15.36 b	83.06 North region	110.06 Quarter
+315.17 11.88	229.73 Total
+308.93 8.52	259.97 Report 12
+333.17 10.2 b	8.52 Amount due
+328.97 9.36	82.1 pjgy
+334.37 15.36	201.89 x
+
+=== fonts
+@ needs-font Verdana
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetData>
+<row r="1" ht="52" customHeight="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>Quarter</t>
+</is>
+</c>
+<c r="C1" s="2" t="inlineStr">
+@+ 5 4
+<c r="F1" s="3" t="inlineStr">
+<is>
+<t>Report 12</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="A2" s="4" t="inlineStr">
+<is>
+<t>pjgy</t>
+</is>
+</c>
+<c r="B2" s="5" t="inlineStr">
+<is>
+<t>x</t>
+</is>
+</c>
+<c r="D2" s="6" t="inlineStr">
+<is>
+<t>Amount due</t>
+</is>
+</c>
+<c r="E2" s="7" t="inlineStr">
+@+ 15 4
+<c r="F2" s="8" t="inlineStr">
+@+ 10 4
+</row>
+<row r="3">
+<c r="A3" s="9" t="inlineStr">
+<is>
+<t>North region</t>
+</is>
+</c>
+<c r="B3" s="10" t="inlineStr">
+@+ 37 4
+<c r="D3" s="11" t="inlineStr">
+@+ 22 4
+<c r="E3" s="12" t="inlineStr">
+@+ 49 4
+<c r="F3" s="7" t="inlineStr">
+@+ 15 5
+<row r="4" ht="40" customHeight="1">
+<c r="B4" s="13" t="inlineStr">
+@+ 69 4
+<c r="C4" s="14" t="inlineStr">
+@+ 27 4
+<c r="D4" s="15" t="inlineStr">
+@+ 42 5
+<row r="5" ht="40" customHeight="1">
+<c r="A5" s="16" t="inlineStr">
+<is>
+<t>Total</t>
+</is>
+</c>
+<c r="B5" s="17" t="inlineStr">
+@+ 76 4
+<c r="C5" s="18" t="inlineStr">
+@+ 86 4
+<c r="D5" s="19" t="inlineStr">
+@+ 98 4
+<c r="E5" s="20" t="inlineStr">
+@+ 93 4
+<c r="F5" s="21" t="inlineStr">
+@+ 86 5
+<row r="6">
+<c r="A6" s="22" t="inlineStr">
+@+ 64 4
+<c r="C6" s="23" t="inlineStr">
+@+ 108 4
+<c r="D6" s="24" t="inlineStr">
+@+ 59 4
+<c r="E6" s="25" t="inlineStr">
+@+ 130 4
+<c r="F6" s="26" t="inlineStr">
+@+ 113 4
+</row>
+<row r="7">
+<c r="A7" s="27" t="inlineStr">
+@+ 145 4
+<c r="B7" s="28" t="inlineStr">
+@+ 135 4
+<c r="C7" s="29" t="inlineStr">
+@+ 157 4
+<c r="E7" s="30" t="inlineStr">
+@+ 32 4
+<c r="F7" s="31" t="inlineStr">
+@+ 162 4
+</row>
+<row r="8">
+<c r="A8" s="32" t="inlineStr">
+@+ 172 4
+<c r="B8" s="33" t="inlineStr">
+@+ 152 4
+<c r="C8" s="34" t="inlineStr">
+@+ 125 4
+<c r="D8" s="35" t="inlineStr">
+@+ 179 4
+<c r="E8" s="36" t="inlineStr">
+@+ 140 4
+<c r="F8" s="37" t="inlineStr">
+@+ 81 4
+</row>
+<row r="9">
+<c r="A9" s="38" t="inlineStr">
+@+ 184 4
+<c r="B9" s="39" t="inlineStr">
+@+ 211 4
+<c r="C9" s="40" t="inlineStr">
+@+ 189 4
+<c r="D9" s="41" t="inlineStr">
+@+ 118 4
+<c r="E9" s="42" t="inlineStr">
+@+ 194 4
+<c r="F9" s="43" t="inlineStr">
+@+ 204 5
+<row r="10">
+<c r="A10" s="44" t="inlineStr">
+<is>
+<t>Ágil</t>
+</is>
+</c>
+<c r="B10" s="45" t="inlineStr">
+@+ 231 4
+<c r="C10" s="46" t="inlineStr">
+@+ 226 4
+<c r="E10" s="47" t="inlineStr">
+@+ 253 4
+<c r="F10" s="48" t="inlineStr">
+@+ 118 5
+<row r="11">
+<c r="B11" s="49" t="inlineStr">
+@+ 221 4
+<c r="C11" s="50" t="inlineStr">
+@+ 263 4
+<c r="D11" s="51" t="inlineStr">
+@+ 275 4
+<c r="E11" s="52" t="inlineStr">
+@+ 167 4
+<c r="F11" s="53" t="inlineStr">
+@+ 145 5
+<row r="12">
+<c r="A12" s="54" t="inlineStr">
+@+ 290 4
+<c r="B12" s="55" t="inlineStr">
+@+ 199 4
+<c r="C12" s="56" t="inlineStr">
+@+ 302 4
+<c r="F12" s="57" t="inlineStr">
+@+ 236 5
+<row r="13">
+<c r="B13" s="22" t="inlineStr">
+@+ 307 4
+<c r="C13" s="52" t="inlineStr">
+@+ 248 4
+<c r="D13" s="58" t="inlineStr">
+@+ 280 4
+<c r="E13" s="59" t="inlineStr">
+@+ 319 4
+<c r="F13" s="60" t="inlineStr">
+@+ 172 5
+<row r="14">
+<c r="A14" s="61" t="inlineStr">
+@+ 334 4
+<c r="C14" s="62" t="inlineStr">
+@+ 339 4
+<c r="D14" s="63" t="inlineStr">
+@+ 312 4
+<c r="E14" s="64" t="inlineStr">
+@+ 290 5
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="100"/>
+</worksheet>
+--- xl/styles.xml < fonts-zoom
+@@ 2 1
+<fonts count="47">
+@@ 9 2
+@+ 128 2
+@@ 13 1
+<sz val="18"/>
+@@ 18 1
+<sz val="10"/>
+@@ 22 0
+<b/>
+@@ 26 6
+@+ 137 2
+@@ 34 1
+<b/>
+<sz val="10"/>
+@@ 39 1
+<sz val="11"/>
+@@ 45 1
+<name val="Times New Roman"/>
+@@ 48 1
+<sz val="10"/>
+@@ 52 2
+<sz val="9"/>
+@@ 57 1
+@+ 155 5
+<b/>
+@+ 48 4
+<sz val="11"/>
+@@ 61 1
+<sz val="14"/>
+@@ 66 2
+<sz val="12"/>
+<name val="Calibri"/>
+@@ 70 2
+<sz val="9"/>
+@@ 75 1
+<sz val="18"/>
+@+ 165 3
+@@ 77 1
+<name val="Times New Roman"/>
+@@ 80 2
+@+ 18 2
+@@ 85 1
+<sz val="14"/>
+@@ 89 1
+<sz val="9"/>
+@@ 93 2
+<b/>
+@+ 172 2
+@@ 97 2
+<sz val="12"/>
+<name val="Calibri"/>
+@@ 101 3
+@+ 115 2
+@@ 107 1
+@+ 151 4
+<sz val="11"/>
+@@ 111 1
+<sz val="12"/>
+@@ 115 2
+@+ 17 3
+@@ 120 1
+<name val="Verdana"/>
+@@ 123 0
+<b/>
+@@ 124 0
+@+ 169 4
+@@ 127 3
+@+ 80 2
+@@ 132 1
+<sz val="10"/>
+@@ 137 1
+<sz val="16"/>
+@@ 141 2
+<b/>
+@+ 34 2
+@@ 146 0
+@+ 119 4
+@+ 34 4
+@@ 147 1
+<name val="Arial"/>
+@@ 151 1
+<sz val="10"/>
+@@ 156 1
+<sz val="14"/>
+@@ 160 1
+<sz val="14"/>
+@@ 164 5
+<sz val="16"/>
+@@ 172 2
+@+ 48 2
+@@ 177 2
+@+ 164 2
+@@ 182 1
+<sz val="9"/>
+@@ 187 2
+@+ 123 2
+@@ 205 1
+<cellXfs count="65">
+@@ 208 1
+<alignment vertical="bottom" horizontal="right"/>
+@@ 211 3
+@@ 217 1
+<alignment vertical="bottom" horizontal="center"/>
+@@ 223 1
+<alignment vertical="center" horizontal="left"/>
+@@ 226 1
+<alignment vertical="bottom" horizontal="center"/>
+@@ 229 4
+<alignment vertical="top" horizontal="right"/>
+@@ 235 1
+<alignment vertical="top" horizontal="center"/>
+@@ 237 0
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 403 2
+@@ 241 1
+<alignment vertical="center" horizontal="center"/>
+@@ 244 4
+<alignment vertical="center" horizontal="center"/>
+@@ 250 1
+<alignment vertical="top" horizontal="left"/>
+@@ 252 2
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 256 1
+<alignment vertical="top" horizontal="right"/>
+@@ 258 1
+<xf fontId="9" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 261 2
+<xf fontId="14" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 264 2
+<xf fontId="15" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="left"/>
+@@ 271 1
+<alignment vertical="center" horizontal="center"/>
+@@ 274 1
+<alignment vertical="top" horizontal="right"/>
+@@ 277 1
+<alignment vertical="bottom" horizontal="center"/>
+@@ 280 4
+<alignment vertical="center" horizontal="left"/>
+@@ 286 1
+<alignment vertical="bottom" horizontal="right"/>
+@@ 288 1
+<xf fontId="22" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 291 2
+<xf fontId="23" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="center"/>
+@@ 294 1
+<xf fontId="7" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 297 3
+@@ 301 7
+<alignment vertical="center" horizontal="right"/>
+@@ 310 1
+<alignment vertical="bottom" horizontal="left"/>
+@@ 313 1
+<alignment vertical="top" horizontal="left"/>
+@@ 316 1
+<alignment vertical="top" horizontal="center"/>
+@@ 319 1
+<alignment vertical="bottom" horizontal="left"/>
+@@ 322 4
+<alignment vertical="bottom" horizontal="left"/>
+@@ 328 1
+<alignment vertical="bottom" horizontal="left"/>
+@@ 330 2
+<xf fontId="31" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="left"/>
+@@ 333 1
+<xf fontId="32" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 409 2
+<xf fontId="33" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 336 1
+<xf fontId="34" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 339 2
+<xf fontId="35" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 342 2
+<xf fontId="36" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="left"/>
+@@ 345 1
+<xf fontId="30" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 348 2
+<xf fontId="37" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 351 2
+<xf fontId="37" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="left"/>
+@@ 354 2
+<xf fontId="38" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="right"/>
+@@ 357 1
+<xf fontId="11" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 360 5
+@+ 390 2
+@@ 366 2
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="left"/>
+@@ 370 1
+<alignment vertical="top" horizontal="right"/>
+@@ 375 5
+<xf fontId="40" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="center"/>
+@@ 381 2
+@+ 315 2
+@@ 384 1
+<xf fontId="17" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 387 1
+<xf fontId="21" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 390 4
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 396 3
+@@ 402 2
+<xf fontId="21" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 405 2
+<xf fontId="42" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 408 2
+<xf fontId="43" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="left"/>
+@@ 411 1
+<xf fontId="32" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 418 2
+<xf fontId="44" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 414 1
+<xf fontId="18" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@@ 417 2
+<xf fontId="45" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 400 2
+<xf fontId="12" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 406 2
+<xf fontId="46" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="left"/>
+--- !print
+page 595.32 841.92
+82.32 12 b	33.24 Quarter
+82.32 18	143.06 Quarter
+82.32 9.96 b	297.77 Report 12
+100.46 14.04 b	38.76 pjgy
+99.74 9.96	90.26 x
+100.46 9.96 b	183.62 Amount due
+98.42 11.04 b	230.93 Report 12
+94.94 8.04 b	306.65 Quarter
+116.54 12 b	39.12 North region
+116.54 9.96	92.54 Report 12
+115.58 9	210.05 pjgy
+115.34 8.04 b	245.09 North region
+116.54 11.04 b	282.53 Report 12
+131.3 11.04 b	90.14 Report 12
+143.42 9.96	162.98 x
+131.78 11.04	198.17 Quarter
+181.58 9.96	63.98 Total
+182.9 14.04	86.18 Report 12
+193.82 12 b	141.74 Quarter
+193.82 9	193.13 Report 12
+184.34 18	250.13 Total
+167.66 9	316.99 Quarter
+212.54 15.96	18.84 North region
+212.3 14.04 b	141.98 Report 12
+212.54 9	221.33 pjgy
+205.58 8.04 b	244.49 Report 12
+209.3 12	308.33 Total
+231.5 11.04 b	47.16 Total	141.62 pjgy
+230.9 14.04	112.58 pjgy
+227.78 11.04	244.85 Amount due
+228.62 12	309.89 pjgy
+250.22 15.96 b	39.24 pjgy
+250.22 12	90.5 Total
+250.22 9 b	141.86 North region
+247.7 8.04	192.89 pjgy
+245.06 9.96	249.17 Report 12
+244.94 9.96	339.43 x
+270.41 15.96 b	39.84 Total
+269.57 14.04 b	94.46 Total
+266.69 12 b	141.86 North region
+269.93 9 b	201.77 Quarter
+269.57 14.04	253.85 pjgy
+269.93 14.04	297.29 x
+287.33 8.04	72.98 Ágil
+287.33 8.04 b	106.34 pjgy
+285.65 9.96 b	149.54 Quarter
+287.33 9.96 b	244.85 Quarter
+288.05 14.04 b	282.29 Quarter
+306.89 14.04 b	90.38 North region
+304.85 14.04 b	140.54 Quarter
+306.41 12	197.21 Quarter
+308.09 18	202.25 Amount due
+308.09 9	309.53 Total
+328.61 11.04	63.38 Total
+328.61 14.04	83.54 Report 12
+326.33 9	143.54 Report 12
+329.09 15.96	316.03 x
+349.37 15.96	79.34 Report 12
+349.37 18	156.26 pjgy
+347.33 11.04	193.37 Quarter
+342.17 9.96	252.65 Report 12
+347.09 9.96 b	325.39 pjgy
+363.53 9	38.16 Report 12
+365.57 9 b	158.06 pjgy	244.61 Total
+365.57 11.04 b	234.77 x
+
+=== gradient
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<cols>
+<col min="1" max="6" width="12.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" ht="24" customHeight="1">
+<c r="A1" s="1"/>
+<c r="B1" s="2"/>
+<c r="C1" s="3"/>
+<c r="D1" s="4"/>
+<c r="E1" s="5"/>
+<c r="F1" s="6"/>
+</row>
+<row r="2" ht="36" customHeight="1">
+<c r="A2" s="7"/>
+<c r="B2" s="8"/>
+<c r="C2" s="9"/>
+<c r="D2" s="10"/>
+<c r="E2" s="11"/>
+<c r="F2" s="12"/>
+</row>
+<row r="3" ht="48" customHeight="1">
+<c r="A3" s="13"/>
+<c r="B3" s="14"/>
+<c r="C3" s="15"/>
+<c r="D3" s="16"/>
+<c r="E3" s="17"/>
+<c r="F3" s="18"/>
+</row>
+<row r="4" ht="36" customHeight="1">
+<c r="A4" s="19"/>
+<c r="C4" s="20"/>
+<c r="D4" s="21"/>
+<c r="E4" s="22"/>
+<c r="F4" s="23"/>
+</row>
+<row r="5" ht="48" customHeight="1">
+<c r="A5" s="24"/>
+<c r="B5" s="25"/>
+<c r="C5" s="26"/>
+<c r="D5" s="27"/>
+<c r="E5" s="28"/>
+<c r="F5" s="29"/>
+</row>
+<row r="6" ht="24" customHeight="1">
+<c r="A6" s="30"/>
+<c r="B6" s="31"/>
+<c r="C6" s="32"/>
+<c r="D6" s="33"/>
+<c r="E6" s="34"/>
+<c r="F6" s="35"/>
+</row>
+<row r="7" ht="24" customHeight="1">
+<c r="A7" s="36"/>
+<c r="B7" s="37"/>
+<c r="D7" s="38"/>
+<c r="E7" s="39"/>
+<c r="F7" s="40"/>
+</row>
+<row r="8" ht="36" customHeight="1">
+<c r="A8" s="41"/>
+<c r="B8" s="42"/>
+<c r="D8" s="43"/>
+<c r="E8" s="44"/>
+<c r="F8" s="45"/>
+</row>
+<row r="9" ht="48" customHeight="1">
+<c r="A9" s="46"/>
+<c r="C9" s="47"/>
+<c r="D9" s="48"/>
+<c r="F9" s="49"/>
+</row>
+<row r="10" ht="24" customHeight="1">
+<c r="A10" s="50"/>
+<c r="B10" s="51"/>
+<c r="C10" s="52"/>
+<c r="D10" s="53"/>
+<c r="E10" s="54"/>
+<c r="F10" s="55"/>
+</row>
+<row r="11" ht="24" customHeight="1">
+<c r="A11" s="56"/>
+<c r="B11" s="57"/>
+<c r="C11" s="58"/>
+<c r="D11" s="59"/>
+<c r="E11" s="60"/>
+<c r="F11" s="61"/>
+</row>
+<row r="12" ht="48" customHeight="1">
+<c r="A12" s="62"/>
+<c r="B12" s="63"/>
+<c r="C12" s="64"/>
+<c r="D12" s="65"/>
+<c r="E12" s="66"/>
+<c r="F12" s="67"/>
+</row>
+<row r="13" ht="36" customHeight="1">
+<c r="A13" s="68"/>
+<c r="C13" s="69"/>
+<c r="D13" s="70"/>
+<c r="E13" s="71"/>
+<c r="F13" s="72"/>
+</row>
+<row r="14" ht="48" customHeight="1">
+<c r="B14" s="73"/>
+<c r="C14" s="74"/>
+<c r="D14" s="75"/>
+<c r="F14" s="76"/>
+</row>
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="100"/>
+</worksheet>
+--- xl/styles.xml
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="1">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+</fonts>
+<fills count="78">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+<fill>
+<gradientFill degree="250">
+<stop position="0">
+<color rgb="FF9E3321"/>
+</stop>
+<stop position="1">
+<color rgb="FF468FE5"/>
+</stop>
+</gradientFill>
+</fill>
+<fill>
+<gradientFill degree="130">
+<stop position="0">
+<color rgb="FF975A84"/>
+@+ 19 2
+<color rgb="FF11CAA4"/>
+@+ 22 4
+<gradientFill degree="162">
+<stop position="0">
+<color rgb="FF6174DD"/>
+@+ 29 2
+<color rgb="FF5FE400"/>
+@+ 32 4
+<gradientFill degree="79">
+<stop position="0">
+<color rgb="FF477747"/>
+@+ 39 2
+<color rgb="FF7D0304"/>
+@+ 42 4
+<gradientFill degree="83">
+<stop position="0">
+<color rgb="FF206CA6"/>
+@+ 49 2
+<color rgb="FFFC69E4"/>
+@+ 52 4
+<gradientFill degree="140">
+<stop position="0">
+<color rgb="FF2D406F"/>
+@+ 59 2
+<color rgb="FF7C7A07"/>
+@+ 62 4
+<gradientFill degree="37">
+<stop position="0">
+<color rgb="FF9E2AF3"/>
+@+ 69 2
+<color rgb="FFCCD32A"/>
+@+ 72 4
+<gradientFill degree="24">
+<stop position="0">
+<color rgb="FFC86D68"/>
+@+ 79 2
+<color rgb="FF98E3E7"/>
+@+ 82 4
+<gradientFill degree="294">
+<stop position="0">
+<color rgb="FF3041DD"/>
+@+ 89 2
+<color rgb="FFE054F1"/>
+@+ 92 4
+<gradientFill degree="353">
+<stop position="0">
+<color rgb="FF9631EC"/>
+@+ 99 2
+<color rgb="FFF5FC5F"/>
+@+ 102 4
+<gradientFill degree="177">
+<stop position="0">
+<color rgb="FF03AF23"/>
+@+ 109 2
+<color rgb="FFC316EE"/>
+@+ 112 4
+<gradientFill degree="256">
+<stop position="0">
+<color rgb="FFC752A7"/>
+@+ 119 2
+<color rgb="FF3A9551"/>
+@+ 22 6
+<color rgb="FF06EC78"/>
+@+ 129 2
+<color rgb="FF764B72"/>
+@+ 132 4
+<gradientFill degree="133">
+<stop position="0">
+<color rgb="FFC28D32"/>
+@+ 139 2
+<color rgb="FFC55170"/>
+@+ 142 4
+<gradientFill degree="351">
+<stop position="0">
+<color rgb="FF7B3C21"/>
+@+ 149 2
+<color rgb="FFCFFEC7"/>
+@+ 152 4
+<gradientFill degree="71">
+<stop position="0">
+<color rgb="FFD0CA29"/>
+@+ 159 2
+<color rgb="FFE457D6"/>
+@+ 92 6
+<color rgb="FFDBA5AE"/>
+@+ 169 2
+<color rgb="FF29DC9B"/>
+@+ 172 4
+<gradientFill degree="35">
+<stop position="0">
+<color rgb="FF4C9235"/>
+@+ 179 2
+<color rgb="FF00356A"/>
+@+ 42 6
+<color rgb="FFFE4F0D"/>
+@+ 189 2
+<color rgb="FF2F6D3F"/>
+@+ 192 4
+<gradientFill degree="124">
+<stop position="0">
+<color rgb="FFCB378A"/>
+@+ 199 2
+<color rgb="FF9077AE"/>
+@+ 192 6
+<color rgb="FFE28FF3"/>
+@+ 209 2
+<color rgb="FF4BD105"/>
+@+ 212 4
+<gradientFill degree="32">
+<stop position="0">
+<color rgb="FF3EFC5A"/>
+@+ 219 2
+<color rgb="FF23CC75"/>
+@+ 222 4
+<gradientFill degree="338">
+<stop position="0">
+<color rgb="FFE8A66F"/>
+@+ 229 2
+<color rgb="FFD9D2E5"/>
+@+ 232 4
+<gradientFill degree="98">
+<stop position="0">
+<color rgb="FFB673AA"/>
+@+ 239 2
+<color rgb="FF8232E1"/>
+@+ 242 4
+<gradientFill degree="7">
+<stop position="0">
+<color rgb="FF0D96BC"/>
+@+ 249 2
+<color rgb="FFEAF5A9"/>
+@+ 252 4
+<gradientFill degree="77">
+<stop position="0">
+<color rgb="FF5DCA79"/>
+@+ 259 2
+<color rgb="FF7B06E7"/>
+@+ 262 4
+<gradientFill degree="328">
+<stop position="0">
+<color rgb="FFB6E47B"/>
+@+ 269 2
+<color rgb="FF404284"/>
+@+ 272 4
+<gradientFill degree="266">
+<stop position="0">
+<color rgb="FFE36614"/>
+@+ 279 2
+<color rgb="FFE4A831"/>
+@+ 282 4
+<gradientFill degree="185">
+<stop position="0">
+<color rgb="FF4E3141"/>
+@+ 289 2
+<color rgb="FF6D42BC"/>
+@+ 292 4
+<gradientFill degree="118">
+<stop position="0">
+<color rgb="FF1DD721"/>
+@+ 299 2
+<color rgb="FFC08DC2"/>
+@+ 302 4
+<gradientFill degree="31">
+<stop position="0">
+<color rgb="FF142606"/>
+@+ 309 2
+<color rgb="FF3B63A9"/>
+@+ 312 4
+<gradientFill degree="334">
+<stop position="0">
+<color rgb="FF8C6217"/>
+@+ 319 2
+<color rgb="FF6CDD8B"/>
+@+ 322 4
+<gradientFill degree="30">
+<stop position="0">
+<color rgb="FFE95FBF"/>
+@+ 329 2
+<color rgb="FF8E5121"/>
+@+ 332 4
+<gradientFill degree="244">
+<stop position="0">
+<color rgb="FFDF3D97"/>
+@+ 339 2
+<color rgb="FF47D3E0"/>
+@+ 342 4
+<gradientFill degree="70">
+<stop position="0">
+<color rgb="FFAC0C54"/>
+@+ 349 2
+<color rgb="FF1C9767"/>
+@+ 352 4
+<gradientFill degree="80">
+<stop position="0">
+<color rgb="FF9A2266"/>
+@+ 359 2
+<color rgb="FFA10DFB"/>
+@+ 362 4
+<gradientFill degree="264">
+<stop position="0">
+<color rgb="FFC15EF0"/>
+@+ 369 2
+<color rgb="FFDCF25E"/>
+@+ 372 4
+<gradientFill degree="211">
+<stop position="0">
+<color rgb="FFCC668F"/>
+@+ 379 2
+<color rgb="FFA55121"/>
+@+ 382 4
+<gradientFill degree="157">
+<stop position="0">
+<color rgb="FF9866B0"/>
+@+ 389 2
+<color rgb="FF3C5F46"/>
+@+ 392 4
+<gradientFill degree="62">
+<stop position="0">
+<color rgb="FF03C283"/>
+@+ 399 2
+<color rgb="FF164E74"/>
+@+ 402 4
+<gradientFill degree="182">
+<stop position="0">
+<color rgb="FF08004C"/>
+@+ 409 2
+<color rgb="FF7B1C92"/>
+@+ 412 4
+<gradientFill degree="92">
+<stop position="0">
+<color rgb="FFD4DB40"/>
+@+ 419 2
+<color rgb="FF16487A"/>
+@+ 422 4
+<gradientFill degree="142">
+<stop position="0">
+<color rgb="FF34199B"/>
+@+ 429 2
+<color rgb="FFFAE24D"/>
+@+ 432 4
+<gradientFill degree="225">
+<stop position="0">
+<color rgb="FFDC2174"/>
+@+ 439 2
+<color rgb="FF566435"/>
+@+ 442 4
+<gradientFill degree="355">
+<stop position="0">
+<color rgb="FF414AFC"/>
+@+ 449 2
+<color rgb="FFA0BE96"/>
+@+ 452 4
+<gradientFill degree="207">
+<stop position="0">
+<color rgb="FFF30611"/>
+@+ 459 2
+<color rgb="FF178421"/>
+@+ 462 4
+<gradientFill degree="11">
+<stop position="0">
+<color rgb="FF56A4FC"/>
+@+ 469 2
+<color rgb="FF83754E"/>
+@+ 472 4
+<gradientFill degree="216">
+<stop position="0">
+<color rgb="FF934516"/>
+@+ 479 2
+<color rgb="FFC63662"/>
+@+ 482 4
+<gradientFill degree="169">
+<stop position="0">
+<color rgb="FFB70517"/>
+@+ 489 2
+<color rgb="FFCF1BE9"/>
+@+ 492 4
+<gradientFill degree="143">
+<stop position="0">
+<color rgb="FF4FB09B"/>
+@+ 499 2
+<color rgb="FFFD31BE"/>
+@+ 502 4
+<gradientFill degree="172">
+<stop position="0">
+<color rgb="FFD6B7F9"/>
+@+ 509 2
+<color rgb="FF41ECE3"/>
+@+ 512 4
+<gradientFill degree="48">
+<stop position="0">
+<color rgb="FF6E84F6"/>
+@+ 519 2
+<color rgb="FF1B92EF"/>
+@+ 522 4
+<gradientFill degree="148">
+<stop position="0">
+<color rgb="FF981F64"/>
+@+ 529 2
+<color rgb="FF379D35"/>
+@+ 412 6
+<color rgb="FF5BA593"/>
+@+ 539 2
+<color rgb="FFAF63FC"/>
+@+ 542 4
+<gradientFill degree="317">
+<stop position="0">
+<color rgb="FFB18B82"/>
+@+ 549 2
+<color rgb="FFB6537F"/>
+@+ 552 4
+<gradientFill degree="209">
+<stop position="0">
+<color rgb="FF32B1B7"/>
+@+ 559 2
+<color rgb="FF73B11E"/>
+@+ 562 4
+<gradientFill degree="69">
+<stop position="0">
+<color rgb="FF74BE63"/>
+@+ 569 2
+<color rgb="FF00A3F0"/>
+@+ 572 4
+<gradientFill degree="117">
+<stop position="0">
+<color rgb="FF17B4C5"/>
+@+ 579 2
+<color rgb="FF49C9A6"/>
+@+ 582 4
+<gradientFill degree="224">
+<stop position="0">
+<color rgb="FFA473FD"/>
+@+ 589 2
+<color rgb="FF400320"/>
+@+ 592 4
+<gradientFill degree="347">
+<stop position="0">
+<color rgb="FFD487AC"/>
+@+ 599 2
+<color rgb="FFAE4A04"/>
+@+ 602 4
+<gradientFill degree="110">
+<stop position="0">
+<color rgb="FFC37DCC"/>
+@+ 609 2
+<color rgb="FF8450BA"/>
+@+ 612 4
+<gradientFill degree="101">
+<stop position="0">
+<color rgb="FF9E1E42"/>
+@+ 619 2
+<color rgb="FFBC382D"/>
+@+ 622 4
+<gradientFill degree="120">
+<stop position="0">
+<color rgb="FF9BCF8E"/>
+@+ 629 2
+<color rgb="FF8B5C86"/>
+@+ 632 4
+<gradientFill degree="322">
+<stop position="0">
+<color rgb="FF1A194A"/>
+@+ 639 2
+<color rgb="FF1872F9"/>
+@+ 642 4
+<gradientFill degree="144">
+<stop position="0">
+<color rgb="FF9CFD91"/>
+@+ 649 2
+<color rgb="FFE2A0A0"/>
+@+ 652 4
+<gradientFill degree="9">
+<stop position="0">
+<color rgb="FFE916EF"/>
+@+ 659 2
+<color rgb="FFE3BE80"/>
+@+ 62 6
+<color rgb="FF4C519B"/>
+@+ 669 2
+<color rgb="FFC50EC1"/>
+@+ 672 4
+<gradientFill degree="226">
+<stop position="0">
+<color rgb="FFE35100"/>
+@+ 679 2
+<color rgb="FFD29F1D"/>
+@+ 682 4
+<gradientFill degree="27">
+<stop position="0">
+<color rgb="FFA0C131"/>
+@+ 689 2
+<color rgb="FF13B6EF"/>
+@+ 122 6
+<color rgb="FFF83371"/>
+@+ 699 2
+<color rgb="FF1BF2C5"/>
+@+ 702 4
+<gradientFill degree="289">
+<stop position="0">
+<color rgb="FF02DC96"/>
+@+ 709 2
+<color rgb="FFF88EAC"/>
+@+ 362 6
+<color rgb="FFFB87CD"/>
+@+ 719 2
+<color rgb="FFF33126"/>
+@+ 722 4
+@+ 36 2
+<color rgb="FF0E47BA"/>
+@+ 729 2
+<color rgb="FF613DF7"/>
+@+ 732 4
+<gradientFill degree="290">
+<stop position="0">
+<color rgb="FF387BDE"/>
+@+ 739 2
+<color rgb="FF3C0884"/>
+@+ 742 4
+<gradientFill degree="75">
+<stop position="0">
+<color rgb="FFF8EBB0"/>
+@+ 749 2
+<color rgb="FFE66623"/>
+@+ 752 4
+<gradientFill degree="206">
+<stop position="0">
+<color rgb="FF7700C8"/>
+@+ 759 2
+<color rgb="FFD30B33"/>
+@+ 762 3
+</fills>
+<borders count="1">
+<border/>
+</borders>
+<cellStyleXfs count="1">
+<xf/>
+</cellStyleXfs>
+<cellXfs count="77">
+<xf/>
+<xf fontId="0" fillId="2" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="3" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="4" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="5" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="6" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="7" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="8" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="9" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="10" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="11" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="12" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="13" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="14" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="15" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="16" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="17" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="18" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="19" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="20" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="21" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="22" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="23" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="24" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="25" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="26" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="27" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="28" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="29" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="30" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="31" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="32" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="33" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="34" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="35" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="36" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="37" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="38" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="39" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="40" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="41" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="42" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="43" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="44" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="45" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="46" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="47" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="48" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="49" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="50" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="51" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="52" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="53" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="54" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="55" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="56" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="57" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="58" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="59" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="60" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="61" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="62" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="63" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="64" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="65" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="66" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="67" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="68" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="69" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="70" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="71" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="72" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="73" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="74" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="75" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="76" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+<xf fontId="0" fillId="77" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+</xf>
+</cellXfs>
+</styleSheet>
+--- !print
+page 595.32 841.92
+i 36.36 36.36 108.26 59.64 96 31
+i 108.14 36.36 180.02 59.64 96 31
+i 179.9 36.36 251.8 59.64 96 31
+i 251.69 36.36 323.59 59.64 96 31
+i 323.47 36.36 395.35 59.64 96 31
+i 395.23 36.36 467.13 59.64 96 31
+i 36.36 59.52 108.26 94.46 96 47
+i 108.14 59.52 180.02 94.46 96 47
+i 179.9 59.52 251.8 94.46 96 47
+i 251.69 59.52 323.59 94.46 96 47
+i 323.47 59.52 395.35 94.46 96 47
+i 395.23 59.52 467.13 94.46 96 47
+i 36.36 94.34 108.26 140.9 96 62
+i 108.14 94.34 180.02 140.9 96 62
+i 179.9 94.34 251.8 140.9 96 62
+i 251.69 94.34 323.59 140.9 96 62
+i 323.47 94.34 395.35 140.9 96 62
+i 395.23 94.34 467.13 140.9 96 62
+i 36.36 140.78 108.26 175.7 96 47
+i 179.9 140.78 251.8 175.7 96 47
+i 251.69 140.78 323.59 175.7 96 47
+i 323.47 140.78 395.35 175.7 96 47
+i 395.23 140.78 467.13 175.7 96 47
+i 36.36 175.58 108.26 222.14 96 62
+i 108.14 175.58 180.02 222.14 96 62
+i 179.9 175.58 251.8 222.14 96 62
+i 251.69 175.58 323.59 222.14 96 62
+i 323.47 175.58 395.35 222.14 96 62
+i 395.23 175.58 467.13 222.14 96 62
+i 36.36 222.02 108.26 245.3 96 31
+i 108.14 222.02 180.02 245.3 96 31
+i 179.9 222.02 251.8 245.3 96 31
+i 251.69 222.02 323.59 245.3 96 31
+i 323.47 222.02 395.35 245.3 96 31
+i 395.23 222.02 467.13 245.3 96 31
+i 36.36 245.19 108.26 268.49 96 31
+i 108.14 245.19 180.02 268.49 96 31
+i 251.69 245.19 323.59 268.49 96 31
+i 323.47 245.19 395.35 268.49 96 31
+i 395.23 245.19 467.13 268.49 96 31
+i 36.36 268.37 108.26 303.29 96 47
+i 108.14 268.37 180.02 303.29 96 47
+i 251.69 268.37 323.59 303.29 96 47
+i 323.47 268.37 395.35 303.29 96 47
+i 395.23 268.37 467.13 303.29 96 47
+i 36.36 303.17 108.26 349.73 96 62
+i 179.9 303.17 251.8 349.73 96 62
+i 251.69 303.17 323.59 349.73 96 62
+i 395.23 303.17 467.13 349.73 96 62
+i 36.36 349.61 108.26 372.89 96 31
+i 108.14 349.61 180.02 372.89 96 31
+i 179.9 349.61 251.8 372.89 96 31
+i 251.69 349.61 323.59 372.89 96 31
+i 323.47 349.61 395.35 372.89 96 31
+i 395.23 349.61 467.13 372.89 96 31
+i 36.36 372.77 108.26 396.05 96 31
+i 108.14 372.77 180.02 396.05 96 31
+i 179.9 372.77 251.8 396.05 96 31
+i 251.69 372.77 323.59 396.05 96 31
+i 323.47 372.77 395.35 396.05 96 31
+i 395.23 372.77 467.13 396.05 96 31
+i 36.36 395.93 108.26 442.51 96 62
+i 108.14 395.93 180.02 442.51 96 62
+i 179.9 395.93 251.8 442.51 96 62
+i 251.69 395.93 323.59 442.51 96 62
+i 323.47 395.93 395.35 442.51 96 62
+i 395.23 395.93 467.13 442.51 96 62
+i 36.36 442.39 108.26 477.31 96 47
+i 179.9 442.39 251.8 477.31 96 47
+i 251.69 442.39 323.59 477.31 96 47
+i 323.47 442.39 395.35 477.31 96 47
+i 395.23 442.39 467.13 477.31 96 47
+i 108.14 477.19 180.02 523.75 96 62
+i 179.9 477.19 251.8 523.75 96 62
+i 251.69 477.19 323.59 523.75 96 62
+i 395.23 477.19 467.13 523.75 96 62
+
+=== turned-wrap
+@ why a few of the 70 texts straight up or down break one word sooner or later, where a line is as long as the row by a pixel
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<cols>
+<col min="1" max="6" width="13.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>Total Amount due Ágil Amount due Quarter</t>
+</is>
+</c>
+<c r="B1" s="1" t="inlineStr">
+<is>
+<t>x Ágil Quarter x x</t>
+</is>
+</c>
+<c r="C1" s="1" t="inlineStr">
+<is>
+<t>Amount due Amount due Total Ágil North region</t>
+</is>
+</c>
+<c r="D1" s="2" t="inlineStr">
+<is>
+<t>Report 12 x Amount due North region x</t>
+</is>
+</c>
+<c r="E1" s="3" t="inlineStr">
+<is>
+<t>North region Report 12 x Ágil Total</t>
+</is>
+</c>
+<c r="F1" s="4" t="inlineStr">
+<is>
+<t>x Report 12 Quarter Total North region</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="A2" s="4" t="inlineStr">
+<is>
+<t>pjgy Ágil x Amount due North region</t>
+</is>
+</c>
+<c r="B2" s="1" t="inlineStr">
+<is>
+<t>x Ágil North region pjgy Total</t>
+</is>
+</c>
+<c r="C2" s="3" t="inlineStr">
+<is>
+<t>Ágil Quarter pjgy Amount due Amount due</t>
+</is>
+</c>
+<c r="D2" s="1" t="inlineStr">
+<is>
+<t>Quarter Quarter pjgy Total Report 12</t>
+</is>
+</c>
+<c r="E2" s="2" t="inlineStr">
+<is>
+<t>Ágil Total pjgy Ágil x</t>
+</is>
+</c>
+<c r="F2" s="3" t="inlineStr">
+<is>
+<t>pjgy Amount due North region Amount due North region</t>
+</is>
+</c>
+</row>
+<row r="3">
+<c r="A3" s="1" t="inlineStr">
+<is>
+<t>North region Ágil North region Ágil Report 12</t>
+</is>
+</c>
+<c r="B3" s="1" t="inlineStr">
+<is>
+<t>Report 12 Total Total Quarter Amount due</t>
+</is>
+</c>
+<c r="C3" s="3" t="inlineStr">
+<is>
+<t>North region Total Ágil pjgy x</t>
+</is>
+</c>
+<c r="D3" s="2" t="inlineStr">
+<is>
+<t>Report 12 North region x Total Ágil</t>
+</is>
+</c>
+<c r="E3" s="1" t="inlineStr">
+<is>
+<t>Total North region North region Total Report 12</t>
+</is>
+</c>
+<c r="F3" s="2" t="inlineStr">
+<is>
+<t>Report 12 Ágil North region Report 12 Quarter</t>
+</is>
+</c>
+</row>
+<row r="4">
+<c r="A4" s="2" t="inlineStr">
+<is>
+<t>Amount due Ágil Total Ágil pjgy</t>
+</is>
+</c>
+<c r="B4" s="4" t="inlineStr">
+<is>
+<t>Report 12 x Ágil Ágil North region</t>
+</is>
+</c>
+<c r="C4" s="2" t="inlineStr">
+<is>
+<t>x Report 12 Report 12 Amount due x</t>
+</is>
+</c>
+<c r="D4" s="1" t="inlineStr">
+<is>
+<t>North region Report 12 Total Report 12 x</t>
+</is>
+</c>
+<c r="F4" s="1" t="inlineStr">
+<is>
+<t>Amount due Ágil x pjgy North region</t>
+</is>
+</c>
+</row>
+<row r="5">
+<c r="A5" s="3" t="inlineStr">
+<is>
+<t>x Total Quarter Total x</t>
+</is>
+</c>
+<c r="C5" s="2" t="inlineStr">
+<is>
+<t>Report 12 Report 12 Total Amount due Quarter</t>
+</is>
+</c>
+<c r="D5" s="1" t="inlineStr">
+<is>
+<t>Report 12 Report 12 Amount due pjgy Ágil</t>
+</is>
+</c>
+<c r="E5" s="3" t="inlineStr">
+<is>
+<t>x x Report 12 Ágil Ágil</t>
+</is>
+</c>
+<c r="F5" s="4" t="inlineStr">
+<is>
+<t>North region Report 12 Ágil Report 12 x</t>
+</is>
+</c>
+</row>
+<row r="6">
+<c r="A6" s="2" t="inlineStr">
+<is>
+<t>Quarter x Ágil North region North region</t>
+</is>
+</c>
+<c r="B6" s="2" t="inlineStr">
+<is>
+<t>Amount due x pjgy Total Quarter</t>
+</is>
+</c>
+<c r="C6" s="3" t="inlineStr">
+<is>
+<t>North region Amount due Ágil North region North region</t>
+</is>
+</c>
+<c r="D6" s="1" t="inlineStr">
+<is>
+<t>pjgy Report 12 pjgy North region Quarter</t>
+</is>
+</c>
+<c r="E6" s="4" t="inlineStr">
+<is>
+<t>Quarter Quarter Amount due North region pjgy</t>
+</is>
+</c>
+</row>
+<row r="7">
+<c r="A7" s="3" t="inlineStr">
+<is>
+<t>Report 12 Report 12 pjgy x pjgy</t>
+</is>
+</c>
+<c r="B7" s="4" t="inlineStr">
+<is>
+<t>Total North region x Total Report 12</t>
+</is>
+</c>
+<c r="D7" s="1" t="inlineStr">
+<is>
+<t>North region x Ágil Quarter Quarter</t>
+</is>
+</c>
+<c r="E7" s="1" t="inlineStr">
+<is>
+<t>Quarter Amount due pjgy pjgy North region</t>
+</is>
+</c>
+</row>
+<row r="8">
+<c r="A8" s="1" t="inlineStr">
+<is>
+<t>x x Quarter x x</t>
+</is>
+</c>
+<c r="B8" s="3" t="inlineStr">
+<is>
+<t>Ágil Total pjgy Report 12 Report 12</t>
+</is>
+</c>
+<c r="C8" s="1" t="inlineStr">
+<is>
+<t>North region Quarter Ágil Quarter Amount due</t>
+</is>
+</c>
+<c r="D8" s="3" t="inlineStr">
+<is>
+<t>Quarter pjgy Quarter Amount due pjgy</t>
+</is>
+</c>
+<c r="E8" s="1" t="inlineStr">
+<is>
+<t>Report 12 Amount due x Amount due North region</t>
+</is>
+</c>
+<c r="F8" s="2" t="inlineStr">
+<is>
+<t>Amount due Total x pjgy pjgy</t>
+</is>
+</c>
+</row>
+<row r="9">
+<c r="A9" s="2" t="inlineStr">
+<is>
+<t>Amount due pjgy Report 12 Ágil x</t>
+</is>
+</c>
+<c r="B9" s="4" t="inlineStr">
+<is>
+<t>Ágil Quarter pjgy Report 12 x</t>
+</is>
+</c>
+<c r="C9" s="2" t="inlineStr">
+<is>
+<t>x x Quarter Quarter x</t>
+</is>
+</c>
+<c r="D9" s="2" t="inlineStr">
+<is>
+<t>Ágil North region North region Amount due North region</t>
+</is>
+</c>
+<c r="E9" s="2" t="inlineStr">
+<is>
+<t>Quarter Quarter x x Report 12</t>
+</is>
+</c>
+<c r="F9" s="2" t="inlineStr">
+<is>
+<t>x Quarter Total North region Ágil</t>
+</is>
+</c>
+</row>
+<row r="10">
+<c r="A10" s="2" t="inlineStr">
+<is>
+<t>Ágil Quarter Amount due Ágil pjgy</t>
+</is>
+</c>
+<c r="B10" s="4" t="inlineStr">
+<is>
+<t>x x Quarter x Quarter</t>
+</is>
+</c>
+<c r="C10" s="1" t="inlineStr">
+<is>
+<t>x Report 12 Ágil Amount due Total</t>
+</is>
+</c>
+<c r="D10" s="4" t="inlineStr">
+<is>
+<t>North region Quarter North region x pjgy</t>
+</is>
+</c>
+<c r="E10" s="1" t="inlineStr">
+<is>
+<t>Amount due Amount due Report 12 Amount due North region</t>
+</is>
+</c>
+<c r="F10" s="3" t="inlineStr">
+<is>
+<t>Total Report 12 Amount due North region Total</t>
+</is>
+</c>
+</row>
+<row r="11">
+<c r="A11" s="4" t="inlineStr">
+<is>
+<t>Report 12 North region Ágil pjgy Total</t>
+</is>
+</c>
+<c r="B11" s="4" t="inlineStr">
+<is>
+<t>North region Quarter Amount due pjgy Quarter</t>
+</is>
+</c>
+<c r="C11" s="4" t="inlineStr">
+<is>
+<t>Ágil Amount due Ágil pjgy Report 12</t>
+</is>
+</c>
+<c r="E11" s="1" t="inlineStr">
+<is>
+<t>North region x pjgy Amount due pjgy</t>
+</is>
+</c>
+<c r="F11" s="1" t="inlineStr">
+<is>
+<t>x x Amount due Ágil Ágil</t>
+</is>
+</c>
+</row>
+<row r="12">
+<c r="A12" s="4" t="inlineStr">
+<is>
+<t>x Report 12 Quarter Quarter Total</t>
+</is>
+</c>
+<c r="B12" s="3" t="inlineStr">
+<is>
+<t>x Amount due North region North region Report 12</t>
+</is>
+</c>
+<c r="C12" s="3" t="inlineStr">
+<is>
+<t>x Total Quarter pjgy Report 12</t>
+</is>
+</c>
+<c r="D12" s="3" t="inlineStr">
+<is>
+<t>Ágil Ágil pjgy Total Amount due</t>
+</is>
+</c>
+<c r="F12" s="1" t="inlineStr">
+<is>
+<t>Quarter Report 12 Amount due x Amount due</t>
+</is>
+</c>
+</row>
+<row r="13">
+<c r="A13" s="2" t="inlineStr">
+<is>
+<t>pjgy Ágil Quarter North region Report 12</t>
+</is>
+</c>
+<c r="B13" s="3" t="inlineStr">
+<is>
+<t>Report 12 x Quarter North region Ágil</t>
+</is>
+</c>
+<c r="C13" s="2" t="inlineStr">
+<is>
+<t>Amount due North region Amount due Report 12 Ágil</t>
+</is>
+</c>
+<c r="D13" s="1" t="inlineStr">
+<is>
+<t>Report 12 North region Report 12 Amount due Amount due</t>
+</is>
+</c>
+<c r="E13" s="1" t="inlineStr">
+<is>
+<t>Amount due North region Quarter Report 12 Ágil</t>
+</is>
+</c>
+<c r="F13" s="2" t="inlineStr">
+<is>
+<t>Total Total pjgy Ágil Total</t>
+</is>
+</c>
+</row>
+<row r="14">
+<c r="A14" s="4" t="inlineStr">
+<is>
+<t>Report 12 Amount due North region x x</t>
+</is>
+</c>
+<c r="B14" s="1" t="inlineStr">
+<is>
+<t>x pjgy Amount due Amount due North region</t>
+</is>
+</c>
+<c r="C14" s="3" t="inlineStr">
+<is>
+<t>North region Ágil Quarter North region Report 12</t>
+</is>
+</c>
+<c r="D14" s="2" t="inlineStr">
+<is>
+<t>Quarter Report 12 North region pjgy Total</t>
+</is>
+</c>
+<c r="E14" s="3" t="inlineStr">
+<is>
+<t>x Total North region x pjgy</t>
+</is>
+</c>
+<c r="F14" s="3" t="inlineStr">
+<is>
+<t>x Total North region Report 12 x</t>
+</is>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="100"/>
+</worksheet>
+--- xl/styles.xml < fonts-zoom
+@@ 2 147
+<fonts count="2">
+@@ 150 1
+@@ 155 22
+@@ 178 10
+@@ 205 1
+<cellXfs count="5">
+@@ 208 1
+<alignment textRotation="90" wrapText="1"/>
+@@ 210 2
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="180" wrapText="1"/>
+@@ 214 199
+<alignment textRotation="90" wrapText="1"/>
+@@ 415 4
+<alignment textRotation="180" wrapText="1"/>
+--- !print
+page 595.32 841.92
+97.7 11.04 r270	53.88 Total 	67.58 Amount 	81.26 due Ágil 	94.94 Amount 	108.62 due Quarter	172.34 x Ágil 	186.05 Quarter x x	195.05 Amount 	208.73 due 	222.41 Amount 	236.09 due Total 	249.77 Ágil North 	263.45 region
+40.68 11.04 r90	313.99 Report 12 x\s
+59.64 11.04 r90	300.29 Amount\s
+49.2 11.04 r90	286.61 due North\s
+58.44 11.04 r90	272.93 region x
+97.82 11.04 r270	389.11 North region 	403.63 Report 12 x 	418.15 Ágil Total
+45.96 11.04 r90	471.82 x Report 12\s
+62.4 11.04 r90	457.3 Quarter\s
+46.2 11.04 r90	442.78 Total North\s
+69.12 11.04 r90	428.23 region
+135.5 11.04 r90	70.22 pjgy Ágil x\s
+124.58 11.04 r90	55.68 Amount due\s
+123.02 11.04 r90	41.16 North region
+180.38 11.04 r270	158.66 x Ágil North 	172.34 region pjgy 	186.05 Total	313.51 Quarter Quarter 	327.19 pjgy Total 	340.87 Report 12
+180.5 11.04 r270	234.29 Ágil Quarter pjgy 	248.81 Amount due 	263.33 Amount due	452.02 pjgy Amount due 	466.54 North region 	481.06 Amount due 	495.58 North region
+110.9 11.04 r90	364.03 Ágil Total pjgy\s
+153.5 11.04 r90	350.35 Ágil x
+249.98 11.04 r270	67.58 North region 	81.26 Ágil North 	94.94 region Ágil 	108.62 Report 12	144.98 Report 12 	158.66 Total Total 	172.34 Quarter 	186.05 Amount due	377.23 Total North 	390.91 region North 	404.59 region Total 	418.27 Report 12
+250.1 11.04 r270	234.29 North region 	248.81 Total Ágil pjgy 	263.33 x
+201.5 11.04 r90	300.29 Report 12 	482.5 Report 12 	468.82 Ágil North 	441.46 Report 12\s
+189.14 11.04 r90	286.61 North region\s
+195.38 11.04 r90	272.93 x Total Ágil
+219.26 11.04 r90	455.14 region\s
+212.42 11.04 r90	427.75 Quarter
+274.37 11.04 r90	81.74 Amount 	209.21 Amount\s
+272.57 11.04 r90	68.06 due Ágil\s
+266.33 11.04 r90	54.36 Total Ágil\s
+292.13 11.04 r90	40.68 pjgy
+260.66 11.04 r90	147.62 Report 12 x\s
+276.89 11.04 r90	133.1 Ágil Ágil\s
+255.02 11.04 r90	118.58 North region
+255.38 11.04 r90	236.57 x Report 12\s
+263.93 11.04 r90	222.89 Report 12\s
+285.53 11.04 r90	195.53 due x
+312.41 11.04 r270	286.13 North 	299.81 region 	313.51 Report 12 	327.19 Total 	340.87 Report 12 x	454.66 Amount 	468.34 due Ágil x 	482.02 pjgy North 	495.7 region
+380.69 11.04 r270	79.46 x Total 	93.98 Quarter Total 	108.5 x	403.63 x x Report 12 	418.15 Ágil Ágil
+332.09 11.04 r90	250.25 Report 12 	236.57 Report 12\s
+355.97 11.04 r90	222.89 Total\s
+321.05 11.04 r90	209.21 Amount due\s
+343.01 11.04 r90	195.53 Quarter
+380.57 11.04 r270	299.81 Report 12 	313.51 Report 12 	327.19 Amount due 	340.87 pjgy Ágil
+323.21 11.04 r90	457.3 North region\s
+317.09 11.04 r90	442.78 Report 12 Ágil\s
+328.85 11.04 r90	428.23 Report 12 x
+394.25 11.04 r90	68.06 Quarter x Ágil\s
+400.97 11.04 r90	54.36 North region 	40.68 North region
+393.77 11.04 r90	145.46 Amount due x\s
+413.81 11.04 r90	131.78 pjgy Total\s
+424.25 11.04 r90	118.1 Quarter
+461.95 11.04 r270	219.77 North region 	234.29 Amount due Ágil 	248.81 North region 	263.33 North region
+461.83 11.04 r270	313.51 pjgy Report 12 	327.19 pjgy North 	340.87 region Quarter
+388.61 11.04 r90	394.39 Quarter Quarter\s
+406.01 11.04 r90	379.87 Amount due\s
+404.45 11.04 r90	365.35 North region\s
+443.35 11.04 r90	350.83 pjgy
+524.35 11.04 r270	79.46 Report 12 	93.98 Report 12 	108.5 pjgy x pjgy
+472.75 11.04 r90	162.14 Total North\s
+488.35 11.04 r90	147.62 region x\s
+468.31 11.04 r90	133.1 Total Report\s
+513.07 11.04 r90	118.58 12
+524.23 11.04 r270	299.81 North 	313.51 region x 	327.19 Ágil Quarter 	340.87 Quarter	363.55 Quarter 	377.23 Amount 	390.91 due pjgy 	404.59 pjgy North 	418.27 region
+594.55 11.04 r270	94.94 x x Quarter x 	108.62 x	222.41 North region 	236.09 Quarter Ágil 	249.77 Quarter 	263.45 Amount due	363.55 Report 12 	377.23 Amount due 	390.91 x Amount 	404.59 due North 	418.27 region
+594.67 11.04 r270	156.86 Ágil Total pjgy 	171.38 Report 12 	185.93 Report 12	297.17 Quarter pjgy 	311.71 Quarter 	326.23 Amount due 	340.75 pjgy
+535.03 11.04 r90	455.14 Amount due\s
+538.03 11.04 r90	441.46 Total x pjgy\s
+574.27 11.04 r90	427.75 pjgy
+617.74 11.04 r90	68.06 Amount due\s
+605.35 11.04 r90	54.36 pjgy Report 12 	300.29 region Amount\s
+650.38 11.04 r90	40.68 Ágil x
+601.75 11.04 r90	133.1 Ágil Quarter pjgy\s
+625.54 11.04 r90	118.58 Report 12 x
+622.66 11.04 r90	209.21 x x Quarter\s
+631.18 11.04 r90	195.53 Quarter x
+628.78 11.04 r90	327.67 Ágil North 	286.61 due North\s
+616.39 11.04 r90	313.99 region North 	441.46 North region\s
+646.54 11.04 r90	272.93 region
+598.99 11.04 r90	364.03 Quarter Quarter\s
+611.71 11.04 r90	350.35 x x Report 12
+603.43 11.04 r90	455.14 x Quarter Total\s
+658.9 11.04 r90	427.75 Ágil
+710.38 11.04 r90	68.06 Ágil Quarter\s
+688.42 11.04 r90	54.36 Amount due Ágil\s
+749.14 11.04 r90	40.68 pjgy
+712.18 11.04 r90	133.1 x x Quarter x\s
+734.14 11.04 r90	118.58 Quarter
+769.42 11.04 r270	249.77 x Report 12 Ágil 	263.45 Amount due Total	363.55 Amount due 	377.23 Amount due 	390.91 Report 12 	404.59 Amount due 	418.27 North region
+712.06 11.04 r90	302.45 North region\s
+705.34 11.04 r90	287.93 Quarter North\s
+712.42 11.04 r90	273.41 region x pjgy
+769.54 11.04 r270	466.54 Total Report 12 	481.06 Amount due North 	495.58 region Total
+page 595.32 841.92
+53.28 11.04 r90	84.74 Report 12 	196.01 Report 12
+40.32 11.04 r90	70.22 North region 	162.14 North region\s
+60.12 11.04 r90	55.68 Ágil pjgy\s
+75 11.04 r90	41.16 Total
+62.4 11.04 r90	147.62 Quarter\s
+41.88 11.04 r90	133.1 Amount due\s
+41.28 11.04 r90	118.58 pjgy Quarter
+42.36 11.04 r90	225.05 Ágil Amount\s
+40.56 11.04 r90	210.53 due Ágil pjgy\s
+97.7 11.04 r270	363.55 North 	377.23 region x 	390.91 pjgy 	404.59 Amount 	418.27 due pjgy	468.34 x x Amount 	482.02 due Ágil 	495.7 Ágil
+116.3 11.04 r90	70.22 x Report 12\s
+132.74 11.04 r90	55.68 Quarter\s
+107.42 11.04 r90	41.16 Quarter Total
+168.14 11.04 r270	142.34 x Amount due 	156.86 North region 	171.38 North region 	185.93 Report 12	234.29 x Total 	248.81 Quarter pjgy 	263.33 Report 12	311.71 Ágil Ágil pjgy 	326.23 Total Amount 	340.75 due
+168.02 11.04 r270	440.98 Quarter 	454.66 Report 12 	468.34 Amount due 	482.02 x Amount 	495.7 due
+206.78 11.04 r90	81.74 pjgy Ágil\s
+180.86 11.04 r90	68.06 Quarter North\s
+181.58 11.04 r90	54.36 region Report\s
+236.3 11.04 r90	40.68 12
+248.66 11.04 r270	156.86 Report 12 x 	171.38 Quarter North 	185.93 region Ágil
+189.02 11.04 r90	236.57 Amount due 	209.21 Amount due\s
+187.7 11.04 r90	222.89 North region\s
+178.58 11.04 r90	195.53 Report 12 Ágil
+248.54 11.04 r270	286.13 Report 12 	299.81 North region 	313.51 Report 12 	327.19 Amount due 	340.87 Amount due	377.23 Amount due 	390.91 North region 	404.59 Quarter Report 	418.27 12 Ágil
+172.82 11.04 r90	441.46 Total Total pjgy\s
+202.46 11.04 r90	427.75 Ágil Total
+266.57 11.04 r90	84.74 Report 12\s
+255.14 11.04 r90	70.22 Amount due\s
+253.58 11.04 r90	55.68 North region\s
+298.97 11.04 r90	41.16 x x
+310.97 11.04 r270	117.62 x pjgy 	131.3 Amount 	144.98 due 	158.66 Amount 	172.34 due North 	186.05 region
+311.09 11.04 r270	219.77 North region 	234.29 Ágil Quarter 	248.81 North region 	263.33 Report 12	403.63 x Total North 	418.15 region x pjgy	466.54 x Total North 	481.06 region 	495.58 Report 12 x
+273.41 11.04 r90	327.67 Quarter\s
+262.49 11.04 r90	313.99 Report 12\s
+283.97 11.04 r90	300.29 North\s
+256.82 11.04 r90	286.61 region pjgy\s
+286.37 11.04 r90	272.93 Total
+
+=== turned
+@ why oblique texts of 9 and 14 pt stand 0.5 to 1.7 pt from Excel
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<cols>
+<col min="1" max="6" width="13.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>x Ágil</t>
+</is>
+</c>
+<c r="B1" s="2" t="inlineStr">
+<is>
+<t>North region North region</t>
+</is>
+</c>
+<c r="C1" s="3" t="inlineStr">
+<is>
+<t>Ágil Quarter</t>
+</is>
+</c>
+<c r="D1" s="4" t="inlineStr">
+<is>
+<t>Quarter Total</t>
+</is>
+</c>
+<c r="E1" s="5" t="inlineStr">
+<is>
+<t>Ágil North region</t>
+</is>
+</c>
+<c r="F1" s="6" t="inlineStr">
+<is>
+<t>Report 12 Report 12</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="A2" s="7" t="inlineStr">
+<is>
+<t>x Total</t>
+</is>
+</c>
+<c r="B2" s="8" t="inlineStr">
+<is>
+<t>Quarter North region</t>
+</is>
+</c>
+<c r="D2" s="9" t="inlineStr">
+<is>
+<t>pjgy x</t>
+</is>
+</c>
+<c r="E2" s="10" t="inlineStr">
+<is>
+<t>Total Amount due</t>
+</is>
+</c>
+</row>
+<row r="3">
+<c r="A3" s="11" t="inlineStr">
+<is>
+<t>Amount due North region</t>
+</is>
+</c>
+<c r="C3" s="12" t="inlineStr">
+@+ 8 4
+<c r="D3" s="13" t="inlineStr">
+<is>
+<t>North region pjgy</t>
+</is>
+</c>
+<c r="E3" s="14" t="inlineStr">
+<is>
+<t>pjgy Report 12</t>
+</is>
+</c>
+</row>
+<row r="4">
+<c r="A4" s="15" t="inlineStr">
+<is>
+<t>Report 12 Total</t>
+</is>
+</c>
+<c r="B4" s="16" t="inlineStr">
+<is>
+<t>North region Quarter</t>
+</is>
+</c>
+<c r="C4" s="17" t="inlineStr">
+<is>
+<t>Amount due x</t>
+</is>
+</c>
+<c r="D4" s="18" t="inlineStr">
+<is>
+<t>Quarter Quarter</t>
+</is>
+</c>
+<c r="E4" s="19" t="inlineStr">
+<is>
+<t>North region Report 12</t>
+</is>
+</c>
+<c r="F4" s="20" t="inlineStr">
+<is>
+<t>North region Amount due</t>
+</is>
+</c>
+</row>
+<row r="5">
+<c r="A5" s="21" t="inlineStr">
+<is>
+<t>pjgy Quarter</t>
+</is>
+</c>
+<c r="B5" s="22" t="inlineStr">
+<is>
+<t>pjgy pjgy</t>
+</is>
+</c>
+<c r="C5" s="23" t="inlineStr">
+<is>
+<t>pjgy Total</t>
+</is>
+</c>
+<c r="D5" s="24" t="inlineStr">
+<is>
+<t>Quarter pjgy</t>
+</is>
+</c>
+<c r="F5" s="25" t="inlineStr">
+<is>
+<t>x North region</t>
+</is>
+</c>
+</row>
+<row r="6">
+<c r="A6" s="26" t="inlineStr">
+<is>
+<t>North region Ágil</t>
+</is>
+</c>
+<c r="B6" s="27" t="inlineStr">
+<is>
+<t>Report 12 Amount due</t>
+</is>
+</c>
+<c r="C6" s="28" t="inlineStr">
+@+ 143 4
+<c r="D6" s="29" t="inlineStr">
+<is>
+<t>Total Report 12</t>
+</is>
+</c>
+<c r="E6" s="30" t="inlineStr">
+@+ 62 4
+<c r="F6" s="31" t="inlineStr">
+<is>
+<t>pjgy Ágil</t>
+</is>
+</c>
+</row>
+<row r="7">
+<c r="A7" s="32" t="inlineStr">
+<is>
+<t>Total North region</t>
+</is>
+</c>
+<c r="B7" s="33" t="inlineStr">
+<is>
+<t>Amount due Quarter</t>
+</is>
+</c>
+<c r="C7" s="34" t="inlineStr">
+@+ 126 4
+<c r="D7" s="35" t="inlineStr">
+@+ 153 4
+<c r="E7" s="36" t="inlineStr">
+<is>
+<t>North region Total</t>
+</is>
+</c>
+<c r="F7" s="37" t="inlineStr">
+@+ 23 4
+</row>
+<row r="8">
+<c r="A8" s="38" t="inlineStr">
+<is>
+<t>Amount due Ágil</t>
+</is>
+</c>
+<c r="B8" s="39" t="inlineStr">
+<is>
+<t>x Report 12</t>
+</is>
+</c>
+<c r="C8" s="40" t="inlineStr">
+@+ 72 4
+<c r="E8" s="41" t="inlineStr">
+@+ 148 4
+<c r="F8" s="42" t="inlineStr">
+@+ 28 4
+</row>
+<row r="9">
+<c r="B9" s="43" t="inlineStr">
+@+ 13 4
+<c r="C9" s="44" t="inlineStr">
+<is>
+<t>Amount due Total</t>
+</is>
+</c>
+<c r="D9" s="45" t="inlineStr">
+<is>
+<t>North region x</t>
+</is>
+</c>
+<c r="E9" s="46" t="inlineStr">
+@+ 222 4
+<c r="F9" s="47" t="inlineStr">
+<is>
+<t>Amount due Report 12</t>
+</is>
+</c>
+</row>
+<row r="10">
+<c r="A10" s="48" t="inlineStr">
+@+ 116 4
+<c r="B10" s="49" t="inlineStr">
+@+ 180 4
+<c r="C10" s="50" t="inlineStr">
+<is>
+<t>Report 12 North region</t>
+</is>
+</c>
+<c r="D10" s="15" t="inlineStr">
+@+ 271 4
+<c r="E10" s="51" t="inlineStr">
+<is>
+<t>Ágil Report 12</t>
+</is>
+</c>
+</row>
+<row r="11">
+<c r="A11" s="52" t="inlineStr">
+@+ 77 4
+<c r="B11" s="53" t="inlineStr">
+<is>
+<t>Ágil Amount due</t>
+</is>
+</c>
+<c r="D11" s="54" t="inlineStr">
+<is>
+<t>Quarter x</t>
+</is>
+</c>
+<c r="F11" s="55" t="inlineStr">
+@+ 212 4
+</row>
+<row r="12">
+<c r="A12" s="56" t="inlineStr">
+@+ 288 4
+<c r="B12" s="57" t="inlineStr">
+@+ 99 4
+<c r="C12" s="58" t="inlineStr">
+<is>
+<t>pjgy North region</t>
+</is>
+</c>
+<c r="D12" s="59" t="inlineStr">
+@+ 50 4
+<c r="E12" s="60" t="inlineStr">
+<is>
+<t>x Quarter</t>
+</is>
+</c>
+<c r="F12" s="61" t="inlineStr">
+@+ 207 4
+</row>
+<row r="13">
+<c r="A13" s="62" t="inlineStr">
+<is>
+<t>Quarter Report 12</t>
+</is>
+</c>
+<c r="B13" s="63" t="inlineStr">
+@+ 266 4
+<c r="D13" s="57" t="inlineStr">
+@+ 121 4
+<c r="E13" s="64" t="inlineStr">
+<is>
+<t>pjgy Amount due</t>
+</is>
+</c>
+<c r="F13" s="65" t="inlineStr">
+@+ 67 4
+</row>
+<row r="14">
+<c r="A14" s="22" t="inlineStr">
+<is>
+<t>Total x</t>
+</is>
+</c>
+<c r="B14" s="66" t="inlineStr">
+<is>
+<t>Report 12 x</t>
+</is>
+</c>
+<c r="C14" s="67" t="inlineStr">
+@+ 45 4
+<c r="D14" s="68" t="inlineStr">
+@+ 352 4
+<c r="E14" s="69" t="inlineStr">
+@+ 33 5
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="100"/>
+</worksheet>
+--- xl/styles.xml
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="6">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+<font>
+<sz val="14"/>
+@+ 5 3
+<sz val="11"/>
+<name val="Arial"/>
+</font>
+<font>
+<sz val="9"/>
+@+ 5 4
+@+ 13 4
+@+ 21 2
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border/>
+</borders>
+<cellStyleXfs count="1">
+<xf/>
+</cellStyleXfs>
+<cellXfs count="70">
+<xf/>
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="60"  vertical="top" horizontal="left"/>
+</xf>
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="30"  vertical="bottom" horizontal="left"/>
+@+ 46 2
+<alignment textRotation="45"  vertical="top" horizontal="center"/>
+</xf>
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="120"  vertical="bottom" horizontal="left"/>
+</xf>
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="45"  vertical="bottom" horizontal="left"/>
+@+ 52 2
+<alignment textRotation="90"  vertical="top" horizontal="left"/>
+</xf>
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 60 2
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="90"  vertical="bottom" horizontal="left"/>
+</xf>
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="75"  vertical="bottom" horizontal="left"/>
+@+ 64 2
+<alignment textRotation="90"  vertical="center" horizontal="center"/>
+</xf>
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="180"  vertical="top" horizontal="right"/>
+@+ 70 2
+<alignment textRotation="30"  vertical="top" horizontal="left"/>
+@+ 61 2
+<alignment textRotation="60"  vertical="bottom" horizontal="right"/>
+@+ 76 2
+<alignment textRotation="75"  vertical="center" horizontal="right"/>
+@+ 67 2
+<alignment textRotation="90"  vertical="center" horizontal="right"/>
+@+ 85 2
+@+ 54 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="30"  vertical="center" horizontal="right"/>
+@+ 88 2
+@+ 93 3
+<alignment textRotation="90"  vertical="top" horizontal="right"/>
+@+ 91 2
+<alignment textRotation="60"  vertical="center" horizontal="center"/>
+@+ 97 2
+<alignment textRotation="60"  vertical="top" horizontal="right"/>
+@+ 82 2
+<alignment textRotation="120"  vertical="bottom" horizontal="right"/>
+@+ 103 2
+<alignment textRotation="30"  vertical="top" horizontal="right"/>
+@+ 73 2
+<alignment textRotation="75"  vertical="center" horizontal="left"/>
+@+ 106 2
+<alignment textRotation="30"  vertical="center" horizontal="center"/>
+@+ 49 2
+<alignment textRotation="60"  vertical="center" horizontal="right"/>
+@+ 100 2
+@+ 87 2
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="45"  vertical="bottom" horizontal="right"/>
+@+ 112 2
+@+ 90 2
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="90"  vertical="top" horizontal="center"/>
+@+ 124 2
+<alignment textRotation="30"  vertical="top" horizontal="center"/>
+@+ 121 2
+<alignment textRotation="120"  vertical="top" horizontal="left"/>
+@+ 115 2
+<alignment textRotation="180"  vertical="bottom" horizontal="center"/>
+@+ 139 2
+<alignment textRotation="60"  vertical="top" horizontal="center"/>
+@+ 142 2
+@+ 105 2
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="75"  vertical="bottom" horizontal="center"/>
+@+ 130 2
+<alignment textRotation="75"  vertical="bottom" horizontal="right"/>
+@+ 145 2
+<alignment textRotation="60"  vertical="bottom" horizontal="left"/>
+@+ 151 2
+@+ 81 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 84 3
+<alignment textRotation="120"  vertical="top" horizontal="right"/>
+@+ 133 2
+<alignment textRotation="45"  vertical="center" horizontal="left"/>
+@+ 118 2
+<alignment textRotation="150"  vertical="center" horizontal="right"/>
+@+ 154 2
+<alignment textRotation="75"  vertical="top" horizontal="left"/>
+@+ 169 2
+<alignment textRotation="60"  vertical="center" horizontal="left"/>
+@+ 166 2
+@+ 45 2
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="180"  vertical="top" horizontal="center"/>
+@+ 148 2
+<alignment textRotation="150"  vertical="bottom" horizontal="center"/>
+@+ 178 2
+@+ 72 3
+@+ 132 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="75"  vertical="center" horizontal="center"/>
+@+ 190 2
+<alignment textRotation="180"  vertical="center" horizontal="left"/>
+@+ 181 2
+<alignment textRotation="150"  vertical="center" horizontal="center"/>
+@+ 193 2
+@+ 135 2
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="30"  vertical="center" horizontal="left"/>
+@+ 205 2
+@+ 66 2
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 195 3
+@+ 108 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="30"  vertical="bottom" horizontal="right"/>
+@+ 211 2
+<alignment textRotation="75"  vertical="top" horizontal="right"/>
+@+ 217 2
+@+ 48 2
+<xf fontId="4" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 222 2
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="150"  vertical="top" horizontal="center"/>
+@+ 163 2
+@+ 144 2
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 141 2
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+@+ 168 2
+<xf fontId="5" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment textRotation="120"  vertical="center" horizontal="left"/>
+@+ 229 2
+<alignment textRotation="45"  vertical="top" horizontal="left"/>
+@+ 199 2
+<alignment textRotation="120"  vertical="bottom" horizontal="center"/>
+</xf>
+</cellXfs>
+</styleSheet>
+--- !print
+page 595.32 841.92
+72.6 14.04 r300	51.36 x Ágil
+123.26 11.04 r330	121.82 North region North region
+89.06 11.04 r315	212.69 Ágil Quarter
+98.18 9 r30	271.25 Quarter Total
+122.54 14.04 r315	359.11 Ágil North region
+112.46 9 r270	433.99 Report 12 Report 12
+156.38 11.04 r270	49.2 x Total
+211.34 9 r270	124.34 Quarter North region
+211.1 9 r285	279.77 pjgy x
+201.62 9 r270	387.79 Total Amount due
+214.46 14.04 r90	97.22 Amount due North region
+231.86 9 r330	197.69 x Ágil
+363.29 11.04 r300	302.57 North region pjgy
+315.89 9 r285	405.91 pjgy Report 12
+452.35 9 r270	109.58 Report 12 Total
+434.21 9 r30	115.82 North region Quarter
+441.55 11.04 r330	210.77 Amount due x
+441.67 9 r330	288.65 Quarter Quarter
+459.19 9 r270	419.23 North region Report 12
+473.83 11.04 r300	437.02 North region Amount due
+526.27 9 r300	86.06 pjgy Quarter
+537.07 9 r30	156.86 pjgy pjgy
+506.47 9 r330	232.49 pjgy Total
+552.19 14.04 r285	285.05 Quarter pjgy
+532.87 9 r330	441.34 x North region
+647.38 11.04 r300	69.14 North region Ágil
+660.34 11.04 r270	185.93 Report 12 Amount due
+660.34 14.04 r315	190.73 North region Ágil
+615.19 14.04 r30	272.21 Total Report 12
+657.7 9 r270	387.79 Amount due North region
+596.83 14.04 r330	442.66 pjgy Ágil
+674.14 11.04 r30	39.48 Total North region
+693.34 9 r90	148.94 Amount due Quarter
+699.82 9 r300	224.21 pjgy Total
+722.62 9 r300	311.47 North region Ágil
+768.22 14.04 r285	376.63 North region Total
+769.18 9 r285	484.18 Quarter Total
+page 595.32 841.92
+122.78 9 r300	46.32 Amount due Ágil
+123.14 9 r300	165.02 x Report 12
+120.02 11.04 r285	243.77 North region pjgy
+47.04 9 r30	337.63 Report 12 Amount due
+123.26 14.04 r315	436.51 Ágil North region
+140.9 11.04 r60	115.82 North region North region
+192.38 9 r285	202.13 Amount due Total
+224.9 11.04 r300	280.85 North region x
+257.06 14.04 r300	361.51 Report 12 Amount due
+126.02 9 r90	458.62 Amount due Report 12
+332.57 14.04 r60	51.72 pjgy Quarter
+391.97 14.04 r270	157.1 Amount due Quarter
+393.41 14.04 r270	234.77 Report 12 North region
+374.33 9 r270	341.83 Report 12 North region
+360.29 11.04 r285	380.71 Ágil Report 12
+401.09 14.04 r90	42.12 pjgy Report 12
+418.49 9 r60	133.7 Ágil Amount due
+430.61 11.04 r330	291.17 Quarter x
+467.47 14.04 r330	433.51 x Report 12
+584.23 14.04 r270	51.96 pjgy Report 12
+576.31 11.04 r285	147.26 Quarter Quarter
+533.23 14.04 r30	172.34 pjgy North region
+583.75 11.04 r330	320.47 pjgy x	431.23 Amount due Ágil
+537.07 11.04 r285	407.83 x Quarter
+701.98 14.04 r285	80.06 Quarter Report 12
+595.63 14.04 r60	117.38 Amount due Quarter
+667.42 11.04 r285	306.53 pjgy pjgy
+651.7 9 r300	371.35 pjgy Amount due
+674.74 11.04 r90	457.66 x Ágil
+741.94 9 r30	86.18 Total x
+754.18 11.04 r315	124.22 Report 12 x
+713.5 9 r30	193.25 Quarter North region
+751.3 14.04 r315	281.33 pjgy pjgy
+717.1 9 r30	350.47 Report 12 Report 12
+
+=== widths
+@ ext xlsx
+--- [Content_Types].xml = borders-grid
+--- _rels/.rels = borders-grid
+--- xl/workbook.xml = borders-grid
+--- xl/_rels/workbook.xml.rels = borders-grid
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<cols>
+<col min="1" max="1" width="12.9496" customWidth="1"/>
+<col min="2" max="2" width="15.6155" customWidth="1"/>
+<col min="3" max="3" width="3.2347" customWidth="1"/>
+<col min="4" max="4" width="16.1889" customWidth="1"/>
+<col min="5" max="5" width="14.4940" customWidth="1"/>
+<col min="6" max="6" width="3.7936" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1">
+<c r="A1" s="1" t="inlineStr">
+<is>
+<t>North region</t>
+</is>
+</c>
+<c r="B1" s="2" t="inlineStr">
+<is>
+<t>Amount due</t>
+</is>
+</c>
+<c r="C1" s="1" t="inlineStr">
+<is>
+<t>Quarter</t>
+</is>
+</c>
+<c r="D1" s="3" t="inlineStr">
+@+ 18 4
+<c r="E1" s="4" t="inlineStr">
+<is>
+<t>Total</t>
+</is>
+</c>
+<c r="F1" s="5" t="inlineStr">
+<is>
+<t>Ágil</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="A2" s="6" t="inlineStr">
+<is>
+<t>x</t>
+</is>
+</c>
+<c r="B2" s="7" t="inlineStr">
+<is>
+<t>pjgy</t>
+</is>
+</c>
+<c r="C2" s="8" t="inlineStr">
+@+ 23 4
+<c r="D2" s="8" t="inlineStr">
+@+ 38 4
+<c r="E2" s="9" t="inlineStr">
+@+ 38 5
+<row r="3">
+<c r="A3" s="10" t="inlineStr">
+@+ 65 4
+<c r="B3" s="11" t="inlineStr">
+<is>
+<t>Report 12</t>
+</is>
+</c>
+<c r="C3" s="12" t="inlineStr">
+@+ 13 4
+<c r="D3" s="13" t="inlineStr">
+@+ 33 4
+<c r="E3" s="14" t="inlineStr">
+@+ 72 4
+<c r="F3" s="15" t="inlineStr">
+@+ 82 4
+</row>
+<row r="4">
+<c r="A4" s="16" t="inlineStr">
+@+ 77 4
+<c r="C4" s="3" t="inlineStr">
+@+ 55 4
+<c r="D4" s="10" t="inlineStr">
+@+ 87 4
+<c r="E4" s="17" t="inlineStr">
+@+ 45 4
+<c r="F4" s="13" t="inlineStr">
+@+ 104 4
+</row>
+<row r="5">
+<c r="A5" s="18" t="inlineStr">
+@+ 114 4
+<c r="B5" s="1" t="inlineStr">
+@+ 28 4
+<c r="C5" s="14" t="inlineStr">
+@+ 97 4
+<c r="D5" s="12" t="inlineStr">
+@+ 131 4
+<c r="F5" s="19" t="inlineStr">
+@+ 124 5
+<row r="6">
+<c r="B6" s="20" t="inlineStr">
+@+ 141 4
+<c r="D6" s="11" t="inlineStr">
+@+ 50 4
+<c r="E6" s="19" t="inlineStr">
+@+ 136 4
+<c r="F6" s="21" t="inlineStr">
+@+ 151 5
+<row r="7">
+<c r="A7" s="5" t="inlineStr">
+@+ 158 4
+<c r="B7" s="22" t="inlineStr">
+@+ 173 4
+<c r="C7" s="23" t="inlineStr">
+@+ 146 4
+<c r="D7" s="24" t="inlineStr">
+@+ 190 4
+<c r="E7" s="20" t="inlineStr">
+@+ 168 4
+</row>
+<row r="8">
+<c r="B8" s="25" t="inlineStr">
+@+ 195 4
+<c r="E8" s="20" t="inlineStr">
+@+ 185 4
+<c r="F8" s="25" t="inlineStr">
+@+ 109 4
+</row>
+<row r="9">
+<c r="A9" s="24" t="inlineStr">
+@+ 212 4
+<c r="B9" s="14" t="inlineStr">
+@+ 163 4
+<c r="C9" s="21" t="inlineStr">
+@+ 200 4
+<c r="D9" s="3" t="inlineStr">
+@+ 119 4
+<c r="E9" s="4" t="inlineStr">
+@+ 229 4
+<c r="F9" s="4" t="inlineStr">
+@+ 217 5
+<row r="10">
+<c r="A10" s="26" t="inlineStr">
+@+ 224 4
+<c r="B10" s="2" t="inlineStr">
+@+ 180 4
+<c r="D10" s="2" t="inlineStr">
+@+ 244 4
+<c r="E10" s="27" t="inlineStr">
+@+ 249 4
+<c r="F10" s="10" t="inlineStr">
+@+ 65 5
+<row r="11">
+<c r="A11" s="8" t="inlineStr">
+@+ 271 4
+<c r="B11" s="28" t="inlineStr">
+@+ 234 4
+<c r="C11" s="18" t="inlineStr">
+@+ 261 4
+<c r="D11" s="29" t="inlineStr">
+@+ 276 4
+<c r="E11" s="30" t="inlineStr">
+@+ 239 4
+<c r="F11" s="18" t="inlineStr">
+@+ 276 5
+<row r="12">
+<c r="A12" s="22" t="inlineStr">
+@+ 266 4
+<c r="B12" s="11" t="inlineStr">
+@+ 315 4
+<c r="C12" s="7" t="inlineStr">
+@+ 256 4
+<c r="D12" s="19" t="inlineStr">
+@+ 320 4
+<c r="E12" s="6" t="inlineStr">
+@+ 330 4
+<c r="F12" s="25" t="inlineStr">
+@+ 308 5
+<row r="13">
+<c r="A13" s="7" t="inlineStr">
+@+ 293 4
+<c r="B13" s="23" t="inlineStr">
+@+ 335 4
+<c r="C13" s="28" t="inlineStr">
+@+ 283 4
+<c r="D13" s="31" t="inlineStr">
+@+ 352 4
+</row>
+<row r="14">
+<c r="A14" s="27" t="inlineStr">
+@+ 207 4
+<c r="B14" s="21" t="inlineStr">
+@+ 357 4
+<c r="D14" s="20" t="inlineStr">
+@+ 362 4
+<c r="E14" s="25" t="inlineStr">
+@+ 173 5
+</sheetData>
+<printOptions gridLines="1"/>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" scale="100"/>
+</worksheet>
+--- xl/styles.xml < turned
+@@ 2 1
+<fonts count="4">
+@@ 8 4
+<b/>
+@@ 13 4
+@@ 20 1
+<b/>
+<sz val="11"/>
+@@ 24 1
+<sz val="11"/>
+@@ 42 1
+<cellXfs count="32">
+@@ 45 1
+<alignment vertical="center" horizontal="center"/>
+@@ 47 2
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="right"/>
+@@ 51 22
+<alignment vertical="top" horizontal="left"/>
+@@ 75 1
+<alignment vertical="top" horizontal="right"/>
+@@ 77 2
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="center"/>
+@@ 81 1
+<alignment vertical="top" horizontal="center"/>
+@@ 83 2
+<xf fontId="1" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="right"/>
+@@ 86 2
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="right"/>
+@@ 89 2
+<xf fontId="2" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="right"/>
+@@ 93 7
+<alignment vertical="bottom" horizontal="right"/>
+@@ 102 4
+<alignment vertical="top" horizontal="left"/>
+@@ 108 4
+<alignment vertical="center" horizontal="left"/>
+@@ 114 1
+<alignment vertical="bottom" horizontal="center"/>
+@@ 117 1
+<alignment vertical="center" horizontal="right"/>
+@@ 120 7
+<alignment vertical="top" horizontal="center"/>
+@@ 129 19
+<alignment vertical="bottom" horizontal="left"/>
+@@ 150 19
+<alignment vertical="center" horizontal="left"/>
+@@ 171 1
+<alignment vertical="center" horizontal="left"/>
+@@ 174 1
+<alignment vertical="top" horizontal="center"/>
+@@ 177 16
+<alignment vertical="bottom" horizontal="left"/>
+@@ 195 4
+<alignment vertical="bottom" horizontal="left"/>
+@@ 201 1
+<alignment vertical="bottom" horizontal="left"/>
+@@ 204 13
+<alignment vertical="bottom" horizontal="center"/>
+@@ 219 1
+<alignment vertical="top" horizontal="right"/>
+@@ 222 1
+<alignment vertical="center" horizontal="right"/>
+@@ 224 2
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="top" horizontal="right"/>
+@@ 227 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="left"/>
+@@ 231 10
+<alignment vertical="top" horizontal="center"/>
+@@ 242 2
+<xf fontId="0" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="center" horizontal="center"/>
+@@ 245 2
+<xf fontId="3" fillId="0" borderId="0" numFmtId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+<alignment vertical="bottom" horizontal="right"/>
+@@ 249 1
+<alignment vertical="center" horizontal="center"/>
+--- !print
+page 595.32 841.92
+47.52 11.04 b	44.28 North region	138.74 Amount due	189.29 Quarter	363.31 Total
+47.64 11.04 b	218.21 Amount due
+47.4 11.04 b	389.71 Ágil
+62.04 11.04	71.18 x
+61.92 11.04 b	176.42 pjgy	366.07 Ágil
+62.16 11.04 b	174.14 Quarter	284.69 Ágil
+76.44 11.04	91.34 Ágil
+76.56 11.04	111.74 Report 12
+76.68 11.04	199.73 North region	368.23 Ágil
+76.44 11.04 b	250.49 Total
+76.68 11.04 b	366.79 North region
+90.98 11.04 b	38.4 Report 12	377.35 Report 12
+91.22 11.04 b	199.73 Quarter
+90.98 11.04	282.53 Total
+91.1 11.04 b	309.17 x
+105.86 11.04 b	38.52 Total
+105.62 11.04 b	125.66 Amount due
+105.74 11.04	153.26 North region	218.21 Total
+105.38 11.04	375.67 Report 12
+120.02 11.04 b	111.86 North region
+120.14 11.04	218.09 pjgy
+119.9 11.04	318.67 Amount due
+120.02 11.04	390.55 Report 12
+134.54 11.04 b	40.44 North region	309.29 Amount due
+134.54 11.04	111.86 Report 12	196.01 Total
+134.66 11.04	282.53 Total
+149.42 11.04 b	169.34 Total	368.35 Quarter
+149.06 11.04 b	309.29 Report 12
+163.7 11.04	63.38 Report 12
+163.82 11.04	175.34 pjgy
+163.58 11.04	199.61 Amount due
+163.82 11.04 b	218.21 x
+163.7 11.04 b	367.39 pjgy	372.31 Quarter
+177.98 11.04	59.3 Report 12
+178.22 11.04 b	137.06 North region	286.01 pjgy
+178.22 11.04	309.17 Quarter
+178.1 11.04	391.87 Ágil
+192.86 11.04 b	67.82 Quarter
+192.74 11.04 b	125.66 Amount due
+192.98 11.04 b	199.73 North region	390.67 Ágil
+192.74 11.04	253.85 Ágil
+192.62 11.04	381.19 x
+207.14 11.04	38.52 pjgy
+207.26 11.04	111.74 pjgy	339.07 pjgy
+207.14 11.04 b	169.1 Report 12
+207.02 11.04	252.05 pjgy
+207.5 11.04 b	387.79 Ágil
+221.66 11.04 b	49.2 North region
+221.66 11.04	144.86 pjgy
+221.78 11.04 b	189.29 Quarter
+221.9 11.04	252.05 pjgy
+236.3 11.04	38.4 Total
+236.18 11.04	111.74 Quarter
+236.18 11.04 b	218.21 pjgy
+236.54 11.04 b	335.71 Report 12
+v 0.1	37 94.7	388.7
+v 0.1	109.2 239.9	388.7
+v 0.1	51.1 65.6	410.4
+v 0.1	123.7 181.8	410.4
+v 0.1	196.3 239.9	410.4
+v 0.1	37 239.9	109.9 197.8 216.2 307.3 462
+h 0.1	37 462.1	51.1 65.6 80.1 94.6 109.2 123.7 138.2 152.7 167.2 181.8 196.3 210.8 225.3 239.8
+h 1	36 462.5	36.5 239.8
+v 1	36 240.3	36.5 462

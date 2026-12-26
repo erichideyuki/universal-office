@@ -605,6 +605,8 @@ fn xnpv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 
 /// Doublings of the guess, and halvings of the distance to −1, before XIRR gives up.
 const XIRR_BRACKETS: u32 = 1100;
+/// The powers those may take: with more than 18,000 flows the search gives up sooner, but not before 100 doublings.
+const XIRR_POWERS: usize = 20_000_000;
 
 /// Excel halves an interval (3,940 rates of 4,526 bit for bit, the rest an edge of the search). The sign of the plain sum
 /// of the flows says on which side of 0 the rate is: over it the intervals are `0..guess`, then the guess doubled each
@@ -634,7 +636,8 @@ fn xirr_of(vs: &[f64], ds: &[f64], guess: f64) -> Num {
     if hi < lo || lo <= -1.0 {
         return Err(ErrorCode::Num);
     }
-    let mut brackets = Steps::new(XIRR_BRACKETS);
+    let most = u32::try_from(XIRR_POWERS / vs.len().max(1)).unwrap_or(XIRR_BRACKETS);
+    let mut brackets = Steps::new(most.clamp(100, XIRR_BRACKETS));
     loop {
         let (f, _) = value(if up { hi } else { lo });
         if f.is_nan() {
