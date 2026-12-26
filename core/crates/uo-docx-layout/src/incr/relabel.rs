@@ -312,6 +312,8 @@ impl Relabel for Engine {
             static_dx: _,
             cell_mar: _,
             cell_interior: _,
+            // (empty outside of the placing of a table)
+            out_cell: _,
             col_max_y: _,
             sect_gap_after: _,
             pending_join: _,

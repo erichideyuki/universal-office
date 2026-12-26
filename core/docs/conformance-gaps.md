@@ -12,8 +12,6 @@ the line and the `@ why`.
 ## Word (`word/`)
 
 - Wavy borders (w:val wave, doubleWave) are pictures in Word, and lines of another form in ours: tblbdrs/gaps-other.
-- In mode 12 a table does not go to the right of a text box of its own cell with layoutInCell 0:
-  w7c-txbxcell/lc-cell-lic0-c12.
 - Of a SmartArt without a node and with an empty drawing part, Word lays out three empty nodes from the layout
   definition: dgmspace/dgm-empty-189. Real files carry the drawing part, which is what we draw.
 - The built-in geometry of a VML shape whose v:shapetype is not in the document: vmlpath/vp-type-missing.
@@ -21,8 +19,7 @@ the line and the `@ why`.
   rc-draw/dw-shadow.
 - Words that are in none of the measured lists of `core/tools/hyphen/word-points` are divided at another point than by
   Word's own dictionary, which is Microsoft's and cannot be copied: wc-hyphen/hw-en-03, wc-hyphword/hw-de-0,
-  wc-hyphpara/hp-de-left14z (about 25 documents). In five of some 450 justified lines Word moves the whole word although
-  its first piece fits: wc-hyphpara/hp-en-both15.
+  wc-hyphpara/hp-de-left14z (22 documents, one to eight words each).
 - Seen while measuring the documents without run defaults, not in the corpus: a left-aligned line that ends in hanging
   punctuation is spread to the margin (zh-CN); several punctuation marks in a row, some of them full-width, are set closer in MS Gothic.
 - A line in the middle of more embeddings than Unicode allows (130 controls): bidi/ctl-depth-overflow.
@@ -31,8 +28,8 @@ the line and the `@ why`.
   (equal in what is compared; 2 to 6 pt a line in height with UO_CONF_INSTALLED=1).
 - Small ones: a line with en spaces in Calibri, which Word breaks with their nominal width and draws narrower
   (enspace/es-calibri), the character grid, whose rounding drifts by up to 1 pt along a line (wc-l-cgrid/cgrid-lc-4096,
-  wc-l-charsind/charsind-grid), a word or a leader dot that fits by hundredths of a point (jsweep/js-arial-11,
-  wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
+  wc-l-charsind/charsind-grid), a word that fits by hundredths of a point (jsweep/js-arial-11, wc-l-jdist/m-jdist-carlito), a
+  leader dot over the rounded widths of Caladea (tocdots/tocdots-font-Cambria, equal with Cambria), metafile
   text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
   hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures).
 - The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it

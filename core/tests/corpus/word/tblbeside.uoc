@@ -1,0 +1,1466 @@
+uo-corpus 1
+
+=== lt-auto-12
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+--- word/styles.xml < @styles.xml-4
+@@ 1 2
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+@@ 7 3
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="en-US"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 8
+</w:style>
+@@ 30 3
+@@ 42 20
+</w:style>
+--- word/settings.xml
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<w:compat>
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+</w:compat>
+</w:settings>
+--- word/document.xml
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<w:body>
+<w:p>
+<w:pPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">antes</w:t>
+</w:r>
+<w:r>
+<mc:AlternateContent>
+<mc:Choice Requires="wps">
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>50038</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>250000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1320800" cy="350520"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="1" name="Caixa 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1320800" cy="350520"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:srgbClr val="FF0000"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@+ 3 4
+<w:t>Interna</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="0" rIns="91440" bIns="0" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</mc:Choice>
+</mc:AlternateContent>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4252"/>
+<w:gridCol w:w="4252"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4252" w:type="dxa"/>
+</w:tcPr>
+@+ 3 6
+<w:t xml:space="preserve">c10</w:t>
+</w:r>
+</w:p>
+@+ 91 6
+<w:t xml:space="preserve">x</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 87 10
+<w:t xml:space="preserve">c20</w:t>
+@+ 98 12
+</w:tr>
+</w:tbl>
+@+ 123 6
+<w:t xml:space="preserve">depois</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 202.01 219.28 = c10
+l 106.94 = 207.45 = x
+l 94.34 361.51 378.78 = c20
+l 106.94 = 366.95 = x
+l 120.14 202.01 233.98 = depois
+l 101.06 96.38 130.25 = Interna
+o path 196.37 83.54 196.85 84.02
+o path = = = =
+o path 196.85 = 355.99 =
+o path 355.99 = 356.47 =
+o path 356.47 = 515.49 =
+o path 515.5 = 515.98 =
+o path = = = =
+o path 196.37 84.02 196.85 109.34
+o path = 109.34 = 109.82
+@+ 11 2
+o path 355.99 84.02 356.47 109.34
+o path = 109.34 = 109.82
+o path 356.47 = 515.49 =
+o path 515.5 84.02 515.98 109.34
+@+ 18 2
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-auto-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml < lt-auto-12
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+--- word/document.xml = lt-auto-12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 128.9 90.74 108.01 = c10
+l 141.62 = 96.19 = x
+l 128.9 303.05 320.32 = c20
+l 141.62 = 308.49 = x
+l 154.7 85.1 117.08 = depois
+l 101.18 96.38 130.25 = Interna
+o path 85.1 118.1 85.58 118.58
+o path = = = =
+o path 85.58 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 118.58 85.58 143.9
+o path = 143.9 = 144.38
+@+ 11 2
+o path 297.53 118.58 298.01 143.9
+o path = 143.9 = 144.38
+o path 298.01 = 509.86 =
+o path 509.86 118.58 510.34 143.9
+@+ 18 2
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-dxa-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 72 1
+<w:tblW w:w="8504" w:type="dxa"/>
+--- !office < lt-auto-15
+@@ 4 4
+l 128.9 = 102.37 = c10
+l 141.62 = 90.55 = x
+l 128.9 297.65 314.92 = c20
+l 141.62 = 303.09 = x
+@@ 9 2
+l 101.06 96.38 130.25 = Interna
+o path 79.46 118.1 79.94 118.58
+@@ 12 4
+o path 79.94 = 292.12 =
+o path 292.13 = 292.61 =
+o path 292.61 = 504.7 =
+o path 504.7 = 505.18 =
+@@ 17 1
+o path 79.46 118.58 79.94 143.9
+@@ 20 2
+o path 79.94 = 292.12 =
+o path 292.13 118.58 292.61 143.9
+@@ 23 2
+o path 292.61 = 504.7 =
+o path 504.7 118.58 505.18 143.9
+
+=== lt-dxa-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-dxa-12
+--- !office < lt-auto-15
+@@ 6 2
+l 128.9 303.41 320.68 = c20
+l 141.62 = 308.85 = x
+@@ 12 4
+o path 85.58 = 297.76 =
+o path 297.77 = 298.25 =
+o path 298.25 = 510.34 =
+o path 510.34 = 510.82 =
+@@ 20 2
+o path 85.58 = 297.76 =
+o path 297.77 118.58 298.25 143.9
+@@ 23 2
+o path 298.25 = 510.34 =
+o path 510.34 118.58 510.82 143.9
+
+=== lt-edge-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 23 1
+<wp:extent cx="4400000" cy="350520"/>
+@@ 35 1
+<a:ext cx="4400000" cy="350520"/>
+--- !office < lt-auto-12
+@@ 4 5
+l 94.34 444.46 461.73 = c10
+l 106.94 = 449.9 = x
+l 94.34 482.86 500.13 = c20
+l 106.94 = 488.3 = x
+l 120.14 444.46 476.43 = depois
+@@ 10 1
+o path 438.82 83.54 439.3 84.02
+@@ 12 3
+o path 439.3 = 477.22 =
+o path 477.22 = 477.7 =
+o path 477.7 = 515.5 =
+@@ 17 1
+o path 438.82 84.02 439.3 109.34
+@@ 20 2
+o path 439.3 = 477.22 =
+o path 477.22 84.02 477.7 109.34
+@@ 23 1
+o path 477.7 = 515.5 =
+@@ 27 1
+o path 88.45 90 435.9 118.6 /FF0000
+
+=== lt-edge-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-edge-12
+--- !office < lt-auto-15
+@@ 27 1
+o path 88.45 90 435.9 118.6 /FF0000
+
+=== lt-edge2-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-edge-12
+@@ 23 1
+<wp:extent cx="4500000" cy="350520"/>
+@@ 35 1
+<a:ext cx="4500000" cy="350520"/>
+--- !office < lt-edge-12
+@@ 4 5
+l 94.34 452.38 469.65 = c10
+l 106.94 = 457.82 = x
+l 94.34 486.7 503.97 = c20
+l 106.94 = 492.14 = x
+l 120.14 452.38 484.35 = depois
+@@ 10 1
+o path 446.74 83.54 447.22 84.02
+@@ 12 3
+o path 447.22 = 481.18 =
+o path 481.18 = 481.66 =
+o path 481.66 = 515.5 =
+@@ 17 1
+o path 446.74 84.02 447.22 109.34
+@@ 20 2
+o path 447.22 = 481.18 =
+o path 481.18 84.02 481.66 109.34
+@@ 23 1
+o path 481.66 = 515.5 =
+@@ 27 1
+o path 88.45 90 443.75 118.6 /FF0000
+
+=== lt-edge2-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-edge2-12
+--- !office < lt-edge-15
+@@ 27 1
+o path 88.45 90 443.75 118.6 /FF0000
+
+=== lt-fixed-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-dxa-12
+@@ 81 0
+<w:tblLayout w:type="fixed"/>
+--- !office = lt-dxa-12
+
+=== lt-fixed-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-fixed-12
+--- !office = lt-dxa-15
+
+=== lt-ind-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 73 0
+<w:tblInd w:w="500" w:type="dxa"/>
+@@ 83 2
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+@@ 89 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 112 1
+<w:tcW w:w="2000" w:type="dxa"/>
+--- !office < lt-auto-12
+@@ 4 4
+l 94.34 226.97 244.24 = c10
+l 106.94 = 232.41 = x
+l 94.34 327.07 344.34 = c20
+l 106.94 = 332.51 = x
+@@ 10 1
+o path 221.33 83.54 221.81 84.02
+@@ 12 4
+o path 221.81 = 321.43 =
+o path 321.43 = 321.91 =
+o path 321.91 = 421.39 =
+o path 421.39 = 421.87 =
+@@ 17 1
+o path 221.33 84.02 221.81 109.34
+@@ 20 2
+o path 221.81 = 321.43 =
+o path 321.43 84.02 321.91 109.34
+@@ 23 2
+o path 321.91 = 421.39 =
+o path 421.39 84.02 421.87 109.34
+
+=== lt-ind-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-ind-12
+--- !office < lt-ind-12
+@@ 4 4
+l 94.34 232.61 249.88 = c10
+l 106.94 = 238.05 = x
+l 94.34 332.71 349.98 = c20
+l 106.94 = 338.15 = x
+@@ 9 2
+l 101.18 96.38 130.25 = Interna
+o path 226.97 83.54 227.45 84.02
+@@ 12 4
+o path 227.45 = 327.07 =
+o path 327.07 = 327.55 =
+o path 327.55 = 427.03 =
+o path 427.03 = 427.51 =
+@@ 17 1
+o path 226.97 84.02 227.45 109.34
+@@ 20 2
+o path 227.45 = 327.07 =
+o path 327.07 84.02 327.55 109.34
+@@ 23 2
+o path 327.55 = 427.03 =
+o path 427.03 84.02 427.51 109.34
+
+=== lt-jc-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-ind-12
+@@ 73 1
+<w:jc w:val="center"/>
+--- !office < lt-auto-12
+@@ 4 2
+l 94.34 261.53 278.8 = c10
+l 106.94 = 266.97 = x
+@@ 10 1
+o path 255.89 83.54 256.37 84.02
+@@ 12 1
+o path 256.37 = 355.99 =
+@@ 14 2
+o path 356.47 = 455.97 =
+o path 455.98 = 456.46 =
+@@ 17 1
+o path 255.89 84.02 256.37 109.34
+@@ 20 1
+o path 256.37 = 355.99 =
+@@ 23 2
+o path 356.47 = 455.97 =
+o path 455.98 84.02 456.46 109.34
+
+=== lt-jc-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-jc-12
+--- !office < lt-jc-12
+@@ 9 1
+l 101.18 96.38 130.25 = Interna
+@@ 12 3
+o path 256.37 = 355.87 =
+o path 355.87 = 356.35 =
+o path 356.35 = 455.97 =
+@@ 20 2
+o path 256.37 = 355.87 =
+o path 355.87 84.02 356.35 109.34
+@@ 23 1
+o path 356.35 = 455.97 =
+
+=== lt-jcr-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-jc-12
+@@ 73 1
+<w:jc w:val="right"/>
+--- !office < lt-auto-12
+@@ 4 4
+l 94.34 321.07 338.34 = c10
+l 106.94 = 326.51 = x
+l 94.34 421.15 438.42 = c20
+l 106.94 = 426.59 = x
+@@ 10 1
+o path 315.55 83.54 316.03 84.02
+@@ 12 3
+o path 316.03 = 415.51 =
+o path 415.51 = 415.99 =
+o path 415.99 = 515.49 =
+@@ 17 1
+o path 315.55 84.02 316.03 109.34
+@@ 20 2
+o path 316.03 = 415.51 =
+o path 415.51 84.02 415.99 109.34
+@@ 23 1
+o path 415.99 = 515.49 =
+
+=== lt-jcr-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-jcr-12
+--- !office < lt-jc-15
+@@ 4 4
+l 94.34 315.43 332.7 = c10
+l 106.94 = 320.87 = x
+l 94.34 415.51 432.78 = c20
+l 106.94 = 420.95 = x
+@@ 10 1
+o path 309.77 83.54 310.25 84.02
+@@ 12 4
+o path 310.25 = 409.75 =
+o path 409.75 = 410.23 =
+o path 410.23 = 509.85 =
+o path 509.86 = 510.34 =
+@@ 17 1
+o path 309.77 84.02 310.25 109.34
+@@ 20 2
+o path 310.25 = 409.75 =
+o path 409.75 84.02 410.23 109.34
+@@ 23 2
+o path 410.23 = 509.85 =
+o path 509.86 84.02 510.34 109.34
+
+=== lt-late-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 21 1
+<wp:posOffset>900000</wp:posOffset>
+@@ 121 0
+@+ 121 13
+@+ 86 11
+<w:t xml:space="preserve">c11</w:t>
+@+ 98 22
+<w:t xml:space="preserve">c21</w:t>
+@+ 121 13
+@+ 86 11
+<w:t xml:space="preserve">c12</w:t>
+@+ 98 22
+<w:t xml:space="preserve">c22</w:t>
+@+ 121 13
+@+ 86 11
+<w:t xml:space="preserve">c13</w:t>
+@+ 98 22
+<w:t xml:space="preserve">c23</w:t>
+--- !office < lt-dxa-12
+@@ 4 7
+l 94.34 = 102.37 = c10
+l 106.94 = 90.55 = x
+l 94.34 297.65 314.92 = c20
+l 106.94 = 303.09 = x
+l 120.14 85.1 100.88 = c11
+l 132.74 = 90.55 = x
+l 120.14 297.65 313.43 = c21
+l 132.74 = 303.09 = x
+l 180.14 85.1 102.32 = c12
+l 192.74 = 90.55 = x
+l 180.14 297.65 314.86 = c22
+l 192.74 = 303.09 = x
+l 205.94 85.1 102.4 = c13
+l 218.54 = 90.55 = x
+l 205.94 297.65 314.95 = c23
+l 218.54 = 303.09 = x
+l 231.74 85.1 117.08 = depois
+l 152.3 96.38 130.25 = Interna
+o path 79.46 83.54 79.94 84.02
+@@ 17 2
+o path 79.46 84.02 79.94 109.34
+o path 292.13 = 292.61 =
+o path 504.7 = 505.18 =
+o path 79.46 109.34 79.94 109.82
+@+ 12 4
+o path 79.46 109.82 79.94 135.14
+o path = 135.14 = 135.62
+@@ 21 2
+o path 292.13 109.82 292.61 135.14
+o path = 135.14 = 135.62
+@@ 24 2
+o path 504.7 109.82 505.18 135.14
+o path = 135.14 = 135.62
+@@ 27 1
+o path 79.46 169.34 79.94 169.82
+@+ 11 6
+o path 79.46 169.82 79.94 195.14
+o path 292.13 = 292.61 =
+o path 504.7 = 505.18 =
+o path 79.46 195.14 79.94 195.62
+@+ 12 4
+o path 79.46 195.62 79.94 220.94
+o path = 220.94 = 221.42
+@+ 19 2
+o path 292.13 195.62 292.61 220.94
+o path = 220.94 = 221.42
+o path 292.61 = 504.7 =
+o path 504.7 195.62 505.18 220.94
+o path = 220.94 = 221.42
+o path = = = =
+o path 88.45 141.2 193.45 169.8 /FF0000
+
+=== lt-late-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-late-12
+--- !office < lt-edge2-15
+@@ 4 7
+l 180.14 90.74 108.01 = c10
+l 192.74 = 96.19 = x
+l 180.14 303.05 320.32 = c20
+l 192.74 = 308.49 = x
+l 205.94 90.74 106.52 = c11
+l 218.54 = 96.19 = x
+l 205.94 303.05 318.83 = c21
+l 218.54 = 308.49 = x
+l 231.74 90.74 107.96 = c12
+l 244.34 = 96.19 = x
+l 231.74 303.05 320.26 = c22
+l 244.34 = 308.49 = x
+l 257.54 90.74 108.04 = c13
+l 270.17 = 96.19 = x
+l 257.54 303.05 320.35 = c23
+l 270.17 = 308.49 = x
+l 283.37 85.1 117.08 = depois
+l 152.42 96.38 130.25 = Interna
+o path 85.1 169.34 85.58 169.82
+@@ 17 2
+o path 85.1 169.82 85.58 195.14
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 195.14 85.58 195.62
+@+ 12 4
+o path 85.1 195.62 85.58 220.94
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 220.94 85.58 221.42
+@+ 12 4
+o path 85.1 221.42 85.58 246.74
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 246.74 85.58 247.22
+@+ 12 4
+o path 85.1 247.23 85.58 272.57
+o path = 272.57 = 273.05
+@@ 21 2
+o path 297.53 247.23 298.01 272.57
+o path = 272.57 = 273.05
+@@ 24 2
+o path 509.86 247.23 510.34 272.57
+o path = 272.57 = 273.05
+@@ 27 1
+o path 88.45 141.2 193.45 169.8 /FF0000
+
+=== lt-late2-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-jcr-12
+@@ 21 1
+<wp:posOffset>700000</wp:posOffset>
+@@ 73 1
+@@ 122 0
+@+ 122 13
+@+ 87 11
+<w:t xml:space="preserve">c11</w:t>
+@+ 99 22
+<w:t xml:space="preserve">c21</w:t>
+@+ 122 13
+@+ 87 11
+<w:t xml:space="preserve">c12</w:t>
+@+ 99 22
+<w:t xml:space="preserve">c22</w:t>
+@+ 122 13
+@+ 87 11
+<w:t xml:space="preserve">c13</w:t>
+@+ 99 22
+<w:t xml:space="preserve">c23</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 = 102.37 = c10
+l 106.94 = 90.55 = x
+l 94.34 185.09 202.36 = c20
+l 106.94 = 190.53 = x
+l 120.14 202.01 217.79 = c11
+l 132.74 = 207.45 = x
+l 120.14 301.97 317.75 = c21
+l 132.74 = 307.41 = x
+l 145.94 202.01 219.22 = c12
+l 158.54 = 207.45 = x
+l 145.94 301.97 319.18 = c22
+l 158.54 = 307.41 = x
+l 171.74 202.01 219.31 = c13
+l 184.34 = 207.45 = x
+l 171.74 301.97 319.27 = c23
+l 184.34 = 307.41 = x
+l 197.54 85.1 117.08 = depois
+l 136.58 96.38 130.25 = Interna
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 179.42 =
+o path 179.42 = 179.9 =
+o path 179.9 = 279.52 =
+o path 279.53 = 280.01 =
+o path = = = =
+o path 79.46 84.02 79.94 109.34
+o path = 109.34 = 109.82
+@+ 23 2
+o path 179.42 84.02 179.9 109.34
+o path = 109.34 = 109.82
+o path 179.9 = 279.52 =
+o path 279.53 84.02 280.01 109.34
+@+ 30 2
+o path 196.37 = 196.85 =
+o path = = = =
+o path 196.85 = 296.33 =
+o path 296.33 = 296.81 =
+o path 296.81 = 396.43 =
+o path 396.43 = 396.91 =
+o path = = = =
+o path 196.37 109.82 196.85 135.14
+o path 296.33 = 296.81 =
+o path 396.43 = 396.91 =
+o path 196.37 135.14 196.85 135.62
+@+ 41 4
+o path 196.37 135.62 196.85 160.94
+@+ 47 2
+o path 196.37 160.94 196.85 161.42
+@+ 50 4
+o path 196.37 161.42 196.85 186.74
+o path = 186.74 = 187.22
+@+ 40 2
+o path 296.33 161.42 296.81 186.74
+o path = 186.74 = 187.22
+o path 296.81 = 396.43 =
+o path 396.43 161.42 396.91 186.74
+@+ 63 2
+o path 88.45 125.45 193.45 154.05 /FF0000
+
+=== lt-late2-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-late2-12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 207.65 224.92 = c10
+l 106.94 = 213.09 = x
+l 94.34 307.61 324.88 = c20
+l 106.94 = 313.05 = x
+l 120.14 207.65 223.43 = c11
+l 132.74 = 213.09 = x
+l 120.14 307.61 323.39 = c21
+l 132.74 = 313.05 = x
+l 145.94 207.65 224.86 = c12
+l 158.54 = 213.09 = x
+l 145.94 307.61 324.82 = c22
+l 158.54 = 313.05 = x
+l 171.74 207.65 224.95 = c13
+l 184.34 = 213.09 = x
+l 171.74 307.61 324.91 = c23
+l 184.34 = 313.05 = x
+l 197.54 85.1 117.08 = depois
+l 136.7 96.38 130.25 = Interna
+o path 202.01 83.54 202.49 84.02
+o path = = = =
+o path 202.49 = 301.97 =
+o path 301.97 = 302.45 =
+o path 302.45 = 402.07 =
+o path 402.07 = 402.55 =
+o path = = = =
+o path 202.01 84.02 202.49 109.34
+o path 301.97 = 302.45 =
+o path 402.07 = 402.55 =
+o path 202.01 109.34 202.49 109.82
+@+ 24 4
+o path 202.01 109.82 202.49 135.14
+@+ 30 2
+o path 202.01 135.14 202.49 135.62
+@+ 33 4
+o path 202.01 135.62 202.49 160.94
+@+ 38 2
+o path 202.01 160.94 202.49 161.42
+@+ 41 4
+o path 202.01 161.42 202.49 186.74
+o path = 186.74 = 187.22
+@+ 23 2
+o path 301.97 161.42 302.45 186.74
+o path = 186.74 = 187.22
+o path 302.45 = 402.07 =
+o path 402.07 161.42 402.55 186.74
+@+ 54 2
+o path 88.45 125.45 193.45 154.05 /FF0000
+
+=== lt-long-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 97 1
+<w:t xml:space="preserve">umapalavramuitocompridaqueocupatudo0</w:t>
+@@ 120 1
+<w:t xml:space="preserve">outrapalavramuitocompridaqueocupa0</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 202.01 355.71 = umapalavramuitocompridaqueo
+l 106.94 = 253 = cupatudo0
+l 119.66 = 207.45 = x
+l 94.34 368.23 506.85 = outrapalavramuitocompridaq
+l 106.94 = 416.09 = ueocupa0
+l 119.66 = 373.67 = x
+l 132.74 85.1 117.08 = depois
+l 101.06 96.38 130.25 = Interna
+o path 196.37 83.54 196.85 84.02
+o path = = = =
+o path 196.85 = 362.59 =
+o path 362.59 = 363.07 =
+o path 363.07 = 515.49 =
+o path 515.5 = 515.98 =
+o path = = = =
+o path 196.37 84.02 196.85 121.94
+o path = 121.94 = 122.42
+@+ 13 2
+o path 362.59 84.02 363.07 121.94
+o path = 121.94 = 122.42
+o path 363.07 = 515.49 =
+o path 515.5 84.02 515.98 121.94
+@+ 20 2
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-long-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-long-12
+--- !office < lt-auto-15
+@@ 4 1
+l 128.9 90.74 295.81 = umapalavramuitocompridaqueocupatudo0
+@@ 6 2
+l 128.9 307.01 494.28 = outrapalavramuitocompridaqueocupa0
+l 141.62 = 312.45 = x
+@@ 12 3
+o path 85.58 = 301.48 =
+o path 301.49 = 301.97 =
+o path 301.97 = 509.86 =
+@@ 20 2
+o path 85.58 = 301.48 =
+o path 301.49 118.58 301.97 143.9
+@@ 23 1
+o path 301.97 = 509.86 =
+
+=== lt-lowstart-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-late-12
+@@ 21 1
+<wp:posOffset>450000</wp:posOffset>
+--- !office < lt-auto-12
+@@ 8 2
+l 120.14 202.01 217.79 = c11
+l 132.74 = 207.45 = x
+l 120.14 361.51 377.29 = c21
+l 132.74 = 366.95 = x
+l 145.94 202.01 219.22 = c12
+l 158.54 = 207.45 = x
+l 145.94 361.51 378.72 = c22
+l 158.54 = 366.95 = x
+l 171.74 202.01 219.31 = c13
+l 184.34 = 207.45 = x
+l 171.74 361.51 378.81 = c23
+l 184.34 = 366.95 = x
+l 197.54 85.1 117.08 = depois
+l 116.9 96.38 130.25 = Interna
+@@ 18 1
+o path 355.99 = 356.47 =
+o path 515.5 = 515.98 =
+o path 196.37 109.34 196.85 109.82
+@+ 12 4
+o path 196.37 109.82 196.85 135.14
+o path 355.99 = 356.47 =
+o path 515.5 = 515.98 =
+o path 196.37 135.14 196.85 135.62
+@+ 12 4
+o path 196.37 135.62 196.85 160.94
+o path 355.99 = 356.47 =
+o path 515.5 = 515.98 =
+o path 196.37 160.94 196.85 161.42
+@+ 12 4
+o path 196.37 161.42 196.85 186.74
+o path = 186.74 = 187.22
+@@ 21 2
+o path 355.99 161.42 356.47 186.74
+o path = 186.74 = 187.22
+@@ 24 2
+o path 515.5 161.42 515.98 186.74
+o path = 186.74 = 187.22
+@@ 27 1
+o path 88.45 105.75 193.45 134.35 /FF0000
+
+=== lt-lowstart-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-lowstart-12
+--- !office < lt-late-15
+@@ 4 19
+l 144.74 90.74 108.01 = c10
+l 157.34 = 96.19 = x
+l 144.74 303.05 320.32 = c20
+l 157.34 = 308.49 = x
+l 170.54 90.74 106.52 = c11
+l 183.14 = 96.19 = x
+l 170.54 303.05 318.83 = c21
+l 183.14 = 308.49 = x
+l 196.34 90.74 107.96 = c12
+l 208.94 = 96.19 = x
+l 196.34 303.05 320.26 = c22
+l 208.94 = 308.49 = x
+l 222.14 90.74 108.04 = c13
+l 234.74 = 96.19 = x
+l 222.14 303.05 320.35 = c23
+l 234.74 = 308.49 = x
+l 247.94 85.1 117.08 = depois
+l 117.02 96.38 130.25 = Interna
+o path 85.1 133.82 85.58 134.3
+@@ 29 1
+o path 85.1 134.3 85.58 159.62
+@@ 32 1
+o path 85.1 159.62 85.58 160.1
+@@ 37 1
+o path 85.1 160.1 85.58 185.42
+@@ 40 1
+o path 85.1 185.42 85.58 185.9
+@@ 45 1
+o path 85.1 185.9 85.58 211.22
+@@ 48 1
+o path 85.1 211.22 85.58 211.7
+@@ 53 2
+o path 85.1 211.7 85.58 237.14
+o path = 237.14 = 237.62
+@@ 57 2
+o path 297.53 211.7 298.01 237.14
+o path = 237.14 = 237.62
+@@ 60 2
+o path 509.86 211.7 510.34 237.14
+o path = 237.14 = 237.62
+@@ 63 1
+o path 88.45 105.75 193.45 134.35 /FF0000
+
+=== lt-mid-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 18 1
+<wp:posOffset>1500000</wp:posOffset>
+@@ 83 2
+<w:gridCol w:w="1500"/>
+<w:gridCol w:w="1500"/>
+@@ 89 1
+<w:tcW w:w="1500" w:type="dxa"/>
+@@ 112 1
+<w:tcW w:w="1500" w:type="dxa"/>
+--- !office < lt-dxa-12
+@@ 6 2
+l 128.9 160.1 177.37 = c20
+l 141.62 = 165.54 = x
+@@ 9 1
+l 101.06 210.65 244.52 = Interna
+@@ 12 4
+o path 79.94 = 154.46 =
+o path 154.46 = 154.94 =
+o path 154.94 = 229.48 =
+o path 229.49 = 229.97 =
+@@ 20 2
+o path 79.94 = 154.46 =
+o path 154.46 118.58 154.94 143.9
+@@ 23 2
+o path 154.94 = 229.48 =
+o path 229.49 118.58 229.97 143.9
+@@ 27 1
+o path 202.65 90 307.65 118.6 /FF0000
+
+=== lt-mid-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-mid-12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 321.91 339.18 = c10
+l 106.94 = 327.35 = x
+l 94.34 396.91 414.18 = c20
+l 106.94 = 402.35 = x
+l 120.14 85.1 117.08 = depois
+l 101.18 210.65 244.52 = Interna
+o path 316.27 83.54 316.75 84.02
+o path = = = =
+o path 316.75 = 391.27 =
+o path 391.27 = 391.75 =
+o path 391.75 = 466.29 =
+o path 466.3 = 466.78 =
+o path = = = =
+o path 316.27 84.02 316.75 109.34
+o path = 109.34 = 109.82
+@+ 11 2
+o path 391.27 84.02 391.75 109.34
+o path = 109.34 = 109.82
+o path 391.75 = 466.29 =
+o path 466.3 84.02 466.78 109.34
+@+ 18 2
+o path 202.65 90 307.65 118.6 /FF0000
+
+=== lt-mid2-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 18 1
+<wp:posOffset>2600000</wp:posOffset>
+--- !office < lt-late2-12
+@@ 6 16
+l 94.34 188.33 205.6 = c20
+l 106.94 = 193.77 = x
+l 120.14 85.1 117.08 = depois
+l 101.06 297.29 331.16 = Interna
+@@ 24 4
+o path 79.94 = 182.66 =
+o path 182.66 = 183.14 =
+o path 183.14 = 286 =
+o path 286.01 = 286.49 =
+@@ 32 2
+o path 79.94 = 182.66 =
+o path 182.66 84.02 183.14 109.34
+@@ 35 2
+o path 183.14 = 286 =
+o path 286.01 84.02 286.49 109.34
+@@ 39 34
+o path 289.25 90 394.25 118.6 /FF0000
+
+=== lt-mid2-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-mid2-12
+--- !office < lt-edge2-15
+@@ 9 1
+l 101.18 297.29 331.16 = Interna
+@@ 27 1
+o path 289.25 90 394.25 118.6 /FF0000
+
+=== lt-narrow-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 83 2
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="3170"/>
+@@ 89 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 112 1
+<w:tcW w:w="3170" w:type="dxa"/>
+--- !office < lt-jcr-12
+@@ 4 4
+l 94.34 202.01 219.28 = c10
+l 106.94 = 207.45 = x
+l 94.34 352.03 369.3 = c20
+l 106.94 = 357.47 = x
+@@ 10 1
+o path 196.37 83.54 196.85 84.02
+@@ 12 4
+o path 196.85 = 346.39 =
+o path 346.39 = 346.87 =
+o path 346.87 = 504.93 =
+o path 504.94 = 505.42 =
+@@ 17 1
+o path 196.37 84.02 196.85 109.34
+@@ 20 2
+o path 196.85 = 346.39 =
+o path 346.39 84.02 346.87 109.34
+@@ 23 2
+o path 346.87 = 504.93 =
+o path 504.94 84.02 505.42 109.34
+
+=== lt-narrow-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-narrow-12
+--- !office < lt-dxa-15
+@@ 6 2
+l 128.9 240.77 258.04 = c20
+l 141.62 = 246.21 = x
+@@ 12 4
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path 235.61 = 393.67 =
+o path 393.67 = 394.15 =
+@@ 20 2
+o path 85.58 = 235.12 =
+o path 235.13 118.58 235.61 143.9
+@@ 23 2
+o path 235.61 = 393.67 =
+o path 393.67 118.58 394.15 143.9
+
+=== lt-pct-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-dxa-12
+@@ 72 1
+<w:tblW w:w="5000" w:type="pct"/>
+--- !office < lt-mid-12
+@@ 6 2
+l 128.9 303.05 320.32 = c20
+l 141.62 = 308.49 = x
+@@ 9 1
+l 101.06 96.38 130.25 = Interna
+@@ 12 4
+o path 79.94 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 515.5 =
+o path 515.5 = 515.98 =
+@@ 20 2
+o path 79.94 = 297.52 =
+o path 297.53 118.58 298.01 143.9
+@@ 23 2
+o path 298.01 = 515.5 =
+o path 515.5 118.58 515.98 143.9
+@@ 27 1
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-pct-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-pct-12
+--- !office = lt-auto-15
+
+=== lt-right-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-mid2-12
+@@ 18 1
+<wp:posOffset>3900000</wp:posOffset>
+--- !office < lt-mid2-12
+@@ 6 2
+l 94.34 239.57 256.84 = c20
+l 106.94 = 245.01 = x
+@@ 9 1
+l 101.06 399.67 433.54 = Interna
+@@ 12 4
+o path 79.94 = 233.92 =
+o path 233.93 = 234.41 =
+o path 234.41 = 388.39 =
+o path 388.39 = 388.87 =
+@@ 20 2
+o path 79.94 = 233.92 =
+o path 233.93 84.02 234.41 109.34
+@@ 23 2
+o path 234.41 = 388.39 =
+o path 388.39 84.02 388.87 109.34
+@@ 27 1
+o path 391.6 90 496.6 118.6 /FF0000
+
+=== lt-right-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-right-12
+--- !office < lt-mid2-15
+@@ 9 1
+l 101.18 399.67 433.54 = Interna
+@@ 27 1
+o path 391.6 90 496.6 118.6 /FF0000
+
+=== lt-rows-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-lowstart-12
+@@ 21 1
+<wp:posOffset>250000</wp:posOffset>
+--- !office < lt-lowstart-12
+@@ 21 1
+l 101.06 96.38 130.25 = Interna
+@@ 63 1
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-rows-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-rows-12
+--- !office < lt-right-15
+@@ 8 2
+l 154.7 90.74 106.52 = c11
+l 167.42 = 96.19 = x
+l 154.7 303.05 318.83 = c21
+l 167.42 = 308.49 = x
+l 180.5 90.74 107.96 = c12
+l 193.22 = 96.19 = x
+l 180.5 303.05 320.26 = c22
+l 193.22 = 308.49 = x
+l 206.3 90.74 108.04 = c13
+l 219.02 = 96.19 = x
+l 206.3 303.05 320.35 = c23
+l 219.02 = 308.49 = x
+l 232.1 85.1 117.08 = depois
+l 101.18 96.38 130.25 = Interna
+@@ 18 1
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 143.9 85.58 144.38
+@+ 12 4
+o path 85.1 144.38 85.58 169.7
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 169.7 85.58 170.18
+@+ 12 4
+o path 85.1 170.18 85.58 195.5
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 195.5 85.58 195.98
+@+ 12 4
+o path 85.1 195.98 85.58 221.3
+o path = 221.3 = 221.78
+@@ 21 2
+o path 297.53 195.98 298.01 221.3
+o path = 221.3 = 221.78
+@@ 24 2
+o path 509.86 195.98 510.34 221.3
+o path = 221.3 = 221.78
+@@ 27 1
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-small-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-jcr-12
+@@ 73 1
+--- !office < lt-narrow-12
+@@ 6 2
+l 94.34 301.97 319.24 = c20
+l 106.94 = 307.41 = x
+@@ 12 4
+o path 196.85 = 296.33 =
+o path 296.33 = 296.81 =
+o path 296.81 = 396.43 =
+o path 396.43 = 396.91 =
+@@ 20 2
+o path 196.85 = 296.33 =
+o path 296.33 84.02 296.81 109.34
+@@ 23 2
+o path 296.81 = 396.43 =
+o path 396.43 84.02 396.91 109.34
+
+=== lt-small-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-small-12
+--- !office < lt-late2-15
+@@ 8 14
+l 120.14 202.01 233.98 = depois
+l 101.18 96.38 130.25 = Interna
+@@ 30 25
+o path = 109.34 = 109.82
+@@ 57 2
+o path 301.97 84.02 302.45 109.34
+o path = 109.34 = 109.82
+@@ 60 2
+o path 402.07 84.02 402.55 109.34
+o path = 109.34 = 109.82
+@@ 63 1
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lt-smallfix-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-small-12
+@@ 72 1
+<w:tblW w:w="4000" w:type="dxa"/>
+@@ 81 0
+<w:tblLayout w:type="fixed"/>
+--- !office = lt-small-12
+
+=== lt-smallfix-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-smallfix-12
+--- !office = lt-small-15
+
+=== lt-two-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-auto-12
+@@ 69 0
+@+ 11 7
+<wp:posOffset>4000000</wp:posOffset>
+@+ 19 50
+--- !office < lt-small-12
+@@ 9 1
+l 101.06 96.38 441.34 = InternaInterna
+@@ 14 2
+o path 296.81 = 396.19 =
+o path 396.19 = 396.67 =
+@@ 23 2
+o path 296.81 = 396.19 =
+o path 396.19 84.02 396.67 109.34
+@@ 28 0
+o path 399.5 = 504.5 = =
+
+=== lt-two-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-two-12
+--- !office < lt-right-15
+@@ 9 1
+l 101.18 96.38 441.34 = InternaInterna
+@@ 27 1
+o path 88.45 90 193.45 118.6 /FF0000
+o path 399.5 = 504.5 = =
+
+=== lt-wide-12
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-12
+--- word/document.xml < lt-edge2-12
+@@ 23 1
+<wp:extent cx="4300000" cy="350520"/>
+@@ 35 1
+<a:ext cx="4300000" cy="350520"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 436.63 453.9 = c10
+l 106.94 = 442.07 = x
+l 94.34 478.9 496.17 = c20
+l 106.94 = 484.34 = x
+l 120.14 436.63 468.6 = depois
+l 101.06 96.38 130.25 = Interna
+o path 430.99 83.54 431.47 84.02
+o path = = = =
+o path 431.47 = 473.37 =
+o path 473.38 = 473.86 =
+o path 473.86 = 515.62 =
+o path 515.62 = 516.1 =
+o path = = = =
+o path 430.99 84.02 431.47 109.34
+o path = 109.34 = 109.82
+@+ 11 2
+o path 473.38 84.02 473.86 109.34
+o path = 109.34 = 109.82
+o path 473.86 = 515.62 =
+o path 515.62 84.02 516.1 109.34
+@+ 18 2
+o path 88.45 90 428 118.6 /FF0000
+
+=== lt-wide-15
+--- [Content_Types].xml = lt-auto-12
+--- _rels/.rels = lt-auto-12
+--- word/_rels/document.xml.rels = lt-auto-12
+--- word/styles.xml = lt-auto-12
+--- word/settings.xml = lt-auto-15
+--- word/document.xml = lt-wide-12
+--- !office < lt-two-15
+@@ 9 1
+l 101.18 96.38 130.25 = Interna
+@@ 27 2
+o path 88.45 90 428 118.6 /FF0000

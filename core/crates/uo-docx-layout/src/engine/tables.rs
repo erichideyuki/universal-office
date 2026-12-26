@@ -360,6 +360,17 @@ fn item_index(items: &PassItems, id: ObjId) -> Option<usize> {
     items.side.iter().position(|s| s.obj == Some(id))
 }
 
+/// The wrapping floats with `w:layoutInCell` 0 (modes ≤ 14) in the cells of the table being placed.
+#[derive(Clone, Debug, Default)]
+pub struct OutCell {
+    /// the row whose cell is being laid out
+    pub row: Option<u32>,
+    /// of each run its row and its box, from the top of the row
+    pub boxes: indexmap::IndexMap<crate::keys::RunKey, (u32, FloatBox)>,
+    /// how far down the table went from where the floats stay
+    pub moved: f64,
+}
+
 impl Engine {
     // ───────────────────────── the cell layouter ─────────────────────────
 
@@ -381,7 +392,9 @@ impl Engine {
         self.in_cell = true;
         self.cell_mar = env.cell_mar.map(|(l, r, t)| (l, r, t.get()));
         self.cell_interior = env.cell_interior;
+        let prev_row = std::mem::replace(&mut self.out_cell.row, (!prev_in && !self.in_hf).then_some(key.row));
         let r = self.layout_cell_in(cx, cell, key, x, width, env, at, ps);
+        self.out_cell.row = prev_row;
         self.in_cell = prev_in;
         self.cell_mar = prev_mar;
         self.cell_interior = prev_int;
@@ -624,9 +637,28 @@ impl Engine {
         self.first_in_doc = false;
         self.top_gap_prev_after = None;
         let cur = self.cur_ix()?;
-        let t = self.lay_table(cx, table, fr.x, fr.w, rf, Some(cur))?;
+        self.out_cell = OutCell::default();
+        let mut t = self.lay_table(cx, table, fr.x, fr.w, rf, Some(cur))?;
         if let Some(bi) = block_idx {
             self.pin_floats_over_table(cx, &t, bi)?;
+        }
+        let beside = !cx.opts.ts_table_borders;
+        if beside {
+            let top = self.y;
+            let out: Vec<(u32, FloatBox)> = std::mem::take(&mut self.out_cell.boxes).into_values().collect();
+            for (row, mut fb) in out.iter().cloned() {
+                let above = t.rows.iter().take(row as usize).fold(0.0, |a, r| a + r.height);
+                fb.y += top + above;
+                self.cur_ps_mut()?.floats.push(fb);
+            }
+            let (at, w);
+            (t, at, w) = self.table_beside_floats(cx, table, t, rf, fr)?;
+            // (such an object stays where it was when the table goes down)
+            if !out.is_empty() && self.y > top {
+                self.out_cell.moved = self.y - top;
+                t = self.lay_table(cx, table, at, w, rf, Some(cur))?;
+            }
+            self.out_cell = OutCell::default();
         }
         self.last_row_emit = None;
         self.tbl_x0 = Some(fr.x);
@@ -684,7 +716,18 @@ impl Engine {
             while guard < if word { cx.opts.limits.max_pages } else { 500 } {
                 guard += 1;
                 let r: &RowLayout = row.as_ref().unwrap_or(row0);
-                let dx = self.col_frame()?.x - fr.x;
+                let mut dx = self.col_frame()?.x - self.tbl_x0.unwrap_or(fr.x);
+                // (modes ≤ 14: a row that a float crosses goes beside it when the table fits there, and the next rows with it)
+                // (the columns are whole twips: up to one wider than the gap)
+                let (tx, tw) = if beside { (text_box(&t).0, text_box(&t).1 - 1.0) } else { (t.x, t.width) };
+                let from = (dx, self.y);
+                if beside && compat < 15.0 && self.crossed_by_float(tx + dx, tw, self.y, r.height)? {
+                    let c = self.col_frame()?;
+                    if let Some((x, _)) = self.room_beside(c, self.y, r.height)?.0.filter(|&(_, w)| tw <= w + 0.5) {
+                        self.tbl_x0 = Some(self.tbl_x0.unwrap_or(fr.x) - (x - c.x));
+                        dx += x - c.x;
+                    }
+                }
                 // the table does not wrap: a row whose first text line would cross a wrapping float
                 // goes below it (oracle tblfloat); the rest splits at the foot as usual (corpus t191)
                 let probe = if r.lines.is_empty() {
@@ -693,12 +736,16 @@ impl Engine {
                     let ends: Vec<f64> = r.lines.iter().map(|l| l.y + l.height).collect();
                     jm::min(r.height, jm::min_n(&ends))
                 };
-                self.y = self.below_floats(t.x + dx, t.width, self.y, probe)?;
+                self.y = self.below_floats(tx + dx, tw, self.y, probe)?;
+                // (what is above such a row closes with its own border)
+                if beside && ri > 0 && guard == 1 && !self.at_top && !(js_eq(from.0, dx) && js_eq(from.1, self.y)) {
+                    self.close_row_border()?;
+                }
                 // footnotes referenced in the row's cells take the page foot; a wrapping float at
                 // the foot (a footer's, say) crossing the table: the row splits at its top (oracle
                 // tblfoot)
                 let extra = self.row_note_extra(cx, &r.lines)?;
-                let avail = jm::min(self.cur_ps()?.body_bottom - extra, self.float_floor(t.x + dx, t.width, self.y)?) - self.y;
+                let avail = jm::min(self.cur_ps()?.body_bottom - extra, self.float_floor(tx + dx, tw, self.y)?) - self.y;
                 // the closing border of the page right below the row must fit too, except for the
                 // table's last row (oracle rowfitbdr)
                 let bw = if ri + 1 < n_rows { or0(r.break_w) } else { 0.0 };
@@ -750,7 +797,7 @@ impl Engine {
                 }
                 // only the note does not fit whole: its start stays with the row (oracle fncont)
                 if !self.at_top {
-                    let floor = jm::min(self.cur_ps()?.body_bottom, self.float_floor(t.x + dx, t.width, self.y)?);
+                    let floor = jm::min(self.cur_ps()?.body_bottom, self.float_floor(tx + dx, tw, self.y)?);
                     if self.y + r.height + bw <= floor + 0.05 {
                         let ids = self.row_note_ids(cx, &r.lines)?;
                         let bottom = self.y + r.height + bw;
@@ -1111,6 +1158,83 @@ impl Engine {
             }
         }
         Ok(floor)
+    }
+
+    /// Whether a wrapping float crosses the box.
+    fn crossed_by_float(&self, x: f64, w: f64, y: f64, h: f64) -> LResult<bool> {
+        Ok(!js_eq(self.below_floats(x, w, y, h)?, y))
+    }
+
+    /// The gaps that the floats leave in a band of the column, from left to right (x from the column, width).
+    fn gaps_beside(&self, col: super::page::Col, y: f64, h: f64) -> LResult<Vec<(f64, f64)>> {
+        let whole = super::page::WrapFrame { left: 0.0, right: col.w, skip_to: OptF64::NONE, segs: None, gap: false };
+        let f = self.wrap_frame(&whole, col.x, y, h, self.cur_ix()?)?;
+        if f.skip_to.get().is_some() {
+            return Ok(Vec::new());
+        }
+        let gaps = f.segs.unwrap_or_else(|| vec![(f.left, f.right)]);
+        Ok(gaps.into_iter().map(|(a, b)| (col.x + a, b - a)).collect())
+    }
+
+    /// The first of [`Self::gaps_beside`], and the width of the widest one.
+    fn room_beside(&self, col: super::page::Col, y: f64, h: f64) -> LResult<(Option<(f64, f64)>, f64)> {
+        let gaps = self.gaps_beside(col, y, h)?;
+        Ok((gaps.first().copied(), gaps.iter().fold(0.0, |m, g| jm::max(m, g.1))))
+    }
+
+    /// A table in the flow that a wrapping float of its page crosses (`tblbeside/lt-*`): `t`, laid out in the whole column, or
+    /// the table beside the float, and the place (x, width) it was laid out in; `self.y` goes below the floats it has no room
+    /// beside.
+    /// Mode 15 asks for the whole table, and takes the first gap it fits in as it is. Modes ≤ 14 ask for its first row (the
+    /// next ones on their own turn): the table takes the first gap; one of automatic width as narrow as the WIDEST gap, so that
+    /// between two gaps the wider of which is not the first it goes below.
+    fn table_beside_floats(
+        &mut self,
+        cx: &mut Cx<'_, '_>,
+        table: &Table,
+        t: TableLayout,
+        rf: &LineRef,
+        fr: super::page::Col,
+    ) -> LResult<(TableLayout, f64, f64)> {
+        let modern = cx.ldoc.compat_mode() >= 15.0;
+        let kind = crate::table::table_props(cx, table).and_then(|p| p.tbl_w.as_ref()).map(|w| w.r#type.clone());
+        let auto = kind.as_deref().is_none_or(|k| k == "auto");
+        // (as many floats as one place of a table can have over each other)
+        for _ in 0..8 {
+            let left = jm::max(0.0, self.cur_ps()?.body_bottom - self.y);
+            let h = if modern { jm::min(rows_height(&t.rows), left) } else { t.rows.first().map_or(0.0, |r| r.height) };
+            let (tx, tw) = text_box(&t);
+            // (a float beside a centred table moves it, also when the two do not meet)
+            if self.cur_ps()?.floats.is_empty() || !self.crossed_by_float(fr.x, fr.w, self.y, h)? {
+                return Ok((t, fr.x, fr.w));
+            }
+            let cur = Some(self.cur_ix()?);
+            if modern {
+                if let Some((x, w)) = self.gaps_beside(fr, self.y, h)?.into_iter().find(|g| t.width <= g.1 + 0.5) {
+                    return Ok((self.lay_table(cx, table, x, w, rf, cur)?, x, w));
+                }
+            } else if let (Some((x, w)), widest) = self.room_beside(fr, self.y, h)? {
+                if auto {
+                    let narrow = self.lay_table(cx, table, x, widest, rf, cur)?;
+                    // (the columns are whole twips)
+                    if text_box(&narrow).1 <= w + 1.0 {
+                        return Ok((narrow, x, widest));
+                    }
+                } else if tw <= w + 0.5 {
+                    // (a percentage stays one of the column)
+                    let w = if kind.as_deref() == Some("pct") { fr.w } else { w };
+                    return Ok((self.lay_table(cx, table, x, w, rf, cur)?, x, w));
+                }
+            }
+            let below = self.below_floats(tx, tw, self.y, h)?;
+            // (over the footer there is nothing below: the float cuts the table, `tblfoot`)
+            let room = self.cur_ps()?.body_bottom - below;
+            if below <= self.y || (modern && t.rows.first().is_some_and(|r| r.height > room)) {
+                return Ok((t, fr.x, fr.w));
+            }
+            self.y = below;
+        }
+        Ok((t, fr.x, fr.w))
     }
 
     /// `belowFloats(x, w, y, h)` (engine.ts:2874).
@@ -2504,6 +2628,13 @@ fn rect_w(items: &PassItems, ix: usize) -> f64 {
         Some(Item::Rect { w, .. }) => *w,
         _ => f64::NAN,
     }
+}
+
+/// A table between the margins of its text (x, width): in modes ≤ 14 they stand outside the column, and over the distance of a
+/// float beside it.
+fn text_box(t: &TableLayout) -> (f64, f64) {
+    let over = or0(t.eff_r);
+    (t.x + over, t.width - 2.0 * over)
 }
 
 /// `belowFloats` over a page's floats.

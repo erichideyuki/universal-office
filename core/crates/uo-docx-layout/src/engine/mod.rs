@@ -300,6 +300,8 @@ pub struct Engine {
     /// carried (WordCraft study, tables, B15): the cell's interior (between its painted borders' inner edges) as
     /// offsets from the text area's left and right edges
     pub cell_interior: Option<(f64, f64)>,
+    /// the wrapping floats with `w:layoutInCell` 0 of the table being placed
+    pub out_cell: tables::OutCell,
     /// carried: `colMaxY`
     pub col_max_y: f64,
     /// carried: `sectGapAfter`

@@ -5352,8 +5352,6 @@ Left, with what is known:
 
 - **Hyphenation points** of words that are in none of the measured lists. No points were added in this work: a residue is a
   word whose points our patterns guess wrong, and only Word's own dictionary has the answer. Not closed by rule.
-- 5 of 446 measured justified first-piece hyphenations: Word moves the whole word though the piece fits ("there-fore",
-  "con-trac-tual"); neither the ratio of the spaces nor the rest of the word separates them from the 441.
 - `bidi/ctl-depth-overflow`: Word breaks a line inside 130 control characters.
 - `enspace/es-calibri`: Word breaks lines with the nominal U+2004 and U+2006 but draws them as 1/3 and 1/6 of an em dash.
 ## Conformance: drawings and wrapping (2026-12-24)
@@ -5454,3 +5452,23 @@ other at about one height, so a line of a table and the text beside it are one o
 line is a line of its own, and a superscript as high as the limit of the extraction is cut or not by hundredths of a point. The lines
 without a partner that are the same text at the same height are now compared where they are, piece by piece. And the first pixel of a
 shading that Word paints apart under a border (`word/boxes.rs` `sliver`) is of the shading, no rule.
+
+**Tables beside wrapping floats** (`engine/tables.rs` `table_beside_floats`; behind `ts_table_borders`; group `word/tblbeside`, 44
+documents, and `w7c-txbxcell/lo-*`). Before, a table always went below a float that crossed it.
+
+| | Mode 15 | Modes 11, 12, 14 |
+|---|---|---|
+| What is asked | the whole table (or the rest of the page) | its first row; each next row on its own turn |
+| Where it goes | the first gap it fits in, as wide as it is | the first gap; `w:tblW` auto makes it as narrow as the WIDEST gap (so between two gaps of which the second is the wider, it goes below) |
+| `w:jc`, `w:tblInd` | in the gap, also when the table and the float would not meet | the same |
+| No gap | below the float; a float over the footer cuts the table instead | below; the rows above such a row close with their own border |
+
+In modes 11 to 14 a wrapping object with `w:layoutInCell` 0 in a cell counts as if it stood before the table: it is placed first, from
+the top of its row, and the table makes room for it, beside it or below it, where the object does not follow.
+
+**The hyphen of a justified line** (`hyphenate.rs`, mode 15): when only the first piece of the word fits, the choice between it and the
+whole word going down compares the squeeze with half of the stretch of the line WITHOUT the word, less one space. 41 lines near the limit
+of `wc-hyphpara` agree (five were unexplained before).
+
+**Leaders before a right tab** (`paint.rs` `right_tab_px`): the text starts at the stop rounded to the pixel (600 dpi) less its width
+rounded to the pixel, and the dots go up to there (`tdsweep/tds-*`: the positions 8000 to 8030 twips).

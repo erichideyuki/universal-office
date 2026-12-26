@@ -680,7 +680,6 @@ l 175.46 = 167.45 = segundacaixa
 l 188.18 = 150.91 = encadeada
 
 === lc-cell-lic0-c12
-@ why engine: in mode 12, the table does not go to the right of a text box of its own cell with layoutInCell 0
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -927,3 +926,377 @@ o path 94.1 85.85 199.1 96.85 /000000
 --- word/settings.xml = @settings.xml-1
 --- word/document.xml = lc-cell-c12
 --- !office = lc-cell-nowc
+
+=== lo-before
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+--- word/styles.xml < @styles.xml-4
+@@ 1 2
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+@@ 7 3
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="en-US"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 8
+</w:style>
+@@ 30 3
+@@ 42 20
+</w:style>
+--- word/settings.xml
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<w:compat>
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+</w:compat>
+</w:settings>
+--- word/document.xml < lc-cell-nowc-c12
+@@ 1 2
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+@@ 5 0
+<w:pPr>
+</w:pPr>
+@@ 6 0
+<w:rPr>
+</w:rPr>
+@@ 8 24
+@@ 33 3
+<mc:AlternateContent>
+<mc:Choice Requires="wps">
+@@ 37 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+@@ 43 1
+<wp:posOffset>250000</wp:posOffset>
+@@ 45 1
+<wp:extent cx="1320800" cy="350520"/>
+@@ 48 1
+<wp:docPr id="1" name="Caixa 1"/>
+@@ 57 1
+<a:ext cx="1320800" cy="350520"/>
+@@ 65 1
+<a:srgbClr val="FF0000"/>
+@@ 69 1
+<wps:txbx>
+@@ 73 1
+@@ 76 1
+<w:t>Interna</w:t>
+@@ 81 51
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="0" rIns="91440" bIns="0" anchor="t" anchorCtr="0">
+@@ 139 0
+</mc:Choice>
+</mc:AlternateContent>
+@@ 141 2
+@+ 9 11
+@+ 21 10
+@@ 144 0
+<w:pPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">celula um</w:t>
+</w:r>
+@@ 146 0
+<w:pPr>
+</w:pPr>
+@@ 148 0
+<w:pPr>
+</w:pPr>
+@@ 150 0
+<w:pPr>
+</w:pPr>
+@@ 152 0
+<w:pPr>
+</w:pPr>
+@@ 159 0
+<w:pPr>
+</w:pPr>
+@@ 160 0
+<w:rPr>
+</w:rPr>
+@@ 167 0
+<w:pPr>
+</w:pPr>
+@@ 168 0
+<w:rPr>
+</w:rPr>
+@@ 174 2
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 202.01 403.54 = celulaumcelula01
+l 158.06 85.1 117.08 = depois
+l 101.06 96.38 130.25 = Interna
+o path 196.37 83.54 196.85 84.02
+o path = = = =
+o path 196.85 = 355.99 =
+o path 355.99 = 356.47 =
+o path 356.47 = 515.49 =
+o path 515.5 = 515.98 =
+o path = = = =
+o path 196.37 84.02 196.85 147.26
+o path = 147.26 = 147.74
+@+ 8 2
+o path 355.99 84.02 356.47 147.26
+o path = 147.26 = 147.74
+o path 356.47 = 515.49 =
+o path 515.5 84.02 515.98 147.26
+@+ 15 2
+o path 88.45 90 193.45 118.6 /FF0000
+
+=== lo-lic0-11
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml < lo-before
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="11"/>
+--- word/document.xml < lo-before
+@@ 11 0
+@+ 69 25
+@@ 12 0
+@+ 95 4
+<w:r>
+@@ 21 1
+<wp:posOffset>29972</wp:posOffset>
+@@ 68 30
+--- !office < lo-before
+@@ 6 1
+l 96.5 96.38 130.25 = Interna
+@@ 24 1
+o path 88.45 85.35 193.45 113.95 /FF0000
+
+=== lo-lic0-14
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml < lo-lic0-11
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="14"/>
+--- word/document.xml = lo-lic0-11
+--- !office = lo-lic0-11
+
+=== lo-lic0-15
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml < lo-lic0-14
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+--- word/document.xml = lo-lic0-11
+--- !office < lc-cell-tiny
+@@ 3 11
+l 81.12 85.1 111.69 11.04 antes
+l 94.34 207.65 345.08 = celulaumcelula01
+l 158.06 85.1 117.08 = depois
+l 97.1 102.02 135.89 = Interna
+@@ 21 2
+o path 85.1 84.02 85.58 147.26
+o path = 147.26 = 147.74
+@@ 25 2
+o path 297.53 84.02 298.01 147.26
+o path = 147.26 = 147.74
+@@ 28 2
+o path 509.86 84.02 510.34 147.26
+o path = 147.26 = 147.74
+@@ 31 2
+o path 94.1 85.85 199.1 114.45 /FF0000
+
+=== lo-lic0-below
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 51 1
+<wp:posOffset>500000</wp:posOffset>
+--- !office < lo-lic0-11
+@@ 5 2
+l 158.06 = 233.98 = depois
+l 133.46 96.38 130.25 = Interna
+@@ 24 1
+o path 88.45 122.35 193.45 150.95 /FF0000
+
+=== lo-lic0-c2
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 41 0
+@+ 99 25
+@@ 42 0
+@+ 125 4
+<w:r>
+@@ 98 30
+--- !office = lo-lic0-11
+
+=== lo-lic0-fixed
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 14 1
+<w:tblW w:w="8504" w:type="dxa"/>
+@@ 23 0
+<w:tblLayout w:type="fixed"/>
+--- !office < lc-cell-tiny-c12
+@@ 3 12
+l 81.12 85.1 111.69 11.04 antes
+l 124.34 = 339.68 = celulaumcelula01
+l 188.06 = 117.08 = depois
+l 96.5 96.38 130.25 = Interna
+o path 79.46 113.42 79.94 113.9
+@@ 21 2
+o path 79.46 113.9 79.94 177.26
+o path = 177.26 = 177.74
+@@ 25 2
+o path 292.13 113.9 292.61 177.26
+o path = 177.26 = 177.74
+@@ 28 2
+o path 504.7 113.9 505.18 177.26
+o path = 177.26 = 177.74
+@@ 31 2
+o path 88.45 85.35 193.45 113.95 /FF0000
+
+=== lo-lic0-mid
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 48 1
+<wp:posOffset>1500000</wp:posOffset>
+--- !office < lo-lic0-fixed
+@@ 6 1
+l 96.5 210.65 244.52 = Interna
+@@ 24 1
+o path 202.65 85.35 307.65 113.95 /FF0000
+
+=== lo-lic0-none
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 55 1
+<wp:wrapNone/>
+--- !office < lo-lic0-fixed
+@@ 4 2
+l 94.34 = 339.68 = celulaumcelula01
+l 158.06 = 117.08 = depois
+@@ 7 1
+o path 79.46 83.54 79.94 84.02
+@@ 14 2
+o path 79.46 84.02 79.94 147.26
+o path = 147.26 = 147.74
+@@ 18 2
+o path 292.13 84.02 292.61 147.26
+o path = 147.26 = 147.74
+@@ 21 2
+o path 504.7 84.02 505.18 147.26
+o path = 147.26 = 147.74
+
+=== lo-lic0-right
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-mid
+@@ 48 1
+<wp:posOffset>3600000</wp:posOffset>
+--- !office < lo-lic0-none
+@@ 4 1
+l 94.34 = 269.72 = celulaumcelula01
+@@ 6 1
+l 96.5 376.03 409.9 = Interna
+@@ 9 4
+o path 79.94 = 222.16 =
+o path 222.17 = 222.65 =
+o path 222.65 = 364.75 =
+o path 364.75 = 365.23 =
+@@ 17 2
+o path 79.94 = 222.16 =
+o path 222.17 84.02 222.65 147.26
+@@ 20 2
+o path 222.65 = 364.75 =
+o path 364.75 84.02 365.23 147.26
+@@ 24 1
+o path 368 85.35 473 113.95 /FF0000
+
+=== lo-lic0-small
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 25 2
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+@@ 31 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 119 1
+<w:tcW w:w="2000" w:type="dxa"/>
+--- !office < lo-lic0-11
+@@ 4 1
+l 94.34 202.01 344 = celulaumcelula01
+@@ 9 4
+o path 196.85 = 296.33 =
+o path 296.33 = 296.81 =
+o path 296.81 = 396.43 =
+o path 396.43 = 396.91 =
+@@ 17 2
+o path 196.85 = 296.33 =
+o path 296.33 84.02 296.81 147.26
+@@ 20 2
+o path 296.81 = 396.43 =
+o path 396.43 84.02 396.91 147.26
+
+=== lo-lic0-tb
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-none
+@@ 55 1
+<wp:wrapTopAndBottom/>
+--- !office = lo-lic0-fixed
+
+=== lo-lic1-12
+--- [Content_Types].xml = lo-before
+--- _rels/.rels = lo-before
+--- word/_rels/document.xml.rels = lo-before
+--- word/styles.xml = lo-before
+--- word/settings.xml = lo-before
+--- word/document.xml < lo-lic0-11
+@@ 45 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- !office < lo-lic0-none
+@@ 4 3
+l 94.34 202.01 339.68 = celulaumcelula01
+l 158.06 85.1 117.08 = depois
+l 96.98 96.38 130.25 = Interna
+@@ 24 1
+o path 88.45 85.85 193.45 114.45 /FF0000
