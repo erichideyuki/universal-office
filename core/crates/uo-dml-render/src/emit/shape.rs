@@ -1446,7 +1446,10 @@ fn paint_outer_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f6
         cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale)
     };
     let filled = sh.fill.is_some() || sh.paint().fill_image.is_some();
-    if lw > 0.0 && filled && sh.paint().fill_alpha.is_none_or(|a| a >= 1.0) {
+    // (it shows through a gradient that is transparent somewhere: `shadow-hold`)
+    let solid = |a: Option<f64>| a.is_none_or(|a| a >= 1.0);
+    let clear = sh.fill.as_deref().is_some_and(|f| f.stops.iter().flatten().any(|s| !solid(s.alpha)));
+    if lw > 0.0 && filled && !clear && solid(sh.paint().fill_alpha) {
         cx.begin_path();
         cx.path(vec![PathOp::Rect(Rect4 { x: fit.ox - K, y: fit.oy - K, w: 2.0 * K, h: 2.0 * K })]);
         shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), true);

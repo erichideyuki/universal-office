@@ -261,8 +261,10 @@ pub enum MeasureReq {
 pub struct NeedMeasures(pub Vec<MeasureReq>);
 
 /// The round cap of the two-phase protocol (round 1 asks every advance, round 2 the kerning and whole-string
-/// widths of the true line breaks; later rounds only when kerning or complex-script widths move a break).
-pub const MAX_ROUNDS: u32 = 8;
+/// widths of the true line breaks; later rounds only when kerning or complex-script widths move a break). Each round answers something
+/// new, so a cap only ends what would never end; a slide past it is not drawn at all. The densest decks of the conformance corpus
+/// take 8 (`b3a/0005`, `b3a/0075`).
+pub const MAX_ROUNDS: u32 = 16;
 
 /// Default cap of a table (`uo-pptx.md` M5: 65,536 entries or 8 MiB, then cleared; the TS clears per paint, so no
 /// value depends on it).

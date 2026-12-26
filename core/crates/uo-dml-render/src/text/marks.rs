@@ -46,6 +46,8 @@ pub struct Kind {
     pub double_strike: bool,
     /// the size before the run was raised or lowered, pt
     pub full_size: f64,
+    /// the display run it is a piece of
+    pub run: usize,
 }
 
 /// The lines of an underline between `y0` (where the font starts it) and its thickness `t`.

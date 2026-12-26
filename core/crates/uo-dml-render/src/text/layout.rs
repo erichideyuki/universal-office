@@ -21,7 +21,7 @@ use uo_jsnum::text::{is_js_space, trim_end};
 use crate::color::CssColor;
 use crate::model::{Fill, ImageRef, OuterShadow, Paragraph, PatternFill, Run, RunExtras, TableCell, TextBody};
 use crate::symbol::{is_symbol_font, symbol_text};
-use crate::text::fallback::{LangKind, font_stretches};
+use crate::text::fallback::{LangKind, font_stretches, latin_letter};
 use crate::text::measure::{MFont, MeasureReq, MeasureTable, Measurer, Meter, NeedMeasures};
 use uo_text::bidi::{BaseDirection, BidiParagraph, BidiRules, BidiScratch, Level, RunSpan, line_levels, resolve_utf16, visual_to_logical};
 
@@ -88,6 +88,21 @@ pub struct PlacedRun {
     /// The text is drawn right to left (an odd bidi level of its paragraph; front D, `!SlidesRules::ts_no_bidi`): one level
     /// only, so the painter draws it with an RTL base direction and the PDF shapes it right to left.
     pub rtl: bool,
+    /// The mark the painters get before the text where they would order its letters otherwise ([`direction_mark`]).
+    pub mark: Option<char>,
+}
+
+impl PlacedRun {
+    /// What the painters get of the run, or of a `piece` of it: the text (UTF-16) after its [`Self::mark`].
+    #[must_use]
+    pub fn drawn(&self, piece: Option<&[u16]>) -> Vec<u16> {
+        let mut units: Vec<u16> = self.mark.map(|c| c.encode_utf16(&mut [0; 2]).to_vec()).unwrap_or_default();
+        match piece {
+            Some(u) => units.extend_from_slice(u),
+            None => units.extend(self.text.encode_utf16()),
+        }
+        units
+    }
 }
 
 /// How the lines of a body run: `bodyPr vert` as the layout sees it (`vert` and `vert270` are turned horizontal text).
@@ -630,17 +645,17 @@ fn shown<'t>(text: &'t str, r: &DRun<'_>) -> Cow<'t, str> {
     if r.kind.east_asian() && text.chars().any(joins) { Cow::Owned(format!("\u{202d}{}", drawn(text))) } else { drawn(text) }
 }
 
-/// The text of a piece at the level `lvl` with the mark that keeps the painters from ordering it again, where its letters are not
-/// written that way by themselves: Latin and Han from the right, Hebrew and Arabic from the left.
-fn directed(text: String, lvl: u8) -> String {
+/// The mark that keeps the painters from ordering a text at the level `lvl` again, where its letters are not written that way by
+/// themselves: Latin and Han from the right, Hebrew and Arabic from the left.
+fn direction_mark(text: &str, lvl: u8) -> Option<char> {
     use uo_text::bidi::{BidiClass, bidi_class};
     let has = |of: fn(BidiClass) -> bool| text.chars().any(|c| of(bidi_class(u32::from(c))));
     if lvl & 1 == 1 && has(|c| c == BidiClass::L) {
-        format!("\u{202e}{text}")
+        Some('\u{202e}')
     } else if lvl & 1 == 0 && has(|c| matches!(c, BidiClass::R | BidiClass::AL)) {
-        format!("\u{202d}{text}")
+        Some('\u{202d}')
     } else {
-        text
+        None
     }
 }
 
@@ -671,8 +686,6 @@ struct Piece {
 ///
 /// Where the text of the runs may be broken between letters depends on their language (`soft`: as PowerPoint does): Korean only at
 /// spaces and dashes, any other one between Hangul syllables too, and beside the numbers in circles and brackets.
-use super::fallback::latin_letter;
-
 fn break_units(runs: &[DRun<'_>], soft: bool, letters: bool) -> Vec<Vec<Piece>> {
     let mut out: Vec<Vec<Piece>> = Vec::new();
     let mut cur: Vec<Piece> = Vec::new();
@@ -2058,10 +2071,11 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         fill_tile: false,
                         alpha: None,
                         rtl: false,
+                        mark: None,
                     });
                     meta.push((seg_no, lvls.get(mi).copied().unwrap_or(0)));
                     seg_no += 1;
-                    kinds.push(kind_of(r, &env));
+                    kinds.push(kind_of(r, mm.run, &env));
                 }
                 continue;
             }
@@ -2073,9 +2087,6 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 text.to_mut().push('-');
             }
             let mw = measure_run(m, &text, r, &f, &env);
-            if ppt && pb.is_some() {
-                text = Cow::Owned(directed(text.into_owned(), lvl));
-            }
             let ex = r.ex();
             let src_color = r.src.and_then(|s| s.color.clone());
             let link = ex.and_then(|e| e.link_color.clone());
@@ -2106,9 +2117,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 fill_tile: ex.and_then(|e| e.fx().fill_image.as_ref().and(e.fx().fill_tile)).unwrap_or(false),
                 alpha: ex.and_then(|e| e.alpha),
                 rtl: lvl & 1 == 1,
+                mark: None,
             };
             if ppt {
-                kinds.push(kind_of(r, &env));
+                kinds.push(kind_of(r, mm.run, &env));
             }
             placed.push(pr);
             meta.push((seg_no, lvl));
@@ -2172,7 +2184,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     let cut: Vec<PlacedRun> = placed.split_off(from);
                     let (cut_kinds, cut_meta) = (kinds.split_off(from), meta.split_off(from));
                     for ((p, k), mt) in cut.into_iter().zip(cut_kinds).zip(cut_meta) {
-                        let r = merged.iter().find(|x| x.text.contains(&*p.text)).and_then(|x| runs.get(x.run));
+                        let r = runs.get(k.run);
                         let mut x = p.x;
                         for t in space_tokens(&p.text) {
                             let tw = r.map_or(0.0, |r| measure_run(m, t, r, &p.font, &env));
@@ -2205,7 +2217,9 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             // (the sign that hangs past the margin takes no part)
             let extra = if last_of_para && lit { 0.0 } else { col_w - (pl.mar_l - ins_l) - w + pl.hang };
             // merged.find((m) => m.text === pr.text)?.run ?? merged[0].run
+            // (the TS; the text of a piece is not always the one of its run: a soft hyphen is not drawn)
             let run_by_text = |text: &str| -> Option<usize> { merged.iter().find(|x| x.text == text).or(merged.first()).map(|x| x.run) };
+            let run_of = |kind: Option<&super::marks::Kind>, text: &str| if ppt { kind.map(|k| k.run) } else { run_by_text(text) };
             let mut pieces: Vec<PlacedRun> = Vec::new();
             let mut pmeta: Vec<(u32, u8)> = Vec::new();
             let mut pkinds: Vec<super::marks::Kind> = Vec::new();
@@ -2219,7 +2233,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     continue;
                 }
                 let mut x0 = pr.x;
-                let rr = run_by_text(&pr.text).and_then(|ix| runs.get(ix));
+                let rr = run_of(kinds.get(k), &pr.text).and_then(|ix| runs.get(ix));
                 for t in toks {
                     let tw = match rr {
                         Some(r) => measure_run(m, t, r, &pr.font, &env),
@@ -2235,7 +2249,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             if dist && pieces.len() == 1 && pieces.first().is_some_and(|p0| p0.text.chars().nth(1).is_some()) {
                 let p0 = pieces.remove(0);
                 let chars: Vec<char> = p0.text.chars().collect();
-                let rr = run_by_text(&p0.text).and_then(|ix| runs.get(ix));
+                let rr = run_of(pkinds.first(), &p0.text).and_then(|ix| runs.get(ix));
                 let mut x0 = p0.x;
                 let g = if extra > 0.0 { extra / (chars.len() as f64 - 1.0) } else { 0.0 };
                 let mt = pmeta.first().copied().unwrap_or((0, 0));
@@ -2343,6 +2357,11 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         }
         // front D: each tab segment in its visual order, and a right-to-left paragraph mirrored in the column (its bullet too)
         if pb.is_some() {
+            if ppt {
+                for (p, (_, level)) in placed.iter_mut().zip(&meta) {
+                    p.mark = direction_mark(&p.text, *level);
+                }
+            }
             let mirror = rtl_para.then_some(2.0 * ins_l + col_w);
             bidi_reposition(&mut placed, &meta, mirror);
             if drop_spaces && !ppt {
@@ -2486,7 +2505,7 @@ fn number_parts(text: &str, rtl: bool) -> Vec<(String, bool)> {
 }
 
 /// What the marks of a line need of a run.
-fn kind_of(r: &DRun<'_>, env: &Env<'_>) -> super::marks::Kind {
+fn kind_of(r: &DRun<'_>, run: usize, env: &Env<'_>) -> super::marks::Kind {
     let deco = r.ex().and_then(|e| e.deco());
     super::marks::Kind {
         highlight: r.ex().and_then(|e| e.highlight().cloned()),
@@ -2494,6 +2513,7 @@ fn kind_of(r: &DRun<'_>, env: &Env<'_>) -> super::marks::Kind {
         underline_color: deco.and_then(|d| d.underline_color.clone()),
         double_strike: deco.is_some_and(|d| d.double_strike),
         full_size: scaled_sz(r.sz.unwrap_or(env.default_sz), env.sc),
+        run,
     }
 }
 
@@ -2545,8 +2565,16 @@ fn stack_line(
             let step = room.0 * EMU_PER_POINT + r.spc.unwrap_or(0.0);
             if !is_js_space(c) {
                 let w = measure_emu(m, g, &r.font);
-                let run =
-                    PlacedRun { text: g.to_string(), x: middle - w / 2.0, w, spc: None, underline: false, strike: false, ..r.clone() };
+                let run = PlacedRun {
+                    text: g.to_string(),
+                    x: middle - w / 2.0,
+                    w,
+                    spc: None,
+                    underline: false,
+                    strike: false,
+                    mark: None,
+                    ..r.clone()
+                };
                 let baseline = at + down(room);
                 put(PlacedLine { runs: vec![run], top: baseline, baseline, height: 0.0, bullet: None, para, marks: Vec::new() });
             }

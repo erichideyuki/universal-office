@@ -293,9 +293,7 @@ fn powerpoint_right_to_left_paragraphs() {
             let mut ws = Vec::new();
             for r in &pl.runs {
                 let (le, re) = (bx_x + r.x / EMU, bx_x + (r.x + r.w) / EMU);
-                // the override that keeps the direction of the piece where it is painted is no letter
-                let text = r.text.trim_start_matches(['\u{202d}', '\u{202e}']);
-                words(&fonts, r.font.bold, text, r.rtl, le, re, r.font.size_pt, &mut ws);
+                words(&fonts, r.font.bold, &r.text, r.rtl, le, re, r.font.size_pt, &mut ws);
             }
             if let Some(b) = &pl.bullet {
                 let bl = bx_x + b.x / EMU;
@@ -386,4 +384,71 @@ fn columns_run_right_to_left() {
 
 fn super_ts(fonts: &Fonts, tb: &TextBody) -> f64 {
     lay(fonts, tb, 600.0 * EMU, 58.0 * EMU, SlidesRules::ts_strict()).lines[0].runs[0].x
+}
+
+/// A text box (200 pt wide) of the runs in `xml`, as PowerPoint lays it out.
+fn placed(ppr: &str, xml: &str) -> TextLayoutResult {
+    placed_of(ppr, xml).1
+}
+
+fn placed_of(ppr: &str, xml: &str) -> (TextBody, TextLayoutResult) {
+    let fonts = Fonts { regular: font("LiberationSerif-Regular.ttf"), bold: font("LiberationSerif-Bold.ttf") };
+    let xml = format!(
+        "<p:txBody xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" \
+         xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:bodyPr wrap=\"square\" lIns=\"0\" rIns=\"0\"/><a:p>\
+         <a:pPr {ppr}/>{xml}</a:p></p:txBody>"
+    );
+    let doc = uo_opc::xml::parse(xml, &uo_opc::xml::ParseOptions::default()).unwrap();
+    let el = doc.root().first_child("p:txBody").unwrap_or(doc.root());
+    let tb = uo_dml_render::read_text::read_tx_body(el, &uo_dml_render::theme::Theme::default(), None, None);
+    let l = lay(&fonts, &tb, 200.0 * EMU, 200.0 * EMU, SlidesRules::default());
+    (tb, l)
+}
+
+/// A distributed line is cut at its spaces: each piece has a width, also where the text drawn is not the one of the run (a soft
+/// hyphen), and from its own run where another one has the same letters.
+#[test]
+fn the_pieces_of_a_distributed_line_have_their_widths() {
+    for text in ["one two\u{ad}three four", "one two three four"] {
+        let small = "<a:r><a:rPr lang=\"en-US\" sz=\"1000\" spc=\"600\"/><a:t>two </a:t></a:r>";
+        let l = placed("algn=\"dist\"", &format!("{small}<a:r><a:rPr lang=\"en-US\" sz=\"1000\"/><a:t>{text}</a:t></a:r>"));
+        let runs = &l.lines[0].runs;
+        assert!(runs.len() >= 4, "{text}");
+        for w in runs.windows(2) {
+            assert!(w[0].w > 0.0 && w[0].x + w[0].w <= w[1].x + 1.0, "{text}: {:?} {:?}", w[0].text, w[1].text);
+        }
+        let last = runs.last().unwrap();
+        // (the space after the last letter is given to it too)
+        assert!(last.x + last.w > 199.0 * EMU, "{text}: {}", (last.x + last.w) / EMU);
+    }
+}
+
+/// Every word of a justified line keeps the direction the layout has chosen for it, and its marks are no letters.
+#[test]
+fn the_words_of_a_justified_line_keep_their_direction() {
+    let l = placed(
+        "algn=\"just\"",
+        "<a:r><a:rPr lang=\"ja-JP\" sz=\"1200\"/><a:t>\u{5e9}\u{5dc}\u{5d5}\u{5dd} \u{5e2}\u{5d5}\u{5dc}\u{5dd} \u{5e9}\u{5dc}\u{5d5}\u{5dd} \
+         \u{5e2}\u{5d5}\u{5dc}\u{5dd} \u{5e9}\u{5dc}\u{5d5}\u{5dd} \u{5e2}\u{5d5}\u{5dc}\u{5dd} \u{5e9}\u{5dc}\u{5d5}\u{5dd} \
+         \u{5e2}\u{5d5}\u{5dc}\u{5dd} \u{5e9}\u{5dc}\u{5d5}\u{5dd} \u{5e2}\u{5d5}\u{5dc}\u{5dd}</a:t></a:r>",
+    );
+    assert!(l.lines.len() > 1);
+    let runs = &l.lines[0].runs;
+    assert!(
+        runs.len() > 2 && runs.iter().all(|r| r.mark == Some('\u{202d}') && !r.rtl),
+        "{:?}",
+        runs.iter().map(|r| &r.text).collect::<Vec<_>>()
+    );
+    let last = runs.last().unwrap();
+    assert!((last.x + last.w - 200.0 * EMU).abs() < 1.0 * EMU, "{}", (last.x + last.w) / EMU);
+}
+
+/// The mark of a direction is in the display list only: an animation by letters has no unit for it.
+#[test]
+fn a_mark_is_no_letter_of_an_animation() {
+    let (tb, l) = placed_of("", "<a:r><a:rPr lang=\"ja-JP\" sz=\"1200\"/><a:t>\u{5e9}\u{5dc}\u{5d5}\u{5dd}</a:t></a:r>");
+    let plan = uo_dml_render::emit::anim::UnitPlan::new(&tb, &l.lines, true, true);
+    assert_eq!((plan.pieces[0][0].len(), plan.first_ref(0).count), (4, 4));
+    let run = &l.lines[0].runs[0];
+    assert_eq!((run.text.as_str(), run.mark), ("\u{5e9}\u{5dc}\u{5d5}\u{5dd}", Some('\u{202d}')));
 }

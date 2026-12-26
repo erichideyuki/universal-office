@@ -869,9 +869,10 @@ fn draw_run(
     };
     let underline = if lines && st.under(r.underline) { Some(deco(cx, true)) } else { None };
     let strike = if lines && r.strike { Some(deco(cx, false)) } else { None };
-    let span = match piece {
-        Some(u) => cx.text_span_units(u),
-        None => cx.text_span(&r.text),
+    let span = match (r.mark, piece) {
+        (None, None) => cx.text_span(&r.text),
+        (None, Some(units)) => cx.text_span_units(units),
+        (Some(_), _) => cx.text_span_units(&r.drawn(piece)),
     };
     if let Some(url) = r.hyperlink.as_ref() {
         // side data for the painters that place links (the PDF): the run box at the run's transform
@@ -1097,9 +1098,8 @@ fn paint_warp_body(
         for r in &line.runs {
             let face = cx.face(&r.font.family, r.font.bold, r.font.italic);
             let paint = if r.grad_fill.is_some() || r.fill_image.is_some() { warp_paint(cx, r) } else { None };
-            let text: Vec<u16> = r.text.encode_utf16().collect();
             runs.push(WarpRun {
-                text,
+                text: r.drawn(None),
                 font: WarpFont { face, size_pt: r.font.size_pt },
                 x: r.x / EMU_PER_POINT,
                 color: cx.sym(r.color.as_str()),

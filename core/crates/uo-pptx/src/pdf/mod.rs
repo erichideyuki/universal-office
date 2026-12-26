@@ -806,11 +806,11 @@ pub(crate) fn link_rects(marks: &[links::Mark], runs: &[RunLink], list: &SlidesL
         }
     }
     let piece_chars = |run: u32| -> usize {
-        usize::try_from(run)
-            .ok()
-            .and_then(|i| list.runs.get(i))
-            .and_then(|r| interp::span_of(&list.texts, &r.text))
-            .map_or(0, |u| String::from_utf16_lossy(u).chars().filter(|c| !uo_jsnum::text::is_js_space(*c)).count())
+        usize::try_from(run).ok().and_then(|i| list.runs.get(i)).and_then(|r| interp::span_of(&list.texts, &r.text)).map_or(0, |u| {
+            // (nor the mark of the direction the layout has chosen)
+            let counts = |c: &char| !uo_jsnum::text::is_js_space(*c) && !matches!(c, '\u{202d}' | '\u{202e}');
+            String::from_utf16_lossy(u).chars().filter(counts).count()
+        })
     };
     struct Open {
         rect: LinkRect,
