@@ -437,14 +437,29 @@ fn apply_cell(
         && xf.rotation != 0.0
         && x.wrap_merges.at(col1, row + 1).is_none()
         && let CellRead::Input(inp) = read_input(x, &src, row, col0, code_xf, &ctx, scratch)
-        && inp.kind == CellKind::Text
     {
+        // a number too
         let text = display_text(&inp);
         if !text.is_empty() {
             out.wrap_fit = true;
             let fid = env.fonts.font(&font_request(font, styles), env.env);
             let metrics = env.fonts.metrics(fid);
-            acc.turned[l] = acc.turned[l].max(rotated_height_px(&metrics, &text, xf.rotation, f.px));
+            let size = font.and_then(|f| f.size).unwrap_or(styles.normal.size);
+            let name = font.and_then(|f| f.name.as_deref()).unwrap_or(&styles.normal.name);
+            let mdw = super::metrics::excel_mdw(Some(name), size).unwrap_or(styles.mdw);
+            let h = if xf.wrap && matches!(xf.rotation, 90.0 | 180.0) {
+                let col_w = x.grid.col_widths.get(col1).unwrap_or(x.grid.default_col_w);
+                let lines = (col_w - margins_px(mdw)) / f64::from(f.px.max(1));
+                upright_height_px(turned_wrap_px(&metrics, &text, lines, wrap_buf), mdw)
+            } else if xf.wrap && xf.rotation != 255.0 {
+                // an oblique text that wraps asks for no more than its line
+                0
+            } else {
+                // an oblique number has 2 px more than the same text
+                let more = i32::from(inp.kind == CellKind::Number && !matches!(xf.rotation, 90.0 | 180.0 | 255.0)) * 2;
+                rotated_height_px(&metrics, &text, xf.rotation, f.px, mdw).saturating_add(more).min(MAX_ROW_PX)
+            };
+            acc.turned[l] = acc.turned[l].max(h);
             return;
         }
     }
@@ -540,14 +555,48 @@ fn apply_cell(
     acc.add(l, lines.saturating_mul(f.px), f.desc);
 }
 
-/// The height (px) Excel gives a row for a one-line text turned by `textRotation`. `255` (vertical text): its code points
-/// stacked, a line each, and 2 px. Otherwise (`1..=90` counterclockwise, `91..=180` clockwise) the width and the line height
-/// projected on the vertical and a margin that grows with the font, wider straight up or down. Never over 409.5 pt.
+/// What a cell leaves free at its two sides (px).
+fn margins_px(mdw: i32) -> f64 {
+    2.0 * f64::from((mdw + 3) / 4) + 1.0
+}
+
+/// The height (px) of a text straight up or down whose longest line is `w` px long: 2 px more, or 1 for each 28.
+fn upright_height_px(w: f64, mdw: i32) -> i32 {
+    let h = w + margins_px(mdw) + uo_jsnum::math::floor(w / 28.0).max(2.0);
+    // whole pixels (`as` saturates)
+    #[allow(clippy::cast_possible_truncation)]
+    let px = h as i32;
+    px.min(MAX_ROW_PX)
+}
+
+/// The length (px) of the lines of a text straight up or down that wraps: Excel makes the row as low as the lines that fit side
+/// by side in the column allow (measured with 24 texts and columns, `sheet/cells/turned-wrap-*`).
+fn turned_wrap_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], lines: f64, buf: &mut Vec<(u32, u32)>) -> f64 {
+    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    let lines = lines.max(1.0) as usize;
+    // the longest paragraph on one line, and a pixel
+    let (mut lo, mut hi) = (1.0, text_width(m, text, f64::from(MAX_ROW_PX)) + 1.0);
+    while hi - lo > 0.5 {
+        let mid = uo_jsnum::math::floor((lo + hi) / 2.0);
+        wrap_lines(m, text, mid, lines.saturating_add(1), buf);
+        if buf.len() <= lines {
+            hi = mid;
+        } else {
+            lo = mid + 1.0;
+        }
+    }
+    hi
+}
+
+/// The height (px) Excel gives a row for a one-line text turned by `textRotation`; `mdw` is the width of the font's digits.
+/// `255` (vertical text): its code points stacked, a line each, and 2 px. Otherwise (`1..=90` counterclockwise, `91..=180`
+/// clockwise) the width and the line projected on the vertical, and the padding a cell has at its sides, `ceil(mdw / 4)` twice
+/// and a pixel, projected too. A text straight up or down has 2 px more, or 1 for each 28 of its width. Never over 409.5 pt.
 ///
-/// Fitted to 312 rows of Excel 365 (Calibri and Arial, 8 to 36 pt, 1 to 359 characters): the vertical text is exact, the
-/// others 2 px off on average, since Excel measures turned text without the whole-pixel widths of the straight one. The cell's
-/// font only (rich runs in other sizes are not measured).
-fn rotated_height_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], rotation: f64, line_px: i32) -> i32 {
+/// Measured with 480 rows of Excel 365 (Calibri and Arial, 8 to 20 pt, 11 angles, 1 to 34 characters): all to the pixel. The
+/// cell's font only (rich runs in other sizes are not measured).
+fn rotated_height_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], rotation: f64, line_px: i32, mdw: i32) -> i32 {
+    use uo_jsnum::math::{cos, round, sin};
     if rotation == 255.0 {
         let n = char::decode_utf16(text.iter().copied()).count();
         return i32::try_from(n).unwrap_or(i32::MAX).saturating_mul(line_px).saturating_add(2).min(MAX_ROW_PX);
@@ -555,15 +604,15 @@ fn rotated_height_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], rotation: f64
     let deg = if rotation <= 90.0 { rotation } else { rotation - 90.0 };
     let rad = deg * std::f64::consts::PI / 180.0;
     let w = text_width(m, text, f64::INFINITY);
-    let ppem = f64::from(m.ppem());
-    let h = if deg == 90.0 {
-        w * 1.025 + 4.0 + ppem / 4.0
-    } else {
-        w * uo_jsnum::math::abs(uo_jsnum::math::sin(rad)) + f64::from(line_px) * uo_jsnum::math::abs(uo_jsnum::math::cos(rad)) + ppem / 5.0
-    };
+    if deg == 90.0 {
+        return upright_height_px(w, mdw);
+    }
+    // (the sine of 30 degrees is a bit under a half)
+    let pad = round(f64::from((mdw + 3) / 4) * sin(rad) + 1e-9);
+    let h = round(w * sin(rad) + f64::from(line_px) * cos(rad)) + 2.0 * pad + 1.0;
     // a whole pixel (`as` saturates)
     #[allow(clippy::cast_possible_truncation)]
-    let px = uo_jsnum::math::round(h) as i32;
+    let px = h as i32;
     px.min(MAX_ROW_PX)
 }
 
@@ -690,5 +739,72 @@ fn mark(seen: &mut [u64], need: &mut Vec<u32>, i: u32, n: usize) {
     {
         *word |= 1 << b;
         need.push(i);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A font whose characters are all as wide.
+    struct Even(i32);
+
+    impl FontMetrics for Even {
+        fn adv(&self, _: u32) -> i32 {
+            self.0
+        }
+        fn ppem(&self) -> i32 {
+            15
+        }
+    }
+
+    fn n(count: usize) -> Vec<u16> {
+        vec![u16::from(b'n'); count]
+    }
+
+    /// `n` 5, 10, 20 and 30 times in Calibri 11 (8 px each, a row of 20, digits of 7) and 18 (13, 31, 12), as Excel 365 fits them.
+    #[test]
+    fn heights_of_turned_text() {
+        let excel_11: [(f64, [i32; 4]); 11] = [
+            (15.0, [33, 43, 64, 84]),
+            (30.0, [40, 60, 100, 140]),
+            (45.0, [45, 74, 130, 187]),
+            (60.0, [50, 84, 154, 223]),
+            (75.0, [49, 87, 165, 242]),
+            (89.0, [45, 85, 165, 245]),
+            (90.0, [47, 87, 170, 253]),
+            (105.0, [33, 43, 64, 84]),
+            (135.0, [45, 74, 130, 187]),
+            (165.0, [49, 87, 165, 242]),
+            (180.0, [47, 87, 170, 253]),
+        ];
+        let excel_18: [(f64, [i32; 4]); 5] = [
+            (15.0, [50, 67, 100, 134]),
+            (30.0, [64, 97, 162, 227]),
+            (45.0, [73, 119, 211, 303]),
+            (60.0, [79, 135, 248, 360]),
+            (90.0, [74, 141, 276, 410]),
+        ];
+        let sets: [(&[(f64, [i32; 4])], (i32, i32, i32)); 2] = [(&excel_11, (8, 20, 7)), (&excel_18, (13, 31, 12))];
+        for (rows, (adv, line, mdw)) in sets {
+            for (rotation, heights) in rows {
+                let got = [5, 10, 20, 30].map(|k| rotated_height_px(&Even(adv), &n(k), *rotation, line, mdw));
+                assert_eq!(got, *heights, "{rotation} degrees, {adv} px");
+            }
+        }
+        // stacked, and no row is over 409.5 pt
+        assert_eq!(rotated_height_px(&Even(8), &n(3), 255.0, 20, 7), 62);
+        assert_eq!(rotated_height_px(&Even(8), &n(5_000), 90.0, 20, 7), MAX_ROW_PX);
+    }
+
+    #[test]
+    fn a_turned_text_that_wraps_is_as_long_as_its_lines_allow() {
+        // 30 letters of 8 px in columns with room for 1, 2, 4 and 7 lines (Excel: rows of 253, 129, 71 and 47 px)
+        let mut buf = Vec::new();
+        for (lines, px) in [(1.4, 253), (2.8, 129), (4.2, 71), (7.0, 47), (0.2, 253)] {
+            assert_eq!(upright_height_px(turned_wrap_px(&Even(8), &n(30), lines, &mut buf), 7), px, "{lines}");
+        }
+        // a hostile text ends too
+        assert!(turned_wrap_px(&Even(8), &n(32_767), 1.0, &mut buf) >= 546.0);
     }
 }

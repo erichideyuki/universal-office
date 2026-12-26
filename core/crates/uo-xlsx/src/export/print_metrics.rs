@@ -32,6 +32,8 @@ pub(crate) struct FamilyMetrics {
     pub ext_leading: f64,
     /// Measured correction of the default row height (dots) for the hinted families.
     pub row_delta: f64,
+    /// What the font has over the line it is drawn on ([`TOPS`]).
+    pub top: f64,
     /// Measured correction of the descent (dots): Segoe UI's taller row is all below the baseline.
     pub desc_delta: f64,
 }
@@ -57,15 +59,28 @@ const KNOWN: &[(&str, [f64; 7])] = &[
     ("aptos narrow", [2048.0, 1038.0, 2068.0, 563.0, 0.0, 1.0, 0.0]),
 ];
 
+/// How far a text at the top of a cell stands under it, less the 8 dots: the ascent of the font, but for the hinted families,
+/// where it is that of the hinted glyphs (measured from 8 to 28 pt, regular and bold, a dot more or less at each size;
+/// `sheet/cells/base-tops`).
+const TOPS: &[(&str, f64, f64)] = &[
+    ("arial", 1905.0, 1965.0),
+    ("liberation sans", 1925.0, 1925.0),
+    ("times new roman", 1925.0, 1960.0),
+    ("segoe ui", 2195.0, 2195.0),
+    ("courier new", 1638.0, 1715.0),
+];
+
 /// Default row heights (dots) Excel printed that the formula + `row_delta` misses (family, em in dots, height).
 const ROW_FIXES: &[(&str, f64, f64)] = &[("arial", 83.0, 103.0), ("arial", 92.0, 114.0), ("times new roman", 100.0, 126.0)];
 
 /// The measured metrics of a known family (lower-case name).
-pub(crate) fn known(family: &str) -> Option<FamilyMetrics> {
+pub(crate) fn known(family: &str, bold: bool) -> Option<FamilyMetrics> {
+    let top = TOPS.iter().find(|t| t.0 == family).map(|t| if bold { t.2 } else { t.1 });
     KNOWN.iter().find(|(k, _)| *k == family).map(|(_, m)| FamilyMetrics {
         upem: m[0],
         digit: m[1],
         win_ascent: m[2],
+        top: top.unwrap_or(m[2]),
         win_descent: m[3],
         ext_leading: m[4],
         row_delta: m[5],
@@ -86,8 +101,18 @@ impl PFont<'_> {
         math::round(self.m.win_ascent * self.emp / self.m.upem)
     }
 
+    /// From the 8 dots under the top of a cell to the line of its first text.
+    pub fn top(&self) -> f64 {
+        math::round(self.m.top * self.emp / self.m.upem)
+    }
+
     pub fn descent(&self) -> f64 {
         math::round(self.m.win_descent * self.emp / self.m.upem) + self.m.desc_delta
+    }
+
+    /// What a row has under the line of this font.
+    pub fn under_row(&self) -> f64 {
+        math::round(self.m.win_descent * self.emp / self.m.upem) + self.m.row_delta
     }
 
     /// The printed height of a row whose largest font is this one (the default row of the Normal font).
@@ -122,7 +147,7 @@ mod tests {
     use super::*;
 
     fn pf(family: &str, size: f64) -> PFont<'_> {
-        PFont { family, m: known(family).unwrap(), emp: emp(size, 100.0) }
+        PFont { family, m: known(family, false).unwrap(), emp: emp(size, 100.0) }
     }
 
     #[test]

@@ -141,17 +141,14 @@ playback/probes	documents=6
 playback/probes/bg-probe	boxes=1 boxes-by=30 frames=4 parts=24 parts-by=20.02 starts=5 starts-by=10
 playback/probes/calib	frames=1 moves=3 seen=1
 sheet/cells	documents=18 in-part=4
+sheet/cells/base-tops	p10:far=0.75 p10:moved=0.75 p11:far=0.79 p11:moved=0.79 p12:far=0.79 p12:moved=0.79 p13:far=0.79 p13:moved=0.79 p5:far=0.79 p5:moved=0.79 p7:far=1.63 p7:moved=5.03 p8:far=1.87 p8:moved=6.11
 sheet/cells/cell-cf	p1:fills=0.28 p1:pictures=20 p1:pictures-lost=20
 sheet/cells/cell-gradient	p1:fills=0.77 p1:pictures=3 p1:pictures-lost=3
-sheet/cells/cell-rich	p1:far=0.84 p1:moved=2.24
-sheet/cells/cell-turned-auto	p1:far=6.65 p1:moved=103.26
-sheet/cells/cell-turned-auto-80	p1:far=4.85 p1:moved=81.8
-sheet/cells/cell-turned-wrap	p1:extra=1 p1:far=32.81 p1:lost=3 p1:moved=47.13
 sheet/edit	documents=34
 sheet/find	documents=12
 sheet/open	documents=31
 sheet/print	documents=141 in-part=28
-sheet/print/cal-calibri16	p1:far=0.83 p1:moved=0.83
+sheet/print/cal-calibri16	p1:far=0.71 p1:moved=0.71
 sheet/print/dr-break-col	p2:drawing-lost=1
 sheet/print/dr-break-row	p1:drawing-extra=3 p2:drawing-extra=2
 sheet/print/dr-chart-pie	p1:drawing-far=2.59 p1:drawing-moved=6.26
@@ -160,16 +157,14 @@ sheet/print/dr-chartsheet-default	p2:drawing-far=1.31 p2:drawing-moved=1.31
 sheet/print/dr-chartsheet-p	p2:drawing-far=2.42 p2:drawing-moved=6.63
 sheet/print/dr-crop-rot	p1:pictures=2 p1:pictures-by=16
 sheet/print/dr-pic-offsets	p1:pictures=4 p1:pictures-by=38.18
-sheet/print/dr-rich	p1:far=2.18 p1:moved=8.3
 sheet/print/dr-scale150	p4:drawing-far=0.65 p4:drawing-font=0.71 p4:drawing-moved=0.65 p7:drawing-font=0.17
 sheet/print/dr-shapes	p1:pictures=2 p1:pictures-lost=2 p2:pictures=1 p2:pictures-lost=1
-sheet/print/fonts	p1:far=1.83 p1:moved=2.53 p2:far=1.58 p2:moved=1.58
-sheet/print/hf-codes	p1:far=0.74 p1:moved=1.46 p2:far=0.74 p2:moved=1.46
-sheet/print/hf-styles	p1:extra=1 p1:far=0.83 p1:lost=1 p1:moved=0.83
-sheet/print/overflow	p1:far=9.84 p1:moved=13.66 p2:far=9.43 p2:moved=12.97
+sheet/print/fonts	p1:far=1.75 p1:moved=1.75 p2:far=1.34 p2:moved=1.34
+sheet/print/hf-styles	p1:far=0.83 p1:moved=0.83
+sheet/print/overflow	p1:far=9.72 p1:moved=13.46 p2:far=9.31 p2:moved=12.77
 sheet/print/papers	p1:far=46.08 p1:moved=26.02
-sheet/print/s-demo	p1:far=0.66 p1:moved=0.66
-sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=63.27 p11:drawing-parts-lost=1 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.74 p2:moved=0.74 p3:far=5.86 p3:moved=22.13 p4:far=2.69 p4:moved=4.74 p5:far=1.13 p5:moved=1.13
+sheet/print/s-demo	p1:far=0.58 p1:moved=0.58
+sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=63.27 p11:drawing-parts-lost=1 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.66 p2:moved=0.66 p3:far=5.78 p3:moved=21.65 p4:far=2.61 p4:moved=3.88 p5:far=1.01 p5:moved=1.01
 sheet/text	documents=4
 sheet/values	documents=12 in-part=2
 sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1

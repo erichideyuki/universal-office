@@ -4449,8 +4449,26 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
   Normal font; top = 8 + ascent, centred = floor((height - rows of the lines) / 2) + 8 + ascent; vertical justify and
   distribute spread the lines, the horizontal ones the words; `fill` repeats what fits; `centerContinuous` centres over the
   empty cells after it; shrink to fit lowers the size by whole dots; a word wider than the cell is cut.
+- **Where a text stands** (`SheetGeom::under`; `sheet/cells/base-*`: ten families, 6 to 36 pt, three zooms, seven Normal fonts).
+  At the bottom of a row the line is `round(n q)` dots over it, `n` = the largest descent in the row on the SCREEN (px; the
+  Normal font counts always, a cell's font when the cell is at the bottom and not turned, also an empty one's and the row's own),
+  `q` = (the Normal font's descent on the printer + 8) / (its descent on the screen + 1). At a zoom `z` it is `(that + 8) z - 8`. A
+  merged range stands on its own font. A **rich text** stands `2 u - d` over the bottom when that is more than `u`, `u` = the
+  above and `d` = the descent of its last line (a lowered run goes a fifth of its size further down). At the top the line is 8
+  dots and the font's height over it down, which for the hinted families is the one of the hinted glyphs (`TOPS`); in the middle
+  half of what is left is cut to whole dots towards 0.
+- **Rows with accounting underlines or raised and lowered texts** are as high as what their fonts have over the line and under
+  it, each the largest: both accounting underlines take 3 times their thickness under it; a raised text what its font of 2/3 has
+  over the line half an em up; a lowered one what it has more under it, and as much over it. The second line of the double
+  underline is cut at the bottom of a row that is only as high as its text.
 - **Turned text**: general is left for 1 to 89 and -90 degrees, right for 90 and -1 to -89, centred when stacked. The margins
-  of the turned box are in `turned`.
+  of the turned box are in `turned`. The **row** it asks for (`rotated_height_px`, exact in 480 rows): `round(w sin + line cos) + 2
+  round(pad sin) + 1`, `pad` = ceil(digit width / 4), and 2 px more for a number; straight up or down `w + 2 pad + 1 + max(2,
+  floor(w / 28))`. Straight up or down a text that **wraps** has as many lines as fit side by side in the column, `floor((column -
+  2 pad - 1) / line)`, and the row is as low as they allow (`turned_wrap_px`); on paper the lines are as long as the row less 24
+  dots. The screen draws these lines too, and turned numbers (`TextArgs::turned_as_text` off).
+- **Headers**: Excel makes the letter after each `&` a capital when it reads the file, also after the second one of `&&`:
+  `a&&b` prints `a&B` (all code letters; `sheet/print/hf-escape-*`).
 - **Rich text**: a run with properties has only those (no colour = black, whatever the cell's font); a run without any is as the
   cell. Superscript is raised half an em and subscript lowered a fifth, both 2/3 of the size.
 - **Lines**: the underline is at (position + half the thickness) of the font Office has, the double one a thickness over and
@@ -4462,8 +4480,7 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
   icons are vectors of 100 dots (Excel: pictures of 24 px). **Gradients** are exact shadings (Excel rasterizes the oblique ones).
 - **Header with `&G` and text**: the picture stands in the line, 16 dots under the baseline, with 12 dots to the text.
 
-Not there: the height of a row with an accounting underline of its own is estimated; the second line of a rich text with a
-smaller font is 6 dots too low.
+Not there: an oblique text that wraps (Excel breaks it letter by letter in an automatic row).
 
 **What keeps it fast** (against the first cut, seven sheets of 50,000 to 200,000
 cells cost -40 to +8 % in CPU cycles; before this, +48 to +82 % in CPU time):

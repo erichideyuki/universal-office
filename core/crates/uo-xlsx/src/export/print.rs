@@ -178,6 +178,7 @@ impl Fonts {
                 upem,
                 digit,
                 win_ascent: f64::from(fm.us_win_ascent),
+                top: f64::from(fm.us_win_ascent),
                 win_descent: f64::from(fm.us_win_descent),
                 ext_leading: math::max(0.0, f64::from(fm.line_gap) - (span_win - span_hhea)),
                 row_delta: 0.0,
@@ -283,11 +284,12 @@ impl Fonts {
     }
 
     /// Metrics of a workbook family: the measured table, else the caller font's.
-    pub fn metrics(&self, family: &str, var: usize) -> FamilyMetrics {
-        known(&lower(family)).or_else(|| self.vars.get(var).map(|v| v.metrics)).unwrap_or(FamilyMetrics {
+    pub fn metrics(&self, family: &str, bold: bool, var: usize) -> FamilyMetrics {
+        known(&lower(family), bold).or_else(|| self.vars.get(var).map(|v| v.metrics)).unwrap_or(FamilyMetrics {
             upem: 2048.0,
             digit: 1038.0,
             win_ascent: 1950.0,
+            top: 1950.0,
             win_descent: 550.0,
             ext_leading: 0.0,
             row_delta: 0.0,
@@ -346,10 +348,17 @@ struct RFont {
     family: Arc<str>,
     m: FamilyMetrics,
     emp: f64,
+    /// [`Self::emp`] on a page of 100 %.
+    full: f64,
     size_pt: f64,
 }
 
 impl RFont {
+    /// The font as a page of 100 % has it.
+    fn at_full_size(&self) -> PFont<'_> {
+        PFont { emp: self.full, ..self.p() }
+    }
+
     fn p(&self) -> PFont<'_> {
         PFont { family: &self.family, m: self.m, emp: self.emp }
     }
@@ -358,7 +367,7 @@ impl RFont {
 fn resolve(fonts: &Fonts, family: &str, bold: bool, italic: bool, size: f64, zoom: f64) -> RFont {
     let var = fonts.pick(family, bold, italic);
     let e = emp(size, zoom);
-    RFont { var, family: lower(family).into(), m: fonts.metrics(family, var), emp: e, size_pt: e * PT }
+    RFont { var, family: lower(family).into(), m: fonts.metrics(family, bold, var), emp: e, full: emp(size, 100.0), size_pt: e * PT }
 }
 
 // ───────────────────────────── the plan of a sheet ─────────────────────────────
@@ -417,26 +426,23 @@ struct SheetPlan {
     rtl: bool,
 }
 
-/// The screen pixels an accounting underline takes under the text of a row: four times its thickness for a double one
-/// (measured with 8 to 24 pt, `sheet/cells/cell-kinds`); half as much is taken for a single one.
+/// What the accounting underlines, the single and the double one, take under the line of a row (px on the screen).
 fn accounting_px(f: Option<&Font>, size: f64) -> f64 {
-    let thick = math::max(1.0, math::round(f64::from(crate::grid::ppem_of(size)) / 16.0));
-    match f.and_then(|f| f.underline_style) {
-        Some("doubleAccounting") => 4.0 * thick,
-        Some("singleAccounting") => 2.0 * thick,
-        _ => 0.0,
-    }
+    let accounting = f.and_then(|f| f.underline_style).is_some_and(|s| s.ends_with("Accounting"));
+    if accounting { 3.0 * math::max(1.0, math::round(f64::from(crate::grid::ppem_of(size)) / 16.0)) } else { 0.0 }
 }
 
-type RunFont = (Option<String>, Option<f64>, bool, bool, Option<&'static str>);
+/// Family, size, bold, superscript or subscript, and whether the text stands at the bottom of its row.
+type RunFont = (Option<String>, Option<f64>, bool, Option<&'static str>, bool);
 
 /// The row facts of a sheet: `(row0 → meta)` and the fonts of each row's cells (for the auto height).
 struct RowFacts {
     metas: Vec<(u32, uo_calc::store::RowMeta)>,
     /// Rows (1-based) whose cells use other fonts than the Normal one: the `fonts[]` ids.
     fonts: HashMap<u32, Vec<usize>>,
-    /// The fonts of the runs of the rich texts of a row, and of the raised and lowered texts: family, size, bold, italic,
-    /// superscript or subscript.
+    /// The fonts of the cells at the bottom of a row, also of the empty ones: what the texts of the row stand on.
+    stands: HashMap<u32, Vec<usize>>,
+    /// The fonts of the runs of the rich texts of a row, and of the raised and lowered texts.
     runs: HashMap<u32, Vec<RunFont>>,
     /// Rows with a wrapped text (their auto height is the saved `ht`).
     wrapped: std::collections::HashSet<u32>,
@@ -506,14 +512,16 @@ impl SheetGeom {
         // floor(35 * 127 / 20) = 222 dots)
         let mut px = facts.fit.heights.get(r).unwrap_or(self.row_s);
         // the families of a workbook without a theme are not those the fit read
-        if let Some(ids) = facts.fonts.get(&r) {
-            for &id in ids {
-                let f: Option<&Font> = styles.fonts.get(id);
-                let fam = self.families.get(id).and_then(Option::as_deref).unwrap_or(&self.normal_name);
-                let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
-                let under = accounting_px(f, size);
-                px = math::max(px, f64::from(crate::grid::excel_row_px(Some(fam), size, f.is_some_and(|f| f.bold))) + under);
-            }
+        for &id in facts.fonts.get(&r).into_iter().flatten() {
+            let f: Option<&Font> = styles.fonts.get(id);
+            let fam = self.families.get(id).and_then(Option::as_deref);
+            let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
+            px = math::max(px, self.row_px(fam, size, f.is_some_and(|f| f.bold)));
+        }
+        if !facts.turned.contains(&r)
+            && let Some(own) = self.scripts_px(styles, r, facts)
+        {
+            px = own;
         }
         if px == self.row_s {
             return math::max(least, normal.p().row());
@@ -521,49 +529,95 @@ impl SheetGeom {
         math::max(least, math::floor(px * normal.p().row() / self.row_s + 1e-9))
     }
 
-    /// Whether row `r` has a fixed height (custom, or the sheet's custom default), and the printed height and descent
-    /// of its fonts at the zoom: a bottom-aligned text sits on `top + auto − descent − 1` in an automatic row (the
-    /// grid is scaled linearly, the fonts are not), on `bottom − descent − 1` in a fixed one.
-    #[allow(clippy::too_many_arguments)]
-    fn row_text(
-        &self,
-        styles: &Styles,
-        r: u32,
-        facts: &RowFacts,
-        fonts: &Fonts,
-        n: &RFont,
-        zoom: f64,
-        cache: &mut FontCache,
-    ) -> (bool, f64, f64) {
-        let meta = facts.metas.binary_search_by_key(&(r - 1), |(k, _)| *k).ok().and_then(|i| facts.metas.get(i)).map(|(_, m)| *m);
-        let custom = meta.is_some_and(|m| m.flags & uo_calc::store::RowMeta::CUSTOM_HEIGHT != 0 && m.height.is_some())
-            || facts.wrapped.contains(&r)
-            || facts.turned.contains(&r)
-            || (self.ws_default_custom.is_some() && !facts.fonts.contains_key(&r));
-        let mut h = n.p().row();
-        let mut d = n.p().descent();
-        if let Some(ids) = facts.fonts.get(&r) {
-            for &id in ids {
-                let f: Option<&Font> = styles.fonts.get(id);
-                let fam = self.families.get(id).and_then(Option::as_deref).unwrap_or(&self.normal_name);
-                let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
-                let (bold, italic) = (f.is_some_and(|f| f.bold), f.is_some_and(|f| f.italic));
-                let rf =
-                    &cache.entry((id, bold, italic)).or_insert_with(|| print_text::CachedFont::new(fonts, fam, bold, italic, size, zoom)).f;
-                h = math::max(h, rf.p().row());
-                let under = math::max(0.0, accounting_px(f, size) * n.p().row() / self.row_s - 3.0);
-                d = math::max(d, rf.p().descent() + under);
-            }
+    /// The height of a row with an accounting underline or a raised or lowered text (px on the screen): what its fonts have
+    /// over the line and what they have under it, each the largest. `None`: a row without them.
+    fn scripts_px(&self, styles: &Styles, r: u32, facts: &RowFacts) -> Option<f64> {
+        let ids = facts.fonts.get(&r).map_or(&[][..], Vec::as_slice);
+        let runs = facts.runs.get(&r).map_or(&[][..], Vec::as_slice);
+        let size = |s: Option<f64>| s.unwrap_or(self.normal_size);
+        let lined = ids.iter().filter_map(|&id| styles.fonts.get(id)).any(|f| accounting_px(Some(f), size(f.size)) > 0.0);
+        if !lined && runs.iter().all(|r| r.3.is_none()) {
+            return None;
         }
-        for (fam, size, bold, italic, va) in facts.runs.get(&r).into_iter().flatten() {
-            let fam = fam.as_deref().unwrap_or(&self.normal_name);
-            let rf = resolve(fonts, fam, *bold, *italic, size.unwrap_or(self.normal_size), zoom);
-            // a raised or lowered text takes a quarter of its size more under the line of the row
-            let more = if va.is_some() { math::round(rf.emp * 0.2) } else { 0.0 };
-            h = math::max(h, rf.p().row() + more);
-            d = math::max(d, rf.p().descent() + more);
+        let over = |fam: Option<&str>, size: f64, bold: bool| self.row_px(fam, size, bold) - self.descent_px(fam, size, bold);
+        let mut px = over(None, self.normal_size, self.normal_bold);
+        for &id in ids {
+            let f: Option<&Font> = styles.fonts.get(id);
+            let fam = self.families.get(id).and_then(Option::as_deref);
+            px = math::max(px, over(fam, size(f.and_then(|f| f.size)), f.is_some_and(|f| f.bold)));
         }
-        (custom, h, d)
+        for (fam, s, bold, va, _) in runs {
+            let fam = fam.as_deref();
+            px = math::max(px, over(fam, size(*s), *bold) + self.script_px(fam, size(*s), *va).0);
+        }
+        Some(px + self.descent_of(styles, ids, runs.iter()))
+    }
+
+    /// How much more a raised or lowered text has over and under the line than one of its size (px on the screen): its font
+    /// is 2/3 as large, and goes up half a size or down a fifth of it. A lowered one takes the same over the line too.
+    fn script_px(&self, family: Option<&str>, size: f64, va: Option<&str>) -> (f64, f64) {
+        let name = lower(family.unwrap_or(&self.normal_name));
+        let m = known(&name, false).or_else(|| known("arial", false));
+        let (Some(m), Some(va)) = (m, va) else { return (0.0, 0.0) };
+        let em = f64::from(crate::grid::ppem_of(size));
+        let small = math::round(em * 2.0 / 3.0);
+        let grows = |part: f64, shift: f64| math::round(part * small / m.upem) + shift - math::round(part * em / m.upem);
+        if va == "superscript" {
+            (math::max(0.0, grows(m.win_ascent, math::floor(em / 2.0))), 0.0)
+        } else {
+            let under = math::max(0.0, grows(m.win_descent, math::round(em * 0.2)));
+            (under, under)
+        }
+    }
+
+    /// The row of a font on the screen (px).
+    fn row_px(&self, family: Option<&str>, size: f64, bold: bool) -> f64 {
+        f64::from(crate::grid::excel_row_px(Some(family.unwrap_or(&self.normal_name)), size, bold))
+    }
+
+    /// What the texts of row `r` stand on ([`Self::under`]): the largest descent on the screen (px) of the row's fonts, those
+    /// of the cells at its bottom.
+    fn row_descent(&self, styles: &Styles, r: u32, facts: &RowFacts) -> f64 {
+        let ids = facts.stands.get(&r).map_or(&[][..], Vec::as_slice);
+        let px = self.descent_of(styles, ids, facts.runs.get(&r).into_iter().flatten().filter(|f| f.4));
+        // the cells that are not there have the format of the row
+        let meta = facts.metas.binary_search_by_key(&(r - 1), |(k, _)| *k).ok().and_then(|i| facts.metas.get(i));
+        let xf = meta.and_then(|m| m.1.style).and_then(|s| at(&styles.cell_xfs, s));
+        let own = xf.filter(|x| x.vertical.as_deref().is_none_or(|v| v == "bottom")).and_then(|x| {
+            let id = uo_jsnum::conv::js_index(x.font_id, styles.fonts.len())?;
+            Some(self.descent_of(styles, &[id], std::iter::empty()))
+        });
+        own.map_or(px, |own| math::max(px, own))
+    }
+
+    /// The largest descent of fonts and of runs (px on the screen). The Normal font always counts.
+    fn descent_of<'r>(&self, styles: &Styles, ids: &[usize], runs: impl Iterator<Item = &'r RunFont>) -> f64 {
+        let mut px = self.descent_px(None, self.normal_size, self.normal_bold);
+        for &id in ids {
+            let f: Option<&Font> = styles.fonts.get(id);
+            let fam = self.families.get(id).and_then(Option::as_deref);
+            let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
+            px = math::max(px, self.descent_px(fam, size, f.is_some_and(|f| f.bold)) + accounting_px(f, size));
+        }
+        for (fam, size, bold, va, _) in runs {
+            let size = size.unwrap_or(self.normal_size);
+            let more = self.script_px(fam.as_deref(), size, *va).1;
+            px = math::max(px, self.descent_px(fam.as_deref(), size, *bold) + more);
+        }
+        px
+    }
+
+    /// The descent of a font on the screen (px).
+    fn descent_px(&self, family: Option<&str>, size: f64, bold: bool) -> f64 {
+        f64::from(crate::grid::row_descent_px(Some(family.unwrap_or(&self.normal_name)), size, bold).unwrap_or(0))
+    }
+
+    /// How far over the bottom of a row a text stands whose fonts go `px` pixels under their line on the screen (dots at
+    /// 100 %): Excel scales the pixels by what the descent of the Normal font and the space under it are in both, 8 dots on the
+    /// printer and a pixel on the screen.
+    fn under(&self, px: f64, normal: &RFont) -> f64 {
+        let q = (normal.at_full_size().under_row() + DEV) / (self.descent_px(None, self.normal_size, self.normal_bold) + 1.0);
+        math::round(px * q)
     }
 }
 
@@ -619,6 +673,7 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
     let styles = ctx.styles();
     let metas = book.store.sheet(sheet_ix(sheet)).map(|s| s.rows.clone()).unwrap_or_default();
     let mut fonts: HashMap<u32, Vec<usize>> = HashMap::new();
+    let mut stands: HashMap<u32, Vec<usize>> = HashMap::new();
     let mut runs: HashMap<u32, Vec<RunFont>> = HashMap::new();
     let mut wrapped = std::collections::HashSet::new();
     let mut turned = std::collections::HashSet::new();
@@ -647,15 +702,24 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
                 max_r = max_r.max(r);
                 max_c = max_c.max(*c);
             }
+            let bottom = xf.is_none_or(|x| x.vertical.as_deref().is_none_or(|v| v == "bottom"));
+            let flat = xf.is_none_or(|x| x.text_rotation.is_none_or(|t| t == 0.0));
+            let fid = xf.and_then(|x| uo_jsnum::conv::js_index(x.font_id, styles.fonts.len())).unwrap_or(0);
+            if bottom && flat && fid != 0 {
+                let ids = stands.entry(r).or_default();
+                if !ids.contains(&fid) {
+                    ids.push(fid);
+                }
+            }
             if !has_value {
                 continue;
             }
             for props in cell.run_props(book) {
-                if !seen_props.insert(props) {
+                if !seen_props.insert((props, bottom)) {
                     continue;
                 }
                 let Some(p) = book.run_props.get(props) else { continue };
-                let f = (p.font.clone(), p.size, p.bold.unwrap_or(false), p.italic.unwrap_or(false), p.vert_align);
+                let f = (p.font.clone(), p.size, p.bold.unwrap_or(false), p.vert_align, bottom);
                 runs.entry(r).or_default().push(f);
             }
             let Some(xf) = xf else { continue };
@@ -663,13 +727,12 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
                 wrapped.insert(r);
             }
             // a turned text adds neither the line nor the descent of its font to the row
-            if xf.text_rotation.is_some_and(|t| t != 0.0) {
+            if !flat {
                 turned.insert(r);
                 continue;
             }
-            let fid = uo_jsnum::conv::js_index(xf.font_id, styles.fonts.len()).unwrap_or(0);
-            if let Some(f) = styles.fonts.get(fid).filter(|f| f.vert_align.is_some() && seen_raised.insert(fid)) {
-                runs.entry(r).or_default().push((f.name.clone(), f.size, f.bold, f.italic, f.vert_align));
+            if let Some(f) = styles.fonts.get(fid).filter(|f| f.vert_align.is_some() && seen_raised.insert((fid, bottom))) {
+                runs.entry(r).or_default().push((f.name.clone(), f.size, f.bold, f.vert_align, bottom));
             }
             if fid != 0 {
                 let ids = fonts.entry(r).or_default();
@@ -686,7 +749,7 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
         }
     }
     let range = (max_r > 0).then_some(Rect { r0: 1, c0: 1, r1: max_r, c1: max_c });
-    (range, RowFacts { metas, fonts, runs, wrapped, turned, fit: crate::grid::RowFit::default() })
+    (range, RowFacts { metas, fonts, stands, runs, wrapped, turned, fit: crate::grid::RowFit::default() })
 }
 
 /// Bands of sizes: a band ends before the size that would pass `avail` (with the device pad), at a manual break, and
@@ -1154,8 +1217,8 @@ struct SheetState<'a> {
     layers: Layers,
     merges: crate::grid::MergeIndex,
     fonts: FontCache,
-    /// `SheetGeom::row_text` of the rows drawn: a row is on as many pages as the sheet is wide.
-    row_texts: HashMap<u32, (bool, f64, f64)>,
+    /// `SheetGeom::row_descent` of the rows drawn: a row is on as many pages as the sheet is wide.
+    row_texts: HashMap<u32, f64>,
 }
 
 #[allow(clippy::too_many_lines)]
@@ -1275,9 +1338,7 @@ fn layout_page(
             (title || area.cols.binary_search_by_key(&c, |x| x.0).is_ok()).then(|| title || turned(s))
         });
         st.layers.apply(ctx, &cells, &mut row, r);
-        let cache = &mut st.fonts;
-        let row_info =
-            *st.row_texts.entry(r).or_insert_with(|| plan.geom.row_text(styles, r, &plan.facts, fonts, &plan.normal, plan.zoom, cache));
+        let row_desc = *st.row_texts.entry(r).or_insert_with(|| plan.geom.row_descent(styles, r, &plan.facts));
         // titles columns: no overflow, clipped to the cell
         let mut texts: Vec<(u32, f64, f64, &super::model::GridCell, bool)> = Vec::new();
         for &(c, x, w) in &pcols {
@@ -1322,7 +1383,7 @@ fn layout_page(
                 book: ctx.book,
                 fonts,
                 cache: &mut st.fonts,
-                row_info,
+                row_desc,
                 px: mdw / plan.geom.mdw_s * (plan.zoom / 100.0),
                 buf: &mut buf,
                 plan,
@@ -1466,7 +1527,15 @@ fn parse_hf(s: &str, page: f64, total: f64, sheet: &str, f: &Fields<'_>, minor: 
     }
     let mut cur = 1usize; // a text before any section code is centred
     let mut st = HfRun::default();
-    let chars: Vec<char> = s.chars().collect();
+    let mut chars: Vec<char> = s.chars().collect();
+    // Excel reads the letter of a code as a capital, also after the second `&` of `&&`, which is none: `a&&b` prints `a&B`
+    for k in 1..chars.len() {
+        if chars.get(k - 1) == Some(&'&')
+            && let Some(c) = chars.get_mut(k).filter(|c| "abcdefghiklnoprstuxyz".contains(**c))
+        {
+            c.make_ascii_uppercase();
+        }
+    }
     let mut i = 0;
     let push = |secs: &mut [HfSection; 3], cur: usize, st: &HfRun, text: &str| {
         if text.is_empty() {
@@ -1689,7 +1758,7 @@ fn header_footer(items: &mut PageItems, pc: &PageCtx<'_>, fonts: &Fonts, f: &Fie
 }
 
 /// A laid-out header/footer line: the runs (font, run, x offset, baseline shift), the ascent, the line height, the width.
-type HfLine<'r> = (Vec<(RFont, &'r HfRun, f64, f64)>, f64, f64, f64);
+type HfLine<'r> = (Vec<(RFont, &'r HfRun, f64, f64)>, f64, f64, f64, f64);
 
 #[allow(clippy::too_many_arguments)]
 fn hf_section(
@@ -1711,7 +1780,8 @@ fn hf_section(
     let mut placed: Vec<(usize, f64, f64, f64)> = Vec::new();
     for line in &sec.lines {
         let mut runs = Vec::new();
-        let mut asc: f64 = 0.0;
+        // over the line in the height of the line, and where it is drawn
+        let (mut asc, mut top): (f64, f64) = (0.0, 0.0);
         let mut lh: f64 = 0.0;
         let mut width = 0.0;
         let mut prev_italic: Option<f64> = None;
@@ -1741,6 +1811,7 @@ fn hf_section(
             }
             let p = rf.p();
             asc = math::max(asc, p.ascent() - shift);
+            top = math::max(top, p.top() - shift);
             lh = math::max(lh, PFont { family: &rf.family, m: rf.m, emp: base_emp }.row());
             // after an italic run Excel leaves its overhang (measured: 17 dots at an 11 pt em of 92)
             if let Some(e) = prev_italic
@@ -1759,28 +1830,29 @@ fn hf_section(
         if tall > 0.0 {
             let under = math::max(16.0, lh - asc);
             asc = math::max(asc, tall);
+            top = math::max(top, tall);
             lh = asc + under;
         }
         if runs.is_empty() && tall == 0.0 {
             let nf =
                 resolve(fonts, &plan.normal.family, false, false, plan.normal.size_pt / PT * 72.0 / DPI * 100.0 / plan.zoom, plan.hf_zoom);
-            asc = nf.p().ascent();
+            (asc, top) = (nf.p().ascent(), nf.p().top());
             lh = nf.p().row();
         }
-        lines.push((runs, asc, lh, width));
+        lines.push((runs, asc, lh, width, top));
     }
     let n = lines.len();
     let total_h: f64 = lines.iter().take(n.saturating_sub(1)).map(|l| l.2).sum();
     let base0 = if head {
         // a line with a picture begins 16 dots lower
         let down = if placed.iter().any(|p| p.0 == 0) { 16.0 } else { 0.0 };
-        edge + lines.first().map_or(0.0, |l| l.1) + off + down
+        edge + lines.first().map_or(0.0, |l| l.4) + off + down
     } else {
         let last = lines.last().map_or((0.0, 0.0), |l| (l.1, l.2));
         edge - (last.1 - last.0) - if sec.plain { DEV - 1.0 } else { -1.0 } - total_h
     };
     let mut base = base0;
-    for (i, (runs, _, lh, width)) in lines.iter().enumerate() {
+    for (i, (runs, _, lh, width, _)) in lines.iter().enumerate() {
         let x0 = match k {
             0 => left + off,
             2 => right - width - off,

@@ -787,6 +787,7 @@ fn paint_cell_content(g: &mut Rg<'_>, dc: &Dc, st: CellPaint, cell: RawCell) {
                 indent: xf.indent,
                 indent_px,
                 rotation: xf.rotation,
+                turned_as_text: g.book.rules.ts_fit_ignores_rotation,
                 color,
                 underline: ul,
                 strike: st.font.strike,

@@ -120,19 +120,19 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 - sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines.
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
-- sheet/print/dr-rich: in a row made higher by another size, the texts of a rich cell stand 1.3 to 2.2 pt higher.
 - sheet/print/overflow, fonts, s-showcase: right-aligned and centred texts in Aptos Narrow (a workbook without a theme, whose
   font the suite does not have) are up to 10 pt from Excel's: the stand-in has other widths.
 - sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
 - sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
   picture; the engine does neither.
-- sheet/print/papers: a Letter page on an A4 printer (the driver scales it). hf-codes: a header in 14 pt Arial is 0.7 pt lower
-  in Excel. hf-styles: Excel prints `a&&b` after other codes as `a&B`. s-demo, cal-calibri16: single texts 0.7 pt apart.
+- sheet/print/papers: a Letter page on an A4 printer (the driver scales it). s-demo, cal-calibri16: single texts 0.6 pt apart.
 - sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
 - sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
-- sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
-- sheet/cells/cell-turned-auto, -80: the automatic height of a row of turned text is up to 3 px off, since Excel measures it
-  without whole-pixel widths. cell-turned-wrap: Excel breaks a wrapped turned text into lines; ours stays on one.
+- sheet/cells/base-tops: the screen descent of Segoe UI from 20 pt, and of Verdana and Aptos from 24 pt, is a pixel off, and with it
+  the text at the bottom of the row (0.7 to 1.8 pt). Rows of italic Arial are a pixel higher at 14 and 24 pt in Excel, those of bold
+  Arial and Times at 32 and 36 pt one or two.
+- An oblique text in another size than 11 pt stands up to 2 pt away, and one that wraps goes on one line: Excel breaks it where the
+  height of the row allows, letter by letter in an automatic row (not in the corpus).
 - The circular references of files/xls/b-book and sheet/values/b-book move on at every calculation.
 
 ## Formulas (`calc/`)

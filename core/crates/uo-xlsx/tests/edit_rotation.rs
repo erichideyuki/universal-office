@@ -93,13 +93,16 @@ fn a_rotated_style_is_not_shared_with_a_straight_one() {
 #[test]
 fn wrapped_and_formula_text_also_grow_their_row() {
     let mut s = Session::new_blank(opts(), RandomSource::seeded(7)).unwrap();
-    // wrapped text is still drawn turned on one line: the row holds the turned box, not the wrapped lines
+    // a text straight up that wraps goes on as many lines as fit side by side in the column, two here, and the row is as high as
+    // the longer one: 38 px in Excel (`sheet/cells/turned-wrap-*` of the conformance corpus)
     s.set_cell_value(2, 2, &u("Total geral"));
     s.select_range("B2").unwrap();
     s.set_alignment(AlignChange { wrap_text: Some(true), ..AlignChange::default() });
-    let wrapped = s.row_height_pt(2);
     rotate(&mut s, 90.0);
-    assert!(s.row_height_pt(2) > wrapped * 1.5, "{wrapped} -> {}", s.row_height_pt(2));
+    assert_eq!(s.row_height_pt(2), 28.5);
+    // without the wrap it is on one line
+    s.set_alignment(AlignChange { wrap_text: Some(false), ..AlignChange::default() });
+    assert!(s.row_height_pt(2) > 50.0, "{}", s.row_height_pt(2));
     // a column of text formulas (one style, one kind: the fit's fast path) turned up
     for row in 4..=6 {
         s.set_cell_value(3, row, &u("=\"Total \"&ROW()"));

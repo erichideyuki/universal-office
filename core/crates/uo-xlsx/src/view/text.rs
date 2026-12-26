@@ -3,7 +3,7 @@
 //! with `uo_jsnum::math` for the JS functions.
 
 use uo_jsnum::conv::to_uint32;
-use uo_jsnum::math::{abs, ceil, cos, floor, max, min, round, sin};
+use uo_jsnum::math::{abs, ceil, cos, floor, max, round, sin};
 use uo_render::slides::Baseline;
 
 use super::out::Out;
@@ -66,6 +66,9 @@ pub struct TextArgs<'a, 'b> {
     pub indent: f64,
     pub indent_px: f64,
     pub rotation: f64,
+    /// `SheetRules::ts_fit_ignores_rotation`: only texts are turned, on one line. In Excel a number turns too, and a text straight
+    /// up or down that wraps goes on several lines side by side, for which the row is fitted (`grid::fit`).
+    pub turned_as_text: bool,
     pub color: u32,
     pub underline: Option<Underline>,
     pub strike: bool,
@@ -263,7 +266,7 @@ pub fn paint_cell_text(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '
     o.fill_style_sym(a.color);
     o.text_baseline(Baseline::Alphabetic);
 
-    if a.rotation != 0.0 && a.kind == CellKind::Text {
+    if a.rotation != 0.0 && (a.kind == CellKind::Text || !a.turned_as_text && !ct.hashes) {
         paint_rotated(o, sc, a, box_l, box_r, a.rotation, rtl);
         return;
     }
@@ -434,33 +437,54 @@ fn paint_rotated(o: &mut Out<'_>, sc: &mut TextScratch, a: &TextArgs<'_, '_>, bo
         o.restore();
         return;
     }
+    let mut lines = std::mem::take(&mut sc.lines);
+    lines.clear();
+    let upright = rot == 90.0 || rot == 180.0;
+    if a.wrap && upright && !a.turned_as_text {
+        // no more lines than the column shows
+        let most = to_uint32(ceil(a.w / max(1.0, a.line_h)) + 1.0) as usize;
+        wrap_lines(&f.m, &ct.text, max(1.0, a.h - cell_margin_px(f.ppem)), most, &mut lines);
+    }
+    if lines.len() < 2 {
+        lines.clear();
+        lines.push((0, u32::try_from(ct.text.len()).unwrap_or(u32::MAX)));
+    }
     let deg = if rot <= 90.0 { rot } else { -(rot - 90.0) };
     let rad = (-deg * std::f64::consts::PI) / 180.0;
-    let big_w = f.m.width(&ct.text, f64::INFINITY);
     let big_h = f64::from(f.ascent + f.descent);
     let (c, s) = (abs(cos(rad)), abs(sin(rad)));
-    let bw = big_w * c + big_h * s;
-    let bh = big_w * s + big_h * c;
-    let halign = if (rot == 90.0 || rot == 180.0) && matches!(a.halign, HAlign::None | HAlign::General) {
-        HA::Right
-    } else {
-        effective_halign(a.halign, a.kind)
-    };
-    let cx = if halign == HA::Right {
-        box_r - bw / 2.0
-    } else if halign == HA::Center {
-        (box_l + box_r) / 2.0
-    } else {
-        box_l + bw / 2.0
-    };
-    let cy = match a.valign {
-        VAlign::Top => a.top + 1.0 + bh / 2.0,
-        VAlign::Center => a.top + a.h / 2.0,
-        _ => a.top + a.h - 1.0 - bh / 2.0,
-    };
-    o.translate(cx, cy);
-    o.rotate(rad);
-    draw_text(o, sc, f, &ct.text, -big_w / 2.0, big_h / 2.0 - f64::from(f.descent), f64::NEG_INFINITY, f64::INFINITY, a.mirrored, rtl);
+    let halign = if upright && matches!(a.halign, HAlign::None | HAlign::General) { HA::Right } else { effective_halign(a.halign, a.kind) };
+    // the lines after the first one, side by side
+    let more = (lines.len() as f64 - 1.0) * a.line_h;
+    for (i, &(from, to)) in lines.iter().enumerate() {
+        let line = ct.text.get(from as usize..to as usize).unwrap_or(&[]);
+        let big_w = f.m.width(line, f64::INFINITY);
+        let bw = big_w * c + big_h * s;
+        let bh = big_w * s + big_h * c;
+        let cx = if halign == HA::Right {
+            box_r - more - bw / 2.0
+        } else if halign == HA::Center {
+            (box_l + box_r - more) / 2.0
+        } else {
+            box_l + bw / 2.0
+        };
+        // the first line is at the left of a text that goes up, at the right of one that goes down
+        let cx = if rot <= 90.0 { cx + i as f64 * a.line_h } else { cx + more - i as f64 * a.line_h };
+        let cy = match a.valign {
+            VAlign::Top => a.top + 1.0 + bh / 2.0,
+            VAlign::Center => a.top + a.h / 2.0,
+            _ => a.top + a.h - 1.0 - bh / 2.0,
+        };
+        if more > 0.0 {
+            o.save();
+        }
+        o.translate(cx, cy);
+        o.rotate(rad);
+        draw_text(o, sc, f, line, -big_w / 2.0, big_h / 2.0 - f64::from(f.descent), f64::NEG_INFINITY, f64::INFINITY, a.mirrored, rtl);
+        if more > 0.0 {
+            o.restore();
+        }
+    }
+    sc.lines = lines;
     o.restore();
-    let _ = min(0.0, 0.0);
 }
