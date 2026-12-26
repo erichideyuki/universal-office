@@ -39,7 +39,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         let shown = !cat_ax.is_some_and(|a| a.deleted);
         if office && shown {
             for c in cats.iter().take(n) {
-                lines.push(self.wrap_letters(c, &t, (outer.w - 22.0 * self.s) / 4.0));
+                lines.push(self.label_lines(c, &t, (outer.w - 22.0 * self.s) / 4.0));
             }
             for l in lines.iter().flatten() {
                 widest = max(widest, self.measure(l, &t));
@@ -75,8 +75,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         };
         let max_div = if office {
             let vt = self.text(&[ax.map_or(&empty, |a| &a.tx_pr)]);
-            // (from the radius it would have without labels)
-            max(1.0, min(10.0, floor((min(outer.w, outer.h) / 2.0 - 17.0 * self.s) / (self.line_h(&vt) + self.lead(&vt)))))
+            // half of the frame, seven sixths of a line for each step (1.161 to 1.170 by 96 charts in four fonts: `radar-labels`,
+            // `radar-wide`, `radar-hold`, `radar-cut`)
+            max(1.0, min(10.0, floor(min(outer.w, outer.h) / 2.0 / (7.0 / 6.0 * (self.line_h(&vt) + self.lead(&vt))))))
         } else {
             8.0
         };

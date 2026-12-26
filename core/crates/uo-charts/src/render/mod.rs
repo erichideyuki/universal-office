@@ -246,9 +246,14 @@ pub fn set_wrap_prefetch(on: bool) {
     WRAP_PREFETCH.store(on, Ordering::Relaxed);
 }
 
-/// The lines of a label that is broken inside of its words, and the letters of a line, at most.
+/// The lines of a label of a pie or a radar, at most, whatever the height of the chart.
 const LABEL_LINES: usize = 32;
-const LINE_LETTERS: usize = 400;
+/// What the box of such a label takes over and under its lines, and beside them, together (pt): 2.65 to 3.0 and 5.87 to 5.99 by the numbers of
+/// `pie-wrap`, `pie-hold` and `pie-cut`.
+const LABEL_INSET: f64 = 2.8;
+const LABEL_SIDES: f64 = 5.93;
+/// What ends a label that was cut.
+const ELLIPSIS: &str = "\u{2026}";
 
 /// One painter of the chart.
 pub(crate) struct Renderer<'a, C: Canvas + ?Sized> {
@@ -531,40 +536,84 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         if self.rules().ts_layout { 0.0 } else { self.host.line_gap(&t.font) * t.sz * self.s }
     }
 
-    /// The lines of a label at most `max_w` wide: at its spaces, and inside of a word that is longer than a line.
-    pub fn wrap_letters(&mut self, text: &str, t: &ResolvedText, max_w: f64) -> Vec<String> {
-        let mut out = Vec::new();
-        let mut cur = String::new();
-        for word in text.split(' ') {
-            let cand = if cur.is_empty() { word.to_owned() } else { format!("{cur} {word}") };
-            if self.measure(&cand, t) <= max_w {
-                cur = cand;
-                continue;
+    /// The width of each letter of `text` by itself. What a line has room for is found by adding these up: the widths of longer and
+    /// longer beginnings would each be another question to the host, and past `MAX_ROUNDS` of them the slide is not drawn. The sum is the
+    /// width of the text where nothing is kerned, as PowerPoint has it here.
+    pub fn letter_widths(&mut self, text: &str, t: &ResolvedText) -> HashMap<char, f64> {
+        let mut out = HashMap::new();
+        for c in text.chars() {
+            if !out.contains_key(&c) {
+                out.insert(c, self.measure(c.encode_utf8(&mut [0; 4]), t));
             }
-            if !cur.is_empty() {
-                out.push(std::mem::take(&mut cur));
-            }
-            let mut rest = word;
-            while out.len() < LABEL_LINES && self.measure(rest, t) > max_w {
-                // a letter at least
-                let ends: Vec<usize> = rest.char_indices().map(|(i, _)| i).skip(1).take(LINE_LETTERS).collect();
-                let (mut lo, mut hi) = (0, ends.len());
-                while hi - lo > 1 {
-                    let mid = (lo + hi) / 2;
-                    let head = ends.get(mid).and_then(|e| rest.get(..*e)).unwrap_or_default();
-                    if self.measure(head, t) <= max_w { lo = mid } else { hi = mid }
+        }
+        out
+    }
+
+    /// The lines of a label of a pie or a radar, at most `max_w` wide: broken at its spaces, after its hyphens and inside of a word
+    /// that is longer than a line. The box of a label is half as high as the chart at most: what does not fit is left out and
+    /// the last line ends with `…` (`pie-cut`: 57 labels in four fonts; a radar has less room beside its corners, `radar-cut`).
+    pub fn label_lines(&mut self, text: &str, t: &ResolvedText, max_w: f64) -> Vec<String> {
+        let line_h = self.line_h(t) + self.lead(t);
+        let most = max(1.0, min(LABEL_LINES as f64, floor((self.area.h / 2.0 - LABEL_INSET * self.s) / line_h))) as usize;
+        let wide = self.letter_widths(text, t);
+        let of = |c: char| wide.get(&c).copied().unwrap_or(0.0);
+        let mut out: Vec<String> = Vec::new();
+        let (mut cur, mut cur_w) = (String::new(), 0.0);
+        for (k, word) in text.split(' ').enumerate() {
+            for (n, part) in word.split_inclusive('-').chain(word.is_empty().then_some("")).enumerate() {
+                let part_w: f64 = part.chars().map(of).sum();
+                let gap = if n == 0 && k > 0 && !cur.is_empty() { of(' ') } else { 0.0 };
+                if cur_w + gap + part_w <= max_w || (cur.is_empty() && part.is_empty()) {
+                    if gap > 0.0 {
+                        cur.push(' ');
+                    }
+                    cur.push_str(part);
+                    cur_w += gap + part_w;
+                    continue;
                 }
-                let Some((head, tail)) = ends.get(lo).and_then(|e| rest.split_at_checked(*e)) else { break };
-                out.push(head.to_owned());
-                rest = tail;
-            }
-            cur = rest.to_owned();
-            if out.len() >= LABEL_LINES {
-                return out;
+                if !cur.is_empty() {
+                    out.push(std::mem::take(&mut cur));
+                    cur_w = 0.0;
+                }
+                for c in part.chars() {
+                    // (a letter at least)
+                    if !cur.is_empty() && cur_w + of(c) > max_w {
+                        out.push(std::mem::take(&mut cur));
+                        cur_w = 0.0;
+                    }
+                    if out.len() >= most {
+                        break;
+                    }
+                    cur.push(c);
+                    cur_w += of(c);
+                }
+                if out.len() >= most {
+                    return self.ended(out, most, t, &wide, max_w);
+                }
             }
         }
         out.push(cur);
         out
+    }
+
+    /// The first `most` lines of a longer label, with the sign that says so.
+    fn ended(&mut self, mut lines: Vec<String>, most: usize, t: &ResolvedText, wide: &HashMap<char, f64>, max_w: f64) -> Vec<String> {
+        lines.truncate(most);
+        if let Some(last) = lines.last_mut() {
+            let mut w = self.measure(ELLIPSIS, t);
+            let mut end = 0;
+            for (i, c) in last.char_indices() {
+                w += wide.get(&c).copied().unwrap_or(0.0);
+                if w > max_w {
+                    break;
+                }
+                end = i + c.len_utf8();
+            }
+            last.truncate(end);
+            last.truncate(trim_end(last).len());
+            last.push_str(ELLIPSIS);
+        }
+        lines
     }
 
     /// `drawLines(lines, t, cx, cy, align, rot)`: lines centred on (cx, cy), rotated by `rot` degrees.

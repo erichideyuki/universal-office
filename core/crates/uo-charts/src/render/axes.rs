@@ -15,6 +15,7 @@ use uo_jsnum::sort::js_sort_by;
 use uo_jsnum::text::trim_end;
 use uo_numfmt::{FormatOptions, Value, builtin_format_code, format_value};
 
+use super::ELLIPSIS;
 use super::util::{GENERAL, PERCENT, array_len, mix_white_hex, pick_fmt, rank, scale_rgb, to_ix, units};
 use super::{LayoutCall, PAD_B_AXES, PAD_L, PAD_R, PAD_T, R, Renderer, ValLabel, is_short_date, merge_line, truthy_f};
 use crate::color::rgba;
@@ -57,13 +58,11 @@ pub(super) const NO_SCALE: &str = "Cannot read properties of undefined (reading 
 /// A wall or the floor of the 3D box: its shape properties, its corners and its shade.
 type Plane<'p> = (Option<&'p ShapeProps>, [(f64, f64); 4], f64);
 
-/// A point of a chart in px.
 /// The part of a line that turned labels count with when the steps of the value axis are chosen, before their length is known
-/// (0.8 to 0.9 by the numbers of `cat-cut` and `density-v`).
-const TURNED_LINE: f64 = 0.85;
-/// What ends a label that was cut.
-const ELLIPSIS: &str = "\u{2026}";
+/// (0.9 to 0.91 by the numbers of `cat-cut`, `density-v` and `cut-hold`).
+const TURNED_LINE: f64 = 0.9;
 
+/// A point of a chart in px.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct P {
     pub x: f64,
@@ -581,14 +580,16 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                 continue;
             }
             // the most letters that leave room for the sign
-            let ends: Vec<usize> = c.char_indices().map(|(i, _)| i).collect();
-            let (mut lo, mut hi) = (0, ends.len());
-            while hi - lo > 1 {
-                let mid = (lo + hi) / 2;
-                let head = ends.get(mid).and_then(|e| c.get(..*e)).unwrap_or_default();
-                if self.measure(head, t) + sign <= most { lo = mid } else { hi = mid }
+            let wide = self.letter_widths(c, t);
+            let (mut end, mut head_w) = (0, sign);
+            for (i, l) in c.char_indices() {
+                head_w += wide.get(&l).copied().unwrap_or(0.0);
+                if head_w > most {
+                    break;
+                }
+                end = i + l.len_utf8();
             }
-            let (head, rest) = ends.get(lo).and_then(|e| c.split_at_checked(*e)).unwrap_or(("", c));
+            let (head, rest) = c.split_at_checked(end).unwrap_or(("", c));
             let word = if rest.starts_with(' ') { None } else { head.rfind(' ').and_then(|i| head.get(..i)) };
             let head = trim_end(word.unwrap_or(head));
             longest = max(longest, self.measure(head, t));

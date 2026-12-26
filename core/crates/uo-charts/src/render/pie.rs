@@ -192,12 +192,12 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 let pos: &str = eff.pos.as_deref().unwrap_or(if g.kind == GroupKind::Doughnut { "ctr" } else { "bestFit" });
                 // box with a size (c15:layout): the text wraps in its width
                 let box_w = pd.and_then(|p| p.size).map_or(0.0, |sz| sz.0 * self.area.w - 6.0 * s);
-                // PowerPoint gives a label a fifth of the width of the chart (`pie-wrap`)
+                // PowerPoint gives a label a fifth of the width of the chart (`pie-wrap`) and half of its height (`pie-cut`)
                 let fifth = !self.rules().ts_layout && !self.p.profile.excel && tilt == 1.0 && matches!(pos, "outEnd" | "inEnd" | "ctr");
                 let lines: Vec<String> = if fifth && box_w <= 0.0 {
                     let mut v = Vec::new();
                     for l in txt.split('\n') {
-                        v.extend(self.wrap_letters(l, &t, 0.2 * self.area.w - 6.2 * s));
+                        v.extend(self.label_lines(l, &t, 0.2 * self.area.w - super::LABEL_SIDES * s));
                     }
                     v
                 } else if box_w > 0.0 {

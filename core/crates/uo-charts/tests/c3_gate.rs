@@ -361,3 +361,90 @@ fn m2_soak_over_every_family() {
     drop(s);
     assert_eq!(thread_stats().live, base);
 }
+
+/// Labels that are broken or cut inside of a word: how long they are must not decide how many times the host is asked, for past
+/// `MAX_ROUNDS` a slide is not drawn at all.
+#[test]
+fn long_labels_need_few_rounds() {
+    let (words, one) = ("Receita operacional ".repeat(30), "Pneumoultramicroscopicossilicovulcanoconiótico".repeat(12));
+    let cats: String = [words.trim(), &one, "um", "dois três", &one[1..]]
+        .iter()
+        .enumerate()
+        .map(|(i, c)| format!("<c:pt idx=\"{i}\"><c:v>{c}</c:v></c:pt>"))
+        .collect();
+    let vals: String = (0..5).map(|i| format!("<c:pt idx=\"{i}\"><c:v>{}</c:v></c:pt>", i + 1)).collect();
+    let labels = "<c:dLbls><c:dLblPos val=\"outEnd\"/><c:showLegendKey val=\"0\"/><c:showVal val=\"0\"/><c:showCatName val=\"1\"/>\
+        <c:showSerName val=\"0\"/><c:showPercent val=\"0\"/><c:showBubbleSize val=\"0\"/></c:dLbls>";
+    let ser = |labels: &str| {
+        format!(
+            "<c:ser><c:idx val=\"0\"/><c:order val=\"0\"/>{labels}<c:cat><c:strRef><c:f>a</c:f><c:strCache><c:ptCount val=\"5\"/>{cats}\
+             </c:strCache></c:strRef></c:cat><c:val><c:numRef><c:f>b</c:f><c:numCache><c:ptCount val=\"5\"/>{vals}</c:numCache></c:numRef>\
+             </c:val></c:ser>"
+        )
+    };
+    let axes = |tx: &str| {
+        format!(
+            "<c:catAx><c:axId val=\"1\"/><c:scaling/><c:delete val=\"0\"/><c:axPos val=\"b\"/>{tx}<c:crossAx val=\"2\"/></c:catAx>\
+             <c:valAx><c:axId val=\"2\"/><c:scaling/><c:delete val=\"0\"/><c:axPos val=\"l\"/><c:crossAx val=\"1\"/></c:valAx>"
+        )
+    };
+    let turned = "<c:txPr><a:bodyPr rot=\"-2700000\"/><a:p><a:pPr><a:defRPr sz=\"1000\"/></a:pPr></a:p></c:txPr>";
+    let ids = "<c:axId val=\"1\"/><c:axId val=\"2\"/>";
+    for plot in [
+        format!("<c:radarChart><c:radarStyle val=\"marker\"/>{}{ids}</c:radarChart>{}", ser(""), axes("")),
+        format!("<c:barChart><c:barDir val=\"col\"/>{}{ids}</c:barChart>{}", ser(""), axes(turned)),
+        format!("<c:barChart><c:barDir val=\"col\"/>{}{ids}</c:barChart>{}", ser(""), axes("")),
+        format!("<c:pieChart>{}</c:pieChart>", ser(labels)),
+    ] {
+        let xml = format!(
+            "<c:chartSpace xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" \
+             xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><c:chart><c:autoTitleDeleted val=\"1\"/><c:plotArea><c:layout/>\
+             {plot}</c:plotArea></c:chart></c:chartSpace>"
+        );
+        let cs = parsed(&[xml]).remove(0);
+        let host = PlainHost { format: Some(FileFormat::Modern), shapes: None };
+        let p = EmitParams { rules: uo_charts::rules::ChartRules::default(), ..params(R, 4.0 / 3.0, full(), true) };
+        let known: RefCell<HashSet<ChartMeasureKey>> = RefCell::new(HashSet::new());
+        let mut rounds = 0;
+        loop {
+            let reqs = match emit_chart(&cs, &host, &p, &Asked(&known), &mut NullCanvas) {
+                Err(ChartError::NeedMeasures(reqs)) => reqs,
+                r => break r.unwrap(),
+            };
+            rounds += 1;
+            assert!(rounds <= 8, "{}: too many rounds", plot.get(..14).unwrap());
+            known.borrow_mut().extend(reqs.iter().map(key));
+        }
+        println!("{}: {rounds} rounds", plot.get(..14).unwrap());
+    }
+}
+
+type ChartMeasureKey = (Option<String>, u64);
+
+fn key(r: &ChartMeasureReq) -> ChartMeasureKey {
+    match r {
+        ChartMeasureReq::Width { size_px, text, .. } => (Some(text.to_string()), size_px.to_bits()),
+        ChartMeasureReq::FontBox { size_px, .. } => (None, size_px.to_bits()),
+        ChartMeasureReq::Image { .. } => (None, 0),
+    }
+}
+
+/// [`Synth`], of what was asked before.
+struct Asked<'a>(&'a RefCell<HashSet<ChartMeasureKey>>);
+
+impl ChartMeasure for Asked<'_> {
+    fn width(&self, face: &ChartFace, size_px: f64, text: &str) -> Option<f64> {
+        self.0.borrow().get(&(Some(text.to_owned()), size_px.to_bits()))?;
+        Synth { hostile: 0 }.width(face, size_px, text)
+    }
+    fn font_box(&self, face: &ChartFace, size_px: f64) -> Option<FontBox> {
+        self.0.borrow().get(&(None, size_px.to_bits()))?;
+        Synth { hostile: 0 }.font_box(face, size_px)
+    }
+    fn has_font_bounding_box(&self) -> bool {
+        true
+    }
+    fn image(&self, _: BlipKey) -> Option<Option<ChartImageInfo>> {
+        Some(None)
+    }
+}
