@@ -8,7 +8,7 @@ use std::rc::Rc;
 use uo_jsnum::math::{abs, atan2, hypot, max, min, round, sqrt};
 use uo_opc::flate::inflate_zlib;
 
-use super::drawing::{Glyph, Kind, Object, Page, group, is_emoji, norm, style};
+use super::drawing::{Glyph, Kind, Object, Page, group, is_emoji, norm, off_page, style};
 use super::shape::{Area, Cell, GROUND, Pixels, Points, Shape, filled, inverse, is_box, picture, stroked};
 
 #[path = "../../../uo-pdf/tests/support/pdf_parse.rs"]
@@ -772,6 +772,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Page>, String> {
         let mut r = Reader { doc: &mut doc, page: Page::new(w, h), glyphs: Vec::new(), clipped: Vec::new(), after: (f64::NAN, f64::NAN) };
         r.run(&data, &res, state, 0)?;
         let (mut done, glyphs) = (r.page, r.glyphs);
+        done.off = off_page(&glyphs, w, h);
         done.lines = group(glyphs, w, h);
         for a in page.get("Annots").map(|a| a.arr().to_vec()).unwrap_or_default() {
             let a = doc.load(&a);

@@ -66,6 +66,8 @@ pub struct Page {
     pub links: Vec<([f64; 4], String)>,
     /// the emoji: PowerPoint's pictures; ours, from the middle of the first character to the one of the last
     pub emoji: Vec<[f64; 4]>,
+    /// ours: the room of the letters whose pen is off the page, which are in no line though some of their ink may show
+    pub off: Vec<[f64; 4]>,
 }
 
 /// The paint of a character that PowerPoint draws as shapes: its text is there, its colour is not.
@@ -362,6 +364,27 @@ pub fn turn(a: f64) -> (f64, f64) {
     (cos(a * PI / 180.0), sin(a * PI / 180.0))
 }
 
+/// Whether the pen of a glyph is on the page.
+fn on_page(g: &Glyph, w: f64, h: f64) -> bool {
+    (-1.0..=w + 1.0).contains(&g.at.0) && (-1.0..=h + 1.0).contains(&g.at.1)
+}
+
+/// The room of the letters that [`group`] leaves out.
+pub fn off_page(glyphs: &[Glyph], w: f64, h: f64) -> Vec<[f64; 4]> {
+    let room = |g: &Glyph| {
+        let (c, d) = turn(g.angle);
+        // up to the accents and down to the tails, on both sides of the pen
+        [(g.at, 1.0), (g.at, -0.3), (g.end, 1.0), (g.end, -0.3)].into_iter().fold(
+            [f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY],
+            |b, ((x, y), up)| {
+                let (x, y) = (x + up * g.size * d, y - up * g.size * c);
+                [min(b[0], x), min(b[1], y), max(b[2], x), max(b[3], y)]
+            },
+        )
+    };
+    glyphs.iter().filter(|g| !g.rest && !g.text.is_empty() && g.size >= 0.01 && !on_page(g, w, h)).map(room).collect()
+}
+
 /// Glyphs into lines: the ones near each other on a baseline, left to right (`lines` of the extractor).
 pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
     let mut open: Vec<Open> = Vec::new();
@@ -380,7 +403,7 @@ pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
             }
             continue;
         }
-        if g.text.is_empty() || g.size < 0.01 || !(-1.0..=w + 1.0).contains(&x) || !(-1.0..=h + 1.0).contains(&y) {
+        if g.text.is_empty() || g.size < 0.01 || !on_page(&g, w, h) {
             continue;
         }
         let angle = if min(g.angle, 360.0 - g.angle) < 0.05 { 0.0 } else { g.angle };

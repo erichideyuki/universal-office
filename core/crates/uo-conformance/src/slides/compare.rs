@@ -154,6 +154,13 @@ impl Tally {
         let (mut p, mut o) = (p.clone(), o.clone());
         regroup(&mut p, &mut o);
         self.outlined(&mut p, &mut o);
+        // the ink of a letter that PowerPoint outlines and whose pen is off the page: ours is a letter there, in no line either
+        let edge = |b: &[f64; 4]| b[0] < 0.02 || b[1] < 0.02 || b[2] > p.w - 0.02 || b[3] > p.h - 0.02;
+        let within =
+            |b: &[f64; 4], r: &[f64; 4]| b[0] >= r[0] - SPECK && b[1] >= r[1] - SPECK && b[2] <= r[2] + SPECK && b[3] <= r[3] + SPECK;
+        let count = p.objects.len();
+        p.objects.retain(|f| f.kind == Kind::Image || !edge(&f.b) || !o.off.iter().any(|r| within(&f.b, r)));
+        self.in_part |= p.objects.len() < count;
         let o = &o;
         let (of_p, _) = twins(&p, o);
         let words: Vec<Vec<char>> = o.lines.iter().map(|b| b.text.chars().collect()).collect();
