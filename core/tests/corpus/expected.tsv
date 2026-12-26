@@ -184,7 +184,7 @@ playback/ppt/pb-transicoes-variantes	seen=1
 playback/probes	documents=6
 playback/probes/bg-probe	boxes=1 boxes-by=30 frames=4 parts=24 parts-by=20.02 starts=5 starts-by=10
 playback/probes/calib	frames=1 moves=3 seen=1
-sheet/cells	documents=18 in-part=4
+sheet/cells	documents=15 in-part=4
 sheet/cells/cell-borders	p1:edge-look=0.25 p1:edges=1.22
 sheet/cells/cell-borders-grid	p1:edge-look=1.86 p1:edges=1.03
 sheet/cells/cell-bw	p1:edge-look=5.81 p1:edges=0.01

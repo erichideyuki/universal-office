@@ -79,6 +79,7 @@ pub fn office_face(family: &str, bold: bool, italic: bool) -> Option<&'static Of
     OFFICE_FACES.iter().find(|f| f.style == style && f.vertical.family == family)
 }
 
+#[expect(clippy::too_many_arguments, reason = "a row of the table")]
 const fn face(
     vertical: OfficeVertical,
     style: u8,

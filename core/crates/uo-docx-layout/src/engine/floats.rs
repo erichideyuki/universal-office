@@ -1290,12 +1290,13 @@ impl Engine {
                 y = jm::max(y, y_origin);
             }
             // out of the cell: it stands where the table would have begun, and the table makes room for it (`engine/tables.rs`)
-            if out_cell && let Some(row) = self.out_cell.row.filter(|_| !cx.opts.ts_table_borders) {
-                if let Some(a) = anchor.filter(|a| wrapping(&a.wrap)) {
-                    let fb = Self::float_box(false, a, None, swaps_box(float_rot(run)), x, y - y_origin + cm_t.unwrap_or(0.0), w, h);
-                    self.out_cell.boxes.insert(rk, (row, fb));
-                    y -= self.out_cell.moved;
-                }
+            if out_cell
+                && let Some(row) = self.out_cell.row.filter(|_| !cx.opts.ts_table_borders)
+                && let Some(a) = anchor.filter(|a| wrapping(&a.wrap))
+            {
+                let fb = Self::float_box(false, a, None, swaps_box(float_rot(run)), x, y - y_origin + cm_t.unwrap_or(0.0), w, h);
+                self.out_cell.boxes.insert(rk, (row, fb));
+                y -= self.out_cell.moved;
             }
             if let Some(tf) = &tb_final {
                 let (bx, by) = (x, y);
