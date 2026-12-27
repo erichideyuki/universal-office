@@ -47,9 +47,11 @@ fn prefixed_main_namespace_and_bom() {
     assert_eq!(b.store.cell_value(SheetIx(0), 1, 2), Ok(Scalar::Num(7.0)));
     assert_eq!(b.sheets[0].as_ref().unwrap().merges, ["A1:B1"]);
     let f = b.frames[0].as_ref().unwrap();
-    assert_eq!(&*f.data_name, "x:sheetData");
-    assert!(f.suffix.starts_with("<x:mergeCells>"));
-    assert!(f.prefix.ends_with("<x:sheetPr/>"));
+    // the frame a save edits has no prefix (`unprefix.rs`)
+    let p = if cfg!(any(feature = "save", feature = "export")) { "" } else { "x:" };
+    assert_eq!(&*f.data_name, format!("{p}sheetData"));
+    assert!(f.suffix.starts_with(&format!("<{p}mergeCells>")));
+    assert!(f.prefix.ends_with(&format!("<{p}sheetPr/>")));
 }
 
 #[test]

@@ -22,6 +22,9 @@ change (`cargo conformance`, `core/tests/corpus/README.md`). The differences the
   VDB, the distributions, CONVERT and others) give the value of Excel to its last digit in most cases, and #NUM! or #VALUE!
   where it does. FORECAST.ETS and its family use the model of Excel: the same forecasts, intervals and statistics for the same
   season, months and years by the calendar; the detected season is the one of Excel in nine of ten noisy series.
+- **Sheet, saving**: a workbook whose parts carry a namespace prefix (`<x:worksheet>`, `<x:sheetData>`), as the Open XML SDK writes
+  them, is saved after an edit; it opened and took edits, and saving failed. The parts that are edited lose the prefix (the same XML
+  for Excel), the others are copied as they are.
 - **Slides**: text (line pitch, autofit, columns, tabs, hanging punctuation, stacked and vertical text), colours, gradients,
   compound and dashed lines, table borders, charts (axis steps, labels, markers, pies), and the playback of effects and
   transitions as PowerPoint; `.ppt` pictures of text and groups. Thai breaks between words; the language of a run decides its

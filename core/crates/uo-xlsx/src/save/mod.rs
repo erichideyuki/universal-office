@@ -175,7 +175,7 @@ pub fn save(book: &mut Book, req: &SaveRequest<'_>) -> Result<Saved, SaveError> 
         }
         let Some(part) = book.pkg.find_name(&frame.part).map(str::to_owned) else { continue };
         if frame.data_name.as_ref() != "sheetData" {
-            // the TS's `<sheetData[\s/>]` does not match a prefixed element: it throws
+            // the frame has no prefix (`unprefix`): a `<sheetData>` that declares another default namespace
             return Err(SaveError::Frame("worksheet without <sheetData> (prefixed element)"));
         }
         let edits = FrameEdits { merges: req.merge_dirty.contains(&i), sheet_view: req.view_dirty.contains(&i) };
@@ -185,7 +185,7 @@ pub fn save(book: &mut Book, req: &SaveRequest<'_>) -> Result<Saved, SaveError> 
     }
     // formats applied by the entries: new xfs in styles.xml
     if let Some(pool) = req.pool
-        && let Some(styles) = book.pkg.find_text("xl/styles.xml")?.map(std::borrow::Cow::into_owned)
+        && let Some(styles) = crate::unprefix::part_for_edit(&book.pkg, "xl/styles.xml")?
     {
         let patched = pool.patch(&book.styles, &styles)?;
         if patched != styles {

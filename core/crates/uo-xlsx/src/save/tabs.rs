@@ -20,7 +20,7 @@ const WORKBOOK: &str = "xl/workbook.xml";
 const WORKBOOK_RELS: &str = "xl/_rels/workbook.xml.rels";
 
 fn text(pkg: &Package, name: &str) -> Result<Option<String>, SaveError> {
-    Ok(pkg.find_text(name).map_err(SaveError::Opc)?.map(std::borrow::Cow::into_owned))
+    Ok(crate::unprefix::part_for_edit(pkg, name)?)
 }
 
 /// The tag with attribute `name` set to `value` (added before the end of the tag when absent) or removed (`None`).

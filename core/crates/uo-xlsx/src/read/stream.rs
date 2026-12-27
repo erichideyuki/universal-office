@@ -996,6 +996,9 @@ pub fn read_sheet(
         })
         .collect();
     store.set_col_styles(sheet, &defs).map_err(|e| calc_err(&e))?;
+    // the save edits the text of the frame: without the prefix of the elements (`<x:sheetData>`, the Open XML SDK)
+    #[cfg(any(feature = "save", feature = "export"))]
+    let (prefix_text, suffix_text, sd_name) = unprefixed_frame(prefix_text, suffix_text, sd_name, &sd_attrs);
     let frame = SheetFrame {
         part: part.into(),
         prefix: prefix_text.into_boxed_str(),
@@ -1006,6 +1009,21 @@ pub fn read_sheet(
         data_self_closing: sd_self,
     };
     Ok(SheetOutcome { frame, worksheet, cells, dropped, repaired })
+}
+
+/// The text around a `<sheetData>`, and its name, without the prefix of the SpreadsheetML elements.
+#[cfg(any(feature = "save", feature = "export"))]
+fn unprefixed_frame(prefix: String, suffix: String, name: Vec<u8>, attrs: &[u8]) -> (String, String, Vec<u8>) {
+    let Some(mut u) = crate::unprefix::Unprefixer::of(&prefix) else { return (prefix, suffix, name) };
+    let Some(head) = u.feed(&prefix) else { return (prefix, suffix, name) };
+    if name.is_empty() {
+        return (head, suffix, name);
+    }
+    let tag = u.feed(&format!("<{}{}/>", String::from_utf8_lossy(&name), String::from_utf8_lossy(attrs)));
+    let (Some(tag), Some(tail)) = (tag, u.feed(&suffix)) else { return (prefix, suffix, name) };
+    let bare = name.iter().rposition(|b| *b == b':').map_or(&name[..], |i| &name[i + 1..]);
+    let name = if tag.as_bytes().get(1..).is_some_and(|t| t.starts_with(bare)) { bare.to_vec() } else { name.clone() };
+    (head, tail, name)
 }
 
 /// After an Excel-rules load: the only non-ascending elements left are repeated `<row r>` elements (merged, their later

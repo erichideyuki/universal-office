@@ -34,7 +34,8 @@ pub struct SheetFrame {
     /// Text after `</sheetData>` (or after the self-closing `<sheetData/>`); empty when the part has no
     /// `<sheetData>`.
     pub suffix: Box<str>,
-    /// The qualified name of the `<sheetData>` element as written (`sheetData`, `x:sheetData`).
+    /// The qualified name of the `<sheetData>` element: `sheetData`; with a prefix (`x:sheetData`) only without the
+    /// features `save` and `export`, whose frames have none (`unprefix.rs`).
     pub data_name: Box<str>,
     /// The raw attribute text of its start tag (usually empty).
     pub data_attrs: Box<str>,

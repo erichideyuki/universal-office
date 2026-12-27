@@ -16,9 +16,9 @@ const CT: &str = "[Content_Types].xml";
 const REL_NS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 const METADATA_CT: &str = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml";
 
-/// `getPartText(path)` (case-insensitive name fallback, as `XlsxPackage.caseless`).
+/// `getPartText(path)` (case-insensitive name fallback, as `XlsxPackage.caseless`), its elements without a prefix.
 fn text(pkg: &Package, name: &str) -> Result<Option<String>, SaveError> {
-    Ok(pkg.find_text(name)?.map(std::borrow::Cow::into_owned))
+    Ok(crate::unprefix::part_for_edit(pkg, name)?)
 }
 
 /// `setPartText` (the exact name; a new one goes last).

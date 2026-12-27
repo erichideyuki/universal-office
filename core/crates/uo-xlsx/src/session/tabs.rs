@@ -262,7 +262,7 @@ impl Session {
         self.check_structure()?;
         let active = self.active_sheet().unwrap_or(si);
         self.rebuild(active, true, false, |p| {
-            let Some(x) = p.find_text(&part).map_err(SaveError::Opc)?.map(std::borrow::Cow::into_owned) else { return Ok(()) };
+            let Some(x) = crate::unprefix::part_for_edit(p, &part)? else { return Ok(()) };
             let out = pkg_tabs::set_tab_color(&x, rgb.as_deref())?;
             p.set_part_text(part.as_str(), out);
             Ok(())

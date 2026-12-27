@@ -825,7 +825,8 @@ fn chart_root(xml: &str, cells: &Cells<'_>) -> Option<Document> {
 /// `chartFileFormat`: `docProps/app.xml` `AppVersion` ≤ 12 → Excel 2007 (`Mso2007`), else the modern meaning.
 fn file_format(book: &Book) -> FileFormat {
     let app = book.pkg.find_text("docProps/app.xml").ok().flatten().map(std::borrow::Cow::into_owned).unwrap_or_default();
-    let v = app.find("<AppVersion>").map(|i| &app[i + 12..]).and_then(|r| r.find('<').map(|j| &r[..j]));
+    let v =
+        app.find("<AppVersion>").or_else(|| app.find(":AppVersion>")).map(|i| &app[i + 12..]).and_then(|r| r.find('<').map(|j| &r[..j]));
     let major = v.map_or(f64::NAN, |s| uo_jsnum::parse::parse_int(uo_jsnum::text::trim(s), 10));
     if major.is_finite() && major <= 12.0 { FileFormat::Mso2007 } else { FileFormat::Modern }
 }

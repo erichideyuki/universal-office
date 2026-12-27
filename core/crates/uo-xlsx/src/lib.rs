@@ -42,6 +42,8 @@ pub mod rules;
 pub mod save;
 #[cfg(feature = "edit")]
 pub mod session;
+#[cfg(any(feature = "save", feature = "export"))]
+mod unprefix;
 /// The viewport display list of the Sheet viewer (frontier C4).
 #[cfg(feature = "view")]
 pub mod view;

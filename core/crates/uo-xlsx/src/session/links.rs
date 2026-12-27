@@ -214,7 +214,9 @@ impl Session {
         let opts = ParseOptions::default();
         let kept: Vec<String> = keep.iter().filter_map(|el| xl::link_rel_id(el).ok().flatten()).collect();
         let dropped: Vec<String> = gone.iter().filter_map(|el| xl::link_rel_id(el).ok().flatten()).collect();
-        let mut text = before.clone();
+        // edited without a prefix of its elements; `before` (the undo side) is the file's text
+        let read = crate::unprefix::part_for_edit(&self.book.pkg, &path).map_err(|_| LinkRefusal::Failed)?;
+        let mut text = read.clone();
         if let Some(t) = &text
             && dropped.iter().any(|d| !kept.contains(d))
         {
@@ -234,7 +236,7 @@ impl Session {
             text = Some(rels::add_rel(text.as_deref(), &rel, Insert::BeforeLastCloseTrimmed, limits).map_err(|_| LinkRefusal::Failed)?);
             id = Some(n);
         }
-        if text == before {
+        if text == read {
             return Ok((None, id));
         }
         Ok((Some((path, [before.map(String::into_boxed_str), text.map(String::into_boxed_str)])), id))

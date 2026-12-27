@@ -65,14 +65,23 @@ fn odd_frames_never_panic() {
 }
 
 #[test]
-fn prefixed_sheet_data_is_an_error_like_the_ts() {
-    let xml = "<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetData><x:row r=\"1\"><x:c r=\"A1\"><x:v>1</x:v></x:c></x:row></x:sheetData></x:worksheet>";
-    let mut b = book_of(xml, None);
-    assert!(saved_sheet(&mut b).is_err());
+fn prefixed_sheet_data_is_written_without_the_prefix() {
+    let ns = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    let xml = format!(
+        "<x:worksheet xmlns:x=\"{ns}\"><x:cols><x:col min=\"1\" max=\"1\" width=\"9\"/></x:cols><x:sheetData><x:row r=\"1\"><x:c r=\"A1\"><x:v>1</x:v></x:c></x:row></x:sheetData><x:pageMargins left=\"1\"/></x:worksheet>"
+    );
     // untouched, the part is copied as it was
+    let mut b = book_of(&xml, None);
     let saved = save(&mut b, &SaveRequest::default()).unwrap();
     let pkg = Package::open(&saved.bytes, &Limits::NATIVE, &OpenOptions::default()).unwrap();
     assert_eq!(pkg.part_text("xl/worksheets/sheet1.xml").unwrap().unwrap(), xml);
+    // the TS threw here; now the elements lose the prefix, in the same namespace
+    assert_eq!(
+        saved_sheet(&mut b).unwrap(),
+        format!(
+            "<worksheet xmlns=\"{ns}\" xmlns:x=\"{ns}\"><cols><col min=\"1\" max=\"1\" width=\"9\"/></cols><sheetData><row r=\"1\" spans=\"1:1\"><c r=\"A1\"><v>1</v></c></row></sheetData><pageMargins left=\"1\"/></worksheet>"
+        )
+    );
 }
 
 #[test]

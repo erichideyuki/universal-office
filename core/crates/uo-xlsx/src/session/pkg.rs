@@ -5,6 +5,7 @@ use uo_opc::package::{CaseFold, OpenOptions, SaveOptions};
 use uo_opc::{Limits, Package};
 
 use super::SessionError;
+use crate::unprefix::part_for_edit;
 
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
@@ -15,6 +16,7 @@ pub(super) fn opts() -> OpenOptions {
 }
 
 const XML_HEAD: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>"#;
+const REL_NS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 const NS: &str = r#"xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships""#;
 
 /// `blankXlsx({ sheetName })`: the minimal package with a complete `styles.xml` (Normal font Aptos Narrow 11).
@@ -71,9 +73,9 @@ fn numbers_after(s: &str, prefix: &str) -> Vec<f64> {
 pub(crate) fn add_sheet_part(bytes: &[u8], name: &str) -> Result<Vec<u8>, SessionError> {
     let to_err = |e: uo_opc::Error| SessionError::Save(crate::save::SaveError::Opc(e));
     let mut pkg = Package::open(bytes, &Limits::DEFAULT, &opts()).map_err(to_err)?;
-    let wb = pkg.find_text("xl/workbook.xml").map_err(to_err)?.map(std::borrow::Cow::into_owned).ok_or(SessionError::NoSheet)?;
+    let wb = part_for_edit(&pkg, "xl/workbook.xml").map_err(to_err)?.ok_or(SessionError::NoSheet)?;
     let rels_path = "xl/_rels/workbook.xml.rels";
-    let rels = pkg.find_text(rels_path).map_err(to_err)?.map(std::borrow::Cow::into_owned).unwrap_or_else(|| {
+    let rels = part_for_edit(&pkg, rels_path).map_err(to_err)?.unwrap_or_else(|| {
         format!("{XML_HEAD}<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"></Relationships>")
     });
     let mut k = 1;
@@ -157,7 +159,16 @@ pub(crate) fn add_sheet_part(bytes: &[u8], name: &str) -> Result<Vec<u8>, Sessio
     };
     let close_tag = format!("</{p}sheets>");
     let Some(close) = wb.find(&close_tag) else { return Err(SessionError::BadRef("workbook.xml sem <sheets>".to_owned())) };
-    let wb2 = format!("{}<{p}sheet name=\"{}\" sheetId=\"{sheet_id}\" {rp}:id=\"{rid}\"/>{}", &wb[..close], esc(name), &wb[close..]);
+    // the Open XML SDK declares `xmlns:r` on each `<sheet>`: the new one then needs its own
+    let bound = wb.find("workbook").and_then(|i| wb[i..].split('>').next()).is_some_and(|root| root.contains(&format!("xmlns:{rp}=")));
+    let decl = if bound {
+        String::new()
+    } else {
+        let own = format!(" xmlns:{rp}=\"");
+        let ns = wb.find(&own).and_then(|i| wb[i + own.len()..].split('"').next()).unwrap_or(REL_NS);
+        format!("{own}{ns}\"")
+    };
+    let wb2 = format!("{}<{p}sheet name=\"{}\" sheetId=\"{sheet_id}\"{decl} {rp}:id=\"{rid}\"/>{}", &wb[..close], esc(name), &wb[close..]);
     pkg.set_part_text("xl/workbook.xml", wb2);
     let rels_close = rels.rfind("</Relationships>").unwrap_or(rels.len());
     let rels2 = format!(
@@ -166,7 +177,7 @@ pub(crate) fn add_sheet_part(bytes: &[u8], name: &str) -> Result<Vec<u8>, Sessio
         &rels[rels_close..]
     );
     pkg.set_part_text(rels_path, rels2);
-    if let Some(ct) = pkg.find_text("[Content_Types].xml").map_err(to_err)?.map(std::borrow::Cow::into_owned)
+    if let Some(ct) = part_for_edit(&pkg, "[Content_Types].xml").map_err(to_err)?
         && !ct.contains(&format!("/xl/worksheets/sheet{k}.xml\""))
     {
         let at = ct.rfind("</Types>").unwrap_or(ct.len());
