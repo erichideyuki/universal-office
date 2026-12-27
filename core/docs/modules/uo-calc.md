@@ -832,7 +832,7 @@ family module; nothing in `shared/`, `functions/mod.rs` or another family change
 | `mod.rs` | `statistical.ts` bodies; the family's support: `sn` (`num` of `stats.ts` as a value), `an`/`ai` (`argNumber`/`argInt` of `v ?? null`), `absent`, `PLAIN`/`A_OPTS`, `walk` (`collectInto` as a stream, with the lane fast path for plain references), `collect`, `pairs` (`numericPairs` with the lane fast path, A4b-3), `xadd` (`xlAdd` with the exponent read from the bits, A4b-7), the typed order (`typed_cmp`, `select`, `typed_min/max`), `median_of`, `kth`, the percentiles, `modes`, SUBTOTAL/AGGREGATE dispatch |
 | `dist.rs` | `distributions.ts`: `nums` (stack array), `logical`, `opt_num`, `solve` (Brent, ≤ 500 steps), `quantile_pos` (≤ 3,000 doublings), the normal/lognormal, exponential/Weibull, gamma/χ², beta, t, F, binomial/negative binomial/hypergeometric/Poisson, CONFIDENCE, Z/T/F/CHISQ tests |
 | `regress.rs` | `regression.ts`: `moments`, the pair functions, `numeric_grid`, `least_squares` (Householder with pivoting, as the TS), `design`, LINEST/LOGEST (1 × (k+1) or 5 × (k+1)), TREND/GROWTH |
-| `ets.rs` | `ets.ts`: `build_series`, `detect_season`, `run`, `fit` (grid search), `prepare`, `forecast_at`/`value_at`, the four bodies |
+| `ets.rs` (Excel's model since 2026-12, below) | `ets.ts`: `build_series`, `detect_season`, `run`, `fit` (grid search), `prepare`, `forecast_at`/`value_at`, the four bodies |
 
 Tests: `src/functions/stats/*` unit tests (selection = full typed sort, also with `-0`/`+0`/NaN; `floor_log2` =
 `⌊Math.log2⌋` over every binade edge and 200,000 seeded doubles, `xadd` = A1's `xl_add`; the ETS and regression
@@ -2018,6 +2018,39 @@ one form that gives all of them; the numbers below are "bit for bit of asked". 0
   the days; the maturity has to be a coupon date.
 - COUPDAYS on basis 1 settled at the end of a month (760/760) has a period of its own. PRICE, YIELD and DURATION do not use it:
   their period is the days between the two coupons (`coupon_period`, 231 of 231 with the end of a month in most). SECOND, MINUTE and HOUR cut `x + ½ s` one after the other (96/96).
+
+## The ETS model of Excel (2026-12, the conformance corpus)
+
+`src/functions/stats/ets.rs`. Microsoft does not document it. Found by asking Excel 365 for about 8,000 series
+(`tools/excel-ets.ps1`): the states come back from the forecasts by running the smoothing backwards, the coefficients of the
+first states from impulses, a rule with a threshold from points bisected on its boundary and from their gradient. 8,422 series
+with the same season (lengths 2 to 260, seasons 0 to 52, amounts of 0.01 to 20,000) have the forecasts, the intervals and the
+statistics of Excel to 1E-9.
+
+- Smoothing: `e = y - (l + b + s)`, `l += b + αe`, `b += βe`, `s += γe`; β and γ are reported as they are used.
+- A season counts when `⌊0.7n⌋` is over it, else there is none. It is a whole number up to 8784.
+- First states, over the series lengthened to 3.5 cycles (of 2 without a season) by its first cycle along the mean slope of the
+  phases: the season is the mean distance from a moving average of two cycles, over three cycles at most; the trend the slope
+  of the rest; the level makes the first error 0.
+- The weights are the best of a fixed list (25 without a season, 39 with one) by the sum of the squares of the errors: one step
+  ahead over the first part, then one forecast over the rest. The rest is `min(⌊0.4n⌋, max(10, 2m))`, at least a fifth; none
+  up to 10 values. MASE, SMAPE, MAE and RMSE are of the rest, the scale of MASE is the mean change in the first part.
+- When the trends of the second half deviate by more than their mean, the last value and the first trend are the end states, and
+  β is reported as 0.001. Counted with `⌊n/2⌋` where an odd half has one more.
+- CONFINT: the normal quantile, the variance of all the errors, `1 + Σ(α + βj + γ[m | j])²`; a part of a step takes that part of
+  the next term; `#NUM!` up to the last date. A date in the past is on the forecast line drawn backwards, not a fitted value.
+- Dates at distances of months, quarters, half years or years go by the calendar: the same day of the month (past the end of a
+  short month, as DATE), a part of a step over its days. All 30 or 31 days apart is not a calendar. Otherwise the step is the
+  distance of more than half of the dates, or the shortest.
+- The season (AUTOPERIOD, Vlachos, Yu and Castelli 2005): the periodogram of the residual of the line, a tenth of each end tapered (R's
+  `spec.pgram`); from the strongest frequency down, those over the mean and with three cycles; the unbiased autocorrelation around
+  the period has to be a hill (two lines that share a point go up and down) and at least 0.45 at its top, a lag of 4 to 0.4n.
+  Else the strongest frequency when it is over `2 - 3/n` times the next, or, from a period of 6, over the mean and 2.5 standard
+  deviations. The thresholds are exact (points on the boundary); the edges of the window of the hill are not settled: points on
+  the boundary give `[⌊a⌋ - 1, ⌊b⌋ + 2]` around the midpoints a, b with lines of three points, the samples agree more often with
+  `[⌊a⌋, ⌊b⌋ + 1]` and two, which is what is used. 453 of 500 series that were not used for any of it have the season of Excel
+  (297 with the rule of 0.9). Tried for the rest: slopes without the shared point or without the top, other weights of the
+  squares, another order of the candidates.
 
 ## The blind sample (`calc/random`)
 

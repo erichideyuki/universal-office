@@ -132,7 +132,7 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Formulas (`calc/`)
 
-Outside the ETS models, IMCSC and IMCOT near 0, random/left and the statistics of LINEST and LOGEST with collinear columns, every value agrees
+Outside IMCSC and IMCOT near 0, the season that FORECAST.ETS detects, random/left and the statistics of LINEST and LOGEST with collinear columns, every value agrees
 to 11 digits or more. What is left is the last digits, of an algorithm that was not identified (`docs/modules/uo-calc.md`,
 "Excel's numeric helpers", says what was measured):
 
@@ -143,7 +143,9 @@ to 11 digits or more. What is left is the last digits, of an algorithm that was 
 - HYPGEOM.DIST; LINEST, LOGEST, TREND and GROWTH (the order of the sums of the decomposition); MINVERSE of an ill-conditioned
   matrix; BESSELK; CUMIPMT of 10.5 periods; a YIELD of 0.4%; IMTAN, IMCOT, IMCSC, IMCSCH and IMLOG2, one or two digits.
 - IMCSC and IMCOT near 0 lose up to 8 digits in Excel, in a subtraction; the engine loses fewer in IMCSC.
-- stat-ets: the initial states and the optimiser of FORECAST.ETS are not documented; exact series agree, noisy ones do not.
+- stat-ets: the model is Excel's, to the last digits; the season it detects is another one in about one of ten noisy series, and
+  the forecast with it (a rule for the hill of the autocorrelation is missing: `docs/modules/uo-calc.md`, "The ETS model of
+  Excel"). With the season given in the formula there is no difference. Dates by half months have a step of 15.5 days in Excel.
 - fix-elapsed: with less than 1E-6 s to half a second, `s [h]` rounds up in Excel, and `ss,00 [h]` only from 1E-10 s.
 - entry/table-brackets-lost: `Tbl[ [#All] ]` comes back as `Tbl [#All] `, a defect of Excel that is not copied.
 - XIRR answers 2.98E-09 when the first flow is 0 (no document has it), and ODDFPRICE and ODDFYIELD lose a coupon or refuse the dates

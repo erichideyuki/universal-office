@@ -379,6 +379,8 @@ fn print(t: &Tally, what: &str) {
 /// key before a `$`) and what
 /// Excel does.
 const DIVERGENCES: &[(&str, &str)] = &[
+    ("stat-ets-", "calc/stat-ets: Excel's own model, 0.9 had a guess of it"),
+    ("FORECAST.ETS", "calc/stat-ets: Excel's own model, 0.9 had a guess of it"),
     ("fin-coupdaybs-224", "calc/fin/COUPDAYBS: settlement on day 0"),
     ("fin-coupdays-224", "calc/fin/COUPDAYS: the 29 February 1900 is not a day of the period"),
     ("fin-coupdaysnc-224", "calc/fin/COUPDAYSNC: settlement on day 0"),

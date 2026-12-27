@@ -20,7 +20,8 @@ change (`cargo conformance`, `core/tests/corpus/README.md`). The differences the
   is as tall as Excel makes it, on the screen and printed; turned numbers turn, turned text that wraps has lines, and oblique
   gradients have the angle Excel gives them. Financial and statistical functions (RATE, IRR, XIRR, PRICE, YIELD, ODDF*, ACCRINT,
   VDB, the distributions, CONVERT and others) give the value of Excel to its last digit in most cases, and #NUM! or #VALUE!
-  where it does.
+  where it does. FORECAST.ETS and its family use the model of Excel: the same forecasts, intervals and statistics for the same
+  season, months and years by the calendar; the detected season is the one of Excel in nine of ten noisy series.
 - **Slides**: text (line pitch, autofit, columns, tabs, hanging punctuation, stacked and vertical text), colours, gradients,
   compound and dashed lines, table borders, charts (axis steps, labels, markers, pies), and the playback of effects and
   transitions as PowerPoint; `.ppt` pictures of text and groups. Thai breaks between words; the language of a run decides its

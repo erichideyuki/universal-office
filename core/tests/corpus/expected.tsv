@@ -81,9 +81,12 @@ calc/stat-dist/TINV	0d001_1=1 0d001_10=1
 calc/stat-dist/TTEST	legacy=1
 calc/stat-dist/Z.TEST	3_null=1 arr=1
 calc/stat-ets	documents=4
-calc/stat-ets/FORECAST.ETS	dup-avg=14 dup-avg:text=3 dup-sum=15 dup-sum:text=7 f-noisy-1=14 f-noisy-1:text=5 f-noisy-1d5=14 f-noisy-1d5:text=5 f-noisy-2=14 f-noisy-2:text=7 f-noisy-5=14 f-noisy-5:text=5 f0-noisy=14 f0-noisy:text=3 f0-seas=14 f0-seas6=14 f0-seas6:text=7 f0-seas:text=5 gap-time=13 gap-time:text=5 hole=14 hole0=14 hole0:text=3 hole:text=5 season-big=14 season-big:text=6 short=15 short:text=6 text-time=14 text-time:text=5 text-value=14 text-value:text=5
-calc/stat-ets/FORECAST.ETS.CONFINT	ci-noisy=15 ci-noisy:text=6 ci3-noisy=15 ci3-noisy:text=4
-calc/stat-ets/FORECAST.ETS.STAT	stat1-flat=15 stat1-flat:text=1 stat1-lin=15 stat1-lin:text=1 stat1-noisy=15 stat1-noisy:text=3 stat1-seas=15 stat1-seas6=15 stat1-seas6:text=2 stat1-seas:text=2 stat2-flat=15 stat2-flat:text=2 stat2-lin=15 stat2-lin:text=2 stat2-seas=15 stat2-seas6=15 stat2-seas6:text=2 stat2-seas:text=2 stat3-noisy=15 stat3-noisy:text=4 stat3-seas=15 stat3-seas6=15 stat3-seas6:text=2 stat3-seas:text=2 stat4-noisy=15 stat4-noisy:text=4 stat5-noisy=15 stat5-noisy:text=5 stat6-noisy=14 stat6-noisy:text=5 stat7-noisy=15 stat7-noisy:text=6
+calc/stat-ets/FORECAST.ETS	f-noisy-5=1
+calc/stat-ets/FORECAST.ETS.STAT	stat4-noisy=1 stat5-noisy=1 stat6-noisy=1 stat7-noisy=1
+calc/stat-ets/calendar	bim-400=1 day-31=1 day-365=1 day-400=1 day-59=1 day-62=1 day-90=1 feb-10=1 feb-59=1 low-10=1 low-59=1 mfrac-10=1 mfrac-59=1 mon15-10=1 mon15-59=1 mon2-10=14 mon2-10:text=5 mon2-31=14 mon2-31:text=6 mon2-365=14 mon2-365:text=4 mon2-400=14 mon2-400:text=5 mon2-59=14 mon2-59:text=6 mon2-62=14 mon2-62:text=2 mon2-90=15 mon2-90:text=3 mon30-10=1 mon30-59=1 mon4-365=1 mon4-400=1 mostly-10=1 mostly-59=1 one31-10=1 one31-59=1 qgap-step=14 qgap-step:text=1 qtr-400=1 qtr15-400=1 quad-400=1 semimonth-0=14 semimonth-0:text=5 semimonth-10=14 semimonth-10:text=5 semimonth-31=14 semimonth-31:text=4 semimonth-365=14 semimonth-365:text=6 semimonth-400=14 semimonth-400:text=6 semimonth-59=14 semimonth-59:text=6 semimonth-62=14 semimonth-62:text=6 semimonth-90=14 semimonth-90:text=6 semimonth-step=14 semimonth-step:text=3 step30-31=1 step30-59=1 step31-10=1 step31-365=1 step31-400=1 step31-59=1 step31b-10=1 step31b-365=1 step31b-400=1 step31b-59=1 wk4-365=1 wk4-400=1 wk4-90=1 yjit-400=1 yjit-59=1 yr-400=1 yr-59=1 yr365-59=1 yrmid-59=1
+calc/stat-ets/edges	at2=1 at24=1 at7.5=1 ci24.5=1 year4=1 year5=1 year6=1
+calc/stat-ets/gaps	gap-zero=15 gap-zero:text=5 month-half=1 two=1
+calc/stat-ets/series	s1-alpha=15 s1-alpha:text=3 s1-ci=15 s1-ci:text=6 s1-f=14 s1-f:text=6 s1-mase=15 s1-mase:text=6 s1-season=15 s1-season:text=2 s10-ci=1 s10-mase=1 s11-mase=1 s12-ci=1 s12-mase=1 s13-ci=15 s13-ci:text=7 s13-f=13 s13-f:text=4 s13-mase=15 s13-mase:text=6 s13-season=15 s13-season:text=1 s2-ci=1 s2-f=1 s2-mase=1 s20-mase=1 s23-ci=1 s23-mase=2 s24-f=1 s5-mase=1 s6-mase=1 s8-ci=1 s8-f=1 s9-f=1
 calc/stat-ifs	documents=8 in-part=6
 calc/stat-reg	documents=15
 calc/stat-reg/GROWTH	colin=2 simple=1
