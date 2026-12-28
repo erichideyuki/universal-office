@@ -291,9 +291,12 @@ impl Session {
 
     /// `type(text)`.
     fn type_text(&mut self, text: &[u16]) -> Result<Outcome, CommandError> {
-        if self.paras().is_none() || self.locked() {
+        let clean = crate::text::text_units(text);
+        // (an empty text still replaces the selection, as before)
+        if self.paras().is_none() || self.locked() || (clean.is_empty() && !text.is_empty()) {
             return Ok(Outcome::Done(self.change_set()));
         }
+        let text = &*clean;
         self.begin_step(false, &[]);
         if self.table_sel.is_some() {
             // selected cells: Word clears their content and types in the first

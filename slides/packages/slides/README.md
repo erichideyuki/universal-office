@@ -272,7 +272,7 @@ shapes; `i` defaults to the selected shape (or the one being edited).
 | `setShapeText(text, i)` | Replaces the shape's text (one paragraph per line). |
 | `getTextFormat(i)` · `formatText({ bold, italic, underline, strike, size, font, color }, i)` · `toggleTextFormat(k, i)` · `growFont(±1, i)` | Character formatting of the shape's whole text. |
 | `alignText('l' \| 'ctr' \| 'r' \| 'just', i)` · `setBullets('bullet' \| 'number' \| 'none', i)` · `clearFormatting(i)` · `setLink(url \| null, i)` · `getLink(i)` | Paragraphs, bullets, link. |
-| `insertTextBox(text?, frame?)` · `insertShape(prst, frame?)` · `insertImage(bytes, mime, frame?)` | New shapes (EMU frames; centered by default); returns the index, selected. |
+| `insertTextBox(text?, frame?)` · `insertShape(prst, frame?)` · `insertImage(bytes, mime, frame?)` | New shapes (EMU frames; centered by default); returns the index, selected. A picture has the type of its bytes, whatever `mime` says; a WebP is saved as PNG, as in PowerPoint. |
 | `setShapeFrame(frame, i)` · `setShapeFill(color \| null, i)` · `setShapeOutline(color \| null, i)` · `arrangeShape('front' \| 'back' \| 'forward' \| 'backward', i)` · `deleteShape(i)` | Shape geometry and look (deleting also removes its animations). |
 | `copyShape(i)` · `pasteShape(clip)` · `duplicateShape(i)` | Shape clipboard (pictures carry their bytes, so a clip pastes into another editor too). |
 | `canEditNotes(i)` · `setSlideNotes(text, i)` | Speaker notes (creates the notes page when the deck has a notes master). |

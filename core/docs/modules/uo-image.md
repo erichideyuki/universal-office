@@ -32,6 +32,8 @@ pub struct JpegInfo { pub width: u32, pub height: u32, pub components: u32, pub 
 pub struct PixelSize { pub width: u32, pub height: u32 }
 pub fn jpeg_info(b: &[u8]) -> Option<JpegInfo>
 pub fn image_pixel_size(b: &[u8]) -> Option<PixelSize>                              // JPEG, PNG, GIF, BMP by the first bytes
+pub fn image_kind(b: &[u8]) -> Option<ImageKind>                                    // 2026-12-28: the type by the signature (also TIFF, WebP, EMF, WMF), with `ext()` and `mime()`
+pub fn picture_ext(data: &[u8], ext: &str) -> &str                                  // the extension a new picture is saved with
 pub fn decode_png | decode_gif | decode_bmp | decode_tiff | decode_raster(b: &[u8], limits: &ImageLimits) -> Result<Rgba, ImageError>
 pub enum ImageError { Unsupported, Malformed(&'static str), Limit(LimitKind) }
 pub struct ImageLimits { max_px: u64, max_dim: u32, max_inflated: u64, max_tag_values: u64 }   // NATIVE, WASM32, DEFAULT

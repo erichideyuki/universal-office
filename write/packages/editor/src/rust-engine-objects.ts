@@ -3,12 +3,14 @@
 // Registro: core/docs/modules/uo-bindings.md "Wave 5 — O: objects and the page". Os módulos: rust-objects-core.ts (estado,
 // geometria, conversões), rust-objects-page.ts (página, exibições), rust-objects-pictures.ts (imagens, formas, painel),
 // rust-objects-pointer.ts (ponteiro, teclado, alças, arrastos, modos) e rust-objects-jobs.ts (trabalhos de duas fases).
+import { needsPng } from '@universal-office/ui';
 import type { ExecOutcome } from '@universal-office/write-session';
 import type { RustEditor } from './rust-engine.js';
 import { stateOf } from './rust-objects-core.js';
 import { runJobs } from './rust-objects-jobs.js';
 import { afterCanvases, pageHandlers } from './rust-objects-page.js';
 import { picturesHandlers } from './rust-objects-pictures.js';
+import { pictureFile } from './rust-picture-file.js';
 import { hideTextSelection, modeHandlers, onHover, onKey, onPointer, onPointerFirst, paintPage } from './rust-objects-pointer.js';
 
 const hooked = new WeakSet<RustEditor>();
@@ -69,7 +71,9 @@ export async function objectsPasteImage(ed: RustEditor, file: File, plain: boole
   if (!session || s.api.locked()) return;
   const ext = ({ 'image/jpeg': 'jpeg', 'image/gif': 'gif', 'image/webp': 'webp', 'image/bmp': 'bmp' } as Record<string, string>)[file.type] ?? 'png';
   const data = new Uint8Array(await file.arrayBuffer());
-  const out = session.command({ t: 'clipboard', v: { t: 'pasteData', text: '', image: { ext, data }, rich: 'withRich', ...(plain ? { mode: 'text' } : {}), layout: {} } });
+  const image = needsPng(data) ? await pictureFile(s.api, data) : { data, ext };
+  if (!image) return;
+  const out = session.command({ t: 'clipboard', v: { t: 'pasteData', text: '', image, rich: 'withRich', ...(plain ? { mode: 'text' } : {}), layout: {} } });
   if (out?.t === 'jobs') await runJobs(s.api, out, 'paste', false);
   else s.api.apply(out, 'paste');
 }

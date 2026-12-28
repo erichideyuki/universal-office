@@ -5,6 +5,7 @@
 //! `pastePicture`, `pasteSpecialFormats`, `pasteSpecial`, `pasteLink`, `addLinkSourceBookmark`,
 //! `pasteAllClipboardItems` (universal-write.ts 4984–5757).
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -28,13 +29,25 @@ use super::{
 use crate::js::{JsNumber, Str};
 use crate::model::para::{NumberingProps, ParaProps};
 use crate::model::run::{Run, RunExt, RunProps};
-use crate::text::Utf16;
+use crate::text::{Utf16, text_units};
 use crate::word::obj;
+
+/// The text as the document takes it ([`text_units`]).
+pub(super) fn clean(t: Utf16) -> Utf16 {
+    match text_units(t.units()) {
+        Cow::Owned(u) => Utf16::from_units(u),
+        Cow::Borrowed(_) => t,
+    }
+}
 
 /// The shell's data as a [`PasteInput`]: the paste-tree payload decoded within the default limits;
 /// an undecodable payload or an empty `d.html` is no HTML (F8-D2).
 pub(crate) fn input_of(text: Utf16, html: Option<&[u8]>, image: Option<super::super::super::command::ClipImage>) -> PasteInput {
-    let html = html.and_then(|b| tree::decode_payload(b, &PasteLimits::default()).ok()).filter(|h| !h.raw.is_empty()).map(Arc::new);
+    let html = html.and_then(|b| tree::decode_payload(b, &PasteLimits::default()).ok()).filter(|h| !h.raw.is_empty()).map(|mut h| {
+        h.clean_text();
+        Arc::new(h)
+    });
+    let text = clean(text);
     PasteInput { text, html, image }
 }
 
@@ -995,7 +1008,13 @@ impl Session {
             h = (h * max_w) / w;
             w = max_w;
         }
-        self.new_image_run(&img.data, img.ext.clone(), w, h, &CarriedProps::plain(crate::read::plain::default_run_props()))
+        self.new_image_run(
+            &img.data,
+            self.picture_ext(&img.data, &img.ext),
+            w,
+            h,
+            &CarriedProps::plain(crate::read::plain::default_run_props()),
+        )
     }
 
     /// `newImageRun(data, ext, w, h, props)`: a new inline picture run with the XML Word writes.

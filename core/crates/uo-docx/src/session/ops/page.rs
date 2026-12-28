@@ -319,10 +319,15 @@ impl Session {
                 }
                 match fill {
                     None => self.apply_page_background(None),
-                    Some(f) => match page_fill_from(&f, lang, &mut self.doc.media) {
-                        Some(bg) => self.apply_page_background(Some(bg)),
-                        None => Ok(Outcome::Done(self.change_set())),
-                    },
+                    Some(mut f) => {
+                        if let PageFillInput::Picture { data, ext, .. } = &mut f {
+                            *ext = self.picture_ext(data, ext).to_string();
+                        }
+                        match page_fill_from(&f, lang, &mut self.doc.media) {
+                            Some(bg) => self.apply_page_background(Some(bg)),
+                            None => Ok(Outcome::Done(self.change_set())),
+                        }
+                    }
                 }
             }
         }

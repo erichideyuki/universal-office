@@ -2,6 +2,8 @@
 //! comparisons and truthiness of `number | null | undefined` fields (`Option<JsNumber>`), and
 //! `JSON.stringify` equality (`sameJson`, lossless.ts:292) in the signature mode (G23).
 
+use uo_opc::xml::write::{self, Escape};
+
 use crate::js::{JsNumber, JsValue, JsonWriter, SigEncoding};
 use crate::write::sig::SigMode;
 
@@ -82,38 +84,27 @@ pub fn dynv<T: JsValue>(x: Option<&T>) -> Option<&dyn JsValue> {
     x.map(|v| v as &dyn JsValue)
 }
 
+// The escapes of the writer are the ones of uo-opc that drop what XML forbids: a name or a text a host gives cannot make the
+// part invalid.
+
 /// `esc` of lossless.ts and table-xml.ts: `& < > "`.
 #[must_use]
 pub fn esc_attr(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    push_esc_attr(&mut out, s);
-    out
+    write::esc_attr_valid(s).into_owned()
 }
 
 /// Appends [`esc_attr`] of `s`.
 pub fn push_esc_attr(out: &mut String, s: &str) {
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            c => out.push(c),
-        }
-    }
+    write::escape_into(out, s, Escape::ATTR_VALID);
 }
 
 /// `esc` of serialize.ts (text): `& < >`.
 #[must_use]
 pub fn esc_text(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            c => out.push(c),
-        }
-    }
-    out
+    write::esc_text_valid(s).into_owned()
+}
+
+/// Appends [`esc_text`] of `s`.
+pub fn push_esc_text(out: &mut String, s: &str) {
+    write::escape_into(out, s, Escape::TEXT_VALID);
 }

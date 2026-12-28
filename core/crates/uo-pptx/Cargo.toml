@@ -14,7 +14,7 @@ canon = ["uo-dml-render/canon", "dep:uo-testkit"]
 # the .ppt (97-2003) converter, bytes -> parts (frontier B2; a lazily loaded wasm module)
 ppt = ["dep:uo-drawingml", "uo-drawingml/legacy", "dep:uo-charts", "dep:miniz_oxide"]
 # the editing session: deck-edit operations, snapshot undo, save with font embedding (frontier B8)
-edit = ["dep:uo-fonts", "dep:uo-text"]
+edit = ["dep:uo-fonts", "dep:uo-image", "dep:uo-text"]
 # the text exporters (Markdown, HTML) of the converter, `src/export` (the PDF is the feature `pdf`)
 export = []
 # the Slides PDF (R-S5): the display list interpreted through uo-pdf, text from the advance tables of uo-fonts
@@ -30,7 +30,7 @@ uo-fonts = { path = "../uo-fonts", optional = true }
 uo-text = { path = "../uo-text", optional = true }
 # the PDF writer the Slides PDF is interpreted into (feature `pdf`)
 uo-pdf = { path = "../uo-pdf", optional = true }
-# the raster decoders of the Slides PDF pictures (feature `pdf`)
+# the type of an inserted picture by its bytes (feature `edit`), the raster decoders of the Slides PDF pictures (`pdf`)
 uo-image = { path = "../uo-image", optional = true }
 # the shape model, theme, text cascade, text layout and emission shared with Sheet's drawings
 uo-dml-render = { path = "../uo-dml-render" }

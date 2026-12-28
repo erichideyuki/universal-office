@@ -7,6 +7,7 @@ use std::sync::Arc;
 use uo_jsnum::math::round as jround;
 
 use super::pkg::fmt;
+use super::xml::escape_text as esc;
 use crate::package::{PartStore, RawParts};
 
 const DECL: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n";
@@ -328,10 +329,6 @@ impl Default for BlankDeckOptions {
     fn default() -> Self {
         BlankDeckOptions { wide: true, title: None, lang: "en-US".to_owned(), now: "1970-01-01T00:00:00Z".to_owned() }
     }
-}
-
-fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
 /// The parts of a blank presentation (one empty title slide), in the order of the TS (`blankDeck`

@@ -24,6 +24,7 @@ use uo_opc::xml::{Element, parse};
 use super::DOCX_POS;
 use super::drawing::{VmlStyle, ends_with_ascii_lower, parse_vml_style, vml_color, vml_len_twips};
 use crate::error::DocxError;
+use crate::write::js::esc_attr;
 
 /// The language of the default box name.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -50,11 +51,6 @@ fn frac(v: Option<&str>) -> Option<f64> {
 
 fn js(x: f64) -> String {
     to_js_string(x)
-}
-
-/// `escAttr` of `picture-xml.ts`.
-fn esc_attr(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
 /// `String(Object.prototype[key])` for the names a plain object inherits: a lookup such as

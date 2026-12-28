@@ -1373,3 +1373,17 @@ takes what two of three exports show, and frames of an export of part of the dec
 Open: the start of a flight of a paragraph (`1+#ppt_h/2`) is lower than its line: in Arial by 6.7, 12.3, 22.9 and 35 pt at 14, 28, 60 and
 90 pt, in Verdana by 6.4, 10.7, 18.9 and 27.3, the same with one line or three and without insets. PowerPoint's `#ppt_h` of a text has a margin
 that depends on the font; no measure of the font was found that gives it.
+
+## XML characters and picture types (2026-12-28)
+
+Measured in PowerPoint 16.0.20625 (COM: `TextRange.Text`, `AlternativeText`, `Shapes.AddPicture`), with the shared rules of Write
+(`uo-docx.md`, the section of the same name):
+
+- the characters XML forbids are dropped, U+001E and U+001F too (they are hyphens only in Word): `escape_text` and `escape_attr` are
+  the ones of `uo_opc::xml::write`; U+000B in a text is `a:br` (`runs_xml`), it went raw into `a:t`;
+- a new picture has the type of its bytes (`uo_image::image_kind`), whatever `mime` says; the 0.9 captures, whose scripts insert a
+  PNG as GIF, JPEG and SVG, keep theirs under `SlidesRules::ts_picture_type`. PowerPoint keeps a JPEG named `.png` in a
+  `.png` part;
+- a WebP becomes PNG (as in PowerPoint), in the shell: `insertImage` of `<universal-slides>`.
+
+Tests: `tests/edit_xml_and_pictures.rs`.

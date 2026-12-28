@@ -291,6 +291,7 @@ dependencies = [
  "uo-docx",
  "uo-drawingml",
  "uo-fonts",
+ "uo-image",
  "uo-jsnum",
  "uo-opc",
  "uo-testkit",

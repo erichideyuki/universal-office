@@ -44,7 +44,7 @@ impl Escape {
 /// kept them, a difference that only a JS string could show.
 #[inline]
 fn invalid(c: char) -> bool {
-    (c < '\u{20}' && !matches!(c, '\t' | '\n' | '\r')) || c == '\u{FFFE}' || c == '\u{FFFF}'
+    !super::is_xml_char(u32::from(c))
 }
 
 #[inline]

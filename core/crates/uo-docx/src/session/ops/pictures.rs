@@ -279,7 +279,10 @@ impl Session {
         }
     }
 
-    pub(crate) fn exec_pictures(&mut self, cmd: PictureCmd, cx: &mut ExecCx<'_>) -> Res {
+    pub(crate) fn exec_pictures(&mut self, mut cmd: PictureCmd, cx: &mut ExecCx<'_>) -> Res {
+        if let PictureCmd::Insert { data, ext, .. } | PictureCmd::Change { data, ext } = &mut cmd {
+            *ext = self.picture_ext(data, ext);
+        }
         match cmd {
             PictureCmd::SetWrap { kind } => return self.set_image_wrap(kind, None),
             PictureCmd::SetPosition { preset, facts } => {
@@ -1071,6 +1074,12 @@ impl Session {
     }
 
     // ── two-phase: insert ──────────────────────────────────────────────────────────────────
+
+    /// The extension of a picture that comes in: by its bytes (`uo_image::picture_ext`), or the one the shell says, as the TS
+    /// (`OpenOptions::ts_editing`).
+    pub(crate) fn picture_ext(&self, data: &[u8], ext: &str) -> crate::js::Str {
+        if self.opts.ts_editing { ext.into() } else { uo_image::picture_ext(data, ext).into() }
+    }
 
     /// The picture of a new inline image run with the XML Word writes on insert (`newImageRun`
     /// 5566 and `insertImage`): the random `wp:docPr` id first, then the picture count of the

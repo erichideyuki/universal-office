@@ -1514,7 +1514,7 @@ impl Session {
         if ok {
             // the new media: the drawing and the save find it in the style (`blip`)
             let id = self.doc.media.add(data);
-            let ext_s: Str = ext.into();
+            let ext_s = self.picture_ext(data, ext);
             let tile_style = tile.then(|| crate::model::drawing::BlipTile {
                 tx: JsNumber::Num(0.0),
                 ty: JsNumber::Num(0.0),

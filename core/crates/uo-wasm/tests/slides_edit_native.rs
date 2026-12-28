@@ -17,7 +17,7 @@ use uo_jsnum::format::to_js_string;
 use uo_pptx::edit::Op;
 use uo_pptx::{Deck, Limits, PartStore};
 use uo_wasm::buf::{UoBuf, uo_buf_free, uo_buf_len, uo_buf_ptr, uo_buf_status};
-use uo_wasm::slides::{UoSlidesDeck, uo_slides_count, uo_slides_deck_free, uo_slides_open};
+use uo_wasm::slides::{UoSlidesDeck, uo_slides_count, uo_slides_deck_free, uo_slides_open, uo_slides_set_rules};
 use uo_wasm::slides_edit::codec as w;
 use uo_wasm::slides_edit::wire::IntoWire;
 use uo_wasm::slides_edit::*;
@@ -182,6 +182,9 @@ impl Driver for AbiDriver {
             }
         };
         self.deck = open_deck(&bytes);
+        // the captures are the 0.9 TS's (`SlidesRules::ts_strict`: the undo levels, the picture types)
+        // SAFETY: the live deck handle just opened.
+        assert_eq!(unsafe { uo_slides_set_rules(self.deck, 1) }, 0);
         // SAFETY: the live deck.
         self.ed = unsafe { uo_slides_editor_new(self.deck) };
         assert!(!self.ed.is_null());

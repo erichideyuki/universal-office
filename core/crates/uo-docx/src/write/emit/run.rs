@@ -29,7 +29,7 @@ use crate::model::run::{CustomInline, Run};
 use crate::model::section::SectPr;
 use crate::model::sources::NumSet;
 use crate::write::ctx::{WriteCtx, Writer};
-use crate::write::js::{esc_attr, esc_text, num_str, or_num, push_esc_attr, rel_num, truthy};
+use crate::write::js::{esc_attr, esc_text, num_str, or_num, push_esc_attr, push_esc_text, rel_num, truthy};
 use crate::write::lossless::{HfRefXml, WResult, cols_xml, ln_num_type_xml, pg_num_type_xml};
 use crate::write::matchers::{CodePart, code_parts, field_code_groups, find_from, is_word_byte};
 use crate::write::rev::RevKind;
@@ -109,18 +109,6 @@ pub fn encode_uri_component(s: &str) -> String {
     out
 }
 
-/// Appends `esc(s)` of serialize.ts (`& < >`).
-fn push_esc_text(out: &mut String, s: &str) {
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            c => out.push(c),
-        }
-    }
-}
-
 /// `textXml(text, deleted)`: the text of a run, its tabs, breaks and hyphens as elements.
 #[must_use]
 pub fn text_xml(text: &str, deleted: bool) -> String {
@@ -147,8 +135,8 @@ pub fn text_xml(text: &str, deleted: bool) -> String {
             '\n' => "<w:br/>",
             '\u{c}' => "<w:br w:type=\"page\"/>",
             '\u{b}' => "<w:br w:type=\"column\"/>",
-            '\u{2011}' => "<w:noBreakHyphen/>",
-            '\u{ad}' => "<w:softHyphen/>",
+            '\u{2011}' | '\u{1e}' => "<w:noBreakHyphen/>",
+            '\u{ad}' | '\u{1f}' => "<w:softHyphen/>",
             '\u{2028}' => "<w:br w:clear=\"all\"/>",
             _ => continue,
         };

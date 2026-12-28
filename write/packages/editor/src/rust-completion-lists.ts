@@ -3,6 +3,7 @@
 // (its body only reads the shell's font registry). Record core/docs/modules/uo-bindings.md "Wave 7 — A2".
 import { ask, command, cstate, locked, through, type CState } from './rust-completion-core.js';
 import type { RustEditor } from './rust-engine.js';
+import { withPicture } from './rust-picture-file.js';
 
 type Handlers = Record<string, (...args: never[]) => unknown>;
 type Level = Record<string, unknown>;
@@ -89,11 +90,13 @@ export function listsHandlers(ed: RustEditor): Handlers {
       if (pic) {
         // wave 7 (A2): a picture bullet (`ShellEdit::DefineListLevelPicture`): the natural size at 96 dpi, as the TS 4026
         if (locked(c)) return;
-        const px = imageSize(pic.data);
-        const out = ask(c, 'defineListLevelPicture', (b, s) => b.defineListLevelPicture(s, wireLevel(rest), {
-          data: new Uint8Array(pic.data), ext: pic.ext, wPt: (px?.w ?? 96) * 0.75, hPt: (px?.h ?? 96) * 0.75, name: pic.name ?? 'bullet',
-        }));
-        if (out) c.api.apply(out, 'defineListLevel');
+        withPicture(c.api, pic.data, pic.ext, (data, ext) => {
+          const px = imageSize(data);
+          const out = ask(c, 'defineListLevelPicture', (b, s) => b.defineListLevelPicture(s, wireLevel(rest), {
+            data: new Uint8Array(data), ext, wPt: (px?.w ?? 96) * 0.75, hPt: (px?.h ?? 96) * 0.75, name: pic.name ?? 'bullet',
+          }));
+          if (out) c.api.apply(out, 'defineListLevel');
+        });
         return;
       }
       list(c, { t: 'defineListLevel', format: wireLevel(rest) }, 'defineListLevel');

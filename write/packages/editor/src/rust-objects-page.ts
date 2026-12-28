@@ -10,6 +10,7 @@ import { uiLang } from '@universal-office/ui';
 import { ask, cstate as a2State } from './rust-completion-core.js'; // wave 7 (A2): the watermark's measured box (ED-208)
 import { lineNumberingInfo, type LineNumberingInfo } from './shell-rules.js';
 import { cmd, locked, omit, pageLang, PX_PER_TWIP, sectionInfo, type ObjState } from './rust-objects-core.js';
+import { withPicture } from './rust-picture-file.js';
 
 type SectPr = ColumnsSect & { pageHeightTwips: number; marginTopTwips: number; marginBottomTwips: number };
 type Dict = Record<string, unknown>;
@@ -141,7 +142,11 @@ export function pageHandlers(o: ObjState): Record<string, (...args: never[]) => 
         const { type, colors, ...r } = fill as { type: string; colors?: string } & Dict;
         if (type === 'gradient') f = { t: colors === 'one' ? 'gradientOne' : colors === 'two' ? 'gradientTwo' : 'gradientPreset', ...r };
         else if (type === 'pattern') f = { t: 'pattern', ...r };
-        else f = { t: 'picture', ...(type === 'texture' ? { texture: true } : {}), data: r['data'], ext: r['ext'], name: r['name'] };
+        else {
+          const texture = type === 'texture' ? { texture: true } : {};
+          if (o.api) withPicture(o.api, r['data'] as Uint8Array, String(r['ext'] ?? ''), (data, ext) => page({ t: 'setPageFill', fill: { t: 'picture', ...texture, data, ext, name: r['name'] }, lang: lang(o) }, 'setPageFill'));
+          return;
+        }
       }
       page(omit({ t: 'setPageFill', fill: f, lang: lang(o) }), 'setPageFill');
     },
@@ -179,8 +184,15 @@ export function pageHandlers(o: ObjState): Record<string, (...args: never[]) => 
       } else {
         const { kind: _k, ...s } = spec;
         void _k;
-        const info = o.api?.module ? moduleChromeBinding(o.api.module).imagePixelInfo(s['data'] as Uint8Array) : null;
-        arg = omit({ t: 'picture', spec: omit(s), pixelInfo: info ? [info.w, info.h, info.dpi] : undefined });
+        const api = o.api;
+        if (api) {
+          withPicture(api, s['data'] as Uint8Array, String(s['ext'] ?? ''), (data, ext) => {
+            const info = api.module ? moduleChromeBinding(api.module).imagePixelInfo(data) : null;
+            const pic = omit({ t: 'picture', spec: omit({ ...s, data, ext }), pixelInfo: info ? [info.w, info.h, info.dpi] : undefined });
+            page({ t: 'setWatermark', spec: pic, at: hfAt(o), lang: lang(o) }, 'setWatermark');
+          });
+        }
+        return;
       }
       page({ t: 'setWatermark', spec: arg, at: hfAt(o), lang: lang(o) }, 'setWatermark');
     },

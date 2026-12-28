@@ -242,12 +242,8 @@ enum Special {
     XmlLang,
 }
 
-fn is_xml_char(c: char) -> bool {
-    matches!(c, '\t' | '\n' | '\r' | '\u{20}'..='\u{D7FF}' | '\u{E000}'..='\u{FFFD}' | '\u{10000}'..='\u{10FFFF}')
-}
-
 fn check_chars(s: &str) -> Result<()> {
-    match s.chars().find(|&c| !is_xml_char(c)) {
+    match s.chars().find(|&c| !uo_opc::xml::is_xml_char(u32::from(c))) {
         Some(c) => {
             Err(ApiError::argument(format!("'{}', hexadecimal value 0x{:02X}, is an invalid character.", c.escape_unicode(), u32::from(c))))
         }

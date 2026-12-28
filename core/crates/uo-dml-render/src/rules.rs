@@ -38,6 +38,9 @@ pub struct SlidesRules {
     /// undos" option, registry value `Number of Undos`, 3-150; gate P1, 2026-12-01), which the editor session follows
     /// (`uo_pptx::edit::Editor::set_undo_levels`). Read by the editor session only.
     pub ts_undo_levels: bool,
+    /// A new picture declared with the type the shell says, as the TS did, instead of the one of its bytes
+    /// (`uo_image::image_kind`). Read by the editor session only.
+    pub ts_picture_type: bool,
     /// Hidden shapes (`cNvPr hidden`, PowerPoint's Selection Pane) read as the 0.9.2 TS did: not marked, so they are painted,
     /// take clicks and stay in the accessible text. PowerPoint (and 0.9.4) leaves them out (`Shape::hidden`).
     pub ts_hidden_shapes: bool,
@@ -91,6 +94,7 @@ impl SlidesRules {
             ts_links: true,
             ts_unknown_latin: true,
             ts_undo_levels: true,
+            ts_picture_type: true,
             ts_hidden_shapes: true,
             ts_no_bidi: true,
             ts_symbol_unicode: true,

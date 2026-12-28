@@ -2,7 +2,7 @@ import { UniversalSlidesViewerElement } from '@universal-office/slides-viewer';
 import type { RustSlides } from '@universal-office/slides-viewer';
 import { DEFAULT_EMBEDDING, type FontEmbeddingSettings } from '@universal-office/font-resolver';
 import {
-  uiLocale, ColorSchemeWatcher, PluginRegistry, forceColorScheme, onBrowserLangChange, pickLabels, themeMode, uiLang,
+  uiLocale, ColorSchemeWatcher, PluginRegistry, forceColorScheme, needsPng, onBrowserLangChange, pickLabels, themeMode, toPng, uiLang,
   type BarContribution, type ColorScheme, type UiLang,
 } from '@universal-office/ui';
 import {
@@ -1242,8 +1242,15 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     return this.insertWith('shape', { t: 'insertShape', prst, frame: f });
   }
 
-  /** Imagem nova (PNG/JPEG/GIF/BMP/WebP/SVG), no tamanho natural limitado ao slide. */
+  /** Imagem nova (PNG/JPEG/GIF/BMP/WebP/SVG), no tamanho natural limitado ao slide. O tipo é o dos bytes; WebP (e AVIF e
+   *  HEIC, onde o navegador os abre) entra como PNG, como no PowerPoint; -1 se não der para converter. */
   async insertImage(bytes: Uint8Array, mime: string, frame?: Frame): Promise<number> {
+    if (needsPng(bytes)) {
+      const png = await toPng(bytes);
+      if (!png) return -1;
+      bytes = png;
+      mime = 'image/png';
+    }
     let f = frame;
     if (!f) {
       const size = await imageSize(bytes, mime);

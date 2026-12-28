@@ -10,7 +10,8 @@ pub(crate) fn is_xml_space(c: u8) -> bool {
 
 /// XML 1.0 `Char` (what `XmlReader` with `CheckCharacters` accepts).
 #[inline]
-pub(crate) fn is_xml_char(c: u32) -> bool {
+#[must_use]
+pub fn is_xml_char(c: u32) -> bool {
     matches!(c, 0x9 | 0xA | 0xD | 0x20..=0xD7FF | 0xE000..=0xFFFD | 0x1_0000..=0x10_FFFF)
 }
 

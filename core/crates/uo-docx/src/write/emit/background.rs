@@ -20,6 +20,7 @@ use uo_jsnum::math;
 use uo_jsnum::parse::parse_int;
 use uo_jsnum::text::{is_js_space, to_lowercase, trim_start};
 use uo_opc::Package;
+use uo_opc::xml::write::{Escape, escape};
 
 use crate::js::JsNumber;
 use crate::model::background::{FillStop, PageBackground, PageFill};
@@ -102,16 +103,7 @@ pub fn vml_color_attr(hex: &str) -> String {
 
 /// `escAttr` of page-background.ts: `&`, `"`, `<` (not `>`).
 pub fn esc_pb(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '"' => out.push_str("&quot;"),
-            '<' => out.push_str("&lt;"),
-            c => out.push(c),
-        }
-    }
-    out
+    escape(s, Escape { strip_invalid: true, ..Escape::ATTR_NO_GT }).into_owned()
 }
 
 /// `pctAttr(v)`: `${Math.round(v * 100) / 100}%`.

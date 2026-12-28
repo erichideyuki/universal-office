@@ -372,7 +372,7 @@ impl Session {
     /// `addPartImage(path, data, ext)`: a new image relationship in the part's `.rels`, the media
     /// part and the content type; the `rId`.
     fn add_part_image(&mut self, path: &str, data: &[u8], ext0: &str) -> String {
-        let lower = uo_text::case::to_lowercase_str(ext0);
+        let lower = uo_text::case::to_lowercase_str(&self.picture_ext(data, ext0));
         let ext = if lower == "jpg" { "jpeg".to_owned() } else { lower };
         let mut n = 1u64;
         while self.pkg.contains(&format!("word/media/image{n}.{ext}")) {

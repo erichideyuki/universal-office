@@ -234,6 +234,8 @@ mod session_wave7_format;
 mod session_wave7_hf_flat;
 // wave 7c (S): the table styles of a sheet the table cannot use, and the parts a save takes back after an undo (Word)
 mod session_w7c_save_parts;
+// what a host pastes, types or picks never makes an invalid file: XML characters, picture types
+mod session_xml_and_pictures;
 // wave 7c (V, P1): every preview mini-document lays out with an empty bookmark index (as the TS's `new Map()`)
 mod previews_bookmarks_w7c;
 // wave 7c (V, L1): the live object gestures (LiveBegin/LiveSet/LiveEnd/LiveCancel)

@@ -4,6 +4,7 @@ import { isCompoundFile, loadViewerModule, runPdf, type BandSnap, type DocSource
 import { bindSession, encodePaste, type Caret, type ExecOutcome, type RelayoutReport, type SessionBinding, type SessionCommand, type SessionEvent, type ShellEngine, type WriteSession } from '@universal-office/write-session';
 import { RustSession, docxOf, type EngineDocument } from '../../viewer/src/rust-engine.js';
 import { objectsAfterCanvases, objectsHandlers, objectsJobs, objectsPasteImage, objectsPointerFirst } from './rust-engine-objects.js'; // wave 5 (O): hooks
+import { htmlPictures } from './rust-picture-file.js';
 import { reviewHandlers } from './rust-engine-review.js';
 import { storiesHandlers } from './rust-engine-stories.js';
 import { formatHandlers } from './rust-engine-format.js'; // wave 7 (A1)
@@ -1214,6 +1215,15 @@ export class RustEditor {
     const html = cd?.getData('text/html') ?? '';
     const file = cd ? [...cd.files].find((x) => /^image\/(png|jpeg|gif|bmp|webp)$/.test(x.type)) : undefined;
     if (file && !text && !html) { void objectsPasteImage(this, file, plain); return; } // wave 5 (O): hooks (the image paste: a decode job)
+    const pics = html ? htmlPictures(html) : null;
+    if (pics) {
+      // an embedded WebP: the paste goes on with its PNG
+      const session = this.session;
+      void pics.then((h) => { if (this.session === session && !this.locked()) this.pasteParts(text, h, plain); });
+    } else this.pasteParts(text, html, plain);
+  }
+
+  private pasteParts(text: string, html: string, plain: boolean): void {
     let tree: Uint8Array | undefined;
     if (html) {
       try { tree = encodePaste(html, fragmentOf).bytes; } catch (err) { this.warnOnce('paste-tree', '[universal-write] engine="rust": the HTML paste tree failed (pasting the text)', err); }

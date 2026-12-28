@@ -452,23 +452,14 @@ pub fn set_inner(xml: &str, r: &XmlRange, inner: &str) -> String {
     splice(xml, r.open_end, inner_end(xml, r), inner)
 }
 
-/// `&`, `<`, `>` escaped.
+/// `&`, `<`, `>` escaped; the characters XML forbids go, as in PowerPoint (measured, 16.0.20625).
 pub fn escape_text(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            c => out.push(c),
-        }
-    }
-    out
+    uo_opc::xml::write::esc_text_valid(s).into_owned()
 }
 
 /// `escapeText` plus `"`.
 pub fn escape_attr(s: &str) -> String {
-    escape_text(s).replace('"', "&quot;")
+    uo_opc::xml::write::esc_attr_valid(s).into_owned()
 }
 
 /// `unescapeXml`: the five entities and numeric references (case-insensitive, as the `gi` regexp). A

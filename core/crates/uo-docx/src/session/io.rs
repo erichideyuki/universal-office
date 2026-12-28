@@ -78,8 +78,9 @@ pub struct OpenOptions {
     /// [`ReadOptions::ts_text`], also for the re-read of an edited `styles.xml`. For the strict replays of TS captures.
     pub ts_text: bool,
     /// The frozen TS's Backspace and Delete: a joined paragraph has the format of the second one, and a selected word is deleted
-    /// without the space beside it. Default `false`: Word's (measured: the first one's, unless it is empty; the options
-    /// "smart cut and paste"). For the strict replays of TS captures.
+    /// without the space beside it; and its type of a new picture, the one the shell says. Default `false`: Word's (measured:
+    /// the first one's, unless it is empty; the options "smart cut and paste") and the type of the picture's bytes. For the
+    /// strict replays of TS captures.
     pub ts_editing: bool,
 }
 
@@ -388,7 +389,8 @@ impl Session {
         self.opts.ts_numbering = numbering;
     }
 
-    /// The frozen TS's Backspace and Delete on an open session (`OpenOptions::ts_editing`), for the strict replays.
+    /// The frozen TS's Backspace, Delete and picture types on an open session (`OpenOptions::ts_editing`), for the strict
+    /// replays.
     pub fn set_ts_editing(&mut self, on: bool) {
         self.opts.ts_editing = on;
     }

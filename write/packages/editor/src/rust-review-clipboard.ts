@@ -2,7 +2,9 @@
 // Colar, Colar sem formatação, Colar Especial, o painel da Área de Transferência do Office, os padrões do Colar) e as
 // teclas com Alt que o TS roda (registro uo-bindings.md "Wave 5 — R", itens 12 e 16 do portão). O caminho do TS:
 // `navigator.clipboard` (write/read), a cópia interna da sessão (`withRich`) quando a leitura é negada.
+import { needsPng, toPng } from '@universal-office/ui';
 import { encodePaste } from '@universal-office/write-session';
+import { htmlPictures } from './rust-picture-file.js';
 import { fragmentOf } from './paste-html.js';
 import { Ctx, storyCtx } from './rust-review-core.js';
 import { jobKinds, runJobs, type JobOut } from './rust-objects-jobs.js';
@@ -37,6 +39,11 @@ async function readClipboard(): Promise<{ text: string; html?: string; image?: {
         const img = it.types.find((t) => /^image\/(png|jpeg|gif|bmp|webp)$/.test(t));
         // the TS button path's extension (`img.slice(6).replace('jpeg', 'jpg')`)
         if (img) d.image = { data: new Uint8Array(await (await it.getType(img)).arrayBuffer()), ext: img.slice(6).replace('jpeg', 'jpg') };
+      }
+      if (d.html) d.html = (await htmlPictures(d.html)) ?? d.html;
+      if (d.image && needsPng(d.image.data)) {
+        const png = await toPng(d.image.data);
+        if (png) d.image = { data: png, ext: 'png' }; else delete d.image;
       }
     } else d.text = (await cb?.readText()) ?? '';
   } catch { return null; }

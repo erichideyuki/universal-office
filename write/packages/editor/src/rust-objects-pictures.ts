@@ -3,13 +3,14 @@
 // Seleção, vínculo de caixas. Cada método é o do TS (universal-write.ts) sobre PictureCmd/DrawingCmd da sessão; o que
 // depende do layout (o retângulo e as referências do objeto: `ObjFacts`) vem de `objects()`; os trabalhos de duas fases
 // (decodificar/codificar) vão ao executor (rust-objects-jobs.ts).
-import { uiLang } from '@universal-office/ui';
+import { needsPng, uiLang } from '@universal-office/ui';
 import { contentWidthTwips } from './rust-objects-page.js';
 import { ask, cstate as a2State } from './rust-completion-core.js'; // wave 7 (A2): the shape parts (ED-213)
 import {
   cmd, fromWire, locked, nullable, objects, omit, selectedHandle, selectedHandles, send, stateOf, wireColor, wireFormat, wireLine, wireShapeFill,
   type Handle, type ObjState,
 } from './rust-objects-core.js';
+import { pictureFile } from './rust-picture-file.js';
 
 type Dict = Record<string, unknown>;
 type Dml = { kind: string; val: string; lastClr?: string; mods?: [string, number][] };
@@ -160,6 +161,11 @@ export function picturesHandlers(o: ObjState): Record<string, (...args: never[])
       const maxW = contentWidthTwips(o);
       // wave 7 (A2): an embedded object (Insert › Excel Spreadsheet) carries its OLE data and its size (the TS `obj`)
       const ole = obj ? { progId: obj.ole.progId, data: new Uint8Array(obj.ole.data), ext: obj.ole.ext, widthTwips: obj.widthTwips, heightTwips: obj.heightTwips } : undefined;
+      if (o.api && needsPng(data)) {
+        const png = await pictureFile(o.api, data);
+        if (!png) return;
+        ({ data, ext } = png);
+      }
       await send(o, { t: 'picture', v: omit({ $t: 'insert', data: new Uint8Array(data), ext, ole, maxWidthTwips: maxW }) }, 'insertImage', false);
     },
     insertTextbox: (id = 'simple') => {
@@ -234,7 +240,12 @@ export function picturesHandlers(o: ObjState): Record<string, (...args: never[])
       pic(omit({ $t: 'reset', size: size || undefined, naturalPt: nat ? { f0: nat.w, f1: nat.h } : undefined }), 'resetImage');
     },
     setImageAdjust: (opts: Dict) => picJobs({ $t: 'setAdjust', o: omit(opts) }, 'setImageAdjust', true),
-    changeImage: (data: Uint8Array, ext: string) => {
+    changeImage: async (data: Uint8Array, ext: string) => {
+      if (o.api && needsPng(data)) {
+        const png = await pictureFile(o.api, data);
+        if (!png) return;
+        ({ data, ext } = png);
+      }
       const before = sel();
       if (before) o.bitmaps.delete(before.id);
       return picJobs({ $t: 'change', data: new Uint8Array(data), ext }, 'changeImage', false);
@@ -269,6 +280,11 @@ export function picturesHandlers(o: ObjState): Record<string, (...args: never[])
     },
     setShapePictureFill: async (data: Uint8Array, ext: string, tile = false) => {
       if (locked(o)) return;
+      if (o.api && needsPng(data)) {
+        const png = await pictureFile(o.api, data);
+        if (!png) return;
+        ({ data, ext } = png);
+      }
       await send(o, { t: 'drawing', v: omit({ t: 'setShapePictureFill', data: new Uint8Array(data), ext, tile: tile || undefined }) }, 'setShapePictureFill', false);
     },
     setShapeOutline: (opts: { color?: Dml | null; weightPt?: number; dash?: string; compound?: string }) => draw(omit({ t: 'setShapeOutline', color: nullable(opts.color, wireColor), weightPt: opts.weightPt, dash: opts.dash, compound: opts.compound }), 'setShapeOutline'),

@@ -107,7 +107,7 @@ pub struct SessionOptions {
     /// the frozen TS's reading of an edited `styles.xml` without defaults (`OpenOptions::ts_text`)
     pub ts_text: bool,
     /// the frozen TS's Backspace and Delete: a joined paragraph has the format of the second, and a selected word is deleted
-    /// without its space (`OpenOptions::ts_editing`)
+    /// without its space; a new picture has the type the shell says (`OpenOptions::ts_editing`)
     pub ts_editing: bool,
 }
 

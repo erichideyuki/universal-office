@@ -14,6 +14,14 @@ change (`cargo conformance`, `core/tests/corpus/README.md`). The differences the
   them. Without the Office fonts, the open twins (Carlito, Caladea, Liberation) take the line heights and underlines of the fonts
   they stand for; tables beside floating objects, text after a floating table, borders around characters and automatic hyphens
   in justified lines follow Word.
+- **Write and Slides, saving**: characters that XML does not allow (U+0001, U+FFFE and the other control characters), pasted or
+  typed, no longer make an invalid `.docx` (`UniversalOffice.Docx` refused to open it) or `.pptx`: they are dropped, as in Office.
+  In Write U+001E and U+001F become the nonbreaking and the optional hyphen, as in Word; in Slides U+000B, the line break of a
+  text copied from PowerPoint, is a line break. A custom inline with a page or column break inside is saved valid too.
+- **Write and Slides, pictures**: a WebP becomes PNG when it goes in (in Write also inside pasted HTML, as a shape or page fill, a
+  watermark or a picture bullet), as in Office; it was saved as WebP and the PDF left it out. AVIF and HEIC too, where the
+  browser reads them. The type of a new picture comes from its bytes, not from the name of the file: a JPEG saved as `.png` is
+  declared as JPEG.
 - **Sheet**: printed pages as Excel prints them (page scaling, wrapping, borders, overflow, headers, charts); formulas shown and
   saved as Excel writes them (`@`, structured references, chains of ranges); the COUP* functions near the start of the calendar;
   Fill Down and Fill Right leave the cells of an array alone; a row of turned text

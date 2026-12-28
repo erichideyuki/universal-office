@@ -7,6 +7,7 @@
 //! which JavaScript would move to the front (declaration 4).
 
 use uo_jsnum::format::to_js_string;
+use uo_opc::xml::write;
 
 /// `stripInvalid` over UTF-16 code units, appending the kept characters to `out`.
 fn strip_invalid_units(units: &[u16], out: &mut String) {
@@ -39,26 +40,12 @@ fn strip_invalid_units(units: &[u16], out: &mut String) {
     }
 }
 
-fn escape_into(clean: &str, quote: bool, out: &mut String) {
-    for ch in clean.chars() {
-        match ch {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' if quote => out.push_str("&quot;"),
-            c => out.push(c),
-        }
-    }
-}
-
 /// `escText` of a UTF-16 string.
 #[must_use]
 pub fn esc_text_units(s: &[u16]) -> String {
     let mut clean = String::with_capacity(s.len());
     strip_invalid_units(s, &mut clean);
-    let mut out = String::with_capacity(clean.len());
-    escape_into(&clean, false, &mut out);
-    out
+    write::esc_text_valid(&clean).into_owned()
 }
 
 /// `escAttr` of a UTF-16 string.
@@ -66,30 +53,19 @@ pub fn esc_text_units(s: &[u16]) -> String {
 pub fn esc_attr_units(s: &[u16]) -> String {
     let mut clean = String::with_capacity(s.len());
     strip_invalid_units(s, &mut clean);
-    let mut out = String::with_capacity(clean.len());
-    escape_into(&clean, true, &mut out);
-    out
-}
-
-/// A `&str` through `stripInvalid` (no surrogates possible): the control characters go.
-fn strip_invalid_str(s: &str) -> String {
-    s.chars().filter(|&c| !((c < '\u{20}' && c != '\t' && c != '\n' && c != '\r') || c == '\u{fffe}' || c == '\u{ffff}')).collect()
+    write::esc_attr_valid(&clean).into_owned()
 }
 
 /// `escText` of a UTF-8 string.
 #[must_use]
 pub fn esc_text(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    escape_into(&strip_invalid_str(s), false, &mut out);
-    out
+    write::esc_text_valid(s).into_owned()
 }
 
 /// `escAttr` of a UTF-8 string.
 #[must_use]
 pub fn esc_attr(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    escape_into(&strip_invalid_str(s), true, &mut out);
-    out
+    write::esc_attr_valid(s).into_owned()
 }
 
 /// An attribute value: the TS `string | number | boolean`.

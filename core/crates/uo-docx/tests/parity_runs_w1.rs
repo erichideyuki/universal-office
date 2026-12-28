@@ -264,7 +264,15 @@ fn run(shard: u32, shards: u32) {
             }
         }
     }
-    let report = replay.finish();
+    let mut report = replay.finish();
+    if shard == 0 {
+        // 2026-12-28: the text of a custom inline goes to `w:alias`, where the TS wrote its page and column breaks raw (U+000C,
+        // U+000B): XML forbids them, the part was invalid
+        let broken = [1, 87, 122, 151, 201, 272].map(|n| format!("quirk/runs/57a1b0c5-{n}.docx#"));
+        report.declare("a break inside a custom inline is dropped from w:alias", |key, facet| {
+            facet == "p:word/document.xml" && broken.iter().any(|b| key.starts_with(b))
+        });
+    }
     println!("runs W1 shard {shard}/{shards}: {}", report.summary());
     if !stub.is_empty() {
         println!("records stopped at an emitter stub of another frontier: {stub:?}");

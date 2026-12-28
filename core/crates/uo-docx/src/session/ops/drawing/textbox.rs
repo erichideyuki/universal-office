@@ -26,6 +26,7 @@ use crate::write::emit::object::{
     new_textbox_drawing_xml, new_textbox_fill, new_textbox_line, patch_shape,
 };
 use crate::write::emit::settings::hf_part_xml;
+use crate::write::js::esc_text as esc;
 
 type Res = Result<Outcome, CommandError>;
 
@@ -42,10 +43,6 @@ pub(crate) struct TemplateSpec {
     line: Option<PicLine>,
     body: TextboxBodyPatch,
     content: String,
-}
-
-fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
 fn run_xml(text: &str, rpr: &str) -> String {

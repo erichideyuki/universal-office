@@ -53,18 +53,6 @@ fn escape_units(s: &[u16], quote: bool) -> String {
     out
 }
 
-fn escape_str(s: &str, quote: bool) -> String {
-    let mut out = String::with_capacity(s.len());
-    for ch in s.chars() {
-        let c = u32::from(ch);
-        if c < 0x10000 && invalid_unit(u16::try_from(c).unwrap_or(0)) {
-            continue;
-        }
-        push_escaped(&mut out, ch, quote);
-    }
-    out
-}
-
 /// `escText` of a UTF-16 string.
 #[must_use]
 pub fn esc_text_units(s: &[u16]) -> String {
@@ -74,13 +62,13 @@ pub fn esc_text_units(s: &[u16]) -> String {
 /// `escText` of a string.
 #[must_use]
 pub fn esc_text(s: &str) -> String {
-    escape_str(s, false)
+    uo_opc::xml::write::esc_text_valid(s).into_owned()
 }
 
 /// `escAttr` of a string.
 #[must_use]
 pub fn esc_attr(s: &str) -> String {
-    escape_str(s, true)
+    uo_opc::xml::write::esc_attr_valid(s).into_owned()
 }
 
 /// An attribute value: the TS `string | number | boolean` (`undefined`/`null` is `None` around it).

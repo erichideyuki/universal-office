@@ -705,7 +705,13 @@ impl Editor {
                         Frame { x: (sw - w) / 2.0, y: (sh - h) / 2.0, cx: w, cy: h }
                     }
                 };
-                self.insert_with("image", |s, p| insert_image(s, p, bytes, &mime, &f, "Picture").map(|(id, _)| id))
+                // the type of the bytes: the shell says what the name of the file says
+                let kind = if self.deck.rules().ts_picture_type { None } else { uo_image::image_kind(&bytes) };
+                let mime = match kind {
+                    Some(k) => k.mime(),
+                    None => mime.as_str(),
+                };
+                self.insert_with("image", |s, p| insert_image(s, p, bytes, mime, &f, "Picture").map(|(id, _)| id))
             }
             Op::SetShapeFrame { shape, frame } => {
                 if self.shape_in_group(&shape) {

@@ -3,12 +3,15 @@
 // text, HTML and image; a TS `RichClip` in `d.rich` only exists in a TS-engine element: ignored, declared), Change Picture
 // › From Clipboard (the TS body: it calls the routed `changeImage`), the kind of each ring item, and the element's
 // `documentPath` pushed to the session (Paste Special's link formats). Record uo-bindings.md "Wave 7 — A2".
+import { needsPng } from '@universal-office/ui';
 import { encodePaste } from '@universal-office/write-session';
 import { fragmentOf } from './paste-html.js';
 import { ask, cb, command, cstate, locked,  type CState } from './rust-completion-core.js';
 import type { RustEditor } from './rust-engine.js';
+import { htmlPictures, pictureFile, type PictureFile } from './rust-picture-file.js';
 
 type Handlers = Record<string, (...args: never[]) => unknown>;
+type PasteIn = { text?: string; html?: string; image?: PictureFile; rich?: unknown };
 
 /** The ring items with their kinds (`clipboardItems()` of the TS: drawing, table, image, text). */
 export function completionClipKinds(c: CState, items: { id: number; kind: string }[]): void {
@@ -97,6 +100,27 @@ export function completionPasteLink(ed: RustEditor, format: string, o: { link?: 
 export function pasteHandlers(ed: RustEditor): Handlers {
   const c = cstate(ed);
   registerLinkSource(c);
+  const paste = (d: PasteIn, mode?: string, list: string | null = null): void => {
+    if (locked(c) || !d) return;
+    const pics = d.html ? htmlPictures(d.html) : null;
+    if (pics || (d.image && needsPng(d.image.data))) {
+      // an embedded WebP: the paste goes on with its PNG
+      const session = c.api.session;
+      void Promise.all([pics, d.image && needsPng(d.image.data) ? pictureFile(c.api, d.image.data) : d.image]).then(([html, image]) => {
+        if (c.api.session === session) paste({ ...d, html: html ?? d.html, image: image ?? undefined }, mode, list);
+      });
+      return;
+    }
+    pushDocumentPath(c);
+    let tree: Uint8Array | undefined;
+    if (d.html) { try { tree = encodePaste(d.html, fragmentOf).bytes; } catch (err) { c.api.warnOnce('pasteData-tree', '[universal-write] engine="rust": the HTML paste tree failed (pasting the text)', err); } }
+    if (d.rich) c.api.warnOnce('pasteData-rich', '[universal-write] engine="rust": pasteData ignores a TS RichClip (d.rich); the text, HTML and image are pasted');
+    const v = {
+      t: 'pasteData', text: d.text ?? '', ...(tree ? { html: tree } : {}), ...(d.image ? { image: { ext: d.image.ext, data: new Uint8Array(d.image.data) } } : {}),
+      rich: 'none', ...(mode ? { mode } : {}), ...(list ? { list } : {}), layout: {},
+    };
+    command(c, { t: 'clipboard', v } as never, 'pasteData');
+  };
   return {
     hasCellsClip: () => !!ask(c, 'hasCellsClip', (b) => b.hasCellsClip()),
     pasteCells: ((mode: 'overwrite' | 'rows' | 'nest' | 'text' = 'overwrite') => {
@@ -104,18 +128,7 @@ export function pasteHandlers(ed: RustEditor): Handlers {
       if (locked(c) || (c.ed.el as unknown as { view?: string }).view === 'read' || !ask(c, 'hasCellsClip', (b) => b.hasCellsClip())) return false;
       return command(c, { t: 'clipboard', v: { t: 'pasteCells', mode, layout: {} } } as never, 'pasteCells');
     }) as never,
-    pasteData: ((d: { text?: string; html?: string; image?: { data: Uint8Array; ext: string }; rich?: unknown }, mode?: string, list: string | null = null) => {
-      if (locked(c) || !d) return;
-      pushDocumentPath(c);
-      let tree: Uint8Array | undefined;
-      if (d.html) { try { tree = encodePaste(d.html, fragmentOf).bytes; } catch (err) { c.api.warnOnce('pasteData-tree', '[universal-write] engine="rust": the HTML paste tree failed (pasting the text)', err); } }
-      if (d.rich) c.api.warnOnce('pasteData-rich', '[universal-write] engine="rust": pasteData ignores a TS RichClip (d.rich); the text, HTML and image are pasted');
-      const v = {
-        t: 'pasteData', text: d.text ?? '', ...(tree ? { html: tree } : {}), ...(d.image ? { image: { ext: d.image.ext, data: new Uint8Array(d.image.data) } } : {}),
-        rich: 'none', ...(mode ? { mode } : {}), ...(list ? { list } : {}), layout: {},
-      };
-      command(c, { t: 'clipboard', v } as never, 'pasteData');
-    }) as never,
+    pasteData: paste as never,
     // the TS body reads `navigator.clipboard` and calls `this.changeImage` (routed: front O's two-phase change)
   };
 }

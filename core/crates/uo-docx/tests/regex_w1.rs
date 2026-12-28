@@ -75,6 +75,29 @@ fn lone_to_fffd(s: &str) -> String {
     out
 }
 
+/// A JSON text without its control characters that XML forbids: the TS wrote them raw into the part, which made it invalid; the
+/// writer drops them (2026-12-28, as Word).
+fn without_forbidden(s: &str) -> String {
+    let mut out = String::new();
+    let mut it = s.chars();
+    while let Some(c) = it.next() {
+        if c != '\\' {
+            out.push(c);
+            continue;
+        }
+        let rest = it.as_str();
+        match it.next() {
+            Some('b' | 'f') => {}
+            Some('u') if rest.get(1..5).and_then(|h| u32::from_str_radix(h, 16).ok()).is_some_and(|u| !uo_opc::xml::is_xml_char(u)) => {
+                it = rest[5..].chars();
+            }
+            Some(o) => out.extend([c, o]),
+            None => out.push(c),
+        }
+    }
+    out
+}
+
 #[test]
 fn w1_regex_sites_match_v8() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/regex");
@@ -89,6 +112,7 @@ fn w1_regex_sites_match_v8() {
         // V8 writes a lone surrogate as `\udxxx` (`slice(0, -1)` cuts a final non-BMP character); the TS
         // saves it as U+FFFD (`TextEncoder`)
         let want = &lone_to_fffd(want);
+        let want = &if id == "field.code" { without_forbidden(want) } else { want.clone() };
         n += 1;
         if got != *want {
             bad.push(format!("{id} #{i} {:?}\n  v8:   {want}\n  rust: {got}", inputs[i]));

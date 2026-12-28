@@ -428,7 +428,7 @@ editor.addEventListener('uw-file-drop', async (e) => {
 });
 ```
 
-Not canceled, the editor inserts dropped pictures (PNG, JPEG, GIF, BMP, WebP) at the drop
+Not canceled, the editor inserts dropped pictures (PNG, JPEG, GIF, BMP, WebP — saved as PNG) at the drop
 point when the document is editable and the formatting policy allows `images`; with
 `topbar`, a dropped .docx/.odt/.doc opens. With the `nofiledrop` attribute the editor
 never opens or inserts dropped files (the event still fires) and the browser never

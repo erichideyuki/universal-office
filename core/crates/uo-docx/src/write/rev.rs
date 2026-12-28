@@ -6,6 +6,7 @@ use uo_jsnum::format::to_js_string;
 use uo_jsnum::text::{is_js_space, split_js_space};
 use uo_opc::Package;
 
+use super::js::esc_attr as esc;
 use super::matchers::{find_from, has_xmlns};
 use crate::error::DocxError;
 use crate::model::props::RevisionInfo;
@@ -26,21 +27,6 @@ impl Default for RevState {
     fn default() -> Self {
         RevState { next_id: 1.0, used_utc: false }
     }
-}
-
-/// `esc` of rev-xml.ts: `& < > "`.
-fn esc(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            c => out.push(c),
-        }
-    }
-    out
 }
 
 impl RevState {

@@ -23,6 +23,7 @@ mod gif;
 mod header;
 #[cfg(feature = "jpeg")]
 mod jpeg;
+mod kind;
 mod limits;
 mod lzw;
 mod png;
@@ -35,6 +36,7 @@ pub use gif::decode_gif;
 pub use header::{JpegInfo, PixelSize, image_pixel_size, jpeg_info};
 #[cfg(feature = "jpeg")]
 pub use jpeg::decode_jpeg;
+pub use kind::{ImageKind, image_kind, picture_ext};
 pub use limits::{ImageError, ImageLimits, LimitKind, Result};
 pub use png::decode_png;
 pub use raster::decode_raster;

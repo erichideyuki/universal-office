@@ -332,9 +332,10 @@ impl Session {
         let taken = |r: &str| imgs.iter().any(|x| x == r) || fresh.iter().any(|x| x == r);
         let (id, rid) = store::add_pic_bullet(&mut self.numbering, &taken, pb.w_pt, pb.h_pt, &pb.name);
         let media = self.doc.media.add(&pb.data);
-        let image = ImageData { data: crate::model::media::MediaRef(media), ext: pb.ext.clone(), ..ImageData::default() };
+        let ext = self.picture_ext(&pb.data, &pb.ext);
+        let image = ImageData { data: crate::model::media::MediaRef(media), ext: ext.clone(), ..ImageData::default() };
         self.f2.images.get_or_insert_with(Vec::new).push((rid.as_str().into(), image));
-        self.f2.fresh_images.push((rid.as_str().into(), Arc::clone(&pb.data), pb.ext.clone()));
+        self.f2.fresh_images.push((rid.as_str().into(), Arc::clone(&pb.data), ext));
         self.f2.parsed = None;
         id
     }

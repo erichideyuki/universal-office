@@ -14,21 +14,7 @@ use uo_opc::xml::raw::{Kid, join_kids, set_kid, split_element, with_attrs};
 
 use crate::data::word_styles::WORD_BUILTIN_STYLES;
 use crate::read::DOCX_POS;
-
-/// `esc`: `& < > "`.
-pub(crate) fn esc(s: &str) -> String {
-    let mut o = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => o.push_str("&amp;"),
-            '<' => o.push_str("&lt;"),
-            '>' => o.push_str("&gt;"),
-            '"' => o.push_str("&quot;"),
-            c => o.push(c),
-        }
-    }
-    o
-}
+pub(crate) use crate::write::js::esc_attr as esc;
 
 /// `STYLE_ORDER` (CT_Style).
 pub const STYLE_ORDER: &[&str] = &[

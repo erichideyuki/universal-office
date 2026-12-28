@@ -356,7 +356,7 @@ impl Session {
                 self.paste_data(Arc::new(d), mode, list, layout, cx)
             }
             ClipboardCmd::PasteText { text } => {
-                let r = self.paste_text_only(text.units())?;
+                let r = self.paste_text_only(paste::clean(text).units())?;
                 if r.is_none() {
                     return self.done_f8();
                 }

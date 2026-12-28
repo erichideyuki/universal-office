@@ -19,6 +19,7 @@ use uo_opc::rels::{self, Relationship};
 use uo_opc::xml::raw::Insert;
 
 use crate::error::DocxError;
+pub use crate::write::js::esc_attr;
 
 /// `${REL}/font`: the relationship from the font table (or the presentation) to a font part.
 pub const REL_FONT: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/font";
@@ -108,22 +109,6 @@ impl<'a> NextFind<'a> {
 }
 
 // ───────────────────────── attribute escaping (ooxml.ts:43–47) ─────────────────────────
-
-/// `escAttr`: `&`, `<`, `>`, `"` escaped (the four chained replaces, `&` first: one pass).
-#[must_use]
-pub fn esc_attr(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            _ => out.push(c),
-        }
-    }
-    out
-}
 
 /// `unescAttr`: the five replaces in TS order (`&quot;`, `&lt;`, `&gt;`, `&apos;`, then `&amp;`).
 /// One left-to-right pass gives the same text: every reference starts with the only `&` it

@@ -2764,3 +2764,34 @@ Measured in Word (corpus rc-vml, wrapextent, vmlpath, hrind):
 DrawingML: `DrawingAnchor.size_rel_h/v` (`wp14:sizeRelH/V` above 0 %); a size set by hand clears them.
 
 All of it is in fields that the canon of the TS model does not have (`hidden` in `js_object!`), so the parity captures hold.
+
+## XML characters and picture types (2026-12-28)
+
+A host's three reports on 0.11.1. Measured in Word 16.0.20625 (COM: `Range.InsertAfter`, `Range.InsertFile` of a UTF-16 text,
+`InlineShapes.AddPicture`):
+
+| Input | Word saves | Here |
+|---|---|---|
+| U+0001, U+0002, U+FFFE, U+FFFF in a text | nothing | the same: dropped |
+| U+001E, U+001F | `w:noBreakHyphen`, `w:softHyphen` | the same (the model has U+2011 and U+00AD) |
+| a WebP, named `.webp` or `.png` | a PNG part | the same, converted by the shell: the browser has the codec |
+| a JPEG named `.png` | the JPEG bytes in a `.png` part, `image/png` | the type of the bytes: `.jpeg`, `image/jpeg` |
+
+One rule, one place (Write and Slides share all three): the characters in `uo_opc::xml::write` (`esc_text_valid`,
+`esc_attr_valid`, `is_xml_char`), the type in `uo_image::image_kind`, the conversion in `shared/ui/src/picture-file.ts`.
+
+- **Characters**: the text is cleaned where it comes in (`text::text_units`: `TextCmd::Type`, the paste family, the text nodes and
+  table cells of a pasted HTML), so the document on the screen is the one of the file, and Word's two hyphens are made there; every
+  escape of the writer (`write/js.rs`, `esc_pb`) is the shared one, which drops what is left: names, descriptions, authors, field
+  codes. U+000B and U+000C
+  stay in the text of a run (column and page breaks).
+- **Picture types**: `uo_image::picture_ext` at each place a picture comes in (insert, change,
+  clipboard image, `data:` URL, shape fill, page fill, watermark, picture bullet). An extension that already names the type stays
+  (`jpg`), and so does one of bytes without a signature (SVG). Pictures of a loaded file are not touched.
+- **0.9**: its captures keep the picture type the shell says (`OpenOptions::ts_editing`). The writer's replays declare what 0.9 wrote
+  invalid: control characters in field codes (`regex_w1`) and the page or column break of a custom inline in `w:alias` (six documents
+  of `parity_runs_w1`).
+- **Not done**: a WebP already inside a `.docx` is still left out of the PDF (no decoder in `uo-image`).
+
+Tests: `tests/session_xml_and_pictures.rs`; the shell's in `shared/ui/src/picture-file.test.ts` and
+`write/packages/editor/src/rust-picture-file.test.ts`.

@@ -156,6 +156,13 @@ fn xfrm_xml(f: &Frame, tag: &str, attrs: &str) -> String {
 
 const SHAPE_STYLE: &str = "<p:style><a:lnRef idx=\"2\"><a:schemeClr val=\"accent1\"><a:shade val=\"50000\"/></a:schemeClr></a:lnRef><a:fillRef idx=\"1\"><a:schemeClr val=\"accent1\"/></a:fillRef><a:effectRef idx=\"0\"><a:schemeClr val=\"accent1\"/></a:effectRef><a:fontRef idx=\"minor\"><a:schemeClr val=\"lt1\"/></a:fontRef></p:style>";
 
+/// The runs of a line; U+000B, the line break of a text copied from PowerPoint, is `a:br` (measured, 16.0.20625).
+fn runs_xml(r_pr: &str, line: &str) -> String {
+    let runs =
+        line.split('\u{b}').map(|t| if t.is_empty() { String::new() } else { format!("<a:r>{r_pr}<a:t>{}</a:t></a:r>", escape_text(t)) });
+    runs.collect::<Vec<_>>().join(&format!("<a:br>{r_pr}</a:br>"))
+}
+
 fn paragraphs_xml(lines: &[&str], lang: &str) -> String {
     lines
         .iter()
@@ -163,7 +170,7 @@ fn paragraphs_xml(lines: &[&str], lang: &str) -> String {
             if l.is_empty() {
                 format!("<a:p><a:endParaRPr lang=\"{lang}\" dirty=\"0\"/></a:p>")
             } else {
-                format!("<a:p><a:r><a:rPr lang=\"{lang}\" dirty=\"0\"/><a:t>{}</a:t></a:r></a:p>", escape_text(l))
+                format!("<a:p>{}</a:p>", runs_xml(&format!("<a:rPr lang=\"{lang}\" dirty=\"0\"/>"), l))
             }
         })
         .collect()
@@ -215,6 +222,9 @@ fn image_ext(mime: &str) -> &'static str {
         "image/bmp" => "bmp",
         "image/webp" => "webp",
         "image/svg+xml" => "svg",
+        "image/tiff" => "tiff",
+        "image/x-emf" => "emf",
+        "image/x-wmf" => "wmf",
         _ => "png",
     }
 }
@@ -671,7 +681,7 @@ pub fn set_shape_text(store: &mut PartStore, slide: &str, id: &str, text: &str, 
                     end = swap_suffix(&swap_prefix(&r_pr, "<a:rPr", "<a:endParaRPr"), "</a:rPr>", "</a:endParaRPr>");
                 }
             }
-            let runs = if line.is_empty() { String::new() } else { format!("<a:r>{r_pr}<a:t>{}</a:t></a:r>", escape_text(line)) };
+            let runs = runs_xml(&r_pr, line);
             out.push(format!("<a:p>{p_pr}{runs}{end}</a:p>"));
         }
         // the new content takes the place of the old paragraphs (bodyPr/lstStyle and extLst stay)

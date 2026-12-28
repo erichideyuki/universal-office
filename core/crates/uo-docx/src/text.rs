@@ -3,7 +3,28 @@
 //! exists only at the XML boundaries (the reader decodes; the writer encodes a lone surrogate as
 //! U+FFFD, as `TextEncoder`).
 
+use std::borrow::Cow;
+
+use uo_opc::xml::is_xml_char;
+
 use crate::js::{JsValue, JsonWriter};
+
+/// Text that comes into the document (typed, pasted) as Word takes it (measured, Word 16.0.20625): U+001E is its nonbreaking
+/// hyphen and U+001F its optional one; the other characters XML forbids go. U+000B and U+000C stay: in the text of a run they
+/// are the column and the page break. Lone surrogates stay too (the module's rule).
+#[must_use]
+pub fn text_units(t: &[u16]) -> Cow<'_, [u16]> {
+    let keep = |u: u16| matches!(u, 0x0b | 0x0c | 0xd800..=0xdfff) || is_xml_char(u32::from(u));
+    if t.iter().all(|&u| keep(u)) {
+        return Cow::Borrowed(t);
+    }
+    let units = t.iter().filter_map(|&u| match u {
+        0x1e => Some(0x2011),
+        0x1f => Some(0xad),
+        u => keep(u).then_some(u),
+    });
+    Cow::Owned(units.collect())
+}
 
 /// A JS string of the model (run text, field results, comment text): its UTF-16 code units.
 #[derive(Clone, PartialEq, Eq, Hash, Default)]

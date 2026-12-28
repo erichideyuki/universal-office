@@ -210,6 +210,17 @@ pub struct PasteHtml {
     pub tables: Vec<HtmlTable>,
 }
 
+impl PasteHtml {
+    /// The texts as the document takes them ([`crate::text::text_units`]); `raw`, which only answers questions about the
+    /// markup, stays.
+    pub(crate) fn clean_text(&mut self) {
+        let cells = self.tables.iter_mut().flat_map(|t| &mut t.rows).flatten().flat_map(|c| &mut c.paras);
+        for t in self.fragment.nodes.iter_mut().map(|n| &mut n.value).chain(cells) {
+            *t = super::paste::clean(std::mem::take(t));
+        }
+    }
+}
+
 /// The limits of a payload (F8-D2). The defaults: 64 MiB, 262,144 nodes, depth 1,024 (Blink's
 /// parser nests at most 512: measured in the HTML capture), 1,024 tables, 262,144 rows and cells
 /// in total, 65,536 pieces in a cell.
