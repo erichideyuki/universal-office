@@ -4,7 +4,12 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
-## Unreleased
+## 0.12.0 — 2026-12-28
+
+All npm and NuGet packages ship as 0.12.0: documents laid out, drawn and calculated closer to Office. No public API was removed
+or changed, but the results are other: a document can break its pages at other places than in 0.11, in the editors, in the PDF
+and in .NET, and some financial and statistical functions give other digits. Hosts that keep page numbers or compare PDFs should
+check them.
 
 About 6,200 documents, with the answers of Word, Excel and PowerPoint kept as text, are now compared with Office on every
 change (`cargo conformance`, `core/tests/corpus/README.md`). The differences they showed, closed in this version:
