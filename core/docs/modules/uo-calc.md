@@ -329,7 +329,7 @@ Criterion` + `Criterion::matches`, `Wildcard`, `has_wildcard`, `compare15`, `loc
 (`ymd_to_serial`, `serial_to_ymd`, `weekday`, `serial_to_hms`, `days_in_month`, `is_leap`, `split_serial`,
 `excel_date`, `max_serial`); `stats::*` (`xl_add`, `xl_sum`, `stat_num`, `mean`, `devsq`, `variance`, `skew`,
 `skew_p`, `kurt`, `sorted`, `Collect`, `zip_sparse`, `arg_number`/`arg_int`/`arg_bool`, `BIG_AREA`); `special::*`
-(every export of `special-functions.ts`); `libm::*` (every export of `libm.ts`); `math_util::*` (`fin`, `fin_flush`,
+(erf, erfc, qnorm, dnorm, gamma, lgamma; the incomplete functions are in `xlnum`); `libm::*` (every export of `libm.ts`); `math_util::*` (`fin`, `fin_flush`,
 `approx15`, `exponent_of`, `snap_add`, `decimal_round`, `excel_power`, `atp_num`, `nums`, `EachNumber`, `TRIG_LIMIT`,
 `sin_ext`/`cos_ext`/`tan_ext`).
 
@@ -339,12 +339,12 @@ Criterion` + `Criterion::matches`, `Wildcard`, `has_wildcard`, `compare15`, `loc
 |---|---|
 | A1-1 | The `RegExp`s the TS builds from the locale's separators (`numberCore`, the time pattern) are small backtracking matchers that try the alternatives in V8's order (greedy, the ES empty-iteration rule of `?`), so any separator string (empty, multi-unit, digits) gives the TS captures. They carry a step budget (2^20) and a group-nesting limit (512 groups): the only inputs that reach them are an EMPTY group separator over a long digit run (catastrophic backtracking in V8: the TS hangs) and ≥ 1,536-digit grouped numbers (a value ≥ 1e308, rejected by the TS too); Rust answers "not a number" there. The other `RegExp`s (`/ *: */g`, `split(/ +/)`, the mixed fraction, AM/PM, the criterion operator) are deterministic and hand-coded. |
 | A1-2 | NaN payloads are not compared: V8 hands out `0x7ff8000000000001` or `0x7ff8000000000000` depending on the tier that ran the code (the `uo_jsnum::conv::canonicalize_nan` convention); the replay accepts a NaN-for-NaN difference with that reason (191 CI / 1,568 big calls: results of NaN-producing arithmetic — `∞ − ∞`, `0·∞`, `log` of a negative — in the statistics, special functions and libm). |
-| A1-3 | The four series/continued fractions without an explicit TS bound (`logcf`, the small-x series of `pgamma`, `pdUpperSeries`, `pdLowerSeries`) stop at `special::LOOP_CAP` (2^26) iterations. The branch conditions of `pgamma` keep their ratios ≤ 0.8 (x < 1 for the small-x series), so for every finite input they converge in a few hundred steps and the cap never binds; it only bounds hostile inputs. |
+| A1-3 | Superseded 2026-12-29: the loops that this decision bounded are gone (see "Origin of the numeric functions"); every loop of the new functions has its own limit. |
 | A1-4 | Host values are explicit (C1): `year` (dates typed without a year; the TS `new Date().getFullYear()`) comes from `Clock::current_year()`, `date1904` is a parameter where the TS has a default. |
 | A1-5 | A criterion is data (`Criterion`, an enum of the TS closures' branches) with `matches`; its text side is prepared once (`PreparedText`: Latin-1 bytes + collation key; `Wildcard`: canonicalized tokens), and the wildcard `RegExp` (`^…$`, `i`, no `u`) is a glob over code units with the `RegExp` `Canonicalize` of each unit, which accepts exactly the texts the regular expression accepts. |
 | A1-6 | `localeErrorCode` = `canonicalError(text, locale.id)` (`i18n/translate.ts:663`) is ported here for what the TS registers: only `pt-BR` (any case) resolves to the pt-BR error names (embedded), every other id to English (`pt` alone resolves to `pt-PT`, which has no table). A5 owns the i18n tables and re-points this to them. |
 | A1-7 | The walkers that need the evaluation context (`collectNumbers`/`collectInto`, `scalarsOf`, `gridOf`, `zipCells`, `numericPairs`, `eachNumber`, `asMatrix`, `atpRaw`, `atpList`, `liftScalars`) and the `FnDef` factories (`numFn`, `atpFn`, `def`) are wired by A2/A4 (they need `FnContext` and `Value` resolution, A2's types); A1 ships their per-value rules (`Collect`, `EachNumber`, `zip_sparse`, `broadcast_at`, `lift_shape`, `atp_num`, `arg_*`), replayed through a fake context in the capture. |
-| A1-8 | `stirlerr` of a negative half-integer reads past its table in the TS and returns `undefined`; Rust returns NaN (any use is arithmetic: NaN in both). The capture records that case as NaN. |
+| A1-8 | Superseded 2026-12-29: the Stirling error of 0.9 is gone; its records of the capture are counted and not compared. |
 | A1-9 | Hot paths allocate nothing (measured, `a1_robust::memory_m1_and_zero_alloc_hot_paths`): `parse_number_text`/`to_number` of a number text (a short Latin-1 text is widened on the stack; the digits for `Number` are built in a stack buffer; a text without any digit is rejected first — every accepted form has one), `Criterion::matches` (numbers, wildcard, ASCII and Latin-1 text), `compare_text` of ASCII (a weight table) and Latin-1 text (a 256-entry table of collation elements built once from `uo_text`'s keys, streamed level by level). Non-Latin-1 text still builds `uo_text` keys per comparison (the TS caches 20,000 keys; a per-pass key cache is an A3/A4 choice). The date/time path allocates its word list. |
 | A1-10 | `sorted` = `Float64Array.prototype.sort`: numeric, `-0` before `+0`, NaN last (payload kept). `ArrayValue::of` has no `RangeError` past ~10^5 rows (already listed in "JS semantics that are traps"). S0's integer-only `ymd_to_serial` in `cell.rs` stays (same arithmetic on its domain); `dates::ymd_to_serial` is the general one (V8's `MakeDay` with its year/month range checks, `Date.UTC`'s 0–99 years, `setUTCFullYear`). |
 
@@ -891,8 +891,8 @@ libFuzzer with ASan from the scratch crate (A4a open item 4; `-timeout=5 -rss_li
 ≈ 6 min, **0 crashes, 0 timeouts, 0 OOM** (stopped early: disk D: near full, the scratch target dir was removed);
 the stable fallback driver (`core/fuzz`, `--slow 1`) 2 × 300 s: 11,494,550 + 10,939,469 executions, **0 crashes**,
 slowest 1.50 / 1.57 s. Every input over 1 s holds `BETA.INV(0.5;1E-300;1E300)` (1.05 s alone): the TS's own bound —
-Brent's 500 steps × the incomplete beta's 100,000 continued-fraction steps (A1 `betacf`) — not a hang, and the answer
-is the TS's (R1: bounded loops return what the TS returns); kept, open item 5.
+Brent's 500 steps × the incomplete beta's 100,000 continued-fraction steps — not a hang, and the answer
+is the TS's (R1: bounded loops return what the TS returns); kept, open item 5. (Since 2026-12-29 that call takes 1.6 ms, and its answer is 0: the root is under the doubles.)
 
 ### Performance (PERF)
 
@@ -1988,12 +1988,154 @@ one form that gives all of them; the numbers below are "bit for bit of asked". 0
   table of 16 decimals for 1 to 6 and a series of 10 terms over 6; Loader's deviance by its series when `|x − m| ≤ 0.2(x + m)`.
   LOGNORM.DIST enters the correction with the wrong sign (1,000/1,000).
 - P of the incomplete gamma function: the series up to the mean; for a whole `a` and x < 31 the finite sum with a table of `1/k!`.
-  The incomplete beta function: the power series where ACM algorithm 708 uses it. The binomial distributions come from it:
-  BINOM.DIST.RANGE is a difference of lower tails, of upper ones when the first is over 0.9 (576/576). With a parameter that is
-  not whole and `1 − x` under 0.004 the steps are followed by a series that is too long: the continued fraction of 0.9, from the
-  smaller of `x` and `1 − x`. It has 10 to 14 digits where the degrees of freedom are thousands.
+  The incomplete beta function: the power series, the steps in `b` and the continued fraction, each where Excel's digits ask for it.
+  The binomial distributions come from it: BINOM.DIST.RANGE is a difference of lower tails, of upper ones when the first is over
+  0.9 (576/576). HYPGEOM.DIST adds up the smaller side (31 of 44 bit for bit, 10 with the plain sum; whether the limit is 0.5 or
+  the mean was not told apart). The sum goes from a density to the next by their quotient and takes a new one from the binomials every 16
+  terms: as many answers of Excel to the last bit as with a density each (36 of 46), and a tenth of the time.
+- In NORM.*, LOGNORM.* and GAUSS the factor `e^(−y²)` is EXP of the rounded square, which loses digits far out
+  (4.906713927147909E-198 at −30, where the true value ends in 8187). In ERFC it is not. ERFC under 2.2E-308 is 0.
+- `log1p` (the limit 0.375 and the variable `x/(2 + x)`) and `ln_beta` (the limit 8, and the order of the three `ln Γ` under it) look like `alnrel`
+  and `betaln` of ACM 708. They were not taken from there: the forms were told apart by Excel's bits (2,000 values and 81 pairs), and the series and
+  the coefficients are others. The survey of 2026-12 compared the helpers with R's functions, not with ACM 708; the likeness was seen in the review.
 - Tried for the rest and not Excel: Cody, fdlibm, Cephes and Boost for ERF/ERFC; Temme's expansion, `bup`, `bgrat` and `bfrac` of
   ACM 708 with the usual constants; AS 241 and Acklam with one to three steps of Newton or Halley for NORM.S.INV.
+
+## Origin of the numeric functions (2026-12-29)
+
+The functions below were written again. The authors of the files worked in a separate folder from a specification (mathematics, contracts
+and measured facts), without the former text at hand; `horner.rs`, the wiring and the tests were made here. So were, in the review that followed and by someone who had read the
+survey of the former code: in `beta_inc.rs` the choice of the side by the smaller of x and 1 − x and the normal distribution for very large parameters,
+in `hypergeom.rs` the quotient of two neighbouring densities, in `solve.rs` the answer for ends that are not finite. A last pass, with the
+review at hand, made the distance to the mean in `beta_inc.rs` (`gap`, `distance`), the order of the products for parameters over 1E+150, the sum
+`alternating_sum` in `gamma_inc.rs` and the search of BETA.INV near 0 (`beta_quantile` in `dist.rs`). After a second review came the tail beside one tiny
+parameter (`beside_one` in `beta_inc.rs`, `ln_gamma_rise` in `stirling.rs`), the first level of the fraction where it is near 0, and a wider reach of that search.
+
+| file | what | from |
+|---|---|---|
+| `special/erf.rs` | erf, erfc, and both with Excel's EXP | port of Boost.Math 1.86.0 `erf.hpp`, 53 bits (BSL-1.0, notice in the file) |
+| `special/qnorm.rs` | the inverse normal | port of CPython 3.13.0 `statistics.py` `_normal_dist_inv_cdf` (PSF licence, notice and list of changes in the file) |
+| `xlnum/gamma_inc.rs` | P and Q of the incomplete gamma function | DLMF 8.7.1, 8.8.6, 8.9.2, 8.12; the coefficients of the last one from Boost.Math 1.86.0 `igamma_large.hpp` (BSL-1.0, notice in the file) |
+| `xlnum/beta_inc.rs`, `beta_inc/stirling.rs` | the incomplete beta function; Stirling's error in full precision | DLMF 8.17.7 with 15.2.1, 8.17.8, 8.17.21, 8.17.22, 8.18.9, 5.5.1, 5.11.1; the terms of the fraction from Boost.Math 1.86.0 `beta.hpp`, `ibeta_fraction2_t` (BSL-1.0, notice in the file), by way of the specification; the limits between the forms: see below; the table is the output of `stirling.py` |
+| `functions/stats/hypergeom.rs` | the hypergeometric distribution | the ratio of three binomial densities, each in the form of C. Loader, Fast and Accurate Computation of Binomial Probabilities (2000); the sum by the quotient of neighbouring binomial coefficients |
+| `functions/stats/solve.rs` | the roots of the inverse distributions | R. P. Brent, Algorithms for Minimization Without Derivatives (1973), chapter 4 |
+| `functions/math/bessel.rs` | Bessel functions | DLMF 10.6.1, 10.12.4, 10.29.1, 3.6; I and K of the orders 0 and 1 from Abramowitz and Stegun, pages 378 and 379; for the coefficients of J and Y see below |
+| `functions/finance/vdb.rs` | VDB without the change to the straight line | Microsoft's help page and the corpus |
+| `libm.rs`, the double-double sums and products | Dekker and Knuth, in the order of the QD library | QD (BSD-3-Clause, `LICENSE-QD`) |
+
+**The limits of the incomplete beta function** were in the former code, which said that they are the choice of Didonato and Morris (ACM algorithm 708)
+and that Excel's values follow them. That is where they come from; they were kept because of Excel's values. Boost.Math's `beta.hpp`, read later,
+has the same `b·x ≤ 0.7`, `x < 0.1` with `(b·x)^a ≤ 0.7`, `0.2`, `x^a ≤ 0.9`, `x ≥ 0.3` and `b < 40`. It does not have `x > 0.7` for the steps in `b`:
+that one is only in ACM 708. `1 − x ≥ 0.004` is of this project. The normal distribution for two parameters over 1E+12 is new, and nothing of Excel's
+was asked there.
+
+**Four passages were written twice.** The review found places where the new text still had the shape of a program that cannot be used here, because the
+specification had given a form and not only a result: the loop of the power series of the incomplete beta function (ACM 708), the loop of the Bessel
+recurrence downwards, one line of the incomplete gamma function under a shape of 1 (R) and one test of the root finder. They were written again in the
+separate folder, from a text that gives the mathematics, the contract and the tests, and no form. By the writer's account no page was opened, no published
+program was looked at and nothing was ported, Boost.Math included, so they need no notice of their own. The form of each:
+
+- `Sides::series`: the sum is `F(a, 1−b; a+1; x)`, and a term comes from the one before by the quotient in the definition of that function (DLMF 15.2.1). The
+  terms after the 1 are added apart from it.
+- `downwards`: Miller's algorithm on DLMF 10.6.1 and 10.29.1, two orders at a time because the first one is even; all that is kept changes its scale together.
+- `small_shape_upper`: `Q = −expm1(E + ln(1+u))`, since `P = e^E·(1+u)`.
+- `Step::accepted`: Brent's two conditions as limits on the length of the step, asked without a division.
+
+The writer knew of the published programs and did not open them. A reviewer who knows those programs compared the four texts, and with them the choice of the side,
+the normal distribution and the sum of the hypergeometric distribution, with Numerical Recipes, R's nmath, ACM 708, Cody and the usual programs of Brent's method, and found none
+too close: what is shared is the mathematics (the one line of the gamma function is an identity with two forms, the constants of Bessel are Excel's bits). For
+the power series the nearest published text is another one, `pseries` in `incbet.c` of Cephes, which also takes the first term out of the loop; its recurrence,
+its end and its last line differ. `alternating_sum`, which had not been written again, was closer to R than the line that had; it is written by the ratio of neighbouring terms of
+the second series of DLMF 8.7.1 now, and no answer of the corpus changed.
+
+**What the order of a division costs.** The last line of `Sides::series` divides the sum by `a` before it multiplies by `e^…`. With the division in `e^…/a` first, F.DIST.RT(0.5,3,1),
+F.INV(1E-10,3,4), F.INV(0.001,10.5,4) and F.INV.RT(0.999,3,4) lose the 15th digit of Excel, and T.DIST(−1.5,3.7), F.DIST.RT(10000,10.5,50) and F.INV.RT(0.95,3,50) have it.
+Of the 2,938 formulas of `calc/stat-dist` with a number for an answer:
+
+| | 15 digits of Excel | to the last bit |
+|---|---|---|
+| 0.12.0 | 2,722 | 2,061 |
+| `e^…/a` first | 2,745 | 2,117 |
+| the sum over `a` first (now) | 2,746 | 2,116 |
+
+So the gain is one answer. Of four other orders three have 2,744 or 2,745 and 2,095 to 2,116; the fourth divides by `a` together with the correction of the
+exponent and has 2,746 and 2,123. The Bessel functions kept every bit.
+
+`tests/numerics.rs` compares them with 15,291 exact values, written by `tools/numerics.py`; `benches/dist.rs` measures them. The digits against
+Excel are `calc/stat-dist` and `calc/eng` of the corpus.
+
+**What it costs.** An inverse of Student's t, F or chi-squared takes 7 to 9 µs where it took 2 to 6; HYPGEOM.DIST takes 6.5 µs for a sum of some
+30 terms (it took 1) and 3.6 µs for one density: they go through the logarithm and the EXP of Excel now, which are exact and slow. A cumulative
+HYPGEOM.DIST grows with the spread of the distribution: a sample of 1,000 from 10,000 takes 0.15 ms, one of 250,000 from 1,000,000 2 ms, and the largest
+population 89 ms at the worst.
+
+**What moved.** Of the answers of Excel in the corpus more lines gain a digit than lose one, but a lost digit is not always Excel's error. In units
+of 1.1E-16, the new value is further from the true one than the old in F.INV(1E-10,1,4) (26.5, was 1.2), BETA.DIST(0.5,30,2,TRUE) (22.2, was 11.1),
+CHISQ.DIST.RT(10,3.7) (13.5, was 6.7), T.INV.2T(0.999,30) (60, was 53) and F.INV(0.001,3,50) (9.3, was 5.4); it is nearer in F.INV(1E-10,1,1) (1.9, was
+43.6) and T.INV(0.001,1000) (1.3, was 11.7).
+
+**Known limits.** The search of the inverses ends after 500 steps and has an absolute tolerance of 1E-300, which are not enough for a root very near 0.
+The relative error of GAMMA.INV(p, shape, 1); CHISQ.INV and F.INV with twice the shape as (first) degrees of freedom go the same way:
+
+| shape | right to 1E-13 down to p = | then |
+|---|---|---|
+| 0.3 | 1E-80 | wrong from 1E-90 (roots near 1E-300) |
+| 0.5 | 1E-140 | 5E-2 at 1E-150, then wrong |
+| 1.05 | 1E-200 | 9E-4 at 1E-300 |
+| 1.1 | 1E-120 | 2E-9 at 1E-130, 1E-7 at 1E-150, 1E-3 at 1E-200 |
+| 1.2 | 1E-80 | 1E-12 at 1E-90, 2E-11 at 1E-100, 1E-9 at 1E-110, 1E-6 at 1E-130, 7E-4 at 1E-150 |
+| 1.3 | 1E-90 | 9E-12 at 1E-100, 1E-9 at 1E-110, 5E-6 at 1E-130, 5E-2 at 1E-150 |
+| 1.5 | 1E-100 | 5E-13 at 1E-110, 8E-10 at 1E-120, 4E-7 at 1E-130, 3E-4 at 1E-140, a tenth at 1E-150 |
+| 2.5 | 1E-150 | 6E-12 at 1E-200, wrong at 1E-300 |
+| 3.5 | 1E-200 | wrong at 1E-300 |
+
+(Measured at every tenth power down to 1E-150, and at 1E-200 and 1E-300.) T.INV(p, 1) stops at 1.3E+154, where the square of t overflows. All of that was so before, mostly worse.
+
+BETA.INV does not have this limit: a root under 2^−166 (near 1E-50) is first enclosed between two powers of 2 and then searched as a part of the upper one. The other search, from 0 to 1, needs
+more than its 500 steps only for roots under some 1E-75, with a very small probability. In some 17,900 random calls, with probabilities down to 1E-300 and second parameters up to
+1E+150 (none from 1E+10 to 1E+26), no root was further from the exact one than 1.1E-13 of it. BETA.INV(1E-160,2,5) is 2.58198889747E-81, BETA.INV(0.5,2,1E+200) is 1.67834699001666E-200, and a root under the normal
+doubles is 0. (0.12.0 gave where its search ended, for example 3.05E-151 for BETA.INV(0.5,2,1E+200).)
+Nothing of Excel's was asked there. A root near 1 is right to 1E-15, and not nearer: BETA.INV(0.5,1E+200,2) is 0.9999999999999996. With a parameter over 8.9E+307 BETA.INV can be `#NUM!`, where
+0.12.0 had a number that ended its search.
+
+The incomplete beta function of two large parameters: the distance of x to the mean is formed from the smaller of x and 1 − x, with the rounding of the sum and of the product, so it has
+all its digits up to 1E+299. What is left is the rounding of the continued fraction, which has up to 100,000 levels beside the mean. The largest relative errors of the smaller tail seen
+in 1,000 random points of each size, two in five of them with `n·x` within four units of `a`, or on purpose beside one unit:
+
+| the smaller parameter | largest error |
+|---|---|
+| 1E+3 to 1E+6 | 7E-15 |
+| 1E+6 to 1E+8 | 1.5E-14 |
+| 1E+8 to 1E+10 | 1E-13 |
+| 1E+10 to 1E+11 | 4E-13 |
+| 1E+11 to 1E+12 | 1.4E-12 |
+
+These are the largest of a sample, not a bound. (With `n·x − a` near 1 the first level of the fraction is near 0. It was held over a positive limit there, which cost up to 1.3E-10; it may be under 0 now.) Over 1E+12
+the normal distribution leaves out some `(1 + D)/min(a, b)`: 5E-12 at 1E+12 and eight standard deviations.
+The table of `tests/numerics.rs` has parameters up to 1E+32. A program that computes x itself puts the rounding of x in: that alone moves the answer by some `1E-16·√min(a, b)`.
+BINOM.DIST does so: a lower tail under 1/2 comes from the rounded 1 − p, because Excel's digits do (without it BINOM.DIST(150,1000,0.3,TRUE) loses two of them), and that is off by some
+`4E-17·√(n/(p(1−p)))`: 3E-12 for BINOM.DIST(301832951,1006109839,0.3,TRUE).
+
+With one parameter under 1/2 a tail can be of its size, and 1 less the other tail would have few of its digits. It is formed for itself, so it is right to some 1E-15, with
+4.5E-16 more for each unit of its logarithm: BETA.DIST(0.85,3,1E-10,TRUE) is 6.858699849E-11 (0.12.0 had 6.8587913E-11). In 40,000 random points with such a parameter the largest error was 1.4E-13, of a tail
+of 4E-231. No t, F or binomial distribution has such a parameter, and nothing of Excel's was asked there.
+
+### Excel's Bessel functions
+
+They have 7 to 9 digits in Excel, and the same digits here:
+
+- J0 from 8 on has two digits exchanged in a coefficient (−0.1098628**267**E-2; Y0 has …8627). J1 from 8 on has the term −0.3516396496E-4
+  twice, which moves the next ones up a degree: this is its error of up to 1E-5 near 8. Fitted to 80 values each (errors 8E-17 and 3E-16).
+  The last coefficient of the sine part differs between J0 (…9349**35**152) and Y0 (…9349**45**152).
+- The phases and 2/π have 9 decimals; the sine and the cosine of the phase are Excel's own.
+- The recurrence downwards starts at the order `2·trunc((n + trunc(√(40n)))/2)` for J and `2(n + trunc(√(40n)))` for I, and a value over 1E10
+  scales everything by 1E-10. Another start (2, 10 or 40 higher) loses 21 to 26 values of J and 13 to 15 of I at 15 digits.
+- A negative order is `#NUM!` before it is truncated; a result under the normal numbers is 0.
+- The other coefficients of J and Y (rational functions under 8, and from 8 on; some 55 numbers) were carried over from the former version of this file as
+  numbers. That version named its source: Numerical Recipes in C, 2nd edition, whose licence does not allow its code here. No text of it is
+  left. SheetJS/bessel 1.0.2 (Apache-2.0) has the same numbers, but for the two deviations of J above, and names no source for them. Where they were
+  first published was not traced. Excel has these very numbers: with the exact functions the answers would differ from the 8th or 9th digit on.
+  The maintainer decided on 2026-12-29 that the table stays: they are numbers that Excel has too, and no text of the book is here.
 
 ## Excel's financial functions (2026-12, the conformance corpus)
 

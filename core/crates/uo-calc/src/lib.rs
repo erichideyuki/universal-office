@@ -47,6 +47,7 @@ mod fn_table;
 pub mod fnreg;
 pub mod formula;
 pub mod functions;
+mod horner;
 pub mod i18n;
 pub mod implicit;
 mod jstext;

@@ -37,7 +37,7 @@
 //
 // Inputs: cargo tree/metadata (the crates actually linked), Cargo.lock, the licence files at the root of each
 // registry crate in ~/.cargo/registry/src (no network), the texts kept in the workspace crates (uo-jsnum, uo-opc,
-// uo-fonts data) and the Rust toolchain's own notices (<sysroot>/share/doc/rust). The licence rule is the
+// uo-calc, uo-fonts and its data) and the Rust toolchain's own notices (<sysroot>/share/doc/rust). The licence rule is the
 // [licenses] allow list of core/deny.toml (override for tests: UO_LICENSE_ALLOW="MIT,Apache-2.0") plus its named
 // per-crate exceptions (`exceptions = [{ crate, allow }]`: only that crate may use those licences).
 //
@@ -213,10 +213,24 @@ function build() {
   const isVendored = (c) => (dirOf.get(`${c.name}@${c.version}`) ?? '').startsWith(vendorDir);
   const bad = [];
   const out = { wasm: [], native: [], 'wasm-editor': [], 'wasm-slides': [], 'wasm-slides-ppt': [], 'wasm-sheet': [], 'wasm-sheet-editor': [], 'wasm-xls': [], 'wasm-sheet-export': [], 'wasm-slides-export': [], 'wasm-compare': [], 'wasm-doc': [], 'wasm-docx-export': [] };
+  // the translated code inside our own crates: the text of each is kept in the crate
   const workspaceTexts = {
-    'uo-jsnum': { files: ['LICENSE-V8', 'LICENSE-optimized-routines'], dest: 'texts/uo-jsnum', component: 'V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)', licence: 'BSD-3-Clause AND MIT' },
-    'uo-opc': { files: ['LICENSE-fflate'], dest: 'texts/uo-opc', component: 'fflate 0.8.3 (inflate of uo-opc, translated to Rust)', licence: 'MIT' },
-    'uo-fonts': { files: ['LICENSE-dingbat-to-unicode'], dest: 'texts/uo-fonts', component: 'dingbat-to-unicode (symbol-font tables of uo-fonts)', licence: 'BSD-2-Clause' },
+    'uo-jsnum': [
+      { files: ['LICENSE-V8', 'LICENSE-optimized-routines'], component: 'V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)', licence: 'BSD-3-Clause AND MIT' },
+      { files: ['LICENSE-V8-sort'], component: 'V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)', licence: 'PSF-2.0' },
+    ],
+    'uo-opc': [{ files: ['LICENSE-fflate'], component: 'fflate 0.8.3 (inflate of uo-opc, translated to Rust)', licence: 'MIT' }],
+    'uo-fonts': [
+      { files: ['LICENSE-dingbat-to-unicode'], component: 'dingbat-to-unicode (symbol-font tables of uo-fonts)', licence: 'BSD-2-Clause' },
+      { files: ['LICENSE-libeot'], component: 'libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)', licence: 'MPL-2.0' },
+      { files: ['LICENSE-woff2'], component: 'WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)', licence: 'MIT' },
+    ],
+    'uo-calc': [
+      { files: ['LICENSE-Boost'], component: 'Boost.Math 1.86.0 (error, incomplete gamma and incomplete beta functions of uo-calc, translated to Rust)', licence: 'BSL-1.0' },
+      { files: ['LICENSE-CPython'], component: 'CPython 3.13.0 (inverse normal distribution of uo-calc, translated to Rust)', licence: 'PSF-2.0' },
+      { files: ['LICENSE-QD'], component: 'QD (double-double arithmetic of uo-calc)', licence: 'BSD-3-Clause' },
+      { files: ['LICENSE-LibreOffice'], component: 'LibreOffice (day counts, AMORDEGRC and AMORLINC of uo-calc, translated to Rust)', licence: 'MPL-2.0 AND Apache-2.0' },
+    ],
   };
   for (const [art, crates] of Object.entries(artifacts)) {
     const entries = out[art];
@@ -231,17 +245,19 @@ function build() {
       if (!got.length) throw new Error(`gen-notices: ${c.name} ${c.version} has no licence file at its root`);
       entries.push({ component: c.workspace ? `${c.name} (vendored in core/vendor/${c.name})` : c.name, version: c.version, licence: c.license, files: got });
     }
-    for (const [name, w] of Object.entries(workspaceTexts)) {
+    for (const [name, list] of Object.entries(workspaceTexts)) {
       if (!names.has(name)) continue;
       const wc = [...crates.values()].find((c) => c.name === name);
       const root = dirOf.get(`${wc.name}@${wc.version}`);
-      const got = w.files.map((f) => {
-        const full = path.join(root, f);
-        if (!existsSync(full)) throw new Error(`gen-notices: ${name}/${f} missing`);
-        put(`${w.dest}/${f}`, Buffer.from(lf(readFileSync(full, 'latin1')), 'latin1'));
-        return `${w.dest}/${f}`;
-      });
-      entries.push({ component: w.component, version: '', licence: w.licence, files: got });
+      for (const w of list) {
+        const got = w.files.map((f) => {
+          const full = path.join(root, f);
+          if (!existsSync(full)) throw new Error(`gen-notices: ${name}/${f} missing`);
+          put(`texts/${name}/${f}`, Buffer.from(lf(readFileSync(full, 'latin1')), 'latin1'));
+          return `texts/${name}/${f}`;
+        });
+        entries.push({ component: w.component, version: '', licence: w.licence, files: got });
+      }
     }
     if (names.has('uo-text')) {
       const src = path.join(stdDoc, 'licenses', 'Unicode-3.0.txt');
@@ -307,7 +323,7 @@ function markdown(out) {
     '- native: `uo_ffi`, the native library inside the NuGet package `UniversalOffice.Docx`.',
     '',
     'Generated by `node core/tools/licenses/gen-notices.mjs`; do not edit by hand. The Universal Office code itself is MIT',
-    '(see `LICENSE`).',
+    '(see `LICENSE`); what was translated from the components below keeps their licences.',
     '',
     '| Component | Version | Licence | ' + arts.join(' | ') + ' | Texts |',
     '| --- | --- | --- | ' + arts.map(() => '---').join(' | ') + ' | --- |',

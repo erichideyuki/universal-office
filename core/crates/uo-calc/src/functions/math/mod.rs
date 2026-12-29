@@ -7,6 +7,7 @@
 //! Every body is the TS one in the same order of floating-point operations; the record (`uo-calc.md` "A4a — as
 //! built") lists where a TS loop is bounded (decision A4a-3) or a JS exception is reproduced as a throw.
 
+mod bessel;
 mod complex;
 mod engineering;
 

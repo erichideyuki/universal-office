@@ -1,4 +1,4 @@
-//! `Array.prototype.sort` as V8 runs it (third_party/v8/builtins/array-sort.tq), over indices: one
+//! `Array.prototype.sort` as V8 runs it (third_party/v8/builtins/array-sort.tq, after CPython's listsort; PSF licence, `LICENSE-V8-sort`), over indices: one
 //! instantiation for every element type, so the cold sorts of the engines (and `word::obj::js_sort`)
 //! do not each bring their own copy of the standard library's sort into the binary. Plan:
 //! `core/docs/modules/size-optimization.md`, item 3.

@@ -6,6 +6,13 @@ Parts of uo-jsnum are Rust translations of code of V8 (https://v8.dev), tag 13.6
   double.h), which V8 took from the double-conversion library of Florian Loitsch;
 - src/parse.rs: src/numbers/conversions.cc.
 
+So are parts of other crates of the same repository:
+
+- make_day in uo-calc (src/dates.rs) and in uo-xlsx (src/grid/cf/value.rs): MakeDay of src/date/date.cc;
+- js_to_radix in uo-docx (src/word/num.rs): DoubleToRadixCString of src/numbers/conversions.cc;
+- uo-docx-layout (src/engine/date_legacy.rs): src/date/dateparser*.{h,cc} and ParseDateTimeString of
+  src/builtins/builtins-date.cc.
+
 V8 is licensed as follows.
 
 Copyright 2014, the V8 project authors. All rights reserved.

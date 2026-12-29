@@ -15,6 +15,7 @@ use super::daycount::{
     Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, coupon_period, days_in_year, diff_date, dim, edate,
     year_frac, year_frac_parts,
 };
+use super::vdb::vdb_declining;
 use super::{F64Buf, LOOP_BUDGET, PRICE_BUDGET, Steps, type_error};
 use crate::dates::serial_to_ymd;
 use crate::fnreg::{CallArgs, FnBody, FnContext};
@@ -941,31 +942,14 @@ fn vdb(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     if st < 0.0 || en < st || en > l || c < 0.0 || s < 0.0 || f < 0.0 || l <= 0.0 {
         return e(ErrorCode::Num);
     }
-    let int_start = floor(st);
-    let int_end = ceil(en);
-    // the periods: a step budget (the TS takes seconds past a few million periods, forever for an infinite life)
-    let mut steps = Steps::new(LOOP_BUDGET);
     if truthy(ns) {
-        if !steps.fits(int_end - int_start) {
-            return e(ErrorCode::Num);
-        }
-        let mut res = 0.0;
-        let mut i = int_start + 1.0;
-        while i <= int_end {
-            if let Err(c) = steps.tick() {
-                return e(c);
-            }
-            let mut term = ddb_of(c, s, l, i, f);
-            if i == int_start + 1.0 {
-                term *= min(en, int_start + 1.0) - st;
-            } else if i == int_end {
-                term *= en + 1.0 - int_end;
-            }
-            res += term;
-            i += 1.0;
-        }
-        return finv(res);
+        return match vdb_declining(c, s, l, st, en, f) {
+            Some(x) => finv(x),
+            None => e(ErrorCode::Num),
+        };
     }
+    // the periods: a step budget (an infinite life never ends)
+    let mut steps = Steps::new(LOOP_BUDGET);
     match declining_to_linear(c, s, l, st, en, f, &mut steps) {
         Ok(x) => finv(x),
         Err(c) => e(c),
@@ -988,6 +972,8 @@ fn rnd(x: f64) -> f64 {
     sign(x) * floor(abs(x) + 0.5)
 }
 
+// AMORDEGRC and AMORLINC follow `GetAmordegrc` and `GetAmorlinc` of LibreOffice's `analysishelper.cxx` (MPL-2.0 with work under
+// Apache-2.0: `LICENSE-LibreOffice`); the last periods are as measured in Excel.
 const AMOR: NumSpec = NumSpec::new(6, 7).defaults(&[0.0]);
 
 fn amordegrc(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {

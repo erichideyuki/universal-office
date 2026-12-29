@@ -437,6 +437,29 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("F.DIST.RT#p0/em7", "F.DIST.RT(1E-7,1,50) is 0.999748945086016: 0.9 lost it in 1 - x"),
     ("F.DIST.RT#p2/ptnum", "F.DIST.RT(0.001,1,1234) is 0.974777993099702: 0.9 lost it in 1 - x"),
     ("F.DIST.RT#p2@en-US/ennum", "F.DIST.RT(0.001,1,1234) is 0.974777993099702: 0.9 lost it in 1 - x"),
+    // Student's t with so many degrees of freedom is the normal distribution; 0.9 lost it in the rounding of a + b
+    ("T.DIST.RT#p1/e21", "T.DIST.RT(10,1E+21) is 7.61985302416E-24"),
+    ("T.DIST.RT#p1/p53p", "T.DIST.RT(10,2^53) is 7.61985302416E-24"),
+    ("T.DIST.2T#p1/e21", "T.DIST.2T(10,1E+21) is 1.52397060483E-23"),
+    ("T.DIST.2T#p1/p53p", "T.DIST.2T(10,2^53) is 1.52397060483E-23"),
+    ("T.INV#p1/e21", "T.INV(1E-10,1E+21) is -6.36134090240406"),
+    ("T.INV#p1/p53p", "T.INV(1E-10,2^53) is -6.36134090240406"),
+    ("TINV#p1/e21", "TINV(0.05,1E+21) is 1.95996398454005"),
+    ("TINV#p1/p53p", "TINV(0.05,2^53) is 1.95996398454005"),
+    ("CONFIDENCE.T#p2/e21", "CONFIDENCE.T(0.001,0.5,1E+21) is 5.20277958659E-11"),
+    ("CONFIDENCE.T#p2/p53p", "CONFIDENCE.T(0.001,0.5,2^53) is 1.73356664591E-08"),
+    // the roots of 0.9 at a probability of 5E-324 were far from it
+    ("CHISQ.INV#p0/denorm", "CHISQ.INV(5E-324,10) is 1.0E-64"),
+    ("CHIINV#p0/denorm", "CHIINV(5E-324,10) is 1536"),
+    ("GAMMA.INV#p0/denorm", "GAMMA.INV(5E-324,100,2) is 0.0443"),
+    ("T.INV#p0/denorm", "T.INV(5E-324,1000) is -58.3"),
+    ("BETAINV#p0/denorm", "BETAINV(5E-324,2.5,2) is 2.9E-130: the search of 0.9 ended before it"),
+    // the root is 0.95 to the power of 1E+7 and more, under the doubles: 0.9 gave where its search ended, 5.8E-151
+    ("BETAINV#p1/em7", "BETAINV(0.95,1E-7,2) is 0"),
+    ("BETAINV#p1/denorm", "BETAINV(0.95,5E-324,2) is 0"),
+    // a parameter near 0
+    ("BETADIST#p2/em7", "BETADIST(0.8,2.5,1E-7) is 6.2138874623E-08, one less a value near 1: 8 digits"),
+    ("BETADIST#p2/denorm", "BETADIST(0.8,2.5,5E-324) is 0: 0.9 had a probability under 0"),
     // e to a power under 1E-308 is 1; 0.9 had an error
     ("EXP#p0/denorm", "EXP(5E-324) is 1"),
     ("COSH#p0/denorm", "COSH(5E-324) is 1"),
@@ -457,6 +480,14 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("MULTINOMIAL#p1/nan", "no NaN in Excel"),
     ("MULTINOMIAL#p2/nan", "no NaN in Excel"),
     ("MULTINOMIAL#p3/nan", "no NaN in Excel"),
+    ("BESSELI#p1/nan", "no NaN in Excel"),
+    ("BESSELJ#p1/nan", "no NaN in Excel"),
+    ("BESSELK#p1/nan", "no NaN in Excel"),
+    ("ERF#p1/nan", "no NaN in Excel"),
+    ("ERF.PRECISE#p0/nan", "no NaN in Excel"),
+    ("ERFC#p0/nan", "no NaN in Excel"),
+    ("ERFC.PRECISE#p0/nan", "no NaN in Excel"),
+    ("VDB#p3/nan", "no NaN in Excel"),
     ("COUPDAYBS#p0", "calc/fin/COUPDAYBS: settlement on day 0"),
     ("COUPDAYS#p0", "calc/fin/COUPDAYS: the 29 February 1900 is not a day of the period"),
     ("COUPDAYSNC#p0", "calc/fin/COUPDAYSNC: settlement on day 0"),
@@ -510,6 +541,10 @@ const LAST_DIGITS: &[(&str, f64, f64, &str)] = &[
     ("F.DIST F.DIST.RT FDIST F.INV.RT FINV", 2.5e-13, 0.0, "calc/stat-dist"),
     ("BINOM.DIST BINOMDIST BINOM.DIST.RANGE NEGBINOM.DIST NEGBINOMDIST", 2.5e-13, 0.0, "calc/stat-dist"),
     ("Z.TEST ZTEST T.TEST TTEST F.TEST FTEST", 2.5e-13, 0.0, "calc/stat-dist"),
+    // other algorithms than 0.9 (record `uo-calc.md`, "Origin of the numeric functions")
+    ("ERF ERF.PRECISE ERFC ERFC.PRECISE", 2.5e-13, 0.0, "calc/eng/ERF*"),
+    ("NORMSDIST GAUSS NORM.S.INV NORMSINV NORM.INV NORMINV CONFIDENCE CONFIDENCE.NORM", 2.5e-13, 0.0, "calc/stat-dist"),
+    ("CONFIDENCE.T T.INV T.INV.2T TINV F.INV CHISQ.INV HYPGEOM.DIST HYPGEOMDIST", 2.5e-13, 0.0, "calc/stat-dist"),
 ];
 
 /// The bank (35,299 cases in pt-BR): every case of a function with a body equal.

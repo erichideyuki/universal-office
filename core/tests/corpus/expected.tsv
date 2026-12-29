@@ -9,8 +9,8 @@ calc/db	documents=12 in-part=12
 calc/dyn	documents=21 in-part=2
 calc/eng	documents=54
 calc/eng/BESSELK	76=1
-calc/eng/ERFC	21=1 6=1
-calc/eng/ERFC.PRECISE	21=1 6=1
+calc/eng/ERFC	17=1 21=1 6=1
+calc/eng/ERFC.PRECISE	17=1 21=1 6=1
 calc/eng/IMCOT	42=3 44=10
 calc/eng/IMCSC	10=1 11=1 44=8
 calc/eng/IMCSCH	44=1 48=2
@@ -40,44 +40,45 @@ calc/math	documents=76
 calc/math/MINVERSE	13=1
 calc/numfmt	documents=10
 calc/random	documents=24 in-part=4
-calc/random/left	1=1 10=1 11=1 12=1 13=5 14=4 15=3 16=1 17=1 18=1 19=1 2=1 20=1 21=1 22=1 23=16 23:text=8 24=1 25=6 26=1 27=1 28=16 28:text=8 29=14 29:text=6 3=1 30=16 30:text=8 31=14 31:text=6 32=1 33=1 34=1 35=1 36=1 37=13 37:text=2 38=14 38:text=6 39=1 4=1 40=1 41=1 42=1 43=1 44=1 45=1 46=1 47=1 48=1 49=1 5=1 50=1 51=4 52=6 53=1 54=1 55=5 56=5 57=1 58=4 59=5 6=1 60=4 61=5 62=3 63=2 64=5 65=1 66=2 67=16 67:text=5 68=1 69=1 7=1 70=4 71=1 72=1 73=1 74=1 75=1 8=1 9=1
+calc/random/left	1=1 11=1 12=1 16=1 17=1 18=1 19=1 2=1 20=1 21=1 22=1 23=16 23:text=8 24=1 25=6 26=1 27=1 28=16 28:text=8 29=14 29:text=6 3=1 30=16 30:text=8 31=14 31:text=6 32=1 33=1 34=1 35=1 36=1 37=13 37:text=2 38=14 38:text=6 39=1 4=1 40=1 41=1 42=1 43=1 44=1 45=1 46=1 47=1 48=1 49=1 5=1 50=1 51=4 52=6 53=1 54=1 55=5 56=5 57=1 58=4 59=5 6=1 60=4 61=5 62=3 63=2 64=5 65=1 66=2 67=16 67:text=5 68=1 7=1 70=1 71=1 72=1 73=1 74=1 75=1 8=1 9=1
 calc/rates	documents=3
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
-calc/stat-dist/BETA.DIST	0d2_30_8_true=1 0d8_0d5_2_true=1 0d999_0d5_0d5_true=1
-calc/stat-dist/BETA.INV	0d95_0d5_8=1 0d999_2d5_8=1 0d999_30_2=1
-calc/stat-dist/BINOM.DIST	big-10_1000_0d3_true=2 big-10_1000_0d5_true=3 big-150_1000_0d3_true=1 big-150_1000_0d5_true=2 big-500_1000_0d5_true=1
-calc/stat-dist/BINOM.DIST.RANGE	100_0d3_0_10=1 100_0d3_0_5=1 100_0d3_0_7=1 100_0d3_3_10=1 100_0d3_3_5=1 100_0d3_3_7=1 100_0d3_7_10=1 100_0d5_0_5=2 100_0d5_0_7=2 100_0d5_3_5=2 100_0d5_3_7=2 100_0d5_7_10=1 10_0d3_3_7=1
+calc/stat-dist/BETA.DIST	0d2_30_8_true=1 0d5_30_2_true=1 0d8_0d5_2_true=1 0d999_0d5_0d5_true=1
+calc/stat-dist/BETA.INV	0d05_0d5_0d5=1 0d5_1_8=1 0d95_0d5_8=1 0d999_2d5_8=1 0d999_30_2=1
+calc/stat-dist/BINOM.DIST	big-10_1000_0d3_true=2 big-10_1000_0d5_true=2 big-150_1000_0d5_true=2
+calc/stat-dist/BINOM.DIST.RANGE	100_0d3_0_10=1 100_0d3_0_5=1 100_0d3_0_7=1 100_0d3_3_10=1 100_0d3_3_5=1 100_0d3_3_7=1 100_0d5_0_10=1 100_0d5_0_5=2 100_0d5_0_7=2 100_0d5_3_10=1 100_0d5_3_5=2 100_0d5_3_7=2 100_0d5_7_10=1 10_0d3_3_7=1
 calc/stat-dist/CHIINV	0d999_10=1
-calc/stat-dist/CHISQ.DIST.RT	100_1=1 30_3d7=1
-calc/stat-dist/CHISQ.INV	0d001_10=1 0d05_100=1 0d999_10=1 0d999_3d7=1 1en10_3d7=1
-calc/stat-dist/CHISQ.INV.RT	0d95_100=1 0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2
-calc/stat-dist/CONFIDENCE.T	0d001_2d5_50d9=1 0d5_0d5_50d9=1 0d5_2d5_10=1 0d999_0d5_10=2 0d999_0d5_50d9=2 0d999_2d5_10=2 0d999_2d5_2=1 0d999_2d5_50d9=2
+calc/stat-dist/CHISQ.DIST.RT	100_1=1 10_3d7=1
+calc/stat-dist/CHISQ.INV	0d05_3d7=1 0d999_10=1 0d999_3d7=1
+calc/stat-dist/CHISQ.INV.RT	0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2
+calc/stat-dist/CONFIDENCE.T	0d001_2d5_50d9=1 0d05_2d5_50d9=1 0d5_0d5_50d9=1 0d5_2d5_10=1 0d999_0d5_10=2 0d999_0d5_50d9=2 0d999_2d5_10=2 0d999_2d5_2=1 0d999_2d5_50d9=2
 calc/stat-dist/F.DIST	0d5_1_4_true=1 10000_10d5_1_true=2 10000_10d5_4_true=1 10000_1_1_true=1 10000_3_1_true=1 100_10d5_1_true=1
-calc/stat-dist/F.DIST.RT	0d001_10d5_4=1 0d5_1_4=1 0d5_3_1=1 10_10d5_50=1 10_1_50=1 10_3_50=1 2d5_10d5_50=1 2d5_3_50=1
-calc/stat-dist/F.INV	0d001_10d5_4=1 0d001_3_4=1 0d05_10d5_1=1 0d05_1_1=1 0d05_1_50=1 0d5_1_4=1 0d5_3_50=1 0d95_10d5_50=1 0d95_1_4=1 0d95_1_50=1 0d999_10d5_1=1 0d999_3_1=1 0d999_3_50=1 1en10_1_50=1
-calc/stat-dist/F.INV.RT	0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d999_10d5_4=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_50=1 1en10_1_1=1 1en10_1_4=1 1en10_3_1=1
+calc/stat-dist/F.DIST.RT	0d001_10d5_4=1 0d5_1_4=1 10000_10d5_50=1 10_10d5_50=1 10_1_50=1 10_3_50=1 2d5_3_50=1
+calc/stat-dist/F.INV	0d001_1_50=1 0d001_3_50=1 0d05_1_1=1 0d05_1_50=1 0d5_3_50=1 0d95_1_4=1 1en10_1_1=1 1en10_1_4=1 1en10_1_50=1
+calc/stat-dist/F.INV.RT	0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d5_1_4=1 0d95_3_50=1 0d999_10d5_4=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_50=1 1en10_1_1=1 1en10_1_4=1 1en10_3_1=1
 calc/stat-dist/F.TEST	f.test-text=1
 calc/stat-dist/FDIST	2d5_3_50=1
 calc/stat-dist/GAMMA	0d001=1 100d5=2 170d5=2 171=1 171d2=2 33d3=2 n170d5=3
 calc/stat-dist/GAMMA.DIST	0d5_100_0d5_true=1 1_100_2_true=1
-calc/stat-dist/GAMMA.INV	0d001_0d3_0d5=1 0d5_0d3_0d5=1
-calc/stat-dist/HYPGEOM.DIST	1_4_5_20_false=1 1_4_5_20_true=1 1_5_12_20_false=1 2_4_12_20_true=1 2_5_5_40_false=1 4_4_12_40_false=1 4_5_12_40_false=1 4_5_5_40_false=1 5_5_12_20_false=1 bad0-qsqq1q=1 bad0-true=1 bad4-0=1 bad4-n1=1 bad4-null=1 bad4-true=1 big-30_100_300_600_false=1 big-30_100_300_600_true=1 big-70_100_300_600_false=1
+calc/stat-dist/GAMMA.INV	0d001_0d3_0d5=1 0d5_0d3_0d5=1 0d95_0d3_0d5=1
+calc/stat-dist/HYPGEOM.DIST	1_4_5_20_true=1 2_4_12_20_true=1 2_5_12_40_true=1 4_5_12_40_false=1 4_5_5_40_false=1 bad0-qsqq1q=1 bad0-true=1 bad4-n1=1 bad4-true=1 big-30_100_300_600_false=1 big-30_100_300_600_true=1 big-70_100_300_600_false=1
 calc/stat-dist/LOGNORM.INV	0d3_0_2=1
-calc/stat-dist/NEGBINOM.DIST	20_10_0d05_true=1 20_10_0d5_false=1 20_3_0d05_true=1
+calc/stat-dist/NEGBINOM.DIST	20_10_0d05_true=1 20_10_0d5_false=1
+calc/stat-dist/NORM.DIST	n3_2d5_3_true=1
 calc/stat-dist/NORM.INV	0d9_n2d5_2=1
-calc/stat-dist/NORM.S.DIST	n10_true=1 n37d5_true=1
+calc/stat-dist/NORM.S.DIST	n10_true=1
 calc/stat-dist/NORM.S.INV	0d2=1 0d8=1
-calc/stat-dist/NORMSDIST	n10=1 n37d5=1
+calc/stat-dist/NORMDIST	n3_2d5_3_true=1
+calc/stat-dist/NORMSDIST	n10=1
 calc/stat-dist/NORMSINV	0d2=1 0d8=1
-calc/stat-dist/T.DIST	1d96_1000_true=1 2d5_1000_true=1 n10_1000_true=1 n1d5_1000_true=1 n1d5_10_true=1 n1d5_30_true=1 n1d5_3d7_true=1 n3_1000_true=2 n3_10_true=1 n3_30_true=1
-calc/stat-dist/T.DIST.2T	10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
-calc/stat-dist/T.DIST.RT	100000_1=1 10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
-calc/stat-dist/T.INV	0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d9_1000=1 0d9_30=1
-calc/stat-dist/T.INV.2T	0d001_1=1 0d001_10=1 0d001_1000=1 0d025_1000=1 0d025_2=1 0d1_1000=2 0d25_1000=2 0d25_30=1 0d5_1000=1 0d5_30=1 0d75_1000=3 0d75_30=1 0d95_1000=1 0d975_1000=1 0d975_30=1 0d999_1000=2 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_1=1 1en10_2=1
-calc/stat-dist/T.TEST	1-1=1 1.9-1=1 2-2=1 2-3=1 arr=1 pair-text=1 text=1
-calc/stat-dist/TDIST	1d96_10_1=1 1d96_10_1d5=1 1d96_10_2=1
-calc/stat-dist/TINV	0d001_1=1 0d001_10=1
+calc/stat-dist/T.DIST	n10_1000_true=1 n1d5_1000_true=1 n1d5_10_true=1 n1d5_30_true=1 n1d5_3d7_true=1 n3_10_true=1 n3_30_true=1 n40_30_true=1
+calc/stat-dist/T.DIST.2T	1d96_10=1 4_1000=2
+calc/stat-dist/T.DIST.RT	100000_1=1 10_1000=1 4_1000=2
+calc/stat-dist/T.INV	0d001_1=1 0d001_1000=1 0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d999_1000=1 0d999_30=1 0d9_1000=1 0d9_30=1
+calc/stat-dist/T.INV.2T	0d001_1000=1 0d1_1000=2 0d25_1000=2 0d5_1000=1 0d5_30=1 0d75_10=1 0d75_1000=3 0d75_3d7=1 0d95_10=1 0d95_30=1 0d975_10=1 0d999_1000=2 0d999_30=1 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_3d7=1
+calc/stat-dist/T.TEST	2-2=1 2-3=1 pair-text=1 text=1
+calc/stat-dist/TDIST	1d96_10_2=1
 calc/stat-dist/TTEST	legacy=1
 calc/stat-dist/Z.TEST	3_null=1 arr=1
 calc/stat-ets	documents=4

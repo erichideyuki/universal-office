@@ -73,3 +73,7 @@ harness = false
 [[bench]]
 name = "a5"
 harness = false
+
+[[bench]]
+name = "dist"
+harness = false

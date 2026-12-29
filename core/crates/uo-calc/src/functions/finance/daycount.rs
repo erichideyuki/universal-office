@@ -1,5 +1,6 @@
 //! `functions/daycount.ts`: the day counts of the financial functions (bases 0–4) and the coupon dates — the
-//! Analysis ToolPak logic (`ScaDate` of LibreOffice's `analysishelper.cxx`), checked against Excel by the TS.
+//! Analysis ToolPak logic (`ScaDate` of LibreOffice's `analysishelper.cxx`, MPL-2.0 with work under Apache-2.0:
+//! `LICENSE-LibreOffice`), checked against Excel by the TS.
 //!
 //! Bases: 0 = US 30/360 (NASD), 1 = actual/actual, 2 = actual/360, 3 = actual/365, 4 = European 30/360. Every value
 //! is an `f64` as in the TS (a basis that is NaN takes the `default` branches; a date outside the JS `Date` range

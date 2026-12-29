@@ -89,9 +89,10 @@ pub fn formula_seeds() -> Vec<Vec<u8>> {
 }
 
 /// Fuzz target `formula_parse` (record `uo-calc.md` "Security and fuzz targets"): byte 0 chooses the options (bit 0
-/// R1C1, bit 1 the pt-BR letters, bit 2 a far host cell, bit 3 UTF-16 text), the rest is the formula text (Latin-1
-/// bytes or UTF-16LE units, lone surrogates included). Parses, prints the four forms, re-parses the file form and
-/// evaluates the tree over an empty workbook in both array contexts: no panic, bounded by the depth limits.
+/// R1C1, bit 1 the pt-BR letters, bit 2 a far host cell, bit 3 UTF-16 text, bits 4 and 5 the two rules of the TS), the
+/// rest is the formula text (Latin-1 bytes or UTF-16LE units, lone surrogates included). Parses, prints the four forms,
+/// re-parses the file form and evaluates the tree over an empty workbook in both array contexts: no panic, bounded by
+/// the depth limits.
 pub fn formula_parse(data: &[u8]) {
     use uo_calc::JsStr;
     use uo_calc::ast::Ast;
@@ -106,7 +107,14 @@ pub fn formula_parse(data: &[u8]) {
     };
     let (l, c) = (JsStr::Latin1(b"L"), JsStr::Latin1(b"C"));
     let (row, col) = if flags & 4 != 0 { (1_048_575, 16_383) } else { (3, 2) };
-    let o = ParseOptions { r1c1: flags & 1 != 0, letters: (flags & 2 != 0).then_some((l, c)), row, col, ts_table_colon: flags & 16 != 0 };
+    let o = ParseOptions {
+        r1c1: flags & 1 != 0,
+        letters: (flags & 2 != 0).then_some((l, c)),
+        row,
+        col,
+        ts_table_colon: flags & 16 != 0,
+        ts_corner_spill: flags & 32 != 0,
+    };
     let mut ast = Ast::new();
     let mut parser = FormulaParser::new();
     let Ok(n) = parser.parse(&mut ast, JsStr::Utf16(&units), &o) else { return };

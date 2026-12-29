@@ -5,6 +5,9 @@
 //! which is the same arithmetic in the same order (no fused multiply-add anywhere: Dekker's split). The coefficient
 //! tables the TS builds at module load (`1/(2j+1)`, `1/n!`) are `const` here, computed by the same `ddDiv` at
 //! compile time (IEEE `+ - * /` are exact-to-spec in const evaluation).
+//!
+//! The double-double sums, products and quotient are those of Knuth and Dekker in the names and the order of the QD library
+//! (BSD-3-Clause, `LICENSE-QD`).
 #![expect(clippy::neg_cmp_op_on_partial_ord, reason = "the TS `!(x > y)` tests: NaN takes the negated branch")]
 #![expect(clippy::approx_constant, reason = "the TS literals, digit for digit (high halves of exact double-doubles)")]
 
@@ -15,7 +18,7 @@ type Dd = (f64, f64);
 
 const SPLIT: f64 = 134_217_729.0; // 2^27 + 1
 
-const fn two_sum(a: f64, b: f64) -> Dd {
+pub(crate) const fn two_sum(a: f64, b: f64) -> Dd {
     let s = a + b;
     let bb = s - a;
     (s, (a - (s - bb)) + (b - bb))
@@ -26,7 +29,7 @@ const fn quick_two_sum(a: f64, b: f64) -> Dd {
     (s, b - (s - a))
 }
 
-const fn two_prod(a: f64, b: f64) -> Dd {
+pub(crate) const fn two_prod(a: f64, b: f64) -> Dd {
     let p = a * b;
     let t = SPLIT * a;
     let ah = t - (t - a);

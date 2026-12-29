@@ -11,7 +11,8 @@ use uo_calc::coerce::{compare_scalars, parse_date_time_parts, parse_number_text,
 use uo_calc::collate::{compare_text_js, round15};
 use uo_calc::criteria::{Wildcard, parse_criterion};
 use uo_calc::math_util::{RoundMode, decimal_round, excel_power};
-use uo_calc::{JsStr, JsString, ScalarView, ValueLocale, dates, libm, special, stats};
+use uo_calc::{JsStr, JsString, ScalarView, ValueLocale, dates, libm, special, stats, xlnum};
+use uo_jsnum::math::{max, min};
 
 struct Rng(u64);
 
@@ -179,10 +180,13 @@ fn numeric_paths_never_panic() {
         let _ = (libm::cr_log(x), libm::cr_log10(x), libm::cr_log1p(x), libm::cr_exp(x), libm::xl_exp(x), libm::cr_expm1(x));
         let _ = (libm::xl_sin(x), libm::xl_cos(x), libm::xl_tan(x), libm::cr_atan(x), libm::cr_asin(x), libm::cr_acos(x));
         let _ = (libm::cr_sinh(x), libm::cr_cosh(x), libm::cr_pow(x, y), libm::cr_atan2(x, y));
-        let _ = (special::pnorm_both(x), special::qnorm(x), special::lgamma(x), special::gamma(x), special::erfc(x));
-        let _ = (special::stirlerr(x), special::bd0(x, y), special::log1pmx(x), special::lgamma1p(x));
-        let _ = (special::dbinom_raw(x, y, z, 1.0 - z), special::dpois_raw(x, y), special::lbeta(x, y));
-        let _ = (special::pgamma(x, y, true), special::pgamma(x, y, false), special::beta_inc(x, y, z));
+        let _ = (special::qnorm(x), special::lgamma(x), special::gamma(x), special::dnorm(x));
+        let _ = (special::erf(x), special::erfc(x), special::erf_xl(x), special::erfc_xl(x), xlnum::normal_cdf(x));
+        // (the densities are for arguments over 0, which their callers check)
+        let (low, high) = (min(x.abs(), y.abs()), max(x.abs(), y.abs()));
+        let _ = (xlnum::stirling_error(low), xlnum::deviance(low, high), xlnum::log1p(x), xlnum::gammaln(low), xlnum::ln_beta(low, high));
+        let _ = (xlnum::binomial_density(low, high, 0.3), xlnum::poisson_density(low, high), xlnum::poisson_density(high, low));
+        let _ = (xlnum::gamma_inc(x, y), xlnum::beta_inc(x, y, z));
         let _ = (
             dates::ymd_to_serial(x, y, z, false),
             dates::serial_to_ymd(x, true),

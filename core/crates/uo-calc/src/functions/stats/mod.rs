@@ -10,7 +10,9 @@
 
 mod dist;
 mod ets;
+mod hypergeom;
 mod regress;
+mod solve;
 
 use core::cmp::Ordering;
 use std::collections::HashMap;

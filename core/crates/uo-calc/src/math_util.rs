@@ -335,8 +335,8 @@ const _: fn(f64) -> f64 = xl_sin;
 const _: fn(f64) -> f64 = xl_cos;
 const _: fn(f64) -> f64 = xl_tan;
 
-/// `x^n` by successive squaring, `n` an integer `0 ≤ n < 2^32`.
-fn pow_int(x: f64, n: f64) -> f64 {
+/// `x^n` by successive squaring, `n` an integer ≥ 0 (over 2^64 it is taken as 2^64).
+pub(crate) fn pow_int(x: f64, n: f64) -> f64 {
     let mut n = crate::cast::trunc_u64(n);
     let mut r = 1.0;
     let mut b = x;

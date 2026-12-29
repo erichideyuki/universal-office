@@ -1,6 +1,8 @@
 //! MicroType Express (MTX) and the Compact Table Format (CTF): the decompression of the EOT fonts the Google Slides and Slidesgo
 //! templates keep in `ppt/fonts/*.fntdata` (`slides-core/src/eot.ts`, frozen 0.9.2; specification: the W3C submission "MicroType
-//! Express (MTX) Font Format", bit details checked against libeot).
+//! Express (MTX) Font Format", bit details checked against libeot). The adaptive Huffman code and LZCOMP follow Monotype's AHUFF.C and
+//! LZCOMP.C as published there and in libeot (MPL-2.0, `LICENSE-libeot`); `triplet` follows `TripletDecode` of Google's WOFF2 (MIT,
+//! `LICENSE-woff2`).
 //!
 //! MTX is three LZCOMP blocks (LZ77 + adaptive Huffman + optional RLE): the first is the sfnt in CTF (`glyf` as triplets, `loca`
 //! omitted, `cvt ` as deltas), the second the PUSH data of the instructions (hop codes), the third the rest of the instruction

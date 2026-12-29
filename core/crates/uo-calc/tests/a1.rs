@@ -9,6 +9,7 @@
 
 mod support;
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use support::{J, gunzip, parse};
@@ -21,7 +22,7 @@ use uo_calc::criteria::{compare15, has_wildcard, locale_error_code, parse_criter
 use uo_calc::locale::{DateOrder, FormatLetters, ValueLocale};
 use uo_calc::math_util::{RoundMode, approx15, decimal_round, excel_power, exponent_of, fin, fin_flush, snap_add};
 use uo_calc::stats::{Collect, DirectText, Take};
-use uo_calc::{ErrorCode, JsStr, JsString, ScalarView, dates, libm, special, stats};
+use uo_calc::{ErrorCode, JsStr, JsString, ScalarView, dates, libm, special, stats, xlnum};
 use uo_testkit::{Capture, Replay};
 
 const YEAR: f64 = 2025.0;
@@ -343,25 +344,19 @@ fn eval_a1(name: &str, a: &[String], loc: &Locales, crit_values: &[V]) -> String
         "argInt" => num_or_err(stats::arg_int(v(0).view(), l(1), YEAR)),
         "argBool" => stats::arg_bool(v(0).view(), l(1), YEAR).map_or_else(err, b),
         "atpNum" => num_or_err(uo_calc::math_util::atp_num(v(0).view(), l(1), YEAR)),
-        "pnormBoth" => pair(special::pnorm_both(x(0))),
         "dnorm" => n(special::dnorm(x(0))),
         "qnorm" => n(special::qnorm(x(0))),
         "lgamma" => n(special::lgamma(x(0))),
-        "lgammacor" => n(special::lgammacor(x(0))),
+        "lgammacor" => n(special::stirling_tail(x(0))),
         "gamma" => n(special::gamma(x(0))),
         "erf" => n(special::erf(x(0))),
         "erfc" => n(special::erfc(x(0))),
-        "normCdfXl" => n(special::norm_cdf_xl(x(0))),
-        "stirlerr" => n(special::stirlerr(x(0))),
-        "bd0" => n(special::bd0(x(0), x(1))),
-        "log1pmx" => n(special::log1pmx(x(0))),
-        "lgamma1p" => n(special::lgamma1p(x(0))),
-        "dbinomRaw" => n(special::dbinom_raw(x(0), x(1), x(2), x(3))),
-        "dpoisRaw" => n(special::dpois_raw(x(0), x(1))),
-        "pgamma" => n(special::pgamma(x(0), x(1), flag(2))),
-        "gammaInc" => pair(special::gamma_inc(x(0), x(1))),
-        "lbeta" => n(special::lbeta(x(0), x(1))),
-        "betaInc" => pair(special::beta_inc(x(0), x(1), x(2))),
+        "pgamma" => {
+            let (p, q) = xlnum::gamma_inc(x(1), x(0));
+            n(if flag(2) { p } else { q })
+        }
+        "gammaInc" => pair(xlnum::gamma_inc(x(0), x(1))),
+        "betaInc" => pair(xlnum::beta_inc(x(0), x(1), x(2))),
         "crLog" => n(libm::cr_log(x(0))),
         "crLog10" => n(libm::cr_log10(x(0))),
         "crLog1p" => n(libm::cr_log1p(x(0))),
@@ -395,6 +390,23 @@ fn eval_a1(name: &str, a: &[String], loc: &Locales, crit_values: &[V]) -> String
     }
 }
 
+/// Functions of 0.9 that are gone. Their records stay in the capture and in the count of calls, and are not compared.
+const GONE: &[(&str, &str)] = &[
+    ("pnormBoth", "xlnum::normal_cdf, from the error function"),
+    ("normCdfXl", "xlnum::normal_cdf, with Excel's EXP"),
+    ("stirlerr", "xlnum::stirling_error, with Excel's 16 decimals"),
+    ("bd0", "xlnum::deviance"),
+    ("log1pmx", "a step of 0.9's incomplete gamma function"),
+    ("lgamma1p", "a step of 0.9's incomplete gamma function"),
+    ("dbinomRaw", "xlnum::binomial_density"),
+    ("dpoisRaw", "xlnum::poisson_density"),
+    ("lbeta", "xlnum::ln_beta"),
+];
+
+/// Functions that have another algorithm now (record `uo-calc.md`, "Origin of the numeric functions"): 0.9's values are
+/// compared up to their last digits. The exact values are in `tests/numerics.rs`.
+const LAST_DIGITS: &[&str] = &["qnorm", "erf", "erfc", "pgamma", "gammaInc", "betaInc"];
+
 fn replay_a1(path: &Path) -> (usize, uo_testkit::Report) {
     let cap = Capture::parse(&gunzip(path)).unwrap();
     let loc = Locales::of(&cap);
@@ -405,6 +417,7 @@ fn replay_a1(path: &Path) -> (usize, uo_testkit::Report) {
         .collect();
     let mut rep = Replay::new(&cap);
     let mut calls = 0;
+    let mut skipped: BTreeMap<String, u32> = BTreeMap::new();
     for rec in cap.records() {
         let key = rec.key.as_str();
         let name = key.split('#').next().unwrap();
@@ -417,6 +430,25 @@ fn replay_a1(path: &Path) -> (usize, uo_testkit::Report) {
             })
             .collect();
         rep.skip(key, "in");
+        calls += 1;
+        // outside its domain a function has no value, and the callers do not ask for one
+        let number = |i: usize| f64::from_bits(u64::from_str_radix(&args[i][1..], 16).unwrap());
+        let outside = match name {
+            "pgamma" => !(number(1) > 0.0 && number(1).is_finite() && number(0).is_finite()),
+            "gammaInc" => !(number(0) > 0.0 && number(0).is_finite() && number(1).is_finite()),
+            "betaInc" => !(1..3).all(|i| number(i) > 0.0 && number(i).is_finite()) || number(0).is_nan(),
+            _ => false,
+        };
+        if outside {
+            rep.skip(key, "out");
+            *skipped.entry(format!("{name} outside its domain")).or_default() += 1;
+            continue;
+        }
+        if GONE.iter().any(|(gone, _)| *gone == name) {
+            rep.skip(key, "out");
+            *skipped.entry(name.to_owned()).or_default() += 1;
+            continue;
+        }
         let got = eval_a1(name, &args, &loc, &crit_values);
         let want = rec.get("out").unwrap_or("");
         if got != want && nan_blind(&got) == nan_blind(want) {
@@ -430,10 +462,22 @@ fn replay_a1(path: &Path) -> (usize, uo_testkit::Report) {
             rep.accept(key, "out", &got, "e to a power under 1E-30 is 1; the TS lost it in the subnormals");
         } else if got != want && support::far_exponent_digits(&got, want) {
             rep.accept(key, "out", &got, "calc/fix-text/TEXT: 14 digits from an exponent of 99");
+        } else if got != want && LAST_DIGITS.contains(&name) && support::last_digits(&got, want, 2.5e-13, f64::MIN_POSITIVE) {
+            rep.accept(key, "out", &got, "another algorithm: the last digits");
+        } else if name == "betaInc" && (1..3).any(|i| number(i) < 1e-9) && support::last_digits(&got, want, 2.5e-13, 1e-14) {
+            // (checked at 60 digits: both are right to some units of the last place of 1)
+            rep.accept(key, "out", &got, "a parameter near 0: one of the values is 1 less the other");
+        } else if name == "betaInc" && (1..3).any(|i| number(i) > 1e154) && want == "nfff8000000000000;nfff8000000000000" {
+            rep.accept(key, "out", &got, "a parameter over 1E+154, whose square is not finite: 0.9 had no value");
         } else {
             rep.check(key, "out", &got);
         }
-        calls += 1;
+    }
+    for (name, why) in GONE {
+        eprintln!("not compared: {} calls of {name} (now {why})", skipped.get(*name).copied().unwrap_or(0));
+    }
+    for (name, n) in skipped.iter().filter(|(name, _)| name.contains(' ')) {
+        eprintln!("not compared: {n} calls of {name}");
     }
     (calls, rep.finish())
 }

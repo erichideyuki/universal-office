@@ -1,10 +1,12 @@
 //! `distributions.ts`: the probability distributions, their inverses and the hypothesis tests, with the legacy
 //! names. Every body is the TS one with `Math.*` as V8 computes it ([`uo_jsnum::math`]) and the special functions of
-//! A1 ([`crate::special`]); the inverses use the TS root finder ([`solve`], ≤ 500 steps) and bracket search
+//! [`crate::special`] and [`crate::xlnum`]; the inverses use a root finder ([`solve`], ≤ 500 steps) and a bracket search
 //! (≤ 3,000 doublings), so they stop where the TS stops.
 
 use uo_jsnum::math::{abs, floor, max, min, pow, sqrt, trunc};
 
+use super::hypergeom::{hypergeometric_cdf, hypergeometric_density};
+use super::solve::solve;
 use super::{PLAIN, absent, an, collect, nf, pairs};
 use crate::coerce::bool_name;
 use crate::fnreg::{CallArgs, FnBody, FnContext};
@@ -12,7 +14,7 @@ use crate::functions::shared::statw::zip_cells;
 use crate::functions::shared::{EMPTY, R, Stop, arg, bodies, num_or_err, scalar, view};
 use crate::jstext::{js_trim, upper, with_u16};
 use crate::libm::{cr_log, xl_exp};
-use crate::special::{self, dbinom_raw, dnorm, gamma, qnorm};
+use crate::special::{dnorm, gamma, qnorm};
 use crate::stats::{mean, stat_num, variance};
 use crate::value::{ErrorCode, Scalar, ScalarView, Value};
 use crate::xlnum::{
@@ -137,84 +139,6 @@ fn logical(ctx: &dyn FnContext, v: Option<Scalar>) -> Result<bool, ErrorCode> {
 /// `optNum(v, ctx, dflt)`.
 fn opt_num(ctx: &dyn FnContext, v: Option<Scalar>, d: f64) -> N {
     if absent(v) { Ok(d) } else { an(ctx, v) }
-}
-
-/// `solve(f, target, lo, hi)`: Brent's root of `f(x) = target` in `[lo, hi]`, at most 500 steps.
-pub(super) fn solve(f: &dyn Fn(f64) -> f64, target: f64, lo: f64, hi: f64) -> f64 {
-    let (mut a, mut b) = (lo, hi);
-    let mut fa = f(a) - target;
-    let mut fb = f(b) - target;
-    if fa == 0.0 {
-        return a;
-    }
-    if fb == 0.0 {
-        return b;
-    }
-    if fa * fb > 0.0 {
-        return f64::NAN;
-    }
-    let (mut c, mut fc, mut d) = (a, fa, b - a);
-    let mut e = d;
-    for _ in 0..500 {
-        if fb * fc > 0.0 {
-            c = a;
-            fc = fa;
-            d = b - a;
-            e = d;
-        }
-        if abs(fc) < abs(fb) {
-            a = b;
-            b = c;
-            c = a;
-            fa = fb;
-            fb = fc;
-            fc = fa;
-        }
-        let tol = 2.0 * f64::EPSILON * abs(b) + 1e-300;
-        let m = 0.5 * (c - b);
-        if abs(m) <= tol || fb == 0.0 {
-            return b;
-        }
-        if abs(e) >= tol && abs(fa) > abs(fb) {
-            let (mut p, mut q);
-            let s = fb / fa;
-            if a == c {
-                p = 2.0 * m * s;
-                q = 1.0 - s;
-            } else {
-                let qq = fa / fc;
-                let r = fb / fc;
-                p = s * (2.0 * m * qq * (qq - r) - (b - a) * (r - 1.0));
-                q = (qq - 1.0) * (r - 1.0) * (s - 1.0);
-            }
-            if p > 0.0 {
-                q = -q;
-            } else {
-                p = -p;
-            }
-            if 2.0 * p < min(3.0 * m * q - abs(tol * q), abs(e * q)) {
-                e = d;
-                d = p / q;
-            } else {
-                d = m;
-                e = d;
-            }
-        } else {
-            d = m;
-            e = d;
-        }
-        a = b;
-        fa = fb;
-        b += if abs(d) > tol {
-            d
-        } else if m > 0.0 {
-            tol
-        } else {
-            -tol
-        };
-        fb = f(b) - target;
-    }
-    b
 }
 
 /// `quantilePos(cdf, p, x0, upperP)`: the quantile of a distribution on `[0, ∞)`, solved in the smaller tail.
@@ -465,7 +389,7 @@ fn chisq_inv_of(a: &CallArgs<'_>, ctx: &dyn FnContext, rt: bool) -> N {
     if p == 0.0 {
         return Ok(0.0);
     }
-    fin(quantile_pos(&|x, lo| special::pgamma(x / 2.0, df / 2.0, lo), p, df, None))
+    fin(quantile_pos(&|x, lo| gamma_cdf(x, df / 2.0, 2.0, lo), p, df, None))
 }
 
 fn chisq_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -520,6 +444,29 @@ fn betadist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     out(beta_dist_of(a, ctx, true))
 }
 
+/// Under this a root of BETA.INV is enclosed before it is searched: 2^−166, near 1E−50. The search from 0 to 1 has 500 steps, and with a very small
+/// probability they are not enough for a root under some 1E−75.
+const NEAR_ZERO: f64 = f64::from_bits((1023 - 166) << 52);
+
+/// The x with `I_x(a, b) = p`, solved in the smaller tail; 0 when it is under the doubles.
+fn beta_quantile(p: f64, a: f64, b: f64) -> f64 {
+    let lower = p <= 0.5;
+    let target = if lower { p } else { -(1.0 - p) };
+    let f = |x: f64| {
+        let (low, high) = beta_inc(x, a, b);
+        if lower { low } else { -high }
+    };
+    if f(NEAR_ZERO) > target {
+        // the power of 2 over the root, and then the root as a part of it
+        let mut top = NEAR_ZERO;
+        while top > 0.0 && f(top / 2.0) > target {
+            top /= 2.0;
+        }
+        return if top > 0.0 { top * solve(&|part| f(top * part), target, 0.5, 1.0) } else { 0.0 };
+    }
+    solve(&f, target, 0.0, 1.0)
+}
+
 fn beta_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     let f = || -> N {
         let [p, al, be] = nums::<3>(a, ctx)?;
@@ -527,12 +474,7 @@ fn beta_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         if p <= 0.0 || p >= 1.0 || al <= 0.0 || be <= 0.0 || lo >= hi {
             return Err(ErrorCode::Num);
         }
-        let y = if p <= 0.5 {
-            solve(&|t| beta_inc(t, al, be).0, p, 0.0, 1.0)
-        } else {
-            solve(&|t| -beta_inc(t, al, be).1, -(1.0 - p), 0.0, 1.0)
-        };
-        fin(lo + y * (hi - lo))
+        fin(lo + beta_quantile(p, al, be) * (hi - lo))
     };
     out(f())
 }
@@ -541,13 +483,6 @@ fn beta_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 
 /// `tUpper(t, df)`: `P(T > t)` for `t ≥ 0`.
 pub(super) fn t_upper(t: f64, df: f64) -> f64 {
-    t_upper_by(beta_inc, t, df)
-}
-
-/// `(I_x(a, b), 1 − I_x(a, b))`.
-type BetaInc = fn(f64, f64, f64) -> (f64, f64);
-
-fn t_upper_by(beta_inc: BetaInc, t: f64, df: f64) -> f64 {
     if t == 0.0 {
         return 0.5;
     }
@@ -571,8 +506,8 @@ fn t_upper_quantile(q: f64, df: f64) -> f64 {
     if q >= 0.5 {
         return 0.0;
     }
-    // Excel's search was not identified, and the last digits are those of its steps: the function of 0.9
-    let f = |t: f64| -t_upper_by(special::beta_inc, t, df);
+    // (Excel's search was not identified, and the last digits are those of its steps)
+    let f = |t: f64| -t_upper(t, df);
     let mut hi = 1.0;
     let mut i = 0;
     while i < 3000 && f(hi) < -q {
@@ -659,10 +594,6 @@ fn f_cdf(x: f64, d1: f64, d2: f64, lower: bool) -> f64 {
         // from the smaller argument: the other one is 1 less digits that are lost
         return beta_inc(d1 * x / (d1 * x + d2), d1 / 2.0, d2 / 2.0).1;
     }
-    f_cdf_by(beta_inc, x, d1, d2, lower)
-}
-
-fn f_cdf_by(beta_inc: BetaInc, x: f64, d1: f64, d2: f64, lower: bool) -> f64 {
     if x <= 0.0 {
         return if lower { 0.0 } else { 1.0 };
     }
@@ -732,7 +663,7 @@ fn f_inv_of(a: &CallArgs<'_>, ctx: &dyn FnContext, rt: bool) -> N {
     if p == 0.0 {
         return Ok(0.0);
     }
-    fin(quantile_pos(&|x, lo| f_cdf_by(special::beta_inc, x, d1, d2, lo), p, 1.0, None))
+    fin(quantile_pos(&cdf, p, 1.0, None))
 }
 
 fn f_inv(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -772,7 +703,8 @@ fn binom_tails(k: f64, n: f64, p: f64) -> (f64, f64) {
         return (c, 1.0 - c);
     }
     let (upper, lower) = beta_inc(p, k + 1.0, n - k);
-    // the smaller of the two is the exact one
+    // Excel's lower tail comes from the rounded 1 − p: without it 1,000 draws lose two of its digits. (Against the exact value it costs
+    // some 4E−17·√(n/(p(1−p))), which is 3E−12 for 1E+9 draws.)
     if lower < 0.5 { (beta_inc(1.0 - p, n - k, k + 1.0).0, upper) } else { (lower, upper) }
 }
 
@@ -871,19 +803,6 @@ fn negbinomdist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 }
 
 #[allow(non_snake_case)]
-fn hypgeom_pmf(x: f64, n: f64, M: f64, N: f64) -> f64 {
-    if x < max(0.0, n - N + M) || x > min(n, M) {
-        return 0.0;
-    }
-    if n == 0.0 || n == N {
-        return 1.0;
-    }
-    let p = n / N;
-    let q = (N - n) / N;
-    dbinom_raw(x, M, p, q) * dbinom_raw(n - x, N - M, p, q) / dbinom_raw(n, N, p, q)
-}
-
-#[allow(non_snake_case)]
 fn hypgeom_of(a: &CallArgs<'_>, ctx: &dyn FnContext, legacy: bool) -> N {
     let [x, n, m, nn] = nums::<4>(a, ctx)?;
     let cum = if legacy { false } else { logical(ctx, scalar(a, 4))? };
@@ -892,20 +811,14 @@ fn hypgeom_of(a: &CallArgs<'_>, ctx: &dyn FnContext, legacy: bool) -> N {
         return Err(ErrorCode::Num);
     }
     if !cum {
-        return fin(hypgeom_pmf(x, n, M, N));
+        return fin(hypergeometric_density(x, n, M, N));
     }
     let lo = max(0.0, n - N + M);
     let hi = min(min(x, n), M);
     if hi - lo > 1e6 {
         return Err(ErrorCode::Num);
     }
-    let mut t = 0.0;
-    let mut i = lo;
-    while i <= hi {
-        t += hypgeom_pmf(i, n, M, N);
-        i += 1.0;
-    }
-    fin(min(t, 1.0))
+    fin(hypergeometric_cdf(x, n, M, N))
 }
 
 fn hypgeom_dist(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {

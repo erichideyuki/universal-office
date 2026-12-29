@@ -4,6 +4,25 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## Unreleased
+
+- **Sheet**: the numeric functions behind the statistical distributions, ERF and ERFC, the Bessel functions and VDB without the
+  change to the straight line were written again. Most results are the same; some change in the last of the 15 digits:
+  - ERF, ERFC, NORM.*, LOGNORM.*, CONFIDENCE.*, T.*, F.*, CHISQ.*, GAMMA.*, BETA.*, BINOM.*, NEGBINOM.*, HYPGEOM.*, POISSON.*, their old
+    names, and the tests (T.TEST, F.TEST, CHISQ.TEST, Z.TEST). Of the answers of Excel kept with the project, more lines gain
+    a digit than lose one; in some of those that lose one the new value is the less exact of the two. The Bessel functions keep every digit.
+  - The t distribution and its inverses are right with very many degrees of freedom (9E+15 and more): T.INV.2T(0.05,1E+21)
+    is 1.95996398454005 and was 1.73205080756888.
+  - BETA.DIST, BETA.INV and NEGBINOM.DIST are no longer wrong near the mean of two parameters of 1E+14 and more: BETA.DIST(0.5,1E+15,1E+15,TRUE)
+    is 0.5 and was 0.437.
+  - BETA.DIST with a parameter near 0 has all the digits of a very small result: BETA.DIST(0.85,3,1E-10,TRUE) is 6.858699849E-11 and was 6.8587913E-11.
+  - BETA.INV finds a root very near 0 and takes parameters over 1E+154: BETA.INV(0.5,2,1E+200) is 1.67834699001666E-200 and was 3.05E-151, where the search
+    ended. A root too small for a number is 0. With a parameter over 8.9E+307 it can be `#NUM!`, where it was a number, mostly a wrong one.
+  - The inverse distributions, HYPGEOM.DIST and some cumulative distributions take longer: 7 to 9 µs for a T.INV or F.INV that took 2 to 6,
+    and 6.5 µs for a cumulative HYPGEOM.DIST with 40 draws that took 1.
+- The third-party notices that come with the packages (`THIRD-PARTY-NOTICES.md`) name more of the projects whose code was
+  translated: Boost.Math, CPython, QD, LibreOffice, libeot, WOFF2 and the sort of V8.
+
 ## 0.12.0 — 2026-12-28
 
 All npm and NuGet packages ship as 0.12.0: documents laid out, drawn and calculated closer to Office. No public API was removed

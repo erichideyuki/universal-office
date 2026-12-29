@@ -1,20 +1,15 @@
 //! `functions/engineering.ts`: number bases (BIN2DEC…: 10 digits, two's complement on the 10th), bit functions
-//! (0 ≤ n < 2^48), CONVERT (the unit table measured in Excel), DELTA/GESTEP, ERF/ERFC (Cody's CALERF) and the
-//! Bessel functions (Numerical Recipes in C, 2nd ed., with Excel's measured coefficient quirks).
-#![expect(
-    clippy::excessive_precision,
-    clippy::approx_constant,
-    clippy::assign_op_pattern,
-    reason = "the TS literals (Cody, Numerical Recipes) digit for digit, and its expressions as written"
-)]
+//! (0 ≤ n < 2^48), CONVERT (the unit table measured in Excel), DELTA/GESTEP, ERF/ERFC ([`crate::special`]) and the
+//! Bessel functions ([`super::bessel`]).
 
-use uo_jsnum::math::{abs, exp, log, pow, sqrt, trunc};
+use uo_jsnum::math::{abs, pow, trunc};
 
 use super::super::shared::mathu::{NumSpec, atp_fn, atp_num, atp_raw, lift_scalars, num_fn};
 use super::super::shared::{EMPTY, R, Stop, arg, ascii, bodies, err, len, num};
+use super::bessel::{bessel_i, bessel_j, bessel_k, bessel_y};
 use crate::fnreg::{CallArgs, FnBody, FnContext, Throw};
-use crate::libm::{xl_cos, xl_sin};
 use crate::math_util::{fin, fin_flush};
+use crate::special::{erf, erfc};
 use crate::value::{ErrorCode, Scalar, Value};
 
 /// The bodies of `engineering.ts`.
@@ -769,120 +764,19 @@ fn gestep(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     atp_fn(a, ctx, &NumSpec::new(1, 2).defaults(&[0.0]), |xs, _| Ok(num(if xs.at(0) >= xs.at(1) { 1.0 } else { 0.0 })))
 }
 
-// ---------------------------------------------------------------- ERF / ERFC (W. J. Cody, SPECFUN CALERF)
+// ---------------------------------------------------------------- ERF / ERFC
 
-const EA: [f64; 5] = [
-    3.161_123_743_870_565_6e0,
-    1.138_641_541_510_501_56e2,
-    3.774_852_376_853_020_21e2,
-    3.209_377_589_138_469_47e3,
-    1.857_777_061_846_031_53e-1,
-];
-const EB: [f64; 4] = [2.360_129_095_234_412_09e1, 2.440_246_379_344_441_73e2, 1.282_616_526_077_372_28e3, 2.844_236_833_439_170_62e3];
-const EC: [f64; 9] = [
-    5.641_884_969_886_700_89e-1,
-    8.883_149_794_388_375_94e0,
-    6.611_919_063_714_162_95e1,
-    2.986_351_381_974_001_31e2,
-    8.819_522_212_417_690_90e2,
-    1.712_047_612_634_070_58e3,
-    2.051_078_377_826_071_47e3,
-    1.230_339_354_797_997_25e3,
-    2.153_115_354_744_038_46e-8,
-];
-const ED: [f64; 8] = [
-    1.574_492_611_070_983_47e1,
-    1.176_939_508_913_124_99e2,
-    5.371_811_018_620_098_58e2,
-    1.621_389_574_566_690_19e3,
-    3.290_799_235_733_459_63e3,
-    4.362_619_090_143_247_16e3,
-    3.439_367_674_143_721_64e3,
-    1.230_339_354_803_749_42e3,
-];
-const EP: [f64; 6] = [
-    3.053_266_349_612_323_44e-1,
-    3.603_448_999_498_044_39e-1,
-    1.257_817_261_112_292_46e-1,
-    1.608_378_514_874_227_66e-2,
-    6.587_491_615_298_378_03e-4,
-    1.631_538_713_730_209_78e-2,
-];
-const EQ: [f64; 5] = [
-    2.568_520_192_289_822_42e0,
-    1.872_952_849_923_467_25e0,
-    5.279_051_029_514_284_12e-1,
-    6.051_834_131_244_131_91e-2,
-    2.335_204_976_268_691_85e-3,
-];
-const SQRPI: f64 = 5.641_895_835_477_562_869_5e-1;
-
-/// `calerf(x, jint)`: erf (jint = 0) or erfc (jint = 1).
-fn calerf(x: f64, erfc: bool) -> f64 {
-    let y = abs(x);
-    let mut result;
-    if y <= 0.46875 {
-        let ysq = if y > 1.11e-16 { y * y } else { 0.0 };
-        let mut xnum = EA[4] * ysq;
-        let mut xden = ysq;
-        for i in 0..3 {
-            xnum = (xnum + EA[i]) * ysq;
-            xden = (xden + EB[i]) * ysq;
-        }
-        result = x * (xnum + EA[3]) / (xden + EB[3]);
-        return if erfc { 1.0 - result } else { result };
-    }
-    if y <= 4.0 {
-        let mut xnum = EC[8] * y;
-        let mut xden = y;
-        for i in 0..7 {
-            xnum = (xnum + EC[i]) * y;
-            xden = (xden + ED[i]) * y;
-        }
-        result = (xnum + EC[7]) / (xden + ED[7]);
-        let ysq = trunc(y * 16.0) / 16.0;
-        let del = (y - ysq) * (y + ysq);
-        result = exp(-ysq * ysq) * exp(-del) * result;
-    } else {
-        result = 0.0;
-        if y < 26.543 {
-            let ysq0 = 1.0 / (y * y);
-            let mut xnum = EP[5] * ysq0;
-            let mut xden = ysq0;
-            for i in 0..4 {
-                xnum = (xnum + EP[i]) * ysq0;
-                xden = (xden + EQ[i]) * ysq0;
-            }
-            result = ysq0 * (xnum + EP[4]) / (xden + EQ[4]);
-            result = (SQRPI - result) / y;
-            let ysq = trunc(y * 16.0) / 16.0;
-            let del = (y - ysq) * (y + ysq);
-            result = exp(-ysq * ysq) * exp(-del) * result;
-        }
-    }
-    // result = erfc(|x|)
-    if !erfc {
-        let r = 0.5 - result + 0.5;
-        return if x < 0.0 { -r } else { r };
-    }
-    if x < 0.0 { 2.0 - result } else { result }
-}
-
-/// `erf(x)` of `engineering.ts`.
-#[must_use]
-pub fn erf(x: f64) -> f64 {
-    calerf(x, false)
-}
-
-/// `erfc(x)` of `engineering.ts`.
-#[must_use]
-pub fn erfc(x: f64) -> f64 {
-    calerf(x, true)
+/// [`erfc`] with 0 for what is under the normal numbers, as Excel (ERFC(27)).
+fn erfc_flushed(x: f64) -> f64 {
+    let v = erfc(x);
+    if v < f64::MIN_POSITIVE { 0.0 } else { v }
 }
 
 fn erf_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     // measured: ERF(a;b) = ERFC(a) − ERFC(b) (bit by bit)
-    atp_fn(a, ctx, &NumSpec::new(1, 2), |xs, _| Ok(num(if xs.len() > 1 { erfc(xs.at(0)) - erfc(xs.at(1)) } else { erf(xs.at(0)) })))
+    atp_fn(a, ctx, &NumSpec::new(1, 2), |xs, _| {
+        Ok(num(if xs.len() > 1 { erfc_flushed(xs.at(0)) - erfc_flushed(xs.at(1)) } else { erf(xs.at(0)) }))
+    })
 }
 
 fn erf_precise(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
@@ -890,342 +784,14 @@ fn erf_precise(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 }
 
 fn erfc_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    atp_fn(a, ctx, &NumSpec::new(1, 1), |xs, _| Ok(num(erfc(xs.at(0)))))
+    atp_fn(a, ctx, &NumSpec::new(1, 1), |xs, _| Ok(num(erfc_flushed(xs.at(0)))))
 }
 
 fn erfc_precise(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    atp_fn(a, ctx, &NumSpec::new(1, 1), |xs, _| Ok(num(erfc(xs.at(0)))))
+    atp_fn(a, ctx, &NumSpec::new(1, 1), |xs, _| Ok(num(erfc_flushed(xs.at(0)))))
 }
 
-// ---------------------------------------------------------------- Bessel (Numerical Recipes in C, 2nd ed.)
-
-/// The step budget of the Bessel recurrences (decision A4a-3): 2^22 steps (≈ 10 ms), an order up to ≈ 2·10^6.
-pub const BESSEL_STEPS: u32 = 1 << 22;
-
-/// A loop budget: `None` past [`BESSEL_STEPS`] steps, where the TS runs on (`BESSELJ(x; ∞)` never returns; a
-/// finite huge order takes the TS seconds per cell).
-struct Budget(u32);
-
-impl Budget {
-    fn step(&mut self) -> Option<()> {
-        self.0 += 1;
-        (self.0 <= BESSEL_STEPS).then_some(())
-    }
-}
-
-/// A loop of `steps` iterations would pass the budget: answered at once with the budget's result (`#NUM!`; for the
-/// upward recurrences an earlier non-finite value is `#NUM!` too), so a formula of many hostile calls stays cheap
-/// (found by the fuzz run: 400 calls at the budget took 4 s).
-fn over_budget(steps: f64) -> bool {
-    steps > f64::from(BESSEL_STEPS)
-}
-
-/// `n & 1` of a JS number (`ToInt32`).
-fn odd(n: f64) -> bool {
-    uo_jsnum::conv::to_int32(n) & 1 != 0
-}
-
-fn bessj0(x: f64) -> f64 {
-    let ax = abs(x);
-    if ax < 8.0 {
-        let y = x * x;
-        let a1 = 57_568_490_574.0
-            + y * (-13_362_590_354.0 + y * (651_619_640.7 + y * (-11_214_424.18 + y * (77_392.330_17 + y * (-184.905_245_6)))));
-        let a2 = 57_568_490_411.0 + y * (1_029_532_985.0 + y * (9_494_680.718 + y * (59_272.648_53 + y * (267.853_271_2 + y * 1.0))));
-        return a1 / a2;
-    }
-    // measured (exact fit to 80 Excel values, error 8E-17): Excel has −0,1098628267E-2 where Numerical Recipes has
-    // −0,1098628627E-2 (swapped digits) — only in J0
-    let z = 8.0 / ax;
-    let y = z * z;
-    let xx = ax - 0.785_398_164;
-    let a1 = 1.0 + y * (-0.109_862_826_7e-2 + y * (0.273_451_040_7e-4 + y * (-0.207_337_063_9e-5 + y * 0.209_388_721_1e-6)));
-    let a2 = -0.156_249_999_5e-1 + y * (0.143_048_876_5e-3 + y * (-0.691_114_765_1e-5 + y * (0.762_109_516_1e-6 - y * 0.934_935_152e-7)));
-    sqrt(0.636_619_772 / ax) * (xl_cos(xx) * a1 - z * xl_sin(xx) * a2)
-}
-
-fn bessj1(x: f64) -> f64 {
-    let ax = abs(x);
-    if ax < 8.0 {
-        let y = x * x;
-        let a1 = x
-            * (72_362_614_232.0
-                + y * (-7_895_059_235.0 + y * (242_396_853.1 + y * (-2_972_611.439 + y * (15_704.482_60 + y * (-30.160_366_06))))));
-        let a2 = 144_725_228_442.0 + y * (2_300_535_178.0 + y * (18_583_304.74 + y * (99_447.433_94 + y * (376.999_139_7 + y * 1.0))));
-        return a1 / a2;
-    }
-    // measured (exact fit to 80 Excel values, error 3E-16): in J1 Excel repeats the term −0,3516396496E-4 (in y² and
-    // y³, pushing the next ones one degree)
-    let z = 8.0 / ax;
-    let y = z * z;
-    let xx = ax - 2.356_194_491;
-    let a1 = 1.0
-        + y * (0.183_105e-2 + y * (-0.351_639_649_6e-4 + y * (-0.351_639_649_6e-4 + y * (0.245_752_017_4e-5 + y * (-0.240_337_019e-6)))));
-    let a2 = 0.046_874_999_95 + y * (-0.200_269_087_3e-3 + y * (0.844_919_909_6e-5 + y * (-0.882_289_87e-6 + y * 0.105_787_412e-6)));
-    let r = sqrt(0.636_619_772 / ax) * (xl_cos(xx) * a1 - z * xl_sin(xx) * a2);
-    if x < 0.0 { -r } else { r }
-}
-
-fn bessj(n: f64, x: f64) -> Option<f64> {
-    if n == 0.0 {
-        return Some(bessj0(x));
-    }
-    if n == 1.0 {
-        return Some(bessj1(x));
-    }
-    let ax = abs(x);
-    if ax == 0.0 {
-        return Some(0.0);
-    }
-    let mut b = Budget(0);
-    let tox = 2.0 / ax;
-    let mut ans;
-    if ax > n {
-        if over_budget(n - 1.0) {
-            return None;
-        }
-        let mut bjm = bessj0(ax);
-        let mut bj = bessj1(ax);
-        let mut j = 1.0;
-        while j < n {
-            b.step()?;
-            let bjp = j * tox * bj - bjm;
-            bjm = bj;
-            bj = bjp;
-            j += 1.0;
-        }
-        ans = bj;
-    } else {
-        let m = 2.0 * trunc((n + trunc(sqrt(40.0 * n))) / 2.0);
-        if over_budget(m) {
-            return None;
-        }
-        let mut jsum = false;
-        let (mut bjp, mut sum, mut bj) = (0.0, 0.0, 1.0);
-        ans = 0.0;
-        let mut j = m;
-        while j > 0.0 {
-            b.step()?;
-            let bjm = j * tox * bj - bjp;
-            bjp = bj;
-            bj = bjm;
-            if abs(bj) > 1e10 {
-                bj *= 1e-10;
-                bjp *= 1e-10;
-                ans *= 1e-10;
-                sum *= 1e-10;
-            }
-            if jsum {
-                sum += bj;
-            }
-            jsum = !jsum;
-            if j == n {
-                ans = bjp;
-            }
-            j -= 1.0;
-        }
-        sum = 2.0 * sum - bj;
-        ans /= sum;
-    }
-    Some(if x < 0.0 && odd(n) { -ans } else { ans })
-}
-
-fn bessy0(x: f64) -> f64 {
-    if x < 8.0 {
-        let y = x * x;
-        let a1 = -2_957_821_389.0
-            + y * (7_062_834_065.0 + y * (-512_359_803.6 + y * (10_879_881.29 + y * (-86_327.927_57 + y * 228.462_273_3))));
-        let a2 = 40_076_544_269.0 + y * (745_249_964.8 + y * (7_189_466.438 + y * (47_447.264_70 + y * (226.103_024_4 + y * 1.0))));
-        return a1 / a2 + 0.636_619_772 * bessj0(x) * log(x);
-    }
-    let z = 8.0 / x;
-    let y = z * z;
-    let xx = x - 0.785_398_164;
-    let a1 = 1.0 + y * (-0.109_862_862_7e-2 + y * (0.273_451_040_7e-4 + y * (-0.207_337_063_9e-5 + y * 0.209_388_721_1e-6)));
-    let a2 =
-        -0.156_249_999_5e-1 + y * (0.143_048_876_5e-3 + y * (-0.691_114_765_1e-5 + y * (0.762_109_516_1e-6 + y * (-0.934_945_152e-7))));
-    sqrt(0.636_619_772 / x) * (xl_sin(xx) * a1 + z * xl_cos(xx) * a2)
-}
-
-fn bessy1(x: f64) -> f64 {
-    if x < 8.0 {
-        let y = x * x;
-        let a1 = x
-            * (-0.490_060_494_3e13
-                + y * (0.127_527_439_0e13
-                    + y * (-0.515_343_813_9e11 + y * (0.734_926_455_1e9 + y * (-0.423_792_272_6e7 + y * 0.851_193_793_5e4)))));
-        let a2 = 0.249_958_057_0e14
-            + y * (0.424_441_966_4e12
-                + y * (0.373_365_036_7e10 + y * (0.224_590_400_2e8 + y * (0.102_042_605_0e6 + y * (0.354_963_288_5e3 + y)))));
-        return a1 / a2 + 0.636_619_772 * (bessj1(x) * log(x) - 1.0 / x);
-    }
-    let z = 8.0 / x;
-    let y = z * z;
-    let xx = x - 2.356_194_491;
-    let a1 = 1.0 + y * (0.183_105e-2 + y * (-0.351_639_649_6e-4 + y * (0.245_752_017_4e-5 + y * (-0.240_337_019e-6))));
-    let a2 = 0.046_874_999_95 + y * (-0.200_269_087_3e-3 + y * (0.844_919_909_6e-5 + y * (-0.882_289_87e-6 + y * 0.105_787_412e-6)));
-    sqrt(0.636_619_772 / x) * (xl_sin(xx) * a1 + z * xl_cos(xx) * a2)
-}
-
-/// Upward recurrence. Once the value is not finite it stays so (every step multiplies it by a positive factor and
-/// subtracts a value): the loop stops there with the same non-finite result class (`#NUM!` after `finFlush`).
-fn bessy(n: f64, x: f64) -> Option<f64> {
-    if n == 0.0 {
-        return Some(bessy0(x));
-    }
-    if n == 1.0 {
-        return Some(bessy1(x));
-    }
-    let mut b = Budget(0);
-    if over_budget(n - 1.0) {
-        return None;
-    }
-    let tox = 2.0 / x;
-    let mut by = bessy1(x);
-    let mut bym = bessy0(x);
-    let mut j = 1.0;
-    while j < n {
-        if !by.is_finite() {
-            return Some(by);
-        }
-        b.step()?;
-        let byp = j * tox * by - bym;
-        bym = by;
-        by = byp;
-        j += 1.0;
-    }
-    Some(by)
-}
-
-fn bessi0(x: f64) -> f64 {
-    let ax = abs(x);
-    if ax < 3.75 {
-        let mut y = x / 3.75;
-        y *= y;
-        return 1.0 + y * (3.515_622_9 + y * (3.089_942_4 + y * (1.206_749_2 + y * (0.265_973_2 + y * (0.360_768e-1 + y * 0.458_13e-2)))));
-    }
-    let y = 3.75 / ax;
-    (exp(ax) / sqrt(ax))
-        * (0.398_942_28
-            + y * (0.132_859_2e-1
-                + y * (0.225_319e-2
-                    + y * (-0.157_565e-2
-                        + y * (0.916_281e-2 + y * (-0.205_770_6e-1 + y * (0.263_553_7e-1 + y * (-0.164_763_3e-1 + y * 0.392_377e-2))))))))
-}
-
-fn bessi1(x: f64) -> f64 {
-    let ax = abs(x);
-    let mut ans;
-    if ax < 3.75 {
-        let mut y = x / 3.75;
-        y *= y;
-        ans = ax
-            * (0.5
-                + y * (0.878_905_94
-                    + y * (0.514_988_69 + y * (0.150_849_34 + y * (0.265_873_3e-1 + y * (0.301_532e-2 + y * 0.324_11e-3))))));
-    } else {
-        let y = 3.75 / ax;
-        ans = 0.228_296_7e-1 + y * (-0.289_531_2e-1 + y * (0.178_765_4e-1 - y * 0.420_059e-2));
-        ans = 0.398_942_28 + y * (-0.398_802_4e-1 + y * (-0.362_018e-2 + y * (0.163_801e-2 + y * (-0.103_155_5e-1 + y * ans))));
-        ans *= exp(ax) / sqrt(ax);
-    }
-    if x < 0.0 { -ans } else { ans }
-}
-
-fn bessi(n: f64, x: f64) -> Option<f64> {
-    if n == 0.0 {
-        return Some(bessi0(x));
-    }
-    if n == 1.0 {
-        return Some(bessi1(x));
-    }
-    if x == 0.0 {
-        return Some(0.0);
-    }
-    let mut b = Budget(0);
-    let tox = 2.0 / abs(x);
-    let (mut bip, mut ans, mut bi) = (0.0, 0.0, 1.0);
-    let mut j = 2.0 * (n + trunc(sqrt(40.0 * n)));
-    if over_budget(j) {
-        return None;
-    }
-    while j > 0.0 {
-        b.step()?;
-        let bim = bip + j * tox * bi;
-        bip = bi;
-        bi = bim;
-        if abs(bi) > 1e10 {
-            ans *= 1e-10;
-            bi *= 1e-10;
-            bip *= 1e-10;
-        }
-        if j == n {
-            ans = bip;
-        }
-        j -= 1.0;
-    }
-    ans *= bessi0(x) / bi;
-    Some(if x < 0.0 && odd(n) { -ans } else { ans })
-}
-
-fn bessk0(x: f64) -> f64 {
-    if x <= 2.0 {
-        let y = (x * x) / 4.0;
-        return -log(x / 2.0) * bessi0(x)
-            + (-0.577_215_66
-                + y * (0.422_784_20 + y * (0.230_697_56 + y * (0.348_859_0e-1 + y * (0.262_698e-2 + y * (0.107_50e-3 + y * 0.74e-5))))));
-    }
-    let y = 2.0 / x;
-    (exp(-x) / sqrt(x))
-        * (1.253_314_14
-            + y * (-0.783_235_8e-1
-                + y * (0.218_956_8e-1 + y * (-0.106_244_6e-1 + y * (0.587_872e-2 + y * (-0.251_540e-2 + y * 0.532_08e-3))))))
-}
-
-fn bessk1(x: f64) -> f64 {
-    if x <= 2.0 {
-        let y = (x * x) / 4.0;
-        return log(x / 2.0) * bessi1(x)
-            + (1.0 / x)
-                * (1.0
-                    + y * (0.154_431_44
-                        + y * (-0.672_785_79 + y * (-0.181_568_97 + y * (-0.191_940_2e-1 + y * (-0.110_404e-2 + y * (-0.468_6e-4)))))));
-    }
-    let y = 2.0 / x;
-    (exp(-x) / sqrt(x))
-        * (1.253_314_14
-            + y * (0.234_986_19
-                + y * (-0.365_562_0e-1 + y * (0.150_426_8e-1 + y * (-0.780_353e-2 + y * (0.325_614e-2 + y * (-0.682_45e-3)))))))
-}
-
-/// Upward recurrence (same absorbing argument as [`bessy`]).
-fn bessk(n: f64, x: f64) -> Option<f64> {
-    if n == 0.0 {
-        return Some(bessk0(x));
-    }
-    if n == 1.0 {
-        return Some(bessk1(x));
-    }
-    let mut b = Budget(0);
-    if over_budget(n - 1.0) {
-        return None;
-    }
-    let tox = 2.0 / x;
-    let mut bkm = bessk0(x);
-    let mut bk = bessk1(x);
-    let mut j = 1.0;
-    while j < n {
-        if !bk.is_finite() {
-            return Some(bk);
-        }
-        b.step()?;
-        let bkp = bkm + j * tox * bk;
-        bkm = bk;
-        bk = bkp;
-        j += 1.0;
-    }
-    Some(bk)
-}
+// ---------------------------------------------------------------- Bessel
 
 /// `besselFn(name, f, positiveX)`.
 fn bessel(a: &CallArgs<'_>, ctx: &mut dyn FnContext, g: fn(f64, f64) -> Option<f64>, positive_x: bool) -> R<Value> {
@@ -1247,14 +813,14 @@ fn bessel(a: &CallArgs<'_>, ctx: &mut dyn FnContext, g: fn(f64, f64) -> Option<f
 }
 
 fn besselj(a: &CallArgs<'_>, c: &mut dyn FnContext) -> R<Value> {
-    bessel(a, c, bessj, false)
+    bessel(a, c, bessel_j, false)
 }
 fn bessely(a: &CallArgs<'_>, c: &mut dyn FnContext) -> R<Value> {
-    bessel(a, c, bessy, true)
+    bessel(a, c, bessel_y, true)
 }
 fn besseli(a: &CallArgs<'_>, c: &mut dyn FnContext) -> R<Value> {
-    bessel(a, c, bessi, false)
+    bessel(a, c, bessel_i, false)
 }
 fn besselk(a: &CallArgs<'_>, c: &mut dyn FnContext) -> R<Value> {
-    bessel(a, c, bessk, true)
+    bessel(a, c, bessel_k, true)
 }

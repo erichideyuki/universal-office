@@ -269,12 +269,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -291,6 +299,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -586,12 +610,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -608,6 +640,54 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
+        ]
+      },
+      {
+        "component": "Boost.Math 1.86.0 (error, incomplete gamma and incomplete beta functions of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "BSL-1.0",
+        "files": [
+          "texts/uo-calc/LICENSE-Boost"
+        ]
+      },
+      {
+        "component": "CPython 3.13.0 (inverse normal distribution of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-CPython"
+        ]
+      },
+      {
+        "component": "QD (double-double arithmetic of uo-calc)",
+        "version": "",
+        "licence": "BSD-3-Clause",
+        "files": [
+          "texts/uo-calc/LICENSE-QD"
+        ]
+      },
+      {
+        "component": "LibreOffice (day counts, AMORDEGRC and AMORLINC of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0 AND Apache-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-LibreOffice"
         ]
       },
       {
@@ -885,12 +965,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -907,6 +995,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -969,12 +1073,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -991,6 +1103,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -1053,12 +1181,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -1075,6 +1211,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -1155,12 +1307,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -1177,6 +1337,54 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
+        ]
+      },
+      {
+        "component": "Boost.Math 1.86.0 (error, incomplete gamma and incomplete beta functions of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "BSL-1.0",
+        "files": [
+          "texts/uo-calc/LICENSE-Boost"
+        ]
+      },
+      {
+        "component": "CPython 3.13.0 (inverse normal distribution of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-CPython"
+        ]
+      },
+      {
+        "component": "QD (double-double arithmetic of uo-calc)",
+        "version": "",
+        "licence": "BSD-3-Clause",
+        "files": [
+          "texts/uo-calc/LICENSE-QD"
+        ]
+      },
+      {
+        "component": "LibreOffice (day counts, AMORDEGRC and AMORLINC of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0 AND Apache-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-LibreOffice"
         ]
       },
       {
@@ -1257,12 +1465,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -1279,6 +1495,54 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
+        ]
+      },
+      {
+        "component": "Boost.Math 1.86.0 (error, incomplete gamma and incomplete beta functions of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "BSL-1.0",
+        "files": [
+          "texts/uo-calc/LICENSE-Boost"
+        ]
+      },
+      {
+        "component": "CPython 3.13.0 (inverse normal distribution of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-CPython"
+        ]
+      },
+      {
+        "component": "QD (double-double arithmetic of uo-calc)",
+        "version": "",
+        "licence": "BSD-3-Clause",
+        "files": [
+          "texts/uo-calc/LICENSE-QD"
+        ]
+      },
+      {
+        "component": "LibreOffice (day counts, AMORDEGRC and AMORLINC of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0 AND Apache-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-LibreOffice"
         ]
       },
       {
@@ -1359,7 +1623,7 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
@@ -1368,11 +1632,51 @@
         ]
       },
       {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
+        ]
+      },
+      {
         "component": "fflate 0.8.3 (inflate of uo-opc, translated to Rust)",
         "version": "",
         "licence": "MIT",
         "files": [
           "texts/uo-opc/LICENSE-fflate"
+        ]
+      },
+      {
+        "component": "Boost.Math 1.86.0 (error, incomplete gamma and incomplete beta functions of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "BSL-1.0",
+        "files": [
+          "texts/uo-calc/LICENSE-Boost"
+        ]
+      },
+      {
+        "component": "CPython 3.13.0 (inverse normal distribution of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-CPython"
+        ]
+      },
+      {
+        "component": "QD (double-double arithmetic of uo-calc)",
+        "version": "",
+        "licence": "BSD-3-Clause",
+        "files": [
+          "texts/uo-calc/LICENSE-QD"
+        ]
+      },
+      {
+        "component": "LibreOffice (day counts, AMORDEGRC and AMORLINC of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0 AND Apache-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-LibreOffice"
         ]
       },
       {
@@ -1641,12 +1945,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -1663,6 +1975,54 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
+        ]
+      },
+      {
+        "component": "Boost.Math 1.86.0 (error, incomplete gamma and incomplete beta functions of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "BSL-1.0",
+        "files": [
+          "texts/uo-calc/LICENSE-Boost"
+        ]
+      },
+      {
+        "component": "CPython 3.13.0 (inverse normal distribution of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-CPython"
+        ]
+      },
+      {
+        "component": "QD (double-double arithmetic of uo-calc)",
+        "version": "",
+        "licence": "BSD-3-Clause",
+        "files": [
+          "texts/uo-calc/LICENSE-QD"
+        ]
+      },
+      {
+        "component": "LibreOffice (day counts, AMORDEGRC and AMORLINC of uo-calc, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0 AND Apache-2.0",
+        "files": [
+          "texts/uo-calc/LICENSE-LibreOffice"
         ]
       },
       {
@@ -1913,12 +2273,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -1935,6 +2303,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -2024,12 +2408,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -2046,6 +2438,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -2135,12 +2543,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -2157,6 +2573,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {
@@ -2414,12 +2846,20 @@
         ]
       },
       {
-        "component": "V8 and ARM optimized-routines (math of uo-jsnum, translated to Rust)",
+        "component": "V8 and ARM optimized-routines (math of uo-jsnum and dates of the other crates, translated to Rust)",
         "version": "",
         "licence": "BSD-3-Clause AND MIT",
         "files": [
           "texts/uo-jsnum/LICENSE-V8",
           "texts/uo-jsnum/LICENSE-optimized-routines"
+        ]
+      },
+      {
+        "component": "V8 array-sort.tq, after CPython (sort of uo-jsnum, translated to Rust)",
+        "version": "",
+        "licence": "PSF-2.0",
+        "files": [
+          "texts/uo-jsnum/LICENSE-V8-sort"
         ]
       },
       {
@@ -2436,6 +2876,22 @@
         "licence": "BSD-2-Clause",
         "files": [
           "texts/uo-fonts/LICENSE-dingbat-to-unicode"
+        ]
+      },
+      {
+        "component": "libeot, with code of Monotype (MicroType Express of uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MPL-2.0",
+        "files": [
+          "texts/uo-fonts/LICENSE-libeot"
+        ]
+      },
+      {
+        "component": "WOFF2 (glyph coordinates of MicroType Express in uo-fonts, translated to Rust)",
+        "version": "",
+        "licence": "MIT",
+        "files": [
+          "texts/uo-fonts/LICENSE-woff2"
         ]
       },
       {

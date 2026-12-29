@@ -12,6 +12,7 @@
 mod datetime;
 pub mod daycount;
 mod financial;
+mod vdb;
 
 use crate::fnreg::{CallArgs, FnBody, FnContext, Throw};
 use crate::functions::shared::tdl::AtpArg;
