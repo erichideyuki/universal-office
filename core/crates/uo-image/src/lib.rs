@@ -19,6 +19,7 @@
 #![deny(clippy::indexing_slicing)]
 
 mod bmp;
+pub mod cited;
 mod gif;
 mod header;
 #[cfg(feature = "jpeg")]
@@ -28,6 +29,7 @@ mod limits;
 mod lzw;
 mod png;
 mod raster;
+pub mod shrink;
 mod tiff;
 mod tiff_slides;
 

@@ -904,6 +904,7 @@ fn d2b_f4_session_matches_the_element() {
                 ts_numbering: true,
                 ts_editing: true,
                 ts_text: true,
+                ts_stale_parts: true,
                 ..OpenOptions::default()
             },
             Box::new(env_after_element_creation()),

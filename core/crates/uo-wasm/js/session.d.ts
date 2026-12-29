@@ -185,6 +185,10 @@ export interface SessionBinding {
   WriteSession: typeof WriteSession;
   SessionError: typeof SessionError;
   codec: typeof Codec;
+  /** the pictures of a saved file with more pixels than `ppi` needs (`uo_image::shrink`) */
+  picturesToShrink(docx: Uint8Array, ppi: number): { part: string; width: number; height: number; data: Uint8Array }[];
+  /** the saved file with `pictures` in place of its own */
+  putPictures(docx: Uint8Array, pictures: { part: string; data: Uint8Array }[]): Uint8Array;
   open(docx: Uint8Array, o?: SessionOpenOptions): WriteSession;
   newBlank(o?: SessionOpenOptions): WriteSession;
   clipboardClear(): void;

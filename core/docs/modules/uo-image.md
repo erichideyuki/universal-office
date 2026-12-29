@@ -191,3 +191,39 @@ ones in `uo-pptx/src/pdf/images.rs` and the bitmaps of metafile recipes) instead
   of each fixture (`UO_IMAGE_NOPANIC_ROUNDS=100`: 24,000 mutations, 0.7 s, no panic), M1 (decoded and failed decodes).
 - **Bundles**: no wasm artifact links it (`cargo tree` of uo-wasm `slides-edit,slides-ppt` and `write,session`: no zune); only the
   native `uo_ffi` does — listed in `core/licenses` (`node tools/licenses/gen-notices.mjs`).
+
+## Pictures at save (`shrink`, 0.12.1, 2026-12-29)
+
+A host's report on 0.12.0: a 10,001 px wide picture made a document its server refuses. Word and Excel never write such a picture:
+they save it at 220 ppi of the size it is shown with. Measured through COM under `word-lock`, 16.0.20625, default options, a
+3,000 x 2,000 px noise photo shown at 425.2 x 283.5 pt unless said:
+
+| Picture | Word and Excel save | PowerPoint |
+|---|---|---|
+| JPEG, CMYK JPEG, gray PNG, opaque PNG, BMP, TIFF | JPEG 1299 x 866 | as it is (BMP as PNG) |
+| PNG with alpha | PNG with alpha 1299 x 866 | as it is |
+| GIF (3 frames, 1 frame), indexed PNG | the original bytes | the original bytes |
+| cropped (`a:srcRect`) | the whole picture at 220 ppi, the crop kept | as it is |
+| 1540 px wide (1.405 x the pixels needed) | the original bytes | as it is |
+| 1550 px wide (1.423 x) | 1302 x 867 | as it is |
+| shown at 72 x 48 pt, then enlarged and saved again (Word) | 220 x 147, then 1299 x 866: the session keeps the original | — |
+| the same picture twice, two sizes (Word) | two parts, one for each size | — |
+| in a header; the fill of a shape (Word) | the original bytes | — |
+| a gray or opaque PNG of a text, a JPEG of quality 10 (Word) | the original bytes: resampled, they would not be smaller | — |
+| a 1-bit PNG of a text (Word) | an indexed PNG of 2625 x 1750 | — |
+| a photo with EXIF orientation 6 (Word) | reduced: no EXIF, `a:xfrm rot="5400000"`; not reduced: the EXIF stays beside the rotation | — |
+| 10,001 x 400 px PNG (drawing) across the page (Word) | PNG 1300 x 52 | — |
+
+Built as one rule for every app, `uo_image::shrink`, over the bytes of the saved package: `pictures_to_shrink` (which, and how many
+pixels are enough), the host's codecs, `with_pictures` (the part takes the extension of its new bytes). In wasm
+`uo_pictures_to_shrink` and `uo_pictures_put` (feature `session`); in the shells `shrinkPictures` of `@universal-office/ui`. Where it
+applies is data (`PLACES`): `word/document.xml` and the drawings of a workbook; not `ppt/`. `<universal-write>` is the only caller
+today: Sheet inserts no pictures.
+
+Decisions: no codec in the engine (the browser has them, and no pixel crosses the boundary); a picture used twice keeps one part, at
+the larger size; a picture in a group, or one that anything else refers to, stays; TIFF stays (Chrome and Firefox do not decode it);
+above 100 Mpx the picture stays; a failure of any codec gives the file as it was. A picture that would not have fewer bytes stays, as in Word, unless a side
+passes 8,192 px or it has more than 16 Mpx (ours: a reader may refuse it, which is where this began). A photo with both an EXIF
+orientation and a rotation stays: the browser turns the pixels by the EXIF, and it would be turned twice. What a part cites is read
+in one pass (`uo_image::cited`), shared with the media that leaves at save. PNG or JPEG for an opaque picture: JPEG when it is
+less than half of the PNG, so a drawing with text keeps clean edges.

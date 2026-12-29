@@ -578,34 +578,19 @@ impl Session {
         let mut field_run = Run { text: shown.clone(), props: Arc::new(props), ..Run::default() };
         field_run.rpr_link = run.as_ref().and_then(|r| r.rpr_link.clone());
         obj::set(field_run.ext_mut(), "field", |e| e.field = Some(instr.into()));
+        let ts = self.opts.ts_editing;
         let Some(p) = self.paras_mut().and_then(|ps| ps.make_mut(para as usize)) else {
             self.discard_step();
             return Err(CommandError::Position);
         };
-        match run {
-            None => p.runs.push(field_run),
-            Some(r) => {
-                let cut = off.saturating_sub(racc).min(r.text.len());
-                let (head, tail) = r.text.units().split_at(cut);
-                let piece = |units: &[u16]| {
-                    let mut x = Run { text: Utf16::from_units(units.to_vec()), props: Arc::new((*r.props).clone()), ..Run::default() };
-                    x.rpr_link = r.rpr_link.clone();
-                    if let Some(f) = r.ext().and_then(|e| e.field.clone()).filter(|f| !f.is_empty()) {
-                        obj::set(x.ext_mut(), "field", |e| e.field = Some(f));
-                    }
-                    x
-                };
-                let mut parts: Vec<Run> = Vec::new();
-                if !head.is_empty() {
-                    parts.push(piece(head));
-                }
-                parts.push(field_run);
-                if !tail.is_empty() {
-                    parts.push(piece(tail));
-                }
-                p.runs.splice(ri..=ri, parts);
+        crate::session::text::insert_in_run(p, ri, off.saturating_sub(racc), field_run, ts, |r, units| {
+            let mut x = Run { text: Utf16::from_units(units.to_vec()), props: Arc::new((*r.props).clone()), ..Run::default() };
+            x.rpr_link = r.rpr_link.clone();
+            if let Some(f) = r.ext().and_then(|e| e.field.clone()).filter(|f| !f.is_empty()) {
+                obj::set(x.ext_mut(), "field", |e| e.field = Some(f));
             }
-        }
+            x
+        });
         let np = DocPosition::new(para, u32::try_from(off + shown.len()).unwrap_or(u32::MAX));
         self.selection = Selection::caret(np);
         self.touch_para(para as usize);

@@ -9,7 +9,7 @@ pub const MAX_TABLES: usize = 16;
 pub struct Limits {
     /// Nesting of recursive types.
     pub max_depth: u32,
-    /// Elements of one list, columns value or table, and code units of one string.
+    /// Elements of one list, columns value or table, and code units of one string (a byte string has only `max_alloc`).
     pub max_list_len: u32,
     /// Elements and code units of the whole message, all lists and strings together.
     pub max_total: u64,
@@ -172,9 +172,13 @@ impl<'a> Reader<'a> {
         Ok(bytes.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).collect())
     }
 
-    /// An inline byte string.
+    /// An inline byte string. It never takes more memory than the message has bytes, so only the memory limit bounds it: a
+    /// picture (or its pixels) may be longer than any list (0.12.1).
     pub fn bytes(&mut self) -> Result<Vec<u8>, DecodeError> {
-        let n = self.list_len(8)?;
+        let n = usize::try_from(self.u32()?).map_err(|_| DecodeError::Limit("allocation"))?;
+        if n > self.remaining() {
+            return Err(DecodeError::Truncated);
+        }
         self.charge_alloc(n, 1)?;
         Ok(self.take(n)?.to_vec())
     }

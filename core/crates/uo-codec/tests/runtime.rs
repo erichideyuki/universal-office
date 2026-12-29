@@ -163,6 +163,17 @@ fn counts_are_checked_against_the_bytes_and_the_limits() {
 }
 
 #[test]
+fn a_byte_string_is_bounded_by_its_message_and_the_memory_only() {
+    let mut b = write(|w| w.u32(20));
+    b.extend_from_slice(&[7; 20]);
+    let lists = Limits { max_list_len: 10, max_total: 10, ..Limits::default() };
+    assert_eq!(Reader::new(&b, &lists).bytes(), Ok(vec![7; 20]));
+    assert_eq!(reader(&b[..20]).bytes(), Err(DecodeError::Truncated));
+    let memory = Limits { max_alloc: 19, ..Limits::default() };
+    assert_eq!(Reader::new(&b, &memory).bytes(), Err(DecodeError::Limit("allocation")));
+}
+
+#[test]
 fn header_table_header_and_refs() {
     let magic = *b"ABCD";
     let hash = [1, 2, 3, 4, 5, 6, 7, 8];

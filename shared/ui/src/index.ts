@@ -17,3 +17,4 @@ export * from './color-scheme.js';
 export * from './link-address.js';
 export * from './progress-dialog.js';
 export * from './picture-file.js';
+export * from './picture-shrink.js';

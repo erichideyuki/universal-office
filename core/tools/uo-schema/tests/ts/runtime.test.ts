@@ -97,6 +97,13 @@ test("counts are checked against the bytes and the limits", () => {
   assert.equal(code(() => deep.enter()), "Limit");
 });
 
+test("a byte string is bounded by its message only", () => {
+  const b = new Uint8Array(21).fill(7);
+  b[0] = 20;
+  assert.equal(new Reader(b, { ...DEFAULT_LIMITS, maxListLen: 10, maxTotal: 10 }).bytes().length, 20);
+  assert.equal(code(() => reader([...b.subarray(0, 20)]).bytes()), "Truncated");
+});
+
 test("header, table header and ids", () => {
   const magic = new Uint8Array([65, 66, 67, 68]);
   const hash = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);

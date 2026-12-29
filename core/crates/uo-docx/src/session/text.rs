@@ -350,6 +350,37 @@ pub fn split_at(p: &mut Paragraph, offset: usize) -> usize {
     p.runs.len()
 }
 
+/// Puts `new` at `cut` (UTF-16) inside run `i`. A run that is more than its text (a picture, a custom inline, a note
+/// reference, a field: [`RunExt`]) is only cut inside: at its edges it stays whole, so that what goes in beside it never
+/// takes its content away (0.12.1). `piece` makes the two halves of a plain text run, and of every run under `ts` (the frozen
+/// TS cut them all: `OpenOptions::ts_editing`, for the strict replays).
+pub(crate) fn insert_in_run(p: &mut Paragraph, i: usize, cut: usize, new: Run, ts: bool, piece: impl Fn(&Run, &[u16]) -> Run) {
+    let Some(run) = p.runs.get(i).cloned() else {
+        p.runs.push(new);
+        return;
+    };
+    let len = run.text.len();
+    let cut = cut.min(len);
+    let whole = !ts && run.ext().is_some();
+    if whole && (cut == 0 || cut == len) {
+        let at = if cut == 0 { i } else { i + 1 };
+        p.runs.splice(at..at, [new]);
+        return;
+    }
+    let half = |a: usize, b: usize| {
+        if whole { text_piece(&run, slice(&run.text, a, b), Arc::clone(&run.props)) } else { piece(&run, slice(&run.text, a, b).units()) }
+    };
+    let mut parts: Vec<Run> = Vec::with_capacity(3);
+    if cut > 0 {
+        parts.push(half(0, cut));
+    }
+    parts.push(new);
+    if cut < len {
+        parts.push(half(cut, len));
+    }
+    p.runs.splice(i..=i, parts);
+}
+
 /// `withoutRevisions(props)`: a copy without the revision marks (`ins`, `del`, `fmt`).
 #[must_use]
 pub fn without_revisions(props: &RunProps) -> RunProps {

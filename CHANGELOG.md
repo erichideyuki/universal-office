@@ -4,6 +4,29 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## 0.12.1 — 2026-12-29
+
+All npm and NuGet packages ship as 0.12.1: fixes in the pictures of Write. One of them changes what a host gets: **every save as
+`.docx` now writes large pictures smaller**, as Word does (below, with the attribute that turns it off).
+
+- **A picture put in beside another one no longer takes its place.** With the caret right after (or before) a picture, a custom
+  inline of a plugin, a note reference or a field, Insert Picture and Insert Field took the content of that neighbour away. In Word
+  it always stays.
+- **A deleted picture leaves the file.** Once saved, a picture stayed in every later save of the same document after it was
+  deleted. It goes now, whether it was inserted or came in the file; undo brings it back.
+- **Saved at the size it is shown with, as Word does.** Every save as `.docx` (the Save button, autosave, `host.saveFile`,
+  `save('docx')`, `saveDocxWithFonts()`) writes a picture with more pixels than its place needs at 220 ppi (measured in Word and Excel: a 10,001 px banner across the page is saved with about 1,300 px). A
+  photo in PNG or BMP becomes JPEG, transparency stays PNG; GIF, indexed PNG, SVG, EMF, WMF and TIFF, and the pictures of headers,
+  notes, groups and shape fills stay as they are. A picture that would not have fewer bytes stays too, unless it is
+  huge (a side above 8,192 px, or 16 megapixels). The open document keeps the originals; the file, opened again, has the smaller
+  ones. A file that asks to keep its pictures ("Do
+  not compress images in file", "High fidelity") is respected, and the attribute `nopicturecompression` turns it off for the host.
+  The synchronous `saveDocx()` does not do it: the browser's codecs are asynchronous.
+- **Compress Pictures works on large pictures**: above about 4 megapixels it did nothing. It also keeps the resolution of a cropped
+  picture, and leaves GIF alone.
+- **Files above 16 MB**: a picture of more than 16 MB could not be inserted, and a document above it could not be saved with
+  `save('docx')`.
+
 ## 0.12.0 — 2026-12-28
 
 All npm and NuGet packages ship as 0.12.0: documents laid out, drawn and calculated closer to Office. No public API was removed

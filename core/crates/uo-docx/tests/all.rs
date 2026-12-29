@@ -245,3 +245,6 @@ mod tblpr_word_unit;
 mod template_pictures;
 // 0.9.4 into 0.10: link-schemes (the address rule, pasted links), setLink's text, the editor's link relationships
 mod link_address_094;
+
+// 0.12.1: pictures beside other inlines, and the pictures that left the document at save
+mod pictures_0121;

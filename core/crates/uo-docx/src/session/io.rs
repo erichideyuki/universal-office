@@ -569,6 +569,7 @@ impl Session {
         if !stale {
             self.save_parts.table_styles = added;
         }
-        Ok(self.pkg.save(&SaveOptions::default())?)
+        // 0.12.1: the media of the pictures that left the document stays in the package (an undo needs it), not in the file
+        if stale { Ok(self.pkg.save(&SaveOptions::default())?) } else { super::save_media::save_used(&self.pkg) }
     }
 }

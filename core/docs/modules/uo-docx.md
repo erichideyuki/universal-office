@@ -2795,3 +2795,14 @@ One rule, one place (Write and Slides share all three): the characters in `uo_op
 
 Tests: `tests/session_xml_and_pictures.rs`; the shell's in `shared/ui/src/picture-file.test.ts` and
 `write/packages/editor/src/rust-picture-file.test.ts`.
+
+## Pictures beside other inlines, and the media nothing uses (0.12.1, 2026-12-29)
+
+- `insertImage` and `insertField` cut the run at the caret and made its pieces from the text and the properties only: with the caret
+  at the edge of a run that is more than its text (picture, custom inline, note reference), the piece was a bare U+FFFC. The rule is in
+  one place now (`session::text::insert_in_run`): such a run stays whole at its edges. Word: the Insert Picture dialog (dialog 163)
+  three times in a row, the last with the first picture selected, leaves three pictures.
+- `save_docx` leaves out of the bytes the picture relationships no attribute of their part cites and the `word/media/` parts no
+  relationship reaches (`session::save_media`). The session's package keeps both: undo brings back raw XML that cites the
+  relationship. Off under `ts_stale_parts` (the strict replays).
+- Pictures at the size they are shown with: `uo-image.md`, "Pictures at save".

@@ -1185,30 +1185,16 @@ impl Session {
         let mut image_run =
             Run { text: Utf16::from_units(vec![0xFFFC]), props: Arc::new(props), rpr_link: base_link.clone(), ..Run::default() };
         image_run.ext = Some(Box::new(RunExt { image: Some(Box::new(image)), ..RunExt::default() }));
+        let ts = self.opts.ts_editing;
         let Some(paras) = self.paras_mut() else { return self.done8() };
         let Some(pm) = paras.make_mut(para as usize) else { return Err(CommandError::Position) };
-        match pm.runs.get(ri).cloned() {
-            None => pm.runs.push(image_run),
-            Some(run) => {
-                let cut = (offset as usize).saturating_sub(rs);
-                let units = run.text.units();
-                let mut parts: Vec<Run> = Vec::new();
-                let piece = |s: &[u16]| Run {
-                    text: Utf16::from_units(s.to_vec()),
-                    props: Arc::new((*run.props).clone()),
-                    rpr_link: base_link.clone(),
-                    ..Run::default()
-                };
-                if cut > 0 && cut <= units.len() {
-                    parts.push(piece(&units[..cut]));
-                }
-                parts.push(image_run);
-                if cut < units.len() {
-                    parts.push(piece(&units[cut.min(units.len())..]));
-                }
-                pm.runs.splice(ri..=ri, parts);
-            }
-        }
+        let cut = (offset as usize).saturating_sub(rs);
+        crate::session::text::insert_in_run(pm, ri, cut, image_run, ts, |run, units| Run {
+            text: Utf16::from_units(units.to_vec()),
+            props: Arc::new((*run.props).clone()),
+            rpr_link: base_link.clone(),
+            ..Run::default()
+        });
         self.touch_para(para as usize);
         let at = DocPosition::new(para, offset.saturating_add(1));
         self.selection = Selection { anchor: at, focus: at };
@@ -1377,6 +1363,10 @@ impl Session {
                 continue;
             }
             let Some(bytes) = self.doc.media.get_arc(img.data.0).cloned() else { continue };
+            // Word leaves a GIF, animated or not (0.12.1): its other frames would go
+            if !self.opts.ts_editing && uo_image::image_kind(&bytes) == Some(uo_image::ImageKind::Gif) {
+                continue;
+            }
             let ext_s = img.ext.clone();
             let id = self.job_id();
             jobs.push(Job::DecodeImage { id, bytes, ext: ext_s });
@@ -1586,8 +1576,13 @@ impl Session {
                     if crop { math::max(1.0, math::round((1.0 - (math::max(0.0, sl) + math::max(0.0, sr)) / 100_000.0) * iw)) } else { iw };
                 let sh =
                     if crop { math::max(1.0, math::round((1.0 - (math::max(0.0, st) + math::max(0.0, sb)) / 100_000.0) * ih)) } else { ih };
-                let tw = math::max(1.0, math::round((f.cx.to_number() / 914_400.0) * ppi));
-                let th = math::max(1.0, math::round((f.cy.to_number() / 914_400.0) * ppi));
+                // the crop that stays is part of the picture: its size counts the whole of it (0.12.1, Word)
+                let whole = |a: f64, b: f64| {
+                    let seen = 1.0 - (math::max(0.0, a) + math::max(0.0, b)) / 100_000.0;
+                    if delete_cropped || seen <= 0.0 || self.opts.ts_editing { 1.0 } else { seen }
+                };
+                let tw = math::max(1.0, math::round((f.cx.to_number() / whole(sl, sr) / 914_400.0) * ppi));
+                let th = math::max(1.0, math::round((f.cy.to_number() / whole(st, sb) / 914_400.0) * ppi));
                 let (w, h) = (math::min(sw, tw), math::min(sh, th));
                 if w == sw && h == sh && !crop {
                     continue;

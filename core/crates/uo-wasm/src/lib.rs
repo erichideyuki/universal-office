@@ -65,6 +65,9 @@ pub mod write;
 // the editing session (milestone 2): src/session.rs and src/session/
 #[cfg(feature = "session")]
 pub mod session;
+// the pictures of a saved file at the resolution they are shown with (0.12.1): src/pictures.rs
+#[cfg(feature = "session")]
+pub mod pictures;
 
 // the self-test of the session replays the committed D2a/D2b captures inside the module through the
 // command scripts of the native parity tests: their support modules are included here under the names

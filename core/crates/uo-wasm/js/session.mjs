@@ -370,6 +370,30 @@ export function bindSession(w, uo) {
       if (!p) throw uo.lastError('newBlank');
       return new WriteSession(p);
     },
+    /** the pictures of a saved file with more pixels than `ppi` needs (src/pictures.rs): `[{ part, width, height, data }]` */
+    picturesToShrink(docx, ppi) {
+      const { status, data } = call('picturesToShrink', () => take(w.uo_pictures_to_shrink(...arg(docx), ppi)));
+      if (status !== 0) throw new SessionError(status, dec.decode(data), 'picturesToShrink');
+      const d = new DataView(data.buffer, data.byteOffset, data.byteLength);
+      let at = 0;
+      const u32 = () => { at += 4; return d.getUint32(at - 4, true); };
+      const bytes = () => { const n = u32(); at += n; return data.slice(at - n, at); };
+      return Array.from({ length: u32() }, () => ({ part: dec.decode(bytes()), width: u32(), height: u32(), data: bytes() }));
+    },
+    /** the saved file with `pictures` (`[{ part, data }]`) in place of its own */
+    putPictures(docx, pictures) {
+      const parts = pictures.map((p) => enc.encode(p.part));
+      const list = new Uint8Array(4 + pictures.reduce((n, p, i) => n + 16 + parts[i].length + p.data.length, 0));
+      const d = new DataView(list.buffer);
+      let at = 0;
+      const u32 = (n) => { d.setUint32(at, n, true); at += 4; };
+      const bytes = (b) => { u32(b.length); list.set(b, at); at += b.length; };
+      u32(pictures.length);
+      pictures.forEach((p, i) => { bytes(parts[i]); u32(0); u32(0); bytes(p.data); });
+      const { status, data } = call('putPictures', () => take(w.uo_pictures_put(...arg(docx), ...arg(list))));
+      if (status !== 0) throw new SessionError(status, dec.decode(data), 'putPictures');
+      return data;
+    },
     /** empties the Office Clipboard of the instance */
     clipboardClear() { call('clipboardClear', () => w.uo_session_clipboard_clear()); },
     /** a new incremental layout engine for one edited document (the editor shell) */

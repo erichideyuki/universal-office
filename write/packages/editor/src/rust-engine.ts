@@ -1,5 +1,5 @@
 import { FontResolver, type FontVariant } from '@universal-office/font-resolver';
-import { uiLang } from '@universal-office/ui';
+import { PICTURE_PPI, PictureShrinkCache, shrinkPictures, uiLang } from '@universal-office/ui';
 import { isCompoundFile, loadViewerModule, runPdf, type BandSnap, type DocSource, type DecodedLayout, type EngineLayout, type LoadWriteOptions, type ViewerEnv, type ViewerModule } from '@universal-office/write-engine';
 import { bindSession, encodePaste, type Caret, type ExecOutcome, type RelayoutReport, type SessionBinding, type SessionCommand, type SessionEvent, type ShellEngine, type WriteSession } from '@universal-office/write-session';
 import { RustSession, docxOf, type EngineDocument } from '../../viewer/src/rust-engine.js';
@@ -1272,6 +1272,8 @@ export class RustEditor {
     return this.session.save();
   }
 
+  private readonly shrunk = new PictureShrinkCache();
+
   async saveDocxWithFonts(): Promise<Uint8Array> {
     const s = this.session;
     if (!s) throw new Error('document not loaded');
@@ -1287,7 +1289,8 @@ export class RustEditor {
     const out = s.saveWithFonts(faces);
     if (!out) throw new Error('save failed');
     for (const ev of out.events) this.dispatch(ev);
-    return out.bytes;
+    // 0.12.1: the file has the pictures at the size they are shown with, as Word's; the document keeps its originals
+    return this.el.hasAttribute('nopicturecompression') ? out.bytes : shrinkPictures(this.ss, out.bytes, PICTURE_PPI, this.shrunk);
   }
 
   /**

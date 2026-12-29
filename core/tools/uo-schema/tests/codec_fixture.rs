@@ -298,7 +298,7 @@ fn counts_the_bytes_cannot_back_are_refused_before_allocating() {
 
     let small = Limits { max_total: 100, ..Limits::default() };
     let mut p = page(0);
-    p.notes = Some(Notes { flags: vec![true; 60], raw: vec![0; 60], ..notes() });
+    p.notes = Some(Notes { flags: vec![true; 101], raw: vec![0; 60], ..notes() });
     let bytes = encode_with(&Delta::default(), &frame(p));
     assert_eq!(decode_frame(&bytes, &mut Tables::new(), &small), Err(DecodeError::Limit("total elements")));
 }

@@ -32,6 +32,7 @@ pub mod normalize;
 pub mod ops;
 pub mod policy;
 pub mod revisions;
+mod save_media;
 mod save_parts;
 pub mod settle;
 pub mod state;

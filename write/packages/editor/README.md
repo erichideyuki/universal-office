@@ -120,6 +120,7 @@ Without a `fonts` attribute the viewer looks for the fonts in the sibling
 | `accent` | `blue` · `teal` · `green` · `amber` · `red` · `purple` · `neutral` | Accent color of the element's own palette (setting it uses that palette even when the page has `--u-color-*` tokens). |
 | `storage-key` | string | Remembers this instance's bar choices (toolbar style, theme, comments, autosave interval) in `localStorage`. Falls back to `id`; with neither, choices last only for the session. |
 | `noautosave` | boolean | No autosave and no "autosave pending" notice. |
+| `nopicturecompression` | boolean | Every save (the Save button, autosave, `host.saveFile`, `save('docx')`) keeps every picture as it was inserted. Without it, a picture with more pixels than its place needs is saved at 220 ppi, as Word does ("Do not compress images in file"): the open document keeps the original, a file opened again has the smaller one. A file that asks to keep its pictures is respected. |
 | `nounloadprompt` | boolean | No browser "leave page?" prompt for unsaved changes. |
 | `nospellcheck` | boolean | No spell checking (no red squiggles, no suggestions). |
 | `spellcheck-url` | URL | Folder with the spell checking packages, one subfolder each: the engine in `<url>/spellcheck/index.js`, each dictionary in `<url>/dictionary-<language>/index.js` (see [Spelling](#spelling)). Applies to the whole page. Also the `spellcheckUrl` property. |

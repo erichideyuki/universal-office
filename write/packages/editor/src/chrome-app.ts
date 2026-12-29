@@ -373,7 +373,7 @@ export class WriteApp {
     }
     // sem File System Access: baixa a cópia
     download(await this.bytesFor(fmt) as BlobPart, `${this.docName}.${fmt}`, MIME[fmt]);
-    this.setDirty(false);
+    this.setDirty(this.changeSeq !== seq);
     const note = this.takeFontNote();
     if (note) this.ui?.flash(note.slice(3));
     return true;

@@ -208,9 +208,10 @@ export class Reader {
     return out;
   }
 
-  /** An inline byte string (a copy). */
+  /** An inline byte string (a copy). It is never longer than the message, so no list limit bounds it: a saved file or a picture
+   *  may pass 16 MB (0.12.1). */
   bytes(): Uint8Array {
-    const n = this.listLen(8);
+    const n = this.u32();
     const at = this.take(n);
     return this.buf.slice(at, at + n);
   }
