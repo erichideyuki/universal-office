@@ -367,6 +367,9 @@ function replayF7() {
     const rel = k0.slice(0, -2);
     w.uo_session_test_f7_reset();
     const s = openProduction('f7', docBytes(rel));
+    // the frozen TS takes the content of the inline beside a new picture away (Word keeps it: the default since 0.12.1), as the
+    // native replay opens with `ts_editing`
+    assert.equal(take(w.uo_session_test_ts_wc_fields(s.ptr, 7)).status, 0);
     for (let j = 0; j <= steps; j++) {
       const key = `${rel}#${j}`;
       const rec = cap.records.get(key);
@@ -455,7 +458,7 @@ function replayFamily(family) {
     // frozen TS leaves the earlier save's part (Word saves the current state: the default, `save_parts.rs`), as the native
     // replays open with `ts_stale_parts` (fix round 1: that flag only; the steps it covers are listed in uo-bindings.md,
     // "Wave 7c — S, fix round 1")
-    if ((family === 'f4' || family === 'f5' || family === 'f10') && process.env.UO_WS_TS_SAVE_FLAGS !== '0') assert.equal(take(w.uo_session_test_ts_save_compat(s.ptr, 1)).status, 0);
+    if ((family === 'f5' || family === 'f10') && process.env.UO_WS_TS_SAVE_FLAGS !== '0') assert.equal(take(w.uo_session_test_ts_save_compat(s.ptr, 1)).status, 0);
     // WordCraft study (fields, B25–B27): the frozen TS's table-formula texts and list rules, as the native strict
     // replays open with `ts_formula_errors`, `ts_numbering` and `ts_editing`
     assert.equal(take(w.uo_session_test_ts_wc_fields(s.ptr, 7)).status, 0);

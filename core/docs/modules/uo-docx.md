@@ -2803,6 +2803,7 @@ Tests: `tests/session_xml_and_pictures.rs`; the shell's in `shared/ui/src/pictur
   one place now (`session::text::insert_in_run`): such a run stays whole at its edges. Word: the Insert Picture dialog (dialog 163)
   three times in a row, the last with the first picture selected, leaves three pictures.
 - `save_docx` leaves out of the bytes the picture relationships no attribute of their part cites and the `word/media/` parts no
-  relationship reaches (`session::save_media`). The session's package keeps both: undo brings back raw XML that cites the
+  relationship reaches (`session::save_media`). Only what lost its use since the open: a file saved without an edit has the same
+  parts (the conformance sweep, `save`), so the unused media it came with stays. The session's package keeps both: undo brings back raw XML that cites the
   relationship. Off under `ts_stale_parts` (the strict replays).
 - Pictures at the size they are shown with: `uo-image.md`, "Pictures at save".

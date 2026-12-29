@@ -60,6 +60,8 @@ pub(crate) struct SaveParts {
     pub ts_table_style_survives_undo: bool,
     /// `settings.xml` as loaded (path and text; `None`: no settings part at the open)
     pub loaded_settings: Option<(String, Arc<str>)>,
+    /// the media nothing used at the open (0.12.1): it stays in the file
+    pub loaded_unused: super::save_media::UnusedMedia,
     /// a save wrote the numbering part (`save_numbering`)
     pub numbering_written: bool,
     /// the numbering part's path at the open (`None`: no numbering part)

@@ -231,3 +231,23 @@ fn compress_pictures_counts_the_cropped_part_and_leaves_a_gif() {
     picture(&mut s, &mut cx, b"GIF89a\x02\0\x02\0\0\0\0");
     assert_eq!(compressed(&mut s, &mut cx, 10.0), None);
 }
+
+#[test]
+fn a_file_saved_without_an_edit_keeps_the_media_nothing_uses() {
+    let (mut s, mut cx) = (blank(), Cx::new());
+    picture(&mut s, &mut cx, A);
+    let rel = "<Relationship Id=\"rIdOld\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/old.jpg\"/></Relationships>";
+    let mut pkg = open(&patched(&s.save_docx().unwrap(), "word/_rels/document.xml.rels", |t| t.replace("</Relationships>", rel)));
+    pkg.set_part("word/media/old.jpg", B.to_vec());
+    pkg.set_part("word/media/alone.jpg", B.to_vec());
+    let file = pkg.save(&uo_opc::package::SaveOptions::default()).unwrap();
+    let mut s = reopened(file.clone());
+    let saved = s.save_docx().unwrap();
+    assert_eq!((media(&saved), rels(&saved)), (media(&file), rels(&file)));
+    // the picture deleted now leaves; what came unused stays
+    sel(&mut s, &mut cx, 0, 1);
+    run(&mut s, &mut cx, Command::Text(TextCmd::Delete));
+    let left = s.save_docx().unwrap();
+    assert_eq!(media(&left).len(), 2);
+    assert!(!rels(&left).contains("rIdUwImg1") && rels(&left).contains("rIdOld"));
+}

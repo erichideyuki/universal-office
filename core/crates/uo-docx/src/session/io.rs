@@ -230,6 +230,7 @@ impl Session {
             ts_stale_parts: o.ts_stale_parts,
             ts_table_style_survives_undo: o.ts_table_style_survives_undo,
             loaded_settings,
+            loaded_unused: super::save_media::unused_media(&pkg, None)?,
             numbering_written: false,
             numbering_path,
             table_styles: None,
@@ -570,6 +571,10 @@ impl Session {
             self.save_parts.table_styles = added;
         }
         // 0.12.1: the media of the pictures that left the document stays in the package (an undo needs it), not in the file
-        if stale { Ok(self.pkg.save(&SaveOptions::default())?) } else { super::save_media::save_used(&self.pkg) }
+        if stale {
+            Ok(self.pkg.save(&SaveOptions::default())?)
+        } else {
+            super::save_media::save_used(&self.pkg, &self.save_parts.loaded_unused)
+        }
     }
 }
