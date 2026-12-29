@@ -2,7 +2,7 @@
   "universal-office.js": {
     "uo-compare.wasm": "a90b08a68eaa1170",
     "uo-doc.wasm": "fcce19a60e871d89",
-    "uo-write-editor.wasm": "6a09cc489213c62d",
+    "uo-write-editor.wasm": "a586cc7abd1c6120",
     "uo-write.wasm": "2b79b8e191fac16c"
   },
   "universal-sheet.js": {
