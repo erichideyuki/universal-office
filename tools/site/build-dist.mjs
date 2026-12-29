@@ -29,6 +29,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_MANIFEST, checkModule, exportsDigest, moduleSource } from '../lib/engine-wasm.mjs';
+import { MODULE as UI_MODULE, NOTICES as UI_NOTICES } from '../uui/update.mjs';
 import { generatedFonts } from '../lib/generated-fonts.mjs';
 import { checkReleaseVersion, pointToRelease, setDownloadsVersion } from '../lib/release-links.mjs';
 
@@ -71,9 +72,9 @@ for (const [name, { digest, bundle }] of wanted) {
   const have = exportsDigest(checkModule(name, from));
   if (have !== digest) { engineErrors.push(`${name}: its exports changed since ${bundle} was built (${have} ≠ ${digest}): rebuild the bundle (site/assets/README.md)`); continue; }
   copies.push([from, path.join(OUT, 'assets', name)]);
-}
   // the ribbon of universal-ui goes with its licence and the notices of what is in it
   if (name === UI_MODULE) for (const f of UI_NOTICES) copies.push([path.join(path.dirname(from), f), path.join(OUT, 'assets', 'universal-ui-licenses', f)]);
+}
 if (engineErrors.length) throw new Error(`build-dist: engine modules:\n  ${engineErrors.join('\n  ')}`);
 
 // the PDF worker (gate W5) is loaded next to the bundle (`new URL('uo-pdf-worker.js', import.meta.url)`): a bundle that names

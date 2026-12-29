@@ -6,6 +6,8 @@
 //                                  demand) with the shared code and the lazy parts in demo/chunks/, and the engine modules beside
 //                                  their chunks: uo-write-editor.wasm, uo-write.wasm, uo-doc.wasm, uo-compare.wasm, and the Sheet's
 //                                  uo-sheet-editor.wasm, uo-xls.wasm, uo-sheet-export.wasm (git-ignored: build outputs).
+//                                  [DEMO_OUT=<dir>] another folder, with the page and the fonts beside the bundles, so that it can
+//                                  be served by itself (a check, or a copy to look at; the committed bundle stays as it is).
 //   node demo/build.mjs --site     site/assets/universal-office.js (demo/site-live.ts, one minified file: the editor and
 //                                  <universal-write-diff>) + its modules in site/assets/ (git-ignored; tools/site/build-dist.mjs
 //                                  copies them into the published site and checks them against site/assets/engine-modules.json).
@@ -17,8 +19,8 @@
 // with UO_REQUIRE_ENGINE_WASM=1. A worktree without node_modules: UO_TOOLS_ROOT=<checkout with them>.
 // Serve the repository root (the desktop app serves the same files) and open /write/packages/editor/demo/.
 import { createRequire } from 'node:module';
-import { existsSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { cpSync, existsSync, rmSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, moduleSource, recordSiteModules, shipEngineModules, toolsRoot } from '../../../../tools/lib/engine-wasm.mjs';
 
@@ -51,13 +53,15 @@ const common = {
 };
 
 if (mode === 'demo') {
-  rmSync(join(here, 'chunks'), { recursive: true, force: true });
+  const out = process.env.DEMO_OUT ? resolve(process.env.DEMO_OUT) : here;
+  rmSync(join(out, 'chunks'), { recursive: true, force: true });
   const built = await build({
     ...common, alias,
     entryPoints: { bundle: join(here, 'main.ts'), 'sheet-bundle': R('sheet/packages/sheet/src/index.ts') },
-    outdir: here, splitting: true, entryNames: '[name]', chunkNames: 'chunks/[name]-[hash]',
+    outdir: out, splitting: true, entryNames: '[name]', chunkNames: 'chunks/[name]-[hash]',
   });
-  shipEngineModules(built.metafile, pkg, { label: 'editor demo' });
+  shipEngineModules(built.metafile, pkg, { label: out === here ? 'editor demo' : `editor demo (${out})` });
+  if (out !== here) for (const part of ['index.html', 'fonts']) cpSync(join(here, part), join(out, part), { recursive: true });
 } else if (mode === 'site') {
   const outfile = R('site/assets/universal-office.js');
   const built = await build({

@@ -8,7 +8,7 @@
 //    abre a mesma grade.
 // Teclado: setas entre as miniaturas, Enter/Espaço escolhe, Esc fecha a grade.
 import { symbol } from './icons.js';
-import { closeMenus, openMenu } from './menu.js';
+import { closeMenus, closeMenusFor, openMenu } from './menu.js';
 import { esc, ripple } from './items.js';
 import type { BarContext, Lbl, MenuSource } from './types.js';
 
@@ -62,6 +62,10 @@ export interface RenderedGallery {
   shrink(): number;
   /** ceder `px` de largura (0 = largura cheia) */
   fit(px: number): void;
+  /** colunas da faixa, entre minCols e maxCols (quem decide a largura é outro: motor de desenho) */
+  setCols(n: number): void;
+  /** troca a faixa pelo botão que abre a grade, e de volta, no MESMO elemento (só na ribbon) */
+  setSmall(on: boolean): void;
 }
 
 const L_UP = { en: 'Previous row', pt: 'Linha anterior', es: 'Fila anterior' };
@@ -98,7 +102,7 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
     b.style.width = `${cfg.tile.w}px`;
     b.style.height = `${cfg.tile.h}px`;
     b.addEventListener('mousedown', (e) => e.preventDefault());
-    b.addEventListener('click', () => { closeGallery(); cfg.onPick(it.id); ctx.after(); });
+    b.addEventListener('click', () => { closeGallery(); closeMenus(); cfg.onPick(it.id); ctx.after(); });
     b.addEventListener('contextmenu', (e) => {
       if (!cfg.context) return;
       e.preventDefault();
@@ -130,7 +134,10 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
   root.dataset['a'] = `gallery:${cfg.id}`;
   let view: HTMLElement | null = null, strip: HTMLElement | null = null;
   let up: HTMLButtonElement | null = null, down: HTMLButtonElement | null = null;
-  let trigText: HTMLElement | null = null;
+  let nav: HTMLElement | null = null;
+  /** o botão que abre a grade: a própria galeria na barra compacta, um filho dela em setSmall */
+  let trig: HTMLElement | null = null, trigText: HTMLElement | null = null;
+  let small = !inline;
   const navBtn = (icon: string, lbl: Lbl, a: string): HTMLButtonElement => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -143,17 +150,34 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
     ripple(b);
     return b;
   };
-  if (inline) {
-    root.className = 'uo-gal';
+  const makeTrigger = (el: HTMLElement): void => {
+    el.className = 'uo-btn uo-drop uo-combo uo-gal-trigger';
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-haspopup', 'listbox');
+    el.tabIndex = 0;
+    el.title = t(cfg.label);
+    el.innerHTML = `<span class="uo-drop-text"></span><span class="uo-chev">${symbol('arrow_drop_down')}</span>`;
+    trig = el;
+    trigText = el.querySelector('.uo-drop-text');
+    el.addEventListener('mousedown', (e) => e.preventDefault());
+    el.addEventListener('click', (e) => { e.stopPropagation(); if (!el.hasAttribute('aria-disabled')) toggleGrid(el); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); toggleGrid(el); } });
+    ripple(el);
+  };
+  const stripRole = (): void => {
     root.setAttribute('role', 'listbox');
     root.setAttribute('aria-label', t(cfg.label));
+  };
+  if (inline) {
+    root.className = 'uo-gal';
+    stripRole();
     view = document.createElement('div');
     view.className = 'uo-gal-view';
     view.style.height = `${rows * cfg.tile.h + (rows - 1) * GAP + PAD}px`;
     strip = document.createElement('div');
     strip.className = 'uo-gal-grid';
     view.appendChild(strip);
-    const nav = document.createElement('div');
+    nav = document.createElement('div');
     nav.className = 'uo-gal-nav';
     up = navBtn('keyboard_arrow_up', L_UP, 'up');
     down = navBtn('keyboard_arrow_down', L_DOWN, 'down');
@@ -163,19 +187,7 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
     more.addEventListener('click', (e) => { e.stopPropagation(); toggleGrid(root); });
     nav.append(up, down, more);
     root.append(view, nav);
-  } else {
-    root.className = 'uo-btn uo-drop uo-combo uo-gal-trigger';
-    root.setAttribute('role', 'button');
-    root.setAttribute('aria-haspopup', 'listbox');
-    root.tabIndex = 0;
-    root.title = t(cfg.label);
-    root.innerHTML = `<span class="uo-drop-text"></span><span class="uo-chev">${symbol('arrow_drop_down')}</span>`;
-    trigText = root.querySelector('.uo-drop-text');
-    root.addEventListener('mousedown', (e) => e.preventDefault());
-    root.addEventListener('click', (e) => { e.stopPropagation(); if (!root.hasAttribute('aria-disabled')) toggleGrid(root); });
-    root.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); toggleGrid(root); } });
-    ripple(root);
-  }
+  } else makeTrigger(root);
 
   const lastTop = (): number => Math.max(0, Math.ceil(items.length / cols) - rows);
   const stripWidth = (c: number): number => c * cfg.tile.w + (c - 1) * GAP + PAD;
@@ -219,7 +231,7 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
   const toggleGrid = (anchor: HTMLElement): void => {
     if (openGrid?.owner === anchor) { closeGallery(); return; }
     closeGallery();
-    closeMenus();
+    closeMenusFor(anchor);
     // a grade usa a lista ATUAL (o documento pode ter mudado desde o último sync)
     items = cfg.items();
     const pop = document.createElement('div');
@@ -268,7 +280,9 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
     ctx.layer.appendChild(pop);
     const r = anchor.getBoundingClientRect();
     const vw = window.innerWidth, vh = window.innerHeight;
-    let y = inline ? r.top : r.bottom + 4;
+    // sobre a faixa, cobre-a inteira: também os botões dela
+    if (inline && !small) pop.style.minWidth = `${r.width}px`;
+    let y = small ? r.bottom + 4 : r.top;
     if (y + pop.offsetHeight > vh - 8) y = Math.max(8, vh - pop.offsetHeight - 8);
     pop.style.top = `${y}px`;
     pop.style.left = `${Math.max(8, Math.min(r.left, vw - pop.offsetWidth - 8))}px`;
@@ -299,17 +313,42 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
     (pop.querySelector<HTMLElement>('.uo-gal-tile.uo-on') ?? pop.querySelector<HTMLElement>('.uo-gal-tile'))?.focus({ preventScroll: true });
   };
 
+  const setCols = (n: number): void => {
+    const want = Math.max(minCols, Math.min(maxCols, Math.floor(n)));
+    if (!inline || want === cols) return;
+    cols = want;
+    reveal();
+    layoutStrip();
+  };
+  const syncTrigger = (ok = enabled()): void => {
+    if (!trig) return;
+    const cur = items.find((x) => x.id === sel);
+    if (trigText) trigText.textContent = cur ? t(cur.label) : '';
+    if (ok) trig.removeAttribute('aria-disabled'); else trig.setAttribute('aria-disabled', 'true');
+  };
+
   return {
     el: root,
     visible: vis,
+    setCols,
+    setSmall: (on) => {
+      if (!inline || on === small) return;
+      if (openGrid && (openGrid.owner === root || openGrid.owner === trig)) closeGallery();
+      small = on;
+      if (!trig) {
+        const el = document.createElement('div');
+        makeTrigger(el);
+        root.appendChild(el);
+      }
+      syncTrigger();
+      view!.hidden = nav!.hidden = on;
+      trig!.hidden = !on;
+      root.classList.toggle('uo-gal-small', on);
+      if (on) { root.removeAttribute('role'); root.removeAttribute('aria-label'); } else stripRole();
+    },
     shrink: () => (inline ? Math.max(0, stripWidth(maxCols) - stripWidth(minCols)) : 0),
     fit: (px) => {
-      if (!inline) return;
-      const want = Math.max(minCols, Math.min(maxCols, Math.floor((stripWidth(maxCols) - px - PAD + GAP) / (cfg.tile.w + GAP))));
-      if (want === cols) return;
-      cols = want;
-      reveal();
-      layoutStrip();
+      setCols((stripWidth(maxCols) - px - PAD + GAP) / (cfg.tile.w + GAP));
     },
     sync: () => {
       const v = vis();
@@ -332,7 +371,7 @@ export function renderGallery(cfg: GalleryConfig, ctx: BarContext, inline: boole
       root.classList.toggle('uo-disabled', !ok);
       if (ok) root.removeAttribute('aria-disabled'); else root.setAttribute('aria-disabled', 'true');
       for (const b of root.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !ok || (b === up && top <= 0) || (b === down && top >= lastTop());
-      if (trigText) trigText.textContent = items.find((x) => x.id === sel) ? t(items.find((x) => x.id === sel)!.label) : '';
+      syncTrigger(ok);
     },
   };
 }

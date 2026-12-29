@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ribbon lab</title>
+<!-- Every kind of item of the bars, in the ribbon that universal-ui paints. In the address: look, form (toolbars), theme (dark),
+     lang, engine (dom), narrow. Built and tested by ../page.mjs. -->
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width">
+<style>
+  :root { color-scheme: light; }
+  :root.dark { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; background: light-dark(#f5f3f7, #1b1b1f); }
+  ribbon-lab { display: block; height: 100%; }
+</style>
+<ribbon-lab></ribbon-lab>
+<script type="module" src="bundle.js"></script>
+</html>

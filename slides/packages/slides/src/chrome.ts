@@ -9,8 +9,9 @@
 // a integração opcional com o app hospedeiro (`element.appHost`).
 import {
   CommandRegistry, closeDialogs, closeMenus, closePanes, closePopover, createCompactBar, createRibbon, ensureBarStyles,
-  extendCompact, extendRibbon, hideInCompact, hideInRibbon, isMenuOpen, openFontEmbeddingDialog, openMenu, pickLabels, showToast,
-  type BarContext, type BarContribution, type BarHandle, type UiLang,
+  extendCompact, extendRibbon, hideInCompact, hideInRibbon, isMenuOpen, openFontEmbeddingDialog, openMenu, pickLabels, prepareRibbon,
+  ribbonLookCommands, ribbonPrefs, showToast, RIBBON_FORM_ID,
+  type BarContext, type BarContribution, type BarHandle, type RibbonFactory, type UiLang,
 } from '@universal-office/ui';
 import { FontResolver } from '@universal-office/font-resolver';
 import type { UniversalSlidesElement } from './universal-slides.js';
@@ -32,6 +33,20 @@ export interface ChromeOptions {
   lang: UiLang;
   /** contribuições dos plugins (`plugin.toolbar`), já colhidas pelo elemento */
   contributions?: readonly BarContribution[];
+  /** quem desenha a ribbon (`prepareSlidesRibbon`); sem ele, a de DOM */
+  ribbonEngine?: RibbonFactory | null;
+}
+
+/** Barra pedida: o atributo `toolbar` ou, sem ele, a escolha gravada; compacta por padrão. */
+function barMode(el: UniversalSlidesElement): 'compact' | 'ribbon' {
+  const a = el.getAttribute('toolbar');
+  if (a === 'ribbon' || a === 'compact') return a;
+  return appFor(el).prefs.get('toolbar') === 'ribbon' ? 'ribbon' : 'compact';
+}
+
+/** O motor da ribbon do universal-ui, carregado só quando a ribbon vai aparecer; null = a ribbon de DOM. */
+export async function prepareSlidesRibbon(el: UniversalSlidesElement): Promise<RibbonFactory | null> {
+  return el.topbar && barMode(el) === 'ribbon' ? prepareRibbon(el) : null;
 }
 
 /**
@@ -81,7 +96,8 @@ export const CHROME_CSS = /* css */ `
   background: var(--uo-bar-container, light-dark(var(--u-color-surface-container, #efeded), var(--u-color-surface-container-high, #2b2a2a)));
 }
 .us-top:empty, .us-bottom:empty { display: none; }
-.us-body { flex: 1 1 auto; min-height: 0; display: flex; }
+.us-body { flex: 1 1 auto; min-height: 0; display: flex; box-sizing: border-box; padding-top: var(--us-bar-room, 0px); }
+.us-shell.us-reading .us-body { padding-top: 0; }
 .us-center { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .us-stage { flex: 1 1 auto; min-height: 0; position: relative; }
 .us-wrap { background: var(--us-desk, var(--us-bg)); }
@@ -153,8 +169,8 @@ export const CHROME_CSS = /* css */ `
 .us-logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--u-color-primary, #a8401e); color: var(--u-color-on-primary, #fff); }
 .us-logo .uo-ic { width: 24px; height: 24px; }
 .us-show { display: inline-flex; align-items: stretch; flex: none; }
-.us-show-main { border-radius: 19px 0 0 19px; padding: 0 14px 0 12px; }
-.us-show-arrow { border-radius: 0 19px 19px 0; padding: 0 6px; margin-left: 1px; }
+.us-show-main { border-radius: var(--uo-pill-r, 19px) 0 0 var(--uo-pill-r, 19px); padding: 0 14px 0 12px; }
+.us-show-arrow { border-radius: 0 var(--uo-pill-r, 19px) var(--uo-pill-r, 19px) 0; padding: 0 6px; margin-left: 1px; }
 .us-shapes { display: grid; grid-template-columns: repeat(7, 34px); gap: 2px; padding: 2px; }
 .us-shape-tile { width: 34px; height: 34px; padding: 0; color: var(--u-color-on-surface, #1c1b1b); }
 .us-shape-tile canvas { display: block; }
@@ -204,7 +220,7 @@ export const CHROME_CSS = /* css */ `
 /** Atalhos que vão para os eventos nativos (área de transferência) ou para a superfície do slide. */
 const NATIVE_KEYS = new Set(['Ctrl+C', 'Ctrl+X', 'Ctrl+V', 'Del']);
 /** Atalhos de APLICATIVO: valem num campo da barra e com o foco fora do elemento. */
-const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', 'show:start', 'show:current']);
+const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', 'show:start', 'show:current', RIBBON_FORM_ID]);
 
 /** Último <universal-slides> com foco (atalhos de app com o foco no corpo da página). */
 let lastFocused: WeakRef<UniversalSlidesElement> | null = null;
@@ -311,9 +327,17 @@ class SlidesChrome {
 
     this.reg = new CommandRegistry(opts.lang);
     this.reg.afterRun = () => this.after();
-    this.ctx = { registry: this.reg, lang: opts.lang, layer: this.layer, after: () => this.after() };
+    const prefs = ribbonPrefs(el, app.prefs);
+    this.ctx = {
+      registry: this.reg, lang: opts.lang, layer: this.layer, after: () => this.after(), prefs, ribbonEngine: opts.ribbonEngine ?? null,
+      area: () => this.area(),
+      beside: () => [this.bottomEl],
+      // a linha que uma forma escolhida traz para as barras já tem o seu lugar: o slide não muda de tamanho nem sai de baixo do ponteiro
+      mayGrow: (px) => this.shell.style.setProperty('--us-bar-room', `${px}px`),
+    };
     const ctl = this.ctl();
     registerSlidesCommands(this.reg, el, ctl);
+    this.reg.add(...ribbonLookCommands(prefs, () => this.bar));
     const contributions = opts.contributions ?? [];
     for (const c of contributions) if (c.commands?.length) this.reg.add(...c.commands);
     const hidden = new Set(el.hiddenCommands);
@@ -356,10 +380,15 @@ class SlidesChrome {
     return l;
   }
 
-  private mode(): 'compact' | 'ribbon' {
-    const a = this.el.getAttribute('toolbar');
-    if (a === 'ribbon' || a === 'compact') return a;
-    return this.app.prefs.get('toolbar') === 'ribbon' ? 'ribbon' : 'compact';
+  private mode(): 'compact' | 'ribbon' { return barMode(this.el); }
+
+  /** Até onde a ribbon desenhada vai: a largura do componente, da faixa até a barra de status. */
+  private area(): DOMRect {
+    const shell = this.shell.getBoundingClientRect();
+    const top = (this.bar?.el ?? this.topEl).getBoundingClientRect().top;
+    const status = this.bottomEl.getBoundingClientRect();
+    const bottom = status.height ? status.top : shell.bottom;
+    return new DOMRect(shell.left, top, shell.width, Math.max(0, bottom - top));
   }
 
   private dialogEnv(): DialogEnv {
@@ -516,6 +545,12 @@ class SlidesChrome {
   /** Faixa de aviso na barra atual (sem `topbar` não há onde mostrar). */
   setNotice(el: HTMLElement | null, tone?: 'info' | 'warning' | 'error'): void { this.bar?.setNotice(el, tone); }
 
+  /** O atributo `ribbon-look` mudou: a barra lê a aparência de novo. */
+  relayoutBar(): void {
+    this.bar?.relayout();
+    this.sync();
+  }
+
   destroy(): void {
     this.ac.abort();
     cancelAnimationFrame(this.raf);
@@ -572,7 +607,8 @@ class SlidesChrome {
     // fontes chegando mudam as miniaturas
     const off = FontResolver.shared().onChange(() => { this.thumbs?.invalidate(); this.sorter?.invalidate(); });
     signal.addEventListener('abort', off);
-    const ro = new ResizeObserver(() => { this.anim?.place(); this.thumbs?.invalidate(); });
+    // e o zoom da barra de status é o do slide ajustado à área de agora
+    const ro = new ResizeObserver(() => { this.anim?.place(); this.thumbs?.invalidate(); this.sync(); });
     ro.observe(this.center);
     signal.addEventListener('abort', () => ro.disconnect());
   }
@@ -708,6 +744,7 @@ const chromes = new WeakMap<UniversalSlidesElement, SlidesChrome>();
 
 export interface ChromeHandle {
   sync: () => void;
+  relayoutBar: () => void;
   setNotice: (el: HTMLElement | null, tone?: 'info' | 'warning' | 'error') => void;
 }
 
@@ -715,7 +752,7 @@ export function setupChrome(el: UniversalSlidesElement, opts: ChromeOptions): Ch
   chromes.get(el)?.destroy();
   const c = new SlidesChrome(el, opts);
   chromes.set(el, c);
-  return { sync: () => c.sync(), setNotice: (n, tone) => c.setNotice(n, tone) };
+  return { sync: () => c.sync(), relayoutBar: () => c.relayoutBar(), setNotice: (n, tone) => c.setNotice(n, tone) };
 }
 
 /** Desmonta as barras (topbar e bottombar saíram, ou o elemento saiu do documento). */

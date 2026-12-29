@@ -44,7 +44,7 @@ const ed = 'document.querySelector("universal-write")';
 const run = (js) => page.evaluate(`(async () => { const ed = ${ed}; ${js} })()`);
 const q = (sel) => run(`return !!ed.shadowRoot.querySelector(${JSON.stringify(sel)});`);
 const click = (sel) => run(`ed.shadowRoot.querySelector(${JSON.stringify(sel)})?.click();`);
-await run(`ed.enableEditing(); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)});`);
+await run(`ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)});`);
 await page.waitForTimeout(800);
 const tab = async (en, pt) => { await run(`[...ed.shadowRoot.querySelectorAll(".uo-tab")].find((t) => t.textContent === ${JSON.stringify(pt)} || t.textContent === ${JSON.stringify(en)})?.click();`); await page.waitForTimeout(300); };
 const TOP = { x: 0, y: 0, width, height: 200 };

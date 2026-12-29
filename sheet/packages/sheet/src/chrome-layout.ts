@@ -3,7 +3,7 @@
 // ferramentas que recolhe por prioridade) e RIBBON (Excel — guias Página
 // Inicial, Inserir, Fórmulas, Exibir e Ajuda). Só referenciam comandos e
 // controles; o que cada um faz está em chrome-commands.ts / chrome-widgets.ts.
-import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
+import { RIBBON_FORM_ID, RIBBON_LOOK_IDS, type BarContext, type BarItem, type CompactConfig, type MenuEntry, type MenuItem, type RibbonConfig } from '@universal-office/ui';
 import {
   accentMenu, alignMenu, autosumMenu, bordersMenu, clearMenu, deleteMenu, fillColorMenu, fillMenu, findMenu, sortFilterMenu, fontColorMenu, fontWidget,
   formatCellsMenu, freezeMenu, marginsMenu, pageOrientationMenu, paperSizeMenu, printAreaMenu, sheetMenu, insertMenu, mergeMenu, orientationMenu, numberFormatMenu, numberFormatWidget, pasteMenu, saveWidget, sizeWidget,
@@ -13,6 +13,12 @@ import {
 const L = (en: string, pt: string, es: string): { en: string; pt: string; es: string } => ({ en, pt, es });
 const sub = (id: string, label: { en: string; pt: string; es: string }, icon: string | undefined, items: () => MenuEntry[]): MenuItem =>
   ({ id, label, ...(icon ? { icon } : {}), submenu: items });
+
+/** A barra (compacta ou ribbon) e, enquanto o universal-ui pinta a ribbon, a forma e a aparência dela. */
+const toolbarMenu = (): MenuEntry[] => [
+  'toolbar:compact', 'toolbar:ribbon', '-', RIBBON_FORM_ID,
+  sub('ribbonLook', L('Ribbon look', 'Aparência da faixa', 'Apariencia de la cinta'), 'palette', () => [...RIBBON_LOOK_IDS]),
+];
 
 /** Submenus compartilhados pelas duas barras. */
 function menus(env: WidgetEnv, ctx: BarContext) {
@@ -24,7 +30,7 @@ function menus(env: WidgetEnv, ctx: BarContext) {
     freeze: sub('freezeMenu', L('Freeze', 'Congelar', 'Inmovilizar'), 'table_rows', freezeMenu),
     theme: sub('theme', L('Theme', 'Tema', 'Tema'), 'contrast', () => themeMenu(env)),
     accent: sub('accent', L('Accent color', 'Cor de destaque', 'Color de énfasis'), 'palette', () => accentMenu(env, ctx)),
-    toolbar: sub('toolbar', L('Toolbar', 'Barra de ferramentas', 'Barra de herramientas'), 'toolbar', () => ['toolbar:compact', 'toolbar:ribbon']),
+    toolbar: sub('toolbar', L('Toolbar', 'Barra de ferramentas', 'Barra de herramientas'), 'toolbar', toolbarMenu),
     number: sub('numberMenu', L('Number', 'Número', 'Número'), 'numbers', () => [...numberFormatMenu(), '-', 'numfmt:comma', 'numfmt:percent0', 'decimal:inc', 'decimal:dec']),
     text: sub('textMenu', L('Text', 'Texto', 'Texto'), 'format_bold', () => ['bold', 'italic', 'underline', 'strike', '-', 'grow', 'shrink']),
     align: sub('alignMenu', L('Alignment', 'Alinhamento', 'Alineación'), 'format_align_left', alignMenu),
@@ -116,7 +122,10 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           { id: 'font', label: L('Font', 'Fonte', 'Fuente'), icon: 'text_format', prio: 8, launcher: 'dlg:formatCells', cells: [
             { rows: [
               [fontWidget(env, 140), sizeWidget(env, 'dropdown'), 'grow', 'shrink'],
-              ['bold', 'italic', 'underline', 'strike', { split: 'borders:bottom', menu: () => bordersMenu(env, ctx) }, { split: 'fillColor', menu: () => fillColorMenu(env, ctx) }, { split: 'fontColor', menu: () => fontColorMenu(env, ctx) }],
+              ['bold', 'italic', 'underline', 'strike', 
+                { split: 'borders:bottom', menu: () => bordersMenu(env, ctx), entryLabel: L('Borders', 'Bordas', 'Bordes') },
+                { split: 'fillColor', menu: () => fillColorMenu(env, ctx), menuLabel: L('Colors', 'Cores', 'Colores') },
+                { split: 'fontColor', menu: () => fontColorMenu(env, ctx), menuLabel: L('Colors', 'Cores', 'Colores') }],
             ] },
           ] },
           { id: 'alignment', label: L('Alignment', 'Alinhamento', 'Alineación'), icon: 'format_align_left', prio: 7, launcher: 'dlg:formatCells', cells: [
@@ -214,7 +223,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           { id: 'appearance', label: L('Appearance', 'Aparência', 'Apariencia'), icon: 'palette', prio: 2, cells: [
             { menu: () => themeMenu(env), id: 'theme', label: L('Theme', 'Tema', 'Tema'), icon: 'contrast', size: 'large' },
             { menu: () => accentMenu(env, ctx), id: 'accent', label: L('Accent', 'Destaque', 'Énfasis'), icon: 'palette', size: 'large' },
-            { menu: () => ['toolbar:compact', 'toolbar:ribbon'], id: 'toolbarMode', label: L('Toolbar', 'Barra', 'Barra'), icon: 'toolbar', size: 'large' },
+            { menu: toolbarMenu, id: 'toolbarMode', label: L('Toolbar', 'Barra', 'Barra'), icon: 'toolbar', size: 'large' },
           ] },
         ],
       },

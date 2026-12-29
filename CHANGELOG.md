@@ -6,6 +6,29 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+### The ribbon is painted by universal-ui
+
+`toolbar="ribbon"` in `<universal-write>`, `<universal-sheet>` and `<universal-slides>` is now painted by
+[universal-ui](https://github.com/erichideyuki/universal-ui). The commands, menus, plugins, `hidden-commands` and formatting policies are
+the same. The compact bar, the default, did not change.
+
+- **Toolbars**: Ctrl+F1, the button at the end of the tabs or View › Toolbar turns the ribbon into the toolbars of the old Office, in
+  rows below a menu bar or loose over the document. They can be moved and locked, and their places are remembered with
+  `storage-key`.
+- **Looks**: `ribbon-look`, or View › Toolbar › Ribbon look: Material (default, in the colors and the font of the page), Material dense, WinUI,
+  Windows 10/11, 7, XP, 95 and 3.11 styles, macOS and iOS.
+- **What can break in a page**: the buttons of the ribbon are not HTML elements any more. CSS for `.uo-*` inside it and `::part(tabs)`
+  do not reach it, and in the looks other than Material the colors of the page do not either. `ribbon-engine="dom"` gives the HTML
+  ribbon back; it also comes by itself with forced colors, without WebAssembly or when the module does not load.
+- **Weight**: `chunks/uui-web.wasm`, 1.4 MB (0.5 MB with gzip), loaded only for a ribbon. A strict Content Security Policy needs
+  `'wasm-unsafe-eval'`, as for the engines. The license and the notices are in `licenses/universal-ui/`.
+- Tested in Chrome only so far; not in Safari, in Firefox or with a screen reader.
+
+### Bars
+
+- Enter in the font size field, in both bars, gives the keyboard back to the document, as in Word (Write and Slides kept it in the
+  field).
+
 ### License: MPL-2.0
 
 - Universal Office's own code goes from the MIT License to the **Mozilla Public License 2.0** (`LICENSE`), without the

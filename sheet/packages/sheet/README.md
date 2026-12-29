@@ -52,7 +52,7 @@ these paths:
 | Path | What it is |
 |---|---|
 | `index.js` | The component (registers `<universal-sheet>` on import) |
-| `chunks/` | Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — `uo-sheet-editor.wasm` (the engine, fetched with the first workbook), `uo-xls.wasm` (only when a `.xls` is opened) and `uo-sheet-export.wasm` (on the first PDF/ODS/CSV… export) |
+| `chunks/` | Parts loaded on demand: the built-in bars, the engine's JavaScript and its WebAssembly modules — `uo-sheet-editor.wasm` (the engine, fetched with the first workbook), `uo-xls.wasm` (only when a `.xls` is opened), `uo-sheet-export.wasm` (on the first PDF/ODS/CSV… export) and `uui-web.wasm` (only for `toolbar="ribbon"`) |
 | `@universal-office/fonts` | Open fonts used as metric-compatible substitutes (see [Fonts](#fonts)) |
 | `@universal-office/fonts-cjk` | Optional: the Chinese, Japanese and Korean substitutes in slices, served as `<fonts>/cjk/` or next to `fonts` (see [Fonts](#fonts)) |
 
@@ -113,6 +113,8 @@ spreadsheet app with menus, formula bar and sheet tabs, add the bars:
 | `lang` | UI language (`en` · `pt` · `es`; any region: `es-MX`, `es-419`… → Spanish) of the component and its bars. Without it: the first of Spanish/Portuguese/English the browser prefers (`es-*` → Spanish, `pt-*` → Portuguese), otherwise English. It does not change the formulas: function names follow `formula-locale`, which has Portuguese and English names only (`formula-locale="es-ES"` keeps English names with the Spanish separators: `=SUM(A1;1,5)`). |
 | `topbar` | Built-in top bar: title, menus, tools and the formula bar (see [Built-in bars](#built-in-bars)). |
 | `toolbar` | `compact` (default — title above the File · Edit · View · Insert · Format · Tools · Help menus and one toolbar row that collapses by priority, like Google Sheets) or `ribbon` (File · Home · Insert · Formulas · View · Help tabs, like Excel). |
+| `ribbon-look` | `material` (default) · `material-dense` · `winui` · `w10` · `7-like` · `xp-like` · `w9x` · `w311` · `macos` · `ios`: how the ribbon is drawn (see [The painted ribbon](#the-painted-ribbon)). It wins over the look chosen in View › Toolbar, and a choice made there changes it. |
+| `ribbon-engine="dom"` | The ribbon in HTML elements, as up to 0.12, in place of the painted one. |
 | `bottombar` | Built-in sheet tabs and status bar (sum, average, count of the selection; zoom). |
 | `theme` | `auto` (default) · `light` · `dark`. Without it the bars follow the CSS `color-scheme` the element inherits; `light`/`dark` force it. The grid stays light, like Excel's. |
 | `accent` | `green` (default) · `teal` · `blue` · `amber` · `red` · `purple` · `neutral`: the element's own palette for the bars and the selection (used even when the page has `--u-color-*` tokens). |
@@ -218,6 +220,34 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
 - A command whose API the element does not have stays hidden.
+
+### The painted ribbon
+
+`toolbar="ribbon"` is painted by [universal-ui](https://github.com/erichideyuki/universal-ui), from
+`chunks/uui-web.wasm` (1.4 MB, 0.5 MB with gzip), which is loaded only for a ribbon. The title row, the
+notices, the galleries, the font and number fields and the menus with a grid of colors are still HTML; they take
+the colors, the sizes and the font of the look, and so do the dialogs and the other bars of the component. In a page from right to left it is
+turned over with the rest.
+
+- **Two forms**: the ribbon, and toolbars as in the old Office — each group is a toolbar and the tabs are a menu bar.
+  Ctrl+F1, the button at the end of the tabs or View › Toolbar changes it. The toolbars move by
+  their handles, stay in rows below the menus or loose over the document, and can be locked (right-click on one). Until
+  one is moved, those that do not fit in a row go on in the next.
+- **Looks**: Material takes the colors of the page (`--u-color-*`) and the font of the element (`--us-font`). The others
+  look like a system — Windows (`winui`, `w10`, `7-like`, `xp-like`, `w9x`, `w311`), `macos`, `ios` — and have colors and a font of
+  their own. Material, `winui`, `macos` and `ios` are light and dark; the other Windows ones are light only, and stay light in a dark page. `ribbon-look` or View › Toolbar › Ribbon look
+  chooses.
+- **What it remembers**: the form, the places of the toolbars, the lock and the look, with `storage-key` (or `id`) in
+  `localStorage`; without a key, while the element exists.
+- **The HTML ribbon** is still there, with one look and one form: `ribbon-engine="dom"` asks for it, and it comes by itself
+  with forced colors (high contrast), without WebAssembly, when a policy refuses it (`script-src` needs `'wasm-unsafe-eval'`)
+  or when the module does not load or stops. `hidden-commands`, plugins, notices and the interface language work the same in both.
+- **Styling**: in Material, `--uo-accent`, `--uo-bar-bg`, `--uo-bar-container`, `--uo-bar-color`, `--uo-bar-color-2`, `--uo-bar-divider`,
+  `--uo-menu-bg`, `--uo-hover-bg` and `--uo-contextual` reach what is painted. In `winui`, `macos` and `ios` only the accent does, and in
+  the others none. CSS cannot reach inside it: `::part(ribbon)` is the box of the painted area, `::part(tabs)` is only in the HTML ribbon,
+  and `::part(menu)` and `::part(popover)` only style what is HTML. `toolbar`, `titlebar` and `notice` are as before. A page
+  that styles or automates the buttons themselves needs `ribbon-engine="dom"`.
+- Tested in Chrome. Touch was tested only as Chrome emulates it; Safari, Firefox, pens and screen readers were not.
 
 ### Light and dark
 

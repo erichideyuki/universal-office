@@ -52,7 +52,7 @@ const shot = async (name) => {
 };
 const ed = 'document.querySelector("universal-write")';
 const run = (js) => page.evaluate(`(async () => { const ed = ${ed}; ${js} })()`);
-await run('ed.enableEditing(); ed.setAttribute("lang", ' + JSON.stringify(lang) + '); ed.setAttribute("toolbar", ' + JSON.stringify(toolbar) + ');');
+await run('ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ' + JSON.stringify(lang) + '); ed.setAttribute("toolbar", ' + JSON.stringify(toolbar) + ');');
 await page.waitForTimeout(800);
 const tab = async (en, pt) => { await run(`[...ed.shadowRoot.querySelectorAll(".uo-tab")].find((t) => t.textContent === ${JSON.stringify(pt)} || t.textContent === ${JSON.stringify(en)})?.click();`); await page.waitForTimeout(300); };
 const click = async (sel) => { await run(`ed.shadowRoot.querySelector(${JSON.stringify(sel)})?.click();`); await page.waitForTimeout(600); };

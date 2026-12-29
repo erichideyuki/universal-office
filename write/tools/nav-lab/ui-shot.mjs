@@ -44,7 +44,7 @@ const shot = async (name) => {
 };
 const ed = 'document.querySelector("universal-write")';
 const run = (js) => page.evaluate(`(async () => { const ed = ${ed}; ${js} })()`);
-await run('ed.enableEditing(); ed.setAttribute("lang", ' + JSON.stringify(lang) + '); ed.setAttribute("toolbar", ' + JSON.stringify(toolbar) + ');');
+await run('ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ' + JSON.stringify(lang) + '); ed.setAttribute("toolbar", ' + JSON.stringify(toolbar) + ');');
 await page.waitForTimeout(800);
 // guia Exibir na ribbon
 if (toolbar === 'ribbon') await run('[...ed.shadowRoot.querySelectorAll(".uo-tab")].find((t) => t.textContent === "Exibir" || t.textContent === "View")?.click();');

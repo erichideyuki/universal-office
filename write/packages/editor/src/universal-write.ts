@@ -855,7 +855,7 @@ export class UniversalWriteElement extends HTMLElement {
   // ─────────────────────── chrome (barras) ───────────────────────
 
   static get observedAttributes(): string[] {
-    return ['topbar', 'bottombar', 'toolbar', 'lang', 'nospellcheck', 'spellcheck-url', 'spellcheck-languages', 'spellcheck-default-lang', 'hidden-commands', 'theme', 'formatting-policy', 'link-schemes'];
+    return ['topbar', 'bottombar', 'toolbar', 'ribbon-engine', 'ribbon-look', 'lang', 'nospellcheck', 'spellcheck-url', 'spellcheck-languages', 'spellcheck-default-lang', 'hidden-commands', 'theme', 'formatting-policy', 'link-schemes'];
   }
 
   // ─────────── the engine (Rust only; record core/docs/modules/uo-bindings.md "Write Rust-only (as built)") ───────────
@@ -962,7 +962,9 @@ export class UniversalWriteElement extends HTMLElement {
     if (name === 'formatting-policy' && !this.policyFromProperty) this.policyChanged();
     // link-schemes: what the engine's paste lets in (the dialog and the API check here, `checkLinkAddress`)
     if (name === 'link-schemes' && this.linkSchemeList === undefined) this.exq('syncLinkSchemes', []);
-    if ((name === 'topbar' || name === 'bottombar' || name === 'toolbar' || name === 'lang' || name === 'hidden-commands') && this.initialized) void this.updateChrome();
+    if ((name === 'topbar' || name === 'bottombar' || name === 'toolbar' || name === 'ribbon-engine' || name === 'lang' || name === 'hidden-commands') && this.initialized) void this.updateChrome();
+    // ribbon-look: o tema da ribbon desenhada; as barras ficam, só o desenho muda
+    if (name === 'ribbon-look') this.chromeLook?.();
     // spellcheck-url: pasta com os pacotes do motor e dos dicionários (registro da página)
     if (name === 'spellcheck-url' || name === 'spellcheck-languages') this.applySpellcheckUrl();
   }
@@ -979,6 +981,7 @@ export class UniversalWriteElement extends HTMLElement {
     if (v) this.setAttribute('bottombar', ''); else this.removeAttribute('bottombar');
   }
 
+  private chromeLook: (() => void) | null = null;
   private chromeReq = 0;
   private unsubscribeLang: (() => void) | null = null;
   private chromeListenersBound = false;
@@ -991,17 +994,21 @@ export class UniversalWriteElement extends HTMLElement {
       this.bottombarEl.replaceChildren();
       this.chromeSync = null;
       this.chromeNotice = null;
+      this.chromeLook = null;
       return;
     }
     const req = ++this.chromeReq;
-    const { setupChrome, barKit } = await import('./chrome.js');
+    const { setupChrome, prepareRibbonEngine, barKit } = await import('./chrome.js');
     // wave B (W3): the engine math of the galleries/previews comes from the kit of this element's engine (chrome-kit.ts)
     await (await import('./chrome-kit.js')).prepareChromeKit(this);
+    // toolbar="ribbon": o desenho dela é do universal-ui; ribbon-engine="dom", ou uma página que não o roda, fica com a de DOM
+    const ribbonEngine = await prepareRibbonEngine(this);
     if (req !== this.chromeReq) return; // superado por outra mudança
     const lang = uiLang(this);
-    const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, contributions: this.toolbarContributions(lang, barKit) });
+    const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, ribbonEngine, contributions: this.toolbarContributions(lang, barKit) });
     this.chromeSync = handle.sync;
     this.chromeNotice = handle.setNotice;
+    this.chromeLook = handle.look;
     handle.setNotice(this.noticeState);
     if (!this.chromeListenersBound) {
       const relay = (): void => this.chromeSync?.();
@@ -1049,6 +1056,7 @@ export class UniversalWriteElement extends HTMLElement {
     this.caretTimer = 0;
     // barras: tira intervalos e ouvintes em document/window (o elemento pode ser coletado)
     if (this.chromeSync) {
+      this.chromeLook = null;
       this.chromeSync = null;
       this.chromeNotice = null;
       void import('./chrome.js').then((m) => { if (!this.isConnected) m.teardownChrome(this); });

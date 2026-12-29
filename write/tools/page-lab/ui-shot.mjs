@@ -66,7 +66,7 @@ const open = async (toolbar) => {
   await page.goto(`${base}${DEMO}index.html?lang=${lang}`);
   await page.waitForFunction(() => !!document.querySelector('universal-write')?.shadowRoot, null, { timeout: 30000 });
   await wait(2500);
-  await run(`ed.enableEditing(); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)});`);
+  await run(`ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)});`);
   await wait(800);
 };
 const tab = (id) => run(`$('[data-tab="${id}"]')?.click();`);

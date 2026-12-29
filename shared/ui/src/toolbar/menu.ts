@@ -23,6 +23,9 @@ export interface MenuOptions {
   focus?: boolean;
   /** setas ←/→ no nível 0 (barra de menus troca de menu) */
   onNavigate?: (dir: -1 | 1) => void;
+  /** abre ao lado de um item de um menu do motor, que continua aberto: ele fecha junto só
+   *  quando algo é escolhido, e um aperto nele não fecha este (o motor avisa quando) */
+  beside?: boolean;
 }
 
 /** `drill`: o submenu abriu NO LUGAR do menu pai (tela estreita), que fica oculto */
@@ -38,12 +41,56 @@ let rootAnchor: HTMLElement | null = null;
 let detach: (() => void) | null = null;
 let hoverTimer = 0;
 
-export function isMenuOpen(): boolean { return stack.length > 0; }
+/** Menus e painéis que não são destes módulos (os de um motor que desenha a barra). */
+export interface FloatingLayers {
+  menuOpen(): boolean;
+  closeMenus(): void;
+  /** fecha o que faz o papel do popover (grupo recolhido, "⋮"); sem nada aberto, não faz nada */
+  closePanels(): void;
+}
+
+const floating = new Set<FloatingLayers>();
+
+/** Faz isMenuOpen, closeMenus e closePopover valerem também para estas camadas;
+ *  devolve a função que as retira. */
+export function registerFloating(layers: FloatingLayers): () => void {
+  floating.add(layers);
+  return () => { floating.delete(layers); };
+}
+
+// fechar pode chamar de volta quem mandou fechar (o after() do app): uma volta por vez
+let closingMenus = false, closingPanels = false;
+
+function closeFloatingMenus(): void {
+  if (closingMenus) return;
+  closingMenus = true;
+  try { for (const f of [...floating]) if (f.menuOpen()) f.closeMenus(); } finally { closingMenus = false; }
+}
+
+/** Uso do popover.ts (closePopover). */
+export function closeFloatingPanels(): void {
+  if (closingPanels) return;
+  closingPanels = true;
+  try { for (const f of [...floating]) f.closePanels(); } finally { closingPanels = false; }
+}
+
+/** Um controle em DOM pode estar DENTRO de um menu do motor (o painel ao lado do menu
+ *  de uma aba): fechá-lo tiraria da tela o botão que está abrindo algo. A camada do
+ *  motor é .uo-eng-layer (css.ts). */
+const inFloatingLayer = (anchor: HTMLElement | null): boolean => !!anchor?.closest('.uo-eng-layer');
+
+/** Fecha os menus do motor em que está este controle, se está em algum. */
+export function closeMenusAround(el: HTMLElement): void { if (inFloatingLayer(el)) closeFloatingMenus(); }
+
+export function isMenuOpen(): boolean { return stack.length > 0 || [...floating].some((f) => f.menuOpen()); }
 
 /** O menu aberto saiu deste gatilho? (para o gatilho alternar abrir/fechar) */
 export function isMenuOpenFor(anchor: HTMLElement): boolean { return stack.length > 0 && rootAnchor === anchor; }
 
-export function closeMenus(): void {
+export function closeMenus(): void { closeMenusFor(null); }
+
+/** closeMenus para quem vai abrir algo neste gatilho: o menu do motor que o contém fica. */
+export function closeMenusFor(anchor: HTMLElement | null): void {
   window.clearTimeout(hoverTimer);
   for (const l of stack) l.el.remove();
   stack = [];
@@ -52,7 +99,18 @@ export function closeMenus(): void {
   detach = null;
   const o = rootOpts;
   rootOpts = null;
+  if (!inFloatingLayer(anchor)) closeFloatingMenus();
   o?.onClose?.();
+}
+
+/** Fecha o menu aberto ao lado de um item do motor (MenuOptions.beside); o do motor fica. */
+export function closeMenuBeside(): void { if (rootOpts?.beside) closeOwnMenus(); }
+
+/** Fecha só os menus em DOM. */
+function closeOwnMenus(): void {
+  const was = closingMenus;
+  closingMenus = true;
+  try { closeMenus(); } finally { closingMenus = was; }
 }
 
 const labelText = (l: Lbl | undefined, lang: UiLang): string =>
@@ -72,18 +130,23 @@ function closeFrom(level: number): void {
   }
 }
 
+const isRtl = (el: Element): boolean => getComputedStyle(el).direction === 'rtl';
+
 function place(menu: HTMLElement, at: MenuAt): void {
   const mw = menu.offsetWidth, mh = menu.offsetHeight;
   const vw = window.innerWidth, vh = window.innerHeight;
+  // da direita para a esquerda, "ao lado" é à esquerda, e "abaixo" alinha pela direita
+  const rtl = isRtl(menu);
   let x: number, y: number;
   if ('anchor' in at) {
     const r = at.anchor.getBoundingClientRect();
     if (at.side === 'right') {
-      x = r.right - 2; y = r.top - 5;
-      if (x + mw > vw - 8) x = Math.max(8, r.left - mw + 2);
+      const after = r.right - 2, before = r.left - mw + 2;
+      x = rtl ? before : after; y = r.top - (menu.classList.contains('uo-menu-beside') ? 0 : 5);
+      if (rtl ? x < 8 : x + mw > vw - 8) x = rtl ? Math.min(after, vw - mw - 8) : Math.max(8, before);
       if (y + mh > vh - 8) y = Math.max(8, vh - mh - 8);
     } else {
-      x = r.left; y = r.bottom + 4;
+      x = rtl ? r.right - mw : r.left; y = r.bottom + 4;
       if (y + mh > vh - 8) y = r.top - mh - 4 >= 8 ? r.top - mh - 4 : Math.max(8, vh - mh - 8);
     }
   } else {
@@ -207,10 +270,13 @@ function build(items: MenuItem[], level: number, opts: MenuOptions): HTMLElement
 
 /** Abre um menu (fecha qualquer outro). Devolve o elemento do menu raiz. */
 export function openMenu(src: MenuSource | MenuItem[], at: MenuAt, opts: MenuOptions = {}): HTMLElement | null {
-  closeMenus();
+  // o menu do motor de onde este sai fica
+  if (opts.beside) closeOwnMenus();
+  else closeMenusFor('anchor' in at ? at.anchor : null);
   const items = resolveItems(src, opts);
   if (!items.length) return null;
   const el = build(items, 0, opts);
+  if (opts.beside) el.classList.add('uo-menu-beside');
   (opts.layer ?? document.body).appendChild(el);
   place(el, at);
   stack = [{ el, items }];
@@ -222,7 +288,12 @@ export function openMenu(src: MenuSource | MenuItem[], at: MenuAt, opts: MenuOpt
     const path = e.composedPath();
     return stack.some((l) => path.includes(l.el)) || (!!rootAnchor && path.includes(rootAnchor));
   };
-  const onDown = (e: Event): void => { if (!inMenus(e)) closeMenus(); };
+  // só este menu: o do motor que contém o gatilho recebe o mesmo aperto e decide por si
+  const onDown = (e: Event): void => {
+    if (inMenus(e)) return;
+    if (opts.beside && e.composedPath().some((n) => n instanceof Element && n.classList.contains('uo-eng-layer'))) return;
+    closeMenusFor(rootAnchor);
+  };
   const onKey = (e: KeyboardEvent): void => {
     if (!stack.length) return;
     const top = stack[stack.length - 1]!;
@@ -232,10 +303,11 @@ export function openMenu(src: MenuSource | MenuItem[], at: MenuAt, opts: MenuOpt
       : document.activeElement;
     const i = items.indexOf(active as HTMLButtonElement);
     const handled = (): void => { e.preventDefault(); e.stopPropagation(); };
-    switch (e.key) {
+    const back = isRtl(top.el) ? 'ArrowRight' : 'ArrowLeft';
+    switch (e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? (e.key === back ? 'ArrowLeft' : 'ArrowRight') : e.key) {
       case 'Escape':
         handled();
-        if (stack.length > 1) { const p = top.parentBtn; closeFrom(stack.length - 1); p?.focus(); } else closeMenus();
+        if (stack.length > 1) { const p = top.parentBtn; closeFrom(stack.length - 1); p?.focus(); } else if (opts.beside) closeMenuBeside(); else closeMenus();
         break;
       case 'ArrowDown': handled(); items[(i + 1) % items.length]?.focus(); break;
       case 'ArrowUp': handled(); items[(i - 1 + items.length) % items.length]?.focus(); break;
@@ -250,7 +322,7 @@ export function openMenu(src: MenuSource | MenuItem[], at: MenuAt, opts: MenuOpt
       }
       case 'ArrowLeft':
         handled();
-        if (stack.length > 1) { const p = top.parentBtn; closeFrom(stack.length - 1); p?.focus(); } else rootOpts?.onNavigate?.(-1);
+        if (stack.length > 1) { const p = top.parentBtn; closeFrom(stack.length - 1); p?.focus(); } else if (opts.beside) closeMenuBeside(); else rootOpts?.onNavigate?.(-1);
         break;
       case 'Enter': case ' ':
         if (i >= 0) { handled(); items[i]!.click(); }

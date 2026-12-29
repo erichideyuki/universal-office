@@ -44,7 +44,7 @@ const shot = async (name, clip) => {
 };
 const ed = 'document.querySelector("universal-write")';
 const run = (js) => page.evaluate(`(async () => { const ed = ${ed}; ${js} })()`);
-await run(`ed.enableEditing(); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)});`);
+await run(`ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)});`);
 await page.waitForTimeout(600);
 const clickText = async (texts) => {
   const ok = await run(`const want = ${JSON.stringify(texts)};

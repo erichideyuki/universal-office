@@ -195,6 +195,9 @@ root), with the web path as the fallback; the demo only hosts the component. The
 for the Sheet and Slides bars use Write's fake DOM
 (`write/test-support/fake-dom.ts`), so they need Write's `node_modules`.
 
+**Goal (maintainer, 2026-12-29)**: the whole app is drawn by universal-ui. On the desktop it is native, without Electron; on the web everything is on the
+canvas but the content of the slots, which belongs to the host page. How the slots work is shown to him before it is built.
+
 **The ribbon is painted by universal-ui** (2026-12-29; `shared/ui/src/toolbar/engine/`): the same `RibbonConfig`, drawn in canvas by
 `uui-web.wasm`, as a ribbon or as movable toolbars, in ten looks. The compact bar is not. How it fits:
 

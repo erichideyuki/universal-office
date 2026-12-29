@@ -1,6 +1,6 @@
 // Popover dos grupos recolhidos: MOVE os nós vivos do grupo para dentro (os
 // handlers e o estado continuam valendo) e os devolve ao fechar.
-import { isMenuOpen } from './menu.js';
+import { closeFloatingPanels, isMenuOpen } from './menu.js';
 
 interface PopState {
   pop: HTMLElement;
@@ -14,6 +14,11 @@ let state: PopState | null = null;
 export function isPopoverOpenFor(anchor: HTMLElement): boolean { return state?.anchor === anchor; }
 
 export function closePopover(): void {
+  closeOwn();
+  closeFloatingPanels();
+}
+
+function closeOwn(): void {
   if (!state) return;
   const s = state;
   state = null;

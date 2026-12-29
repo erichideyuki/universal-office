@@ -3,7 +3,8 @@
 // output that holds the engine's JS side (tools/lib/engine-wasm.mjs, by the esbuild metafile, as tools/build-pkg.mjs does).
 //
 //   node demo/build.mjs          demo/bundle.js with the lazy parts (bars, engine) in demo/chunks/ and the modules beside the
-//                                engine chunk (git-ignored build outputs).
+//                                engine chunk (git-ignored build outputs). [DEMO_OUT=<dir>] another output directory (a build
+//                                that leaves the one of the demo alone).
 //   node demo/build.mjs --site   site/assets/universal-sheet.js (src/index.ts, one minified file) + its modules in site/assets/
 //                                (git-ignored; tools/site/build-dist.mjs copies them into the published site and checks them
 //                                against site/assets/engine-modules.json).
@@ -14,7 +15,7 @@
 // (or sheet/) and open packages/sheet/demo/.
 import { createRequire } from 'node:module';
 import { existsSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, recordSiteModules, shipEngineModules, toolsRoot } from '../../../../tools/lib/engine-wasm.mjs';
 
@@ -39,10 +40,11 @@ if (process.argv.includes('--site')) {
   const built = await build({ ...common, entryPoints: [join(pkg, 'src', 'index.ts')], outfile: R('site/assets/universal-sheet.js'), minify: true, legalComments: 'eof' });
   recordSiteModules('universal-sheet.js', shipEngineModules(built.metafile, pkg, { label: 'site universal-sheet.js', required: true }));
 } else {
-  rmSync(join(here, 'chunks'), { recursive: true, force: true });
+  const out = process.env.DEMO_OUT ? resolve(process.env.DEMO_OUT) : here;
+  rmSync(join(out, 'chunks'), { recursive: true, force: true });
   const built = await build({
     ...common,
-    entryPoints: { bundle: join(here, 'main.ts') }, outdir: here, splitting: true, chunkNames: 'chunks/[name]-[hash]',
+    entryPoints: { bundle: join(here, 'main.ts') }, outdir: out, splitting: true, chunkNames: 'chunks/[name]-[hash]',
   });
-  shipEngineModules(built.metafile, pkg, { label: 'sheet demo' });
+  shipEngineModules(built.metafile, pkg, { label: process.env.DEMO_OUT ? `sheet demo (${out})` : 'sheet demo' });
 }

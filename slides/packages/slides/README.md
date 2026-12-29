@@ -116,6 +116,8 @@ module cannot be loaded) the element shows an error message and dispatches `us-e
 | `topbar` | The top bar (menus and tools), the **thumbnails** pane on the left and the editable **notes** pane under the slide. Also turns on the editing surface: click to select a shape, drag to move, handles to resize (Shift keeps the proportions), double-click/F2/Enter to edit the text, the keyboard shortcuts, drag and drop and the clipboard. |
 | `bottombar` | Status bar: "Slide n of N" (click to go to a slide), notes, the views (Normal, Slide Sorter, Reading, Slide Show) and zoom. |
 | `toolbar="compact\|ribbon"` | Compact bar (default: like Google Slides — the title above the menus, a tool row that collapses by priority) or ribbon (like PowerPoint — tabs and groups, with the contextual **Shape Format** tab while a shape is selected). The View menu switches too, saved per instance. |
+| `ribbon-look` | `material` (default) · `material-dense` · `winui` · `w10` · `7-like` · `xp-like` · `w9x` · `w311` · `macos` · `ios`: how the ribbon is drawn (see [The painted ribbon](#the-painted-ribbon)). It wins over the look chosen in View › Toolbar, and a choice made there changes it. |
+| `ribbon-engine="dom"` | The ribbon in HTML elements, as up to 0.12, in place of the painted one. |
 | `lang` | Interface language (`en`, `pt`, `es`; any region: `es-MX`, `es-419`… → Spanish; default: the browser's). |
 | `theme="auto\|light\|dark"` | Forces light/dark; without it the bars follow the CSS `color-scheme` of the page (`light dark` = the system's). View › Theme chooses too. |
 | `hidden-commands` | Ids hidden in the bars, menus and shortcuts — commands (`new`, `open`, `print`, `textbox`…), menus (`file`, `slideshow`…), groups (`slides`, `shape`…) and tabs (`transitions`…). Comma or space separated; also the `hiddenCommands` property. |
@@ -210,6 +212,35 @@ panes and desk), `--us-desk` (around the slide), `--us-font`,
 `--uo-*` of the bars. Parts: `topbar`, `bottombar`, `thumbnails`, `sorter`,
 `notes`, `statusbar`, and the bars' `toolbar`, `titlebar`, `menubar`,
 `toolrow`, `tabs`, `ribbon`, `menu`, `dialog`.
+
+### The painted ribbon
+
+`toolbar="ribbon"` is painted by [universal-ui](https://github.com/erichideyuki/universal-ui), from
+`chunks/uui-web.wasm` (1.4 MB, 0.5 MB with gzip), which is loaded only for a ribbon. The title row, the
+notices, the galleries, the font and number fields and the menus with a grid of colors are still HTML; they take
+the colors, the sizes and the font of the look, and so do the dialogs and the other bars of the component. In a page from right to left it is
+turned over with the rest.
+
+- **Two forms**: the ribbon, and toolbars as in the old Office — each group is a toolbar and the tabs are a menu bar.
+  Ctrl+F1, the button at the end of the tabs or View › Toolbar changes it. The toolbars move by
+  their handles, stay in rows below the menus or loose over the document, and can be locked (right-click on one). Until
+  one is moved, those that do not fit in a row go on in the next.
+- **What is chosen brings toolbars** (a shape): they go in what is left of the last row, or in a row whose place is kept, so the slide neither moves nor changes its size.
+- **Looks**: Material takes the colors of the page (`--u-color-*`) and the font of the element (`--us-font`). The others
+  look like a system — Windows (`winui`, `w10`, `7-like`, `xp-like`, `w9x`, `w311`), `macos`, `ios` — and have colors and a font of
+  their own. Material, `winui`, `macos` and `ios` are light and dark; the other Windows ones are light only, and stay light in a dark page. `ribbon-look` or View › Toolbar › Ribbon look
+  chooses.
+- **What it remembers**: the form, the places of the toolbars, the lock and the look, with `storage-key` (or `id`) in
+  `localStorage`; without a key, while the element exists.
+- **The HTML ribbon** is still there, with one look and one form: `ribbon-engine="dom"` asks for it, and it comes by itself
+  with forced colors (high contrast), without WebAssembly, when a policy refuses it (`script-src` needs `'wasm-unsafe-eval'`)
+  or when the module does not load or stops. `hidden-commands`, plugins, notices and the interface language work the same in both.
+- **Styling**: in Material, `--uo-accent`, `--uo-bar-bg`, `--uo-bar-container`, `--uo-bar-color`, `--uo-bar-color-2`, `--uo-bar-divider`,
+  `--uo-menu-bg`, `--uo-hover-bg` and `--uo-contextual` reach what is painted. In `winui`, `macos` and `ios` only the accent does, and in
+  the others none. CSS cannot reach inside it: `::part(ribbon)` is the box of the painted area, `::part(tabs)` is only in the HTML ribbon,
+  and `::part(menu)` and `::part(popover)` only style what is HTML. `toolbar`, `titlebar` and `notice` are as before. A page
+  that styles or automates the buttons themselves needs `ribbon-engine="dom"`.
+- Tested in Chrome. Touch was tested only as Chrome emulates it; Safari, Firefox, pens and screen readers were not.
 
 ### Integration with the host app
 

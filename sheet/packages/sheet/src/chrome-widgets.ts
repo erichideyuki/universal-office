@@ -2,7 +2,7 @@
 // tamanho, formato de número, zoom e os menus de cor, bordas, mesclar, tema.
 import { FontResolver } from '@universal-office/font-resolver';
 import {
-  OFFICE_COLORS, colorGrid, ripple, symbol, toggleMenu,
+  OFFICE_COLORS, applyField, colorGrid, ripple, symbol, toggleMenu,
   type BarContext, type BarItem, type MenuEntry, type MenuItem,
 } from '@universal-office/ui';
 import type { UniversalSheetElement } from './universal-sheet.js';
@@ -145,8 +145,7 @@ export const sizeWidget = (env: WidgetEnv, variant: 'steppers' | 'dropdown'): Ba
       if (!isNaN(v) && v >= 1 && v <= 409) env.el.setFont({ size: Math.round(v * 2) / 2 });
       ctx.after();
     };
-    input.addEventListener('change', apply);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); env.el.focus(); } });
+    applyField(input, apply);
     input.addEventListener('focus', () => input.select());
     if (variant === 'steppers') {
       const minus = btn('uo-btn', 'shrink', ctx.registry.tooltip('shrink'));

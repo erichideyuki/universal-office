@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/erichideyuki/universal-ui",
+  "commit": "d5a08dfb4dc006891196123ef67cbb8211bf8d7cb4c7a44e0bf2e969de6ca5b5",
+  "dirty": false,
+  "abi": 1,
+  "files": {
+    "uui-web.wasm": "b990ce88ba2cde8093ade3ac3976259729ad68b1d8bf553ccf56aac206481d9d",
+    "aria.js": "cac2b1e61cabafab60362cb8d84636bbc2abb4598f9b38e43d10e8927849c79f",
+    "engine.js": "a4d6956727661a39991bc1946df1407c79b26dbd33a67c1df6b6e326502516be",
+    "index.d.ts": "2961d328260c7bd608b35aba282cc6da9fdd7ad7045c4c7f2c2a6184d7175ade",
+    "index.js": "4d7f8e35cf98ed397373ed3d3c3305c6328e519fe862fc074e653d5608efc29e",
+    "input.js": "0675943e5d8dfae71225f1eef7a0ced36ee2bdaecee4f899933dcf08381edb43",
+    "mirror.js": "4d3c5b02f35db8da394fcc347b1dd9e6ef7e92950a513d9b7f74c722667b83f1",
+    "ribbon.js": "acc0ce44620f703404a78e04cfdef73b964016eab526d2d4e26957cfb4c6bb54",
+    "surfaces.js": "4cd2534aac1ef4fc4fded46fec0906c4f1f18b90df4af00aed2e45425f2786f0",
+    "tape.js": "0fa062588c50099e913d4a2ff8b66c56179737f36f911abcf19900c572fdfa27",
+    "text.js": "97a90b1d29bd53226f2e4bf40a4201cc01196c3377d650d4161c9e88fe8cd14c",
+    "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "licences.txt": "a97d45eca4d6f28a6c75ff00df3fcde1473a1d534db551168e79660c9d686349"
+  }
+}

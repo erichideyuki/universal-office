@@ -5,7 +5,7 @@
 // cabeçalho e rodapé (este para a barra compacta). Regras do Word medidas em
 // write/tools/hf-lab.
 import {
-  uiLocale, openDialog, pickLabels, symbol,
+  applyField, uiLocale, openDialog, pickLabels, symbol,
   type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type MenuEntry, type MenuItem, type UiLang,
 } from '@universal-office/ui';
 import type { HfGallery, UniversalWriteElement } from './universal-write.js';
@@ -138,8 +138,7 @@ function distanceWidget(env: WidgetEnv, which: 'header' | 'footer'): BarItem {
         if (Number.isFinite(n) && n >= 0) env.ed.setHeaderFooterDistance({ [which]: Math.round(n * u.tw) });
         ctx.after();
       };
-      input.addEventListener('change', apply);
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+      applyField(input, apply);
       input.addEventListener('focus', () => input.select());
       wrap.append(input);
       return {

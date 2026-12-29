@@ -2,7 +2,7 @@
 // estilo e fonte, caixa de tamanho, zoom, botão Salvar e os menus de cor,
 // espaçamento, página e símbolos.
 import {
-  OFFICE_COLORS, HIGHLIGHT_COLORS, colorGrid, ripple, symbol, toggleMenu,
+  OFFICE_COLORS, HIGHLIGHT_COLORS, applyField, colorGrid, ripple, symbol, toggleMenu,
   type BarContext, type BarItem, type MenuEntry, type MenuItem,
 } from '@universal-office/ui';
 import type { UniversalWriteElement } from './universal-write.js';
@@ -161,8 +161,7 @@ export const sizeWidget = (env: WidgetEnv, variant: 'steppers' | 'dropdown'): Ba
       if (!isNaN(v) && v > 0) env.ed.setFontSize(v);
       ctx.after();
     };
-    input.addEventListener('change', apply);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    applyField(input, apply);
     input.addEventListener('focus', () => input.select());
     const dec = ctx.registry.text({ en: '.', pt: ',', es: ',' });
     const fmt = (n: number): string => String(n).replace('.', dec);

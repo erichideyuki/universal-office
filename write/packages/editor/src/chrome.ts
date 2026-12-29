@@ -10,7 +10,7 @@
 // `element.host` (chrome-host.ts), com o caminho web como recuo.
 import {
   COMPACT_NARROW_WIDTH, CommandRegistry, createCompactBar, createRibbon, ensureBarStyles, isMenuOpen, closeMenus, closePopover, closeDialogs, openMenu,
-  pickLabels, showToast, extendCompact, extendRibbon, hideInCompact, hideInRibbon, type BarContext, type BarContribution, type BarHandle, type MenuEntry, type UiLang,
+  pickLabels, prepareRibbon, ribbonLookCommands, ribbonPrefs, showToast, RIBBON_FORM_ID, extendCompact, extendRibbon, hideInCompact, hideInRibbon, type BarContext, type BarContribution, type BarHandle, type MenuEntry, type RibbonFactory, type UiLang,
 } from '@universal-office/ui';
 import type { UniversalWriteElement, ViewMode } from './universal-write.js';
 import { appFor, type WriteApp } from './chrome-app.js';
@@ -26,7 +26,7 @@ import { aboutDialog, authorDialog, columnsDialog, commentDialog, convertNotesDi
 import { NavPane } from './chrome-nav.js';
 import { RulerUI } from './chrome-ruler.js';
 import { ReviewPane, type PaneDir } from './chrome-review.js';
-import { originStore } from './chrome-store.js';
+import { instanceStore, originStore } from './chrome-store.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import { tableDialog } from './chrome-table-dialogs.js';
 import { PictureUI, pictureLayoutDialog, pictureCompressDialog } from './chrome-picture-dialogs.js';
@@ -70,6 +70,8 @@ export interface ChromeOptions {
   lang: UiLang;
   /** contribuições dos plugins (`plugin.toolbar`), já colhidas pelo elemento */
   contributions?: readonly BarContribution[];
+  /** quem desenha a ribbon (prepareRibbonEngine); sem ele, a ribbon de DOM */
+  ribbonEngine?: RibbonFactory | null;
 }
 
 // u-ripple (@universal-material/web): o hospedeiro que já usa a biblioteca o
@@ -96,6 +98,8 @@ export const CHROME_CSS = /* css */ `
   background: var(--uo-bar-container, light-dark(var(--u-color-surface-container, #efedf1), var(--u-color-surface-container-high, #292a2d)));
 }
 :host(.view-read) .uo-toolrow, :host(.view-read) .uo-ribbon-body, :host(.view-read) .uw-protbar { display: none !important; }
+/* na ribbon desenhada fica só a linha das guias, como na de DOM */
+:host(.view-read) .uo-eng-strip { height: var(--uo-eng-tabs, 0px) !important; overflow: hidden; }
 :host(.uw-focus) .uw-topbar, :host(.uw-focus) .uw-bottombar { display: none !important; }
 :host(.uw-comparing) .pages { display: none !important; }
 :host(.uw-has-comments) .pages { padding-right: 300px; }
@@ -185,10 +189,10 @@ export const CHROME_CSS = /* css */ `
 
 /* localizar e substituir (flutuante, não modal) */
 .uw-find {
-  position: fixed; right: 20px; z-index: 950; width: 340px; max-width: calc(100vw - 24px);
+  position: fixed; right: 20px; z-index: 978; width: 340px; max-width: calc(100vw - 24px);
   display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px;
   background: var(--u-color-surface-container-high, #e9e7ec); color: var(--u-color-on-surface, #1b1b1f);
-  border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 16px;
+  border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: var(--uo-dialog-r, 16px);
   box-shadow: 0 12px 32px light-dark(rgba(0,0,0,.16), rgba(0,0,0,.5)); font-family: var(--uo-font); font-size: 14px;
 }
 .uw-find[hidden] { display: none; }
@@ -327,18 +331,32 @@ export const CHROME_CSS = /* css */ `
 
 interface ChromeHandle {
   sync: () => void;
+  /** o hospedeiro trocou o atributo `ribbon-look`: as mesmas barras, com outro desenho */
+  look: () => void;
   /** faixa de aviso do hospedeiro (UniversalWriteElement.setNotice) */
   setNotice: (notice: { el: HTMLElement; tone: BarNoticeTone } | null) => void;
 }
 
 type Mode = 'compact' | 'ribbon';
 
+function barMode(ed: UniversalWriteElement): Mode {
+  const a = ed.getAttribute('toolbar');
+  if (a === 'ribbon' || a === 'compact') return a;
+  // escolha no menu Ver gravada só POR INSTÂNCIA (storage-key/id); o atributo sempre manda
+  return instanceStore(ed).get('toolbar') === 'ribbon' ? 'ribbon' : 'compact';
+}
+
+/** O motor da ribbon desenhada, só para quem vai mostrá-la: null é a de DOM (pedida, ou a que esta página consegue). */
+export async function prepareRibbonEngine(ed: UniversalWriteElement): Promise<RibbonFactory | null> {
+  return ed.hasAttribute('topbar') && barMode(ed) === 'ribbon' ? prepareRibbon(ed) : null;
+}
+
 /** Atalhos que o próprio editor já trata (não roubar). */
 const EDITOR_KEYS = new Set(['Ctrl+C', 'Ctrl+X', 'Ctrl+V', 'Ctrl+Shift+V', 'Ctrl+Z', 'Ctrl+Y', 'Ctrl+A', 'Ctrl+B', 'Ctrl+I', 'Ctrl+U', 'Ctrl+E', 'Ctrl+L', 'Ctrl+R', 'Ctrl+J', 'Ctrl+Enter', 'Ctrl+Alt+F', 'Ctrl+Alt+D',
   'Ctrl+Shift+D', 'Ctrl+Shift+W', 'Ctrl+Shift+H', 'Ctrl+Shift+K', 'Ctrl+Shift+A', 'Shift+F3', 'Ctrl+Alt+V']);
 
 /** Atalhos de APLICATIVO (valem até com o foco fora do documento). */
-const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace']);
+const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', RIBBON_FORM_ID]);
 
 /** Último <universal-write> com foco (atalhos de app com o foco no corpo da página). */
 let lastFocused: WeakRef<UniversalWriteElement> | null = null;
@@ -439,7 +457,11 @@ class WriteChrome {
 
     this.reg = new CommandRegistry(opts.lang);
     this.reg.afterRun = () => this.after();
-    this.ctx = { registry: this.reg, lang: opts.lang, layer: this.layer, after: () => this.after(), dock: bottomEl };
+    const prefs = ribbonPrefs(ed, app.prefs);
+    this.ctx = { registry: this.reg, lang: opts.lang, layer: this.layer, after: () => this.after(), dock: bottomEl,
+      ribbonEngine: opts.ribbonEngine ?? null, prefs, area: () => this.barArea(), beside: () => [bottomEl],
+      grew: (by) => this.barGrew(by) };
+    this.reg.add(...ribbonLookCommands(prefs, () => this.bar));
     this.styles = new StylesUI({ ed, app, lang: opts.lang, layer: this.layer, frame: () => this.docFrame(), after: () => this.after() });
     this.pictures = new PictureUI({ ed, lang: opts.lang, layer: this.layer, frame: () => this.docFrame(), after: () => this.after() });
     this.clipboardUI = new ClipboardUI({ ed, app, lang: opts.lang, layer: this.layer, frame: () => this.docFrame(), after: () => this.after(),
@@ -525,12 +547,7 @@ class WriteChrome {
     return l;
   }
 
-  private mode(): Mode {
-    const a = this.ed.getAttribute('toolbar');
-    if (a === 'ribbon' || a === 'compact') return a;
-    // escolha no menu Ver gravada só POR INSTÂNCIA (storage-key/id); o atributo sempre manda
-    return this.app.prefs.get('toolbar') === 'ribbon' ? 'ribbon' : 'compact';
-  }
+  private mode(): Mode { return barMode(this.ed); }
 
   /** Ambiente dos diálogos de Links e referências (estilo e legendas pela barra). */
   private refsEnv(): RefsEnv {
@@ -742,6 +759,7 @@ class WriteChrome {
     this.review?.place();
     this.nav?.schedule();
     this.ruler?.schedule();
+    this.scrolledTo = this.ed.scrollTop;
   }
 
   /** Área do documento entre as barras (os painéis acoplam nela — Estilos à direita, sem
@@ -754,6 +772,28 @@ class WriteChrome {
     if (this.nav?.isOpen) x += 300;
     if (kind === 'ruler' && this.review?.dir === 'vertical') x += 300;
     return new DOMRect(x, r.top, Math.max(0, r.right - x), r.height);
+  }
+
+  /** Uma linha de barras veio, ou foi, com o cursor numa tabela: o texto fica onde está na tela. Só o que a linha nova cobriria do
+   *  lugar do cursor desce, o bastante para ele continuar à vista. */
+  private barGrew(by: number): void {
+    const { ed } = this;
+    // o navegador pode já ter feito isso (a âncora de rolagem do Chrome, que não vale com o documento no topo)
+    const before = this.scrolledTo;
+    // o campo que segue o cursor ainda está onde o texto estava
+    const caret = (this.root.querySelector('.proxy')?.getBoundingClientRect().top ?? 0) + ed.scrollTop - before, bar = this.topEl.getBoundingClientRect().bottom;
+    const under = by > 0 && caret >= bar - by ? Math.min(by, Math.max(0, bar + 8 - caret)) : 0;
+    ed.scrollTop = before + by - under;
+    this.scrolledTo = ed.scrollTop;
+  }
+  /** a rolagem de antes de a barra mudar de altura */
+  private scrolledTo = 0;
+
+  /** Onde a ribbon desenhada pode abrir menus e deixar barras soltas: do topo dela até a barra de status. */
+  private barArea(): DOMRect {
+    const r = this.ed.getBoundingClientRect();
+    const top = this.topEl.getBoundingClientRect().top, bot = this.bottomEl.getBoundingClientRect();
+    return new DOMRect(r.left + this.ed.clientLeft, top, this.ed.clientWidth, Math.max(0, (bot.height ? bot.top : r.bottom) - top));
   }
 
   private docFrame(): DOMRect {
@@ -772,6 +812,8 @@ class WriteChrome {
     if (this.status) this.status.flash(msg);
     else if (msg) showToast(this.layer, msg);
   }
+
+  relook(): void { this.bar?.relayout(); }
 
   /** Faixa de aviso na barra atual (sem `topbar` não há onde mostrar). */
   setNotice(notice: { el: HTMLElement; tone: BarNoticeTone } | null): void {
@@ -943,7 +985,7 @@ class WriteChrome {
     }
     // página atual enquanto rola
     let tick = false;
-    ed.addEventListener('scroll', () => { this.ruler?.schedule(); }, { signal, passive: true });
+    ed.addEventListener('scroll', () => { this.scrolledTo = ed.scrollTop; this.ruler?.schedule(); }, { signal, passive: true });
     ed.addEventListener('scroll', () => {
       if (tick || !this.status) return;
       tick = true;
@@ -1128,7 +1170,7 @@ export function setupChrome(
   chromes.get(editor)?.destroy();
   const c = new WriteChrome(editor, topbarEl, bottombarEl, opts);
   chromes.set(editor, c);
-  return { sync: () => c.sync(), setNotice: (n) => c.setNotice(n) };
+  return { sync: () => c.sync(), setNotice: (n) => c.setNotice(n), look: () => c.relook() };
 }
 
 /** Desmonta as barras (usado quando topbar e bottombar saem). */

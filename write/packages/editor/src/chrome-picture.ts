@@ -2,7 +2,7 @@
 // "Formato da Imagem" (ribbon), o grupo Imagem da barra compacta, Formatar ›
 // Imagem e o menu de contexto da imagem. Só DECLARA sobre a API pública do
 // <universal-write>; comando cuja API não existe fica oculto (supports).
-import { symbol, colorGrid, themePaletteColors, parseThemePick, STANDARD_COLORS, tileGrid, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type Lbl, type MenuEntry, type MenuItem } from '@universal-office/ui';
+import { applyField, symbol, colorGrid, themePaletteColors, parseThemePick, STANDARD_COLORS, tileGrid, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type Lbl, type MenuEntry, type MenuItem } from '@universal-office/ui';
 import type { PicWrapKind, DmlColor } from './write-types.js';
 import { kitOf, type ChromeKit, type KitPictureLook as PictureLook } from './chrome-kit.js';
 import type { UniversalWriteElement } from './universal-write.js';
@@ -198,9 +198,8 @@ const measureWidget = (env: WidgetEnv, which: 'height' | 'width'): BarItem => ({
       env.ed.setImageSize(which === 'height' ? { heightPt: Math.max(0.1, v) } : { widthPt: Math.max(0.1, v) });
       ctx.after();
     };
-    const apply = (): void => { const v = ptOf(input.value); if (v !== undefined) set(v); };
-    input.addEventListener('change', apply);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    const apply = (): void => { const v = ptOf(input.value); if (v !== undefined) set(v); else ctx.after(); };
+    applyField(input, apply);
     const step = (d: number): void => set(cur() + d * (72 / 25.4)); // 0,1 cm
     const up = document.createElement('button'), dn = document.createElement('button');
     for (const [b, d, s] of [[up, 1, 'keyboard_arrow_up'], [dn, -1, 'keyboard_arrow_down']] as const) {
@@ -212,6 +211,7 @@ const measureWidget = (env: WidgetEnv, which: 'height' | 'width'): BarItem => ({
       b.addEventListener('click', () => step(d));
     }
     const arrows = document.createElement('span');
+    arrows.className = 'uo-num-arrows';
     arrows.style.cssText = 'display:inline-flex;flex-direction:column';
     arrows.append(up, dn);
     wrap.append(ic, input, arrows);

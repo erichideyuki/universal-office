@@ -2,7 +2,7 @@
 // tamanho, botão Apresentação de Slides, zoom e os menus de cor, layout,
 // formas, transições, direção, velocidade e tema.
 import {
-  OFFICE_COLORS, colorGrid, ripple, symbol, toggleMenu,
+  OFFICE_COLORS, applyField, colorGrid, ripple, symbol, toggleMenu,
   type BarContext, type BarItem, type GalleryConfig, type MenuEntry, type MenuItem,
 } from '@universal-office/ui';
 import { FontResolver } from '@universal-office/font-resolver';
@@ -125,8 +125,7 @@ export const sizeWidget = (env: WidgetEnv, variant: 'steppers' | 'dropdown'): Ba
       if (!isNaN(v) && v > 0) env.el.formatText({ size: v });
       ctx.after();
     };
-    input.addEventListener('change', apply);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    applyField(input, apply);
     input.addEventListener('focus', () => input.select());
     if (variant === 'steppers') {
       const minus = btn('uo-btn', 'shrink', ctx.registry.tooltip('shrink'));
@@ -384,8 +383,7 @@ export const advanceWidget = (env: WidgetEnv): BarItem => ({
       ctx.after();
     };
     chk.addEventListener('change', () => apply(chk.checked, parseFloat(input.value.replace(',', '.')) || 0));
-    input.addEventListener('change', () => { const v = parseFloat(input.value.replace(',', '.')); if (!isNaN(v)) apply(true, v); });
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.dispatchEvent(new Event('change')); } });
+    applyField(input, () => { const v = parseFloat(input.value.replace(',', '.')); if (!isNaN(v)) apply(true, v); else ctx.after(); });
     wrap.append(chk, span, box);
     return {
       el: wrap,

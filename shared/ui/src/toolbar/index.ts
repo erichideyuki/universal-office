@@ -18,6 +18,9 @@ export { createCompactBar, COMPACT_NARROW_WIDTH } from './compact.js';
 export { createNoticeRegion } from './notice.js';
 export { createRecoveryNotice, recoveryNoticeText, reportRecovery, type RecoveryHost } from './recovery-notice.js';
 export { createRibbon } from './ribbon.js';
+// a ribbon desenhada pelo universal-ui: o motor (engine/index.js) só entra pelo import dinâmico de prepareRibbon
+export { prepareRibbon } from './engine/prepare.js';
+export { ribbonLookCommands, ribbonPrefs, RIBBON_FORM_ID, RIBBON_LOOK_IDS, RIBBON_LOOKS } from './engine/looks.js';
 export {
   colorGrid, OFFICE_COLORS, HIGHLIGHT_COLORS, THEME_SLOTS, STANDARD_COLORS, themePaletteColors, themeVariants, themeTintHex, parseThemePick,
   type ColorGridOptions, type ThemeColorPick,
@@ -26,4 +29,4 @@ export { renderGallery, closeGallery, tileGrid, type GalleryConfig, type Gallery
 export { openPane, closePanes, paneOpen, type PaneOptions, type PaneHandle } from './pane.js';
 export { createRuler, rulerStep, type RulerHandle, type RulerModel, type RulerMarker, type RulerMarkerKind, type RulerTabKind, type RulerSelectorKind, type RulerEvents } from './ruler.js';
 export { BAR_CSS, ensureBarStyles } from './css.js';
-export { spinField, barCaption, parseMeasure, formatMeasure, type SpinFieldConfig, type MeasureUnit } from './spin.js';
+export { spinField, applyField, barCaption, parseMeasure, formatMeasure, type SpinFieldConfig, type MeasureUnit } from './spin.js';

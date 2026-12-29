@@ -2,7 +2,7 @@
 // dos menus, linha de ferramentas que recolhe por prioridade) e RIBBON
 // (PowerPoint — guias, grupos e a guia contextual Formato da Forma). Só
 // referenciam comandos e controles (chrome-commands.ts, chrome-widgets.ts).
-import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
+import { RIBBON_FORM_ID, RIBBON_LOOK_IDS, type BarContext, type BarItem, type CompactConfig, type MenuEntry, type MenuItem, type RibbonConfig } from '@universal-office/ui';
 import { L, ic } from './chrome-commands.js';
 import {
   advanceWidget, backgroundMenu, directionMenu, fillMenu, fontColorMenu, fontWidget, layoutMenu, leadingWidget, outlineMenu,
@@ -14,11 +14,14 @@ import {
 function menus(env: WidgetEnv, ctx: BarContext) {
   const sub = (label: { en: string; pt: string; es: string }, icon: string | undefined, items: () => MenuEntry[], id: string): MenuItem =>
     ({ id, label, icon, submenu: items });
+  // só com a ribbon desenhada pelo universal-ui: na de DOM e na compacta os comandos não valem e o submenu some
+  const look = sub(L('Ribbon look', 'Aparência da faixa', 'Apariencia de la cinta'), 'palette', () => [...RIBBON_LOOK_IDS], 'ribbonLook');
   return {
+    look,
     download: sub(L('Download', 'Baixar', 'Descargar'), 'download', () => ['export:pdf', 'export:html', 'export:md', 'export:png'], 'download'),
     zoom: sub(L('Zoom', 'Zoom', 'Zoom'), 'zoom_in', () => zoomMenu(env), 'zoomMenu'),
     theme: sub(L('Theme', 'Tema', 'Tema'), 'contrast', () => themeMenu(env, ctx), 'theme'),
-    toolbar: sub(L('Toolbar', 'Barra de ferramentas', 'Barra de herramientas'), 'toolbar', () => ['toolbar:compact', 'toolbar:ribbon', '-', 'statusbar'], 'toolbar'),
+    toolbar: sub(L('Toolbar', 'Barra de ferramentas', 'Barra de herramientas'), 'toolbar', () => ['toolbar:compact', 'toolbar:ribbon', '-', RIBBON_FORM_ID, look, '-', 'statusbar'], 'toolbar'),
     newLayout: sub(L('New slide with layout', 'Novo slide com layout', 'Nueva diapositiva con diseño'), ic('add_to_photos'), () => layoutMenu(env, ctx, 'new'), 'slide:newLayout'),
     layout: sub(L('Layout', 'Layout', 'Diseño'), ic('dashboard'), () => layoutMenu(env, ctx, 'change'), 'layout'),
     background: sub(L('Background', 'Plano de fundo', 'Fondo'), ic('wallpaper'), () => backgroundMenu(env, ctx), 'background'),
@@ -203,7 +206,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           ] },
           { id: 'appearance', label: L('Appearance', 'Aparência', 'Apariencia'), icon: 'contrast', prio: 2, cells: [
             { menu: () => themeMenu(env, ctx), id: 'theme:menu', label: L('Theme', 'Tema', 'Tema'), icon: 'contrast', size: 'large' },
-            { menu: () => ['toolbar:compact', 'toolbar:ribbon'], id: 'toolbarMode', label: L('Toolbar', 'Barra', 'Barra'), icon: 'toolbar', size: 'large' },
+            { menu: () => ['toolbar:compact', 'toolbar:ribbon', '-', RIBBON_FORM_ID, m.look], id: 'toolbarMode', label: L('Toolbar', 'Barra', 'Barra'), icon: 'toolbar', size: 'large' },
           ] },
         ],
       },

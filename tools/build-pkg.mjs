@@ -95,6 +95,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { verifyNotices } from '../core/tools/licenses/gen-notices.mjs';
 import { PDF_WORKER_FILE, PDF_WORKER_HOLDER, buildPdfWorker } from './lib/pdf-worker.mjs';
+import { dropUnusedRibbon } from './lib/engine-wasm.mjs';
+import { MODULE as UI_MODULE, NOTICES as UI_NOTICES, VENDOR as UI_VENDOR, readBuild as readUiBuild } from './uui/update.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...s) => path.join(ROOT, ...s);
@@ -194,7 +196,7 @@ export const ENGINE = {
 const WRITE_WASM = () => process.env.UO_WRITE_WASM ?? 'core/target/pkg-wasm/uo-write.wasm';
 const EDITOR_WASM = () => process.env.UO_WRITE_EDITOR_WASM ?? 'core/target/pkg-wasm/uo-write-editor.wasm';
 /** Os fontes do lado JS do motor, por tipo de módulo (o que o bundle importa decide qual .wasm vai junto). */
-const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', editor: 'write/packages/editor/src/rust-engine.ts', slides: 'slides/packages/viewer/src/rust-engine.ts', slidesEditor: 'slides/packages/slides/src/rust-editor.ts', slidesExport: 'slides/packages/slides/src/rust-export.ts', sheet: 'sheet/packages/sheet/src/rust-engine.ts', compare: 'write/packages/compare/src/engine.ts' };
+const ENGINE_SOURCES = { viewer: 'write/packages/viewer/src/rust-engine.ts', editor: 'write/packages/editor/src/rust-engine.ts', slides: 'slides/packages/viewer/src/rust-engine.ts', slidesEditor: 'slides/packages/slides/src/rust-editor.ts', slidesExport: 'slides/packages/slides/src/rust-export.ts', sheet: 'sheet/packages/sheet/src/rust-engine.ts', compare: 'write/packages/compare/src/engine.ts', ui: `${UI_VENDOR}/index.js` };
 
 /**
  * Ferramentas de build (esbuild, dts-bundle-generator, node_modules). Normalmente `<projeto>/node_modules` deste checkout;
@@ -689,8 +691,6 @@ export function shipCompareWasm(id, dist) {
   return true;
 }
 
-async function buildProduct(id) {
-  const { project, entries = {} } = PRODUCTS[id];
 /**
  * The ribbon of universal-ui (MPL-2.0, tools/uui/update.mjs): `chunks/uui-web.wasm`, next to the chunk of its `index.js`, with its
  * licence, the notices of what is in it and where its source is (`licenses/universal-ui/`). It is versioned, so it is never missing;
@@ -713,6 +713,8 @@ export function shipUiWasm(id, dist, from = p(UI_VENDOR)) {
   return true;
 }
 
+async function buildProduct(id) {
+  const { project, entries = {} } = PRODUCTS[id];
   const { pkgDir, src, publish, dist } = prepare(id);
   const esbuild = toolsRequire(project)('esbuild');
 
@@ -726,6 +728,7 @@ export function shipUiWasm(id, dist, from = p(UI_VENDOR)) {
     minify: true, splitting: true, chunkNames: 'chunks/[name]-[hash]', legalComments: 'linked',
     alias, absWorkingDir: pkgDir, nodePaths: toolsNodePaths(project), logLevel: 'warning',
   });
+  dropUnusedRibbon(built.metafile, pkgDir); // a viewer has no ribbon, and esbuild leaves the chunk of it
   const inputs = Object.keys(built.metafile.inputs).map((f) => path.resolve(pkgDir, f));
   if (PRODUCTS[id].rustOnly) assertNoEngineModules(id, built.metafile, pkgDir, [...ENGINE_MODULES, ...(PRODUCTS[id].engineModules ?? [])]);
   const spellData = inputs.filter((f) => SPELL_DATA.test(f));
@@ -747,13 +750,13 @@ export function shipUiWasm(id, dist, from = p(UI_VENDOR)) {
   //     CONTEÚDO do bundle (metafile), não o nome do chunk: o rust-engine do viewer e o do editor ficam em chunks diferentes.
   let withLicenses = false;
   const outDir = path.relative(pkgDir, dist).replace(/\\/g, '/');
-  for (const kind of ['viewer', 'editor', 'slides', 'slidesEditor', 'slidesExport', 'sheet', 'compare']) {
+  for (const kind of ['viewer', 'editor', 'slides', 'slidesEditor', 'slidesExport', 'sheet', 'compare', 'ui']) {
     const holders = Object.entries(built.metafile.outputs).filter(([, o]) => Object.keys(o.inputs).some((f) => path.resolve(pkgDir, f) === p(ENGINE_SOURCES[kind])));
     if (!holders.length) continue;
     for (const [o] of holders) {
       if (path.posix.dirname(o) !== `${outDir}/chunks`) throw new Error(`build-pkg: ${id}: o motor ${kind} (${o}) não está em chunks/: new URL(arquivo, import.meta.url) não acharia o .wasm ao lado`);
     }
-    const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'slidesExport' ? shipSlidesWasm(id, dist, 'export') : kind === 'sheet' ? shipSheetWasm(id, dist) : kind === 'compare' ? shipCompareWasm(id, dist) : shipEngineWasm(id, dist, kind);
+    const shipped = kind === 'slides' ? shipSlidesWasm(id, dist) : kind === 'slidesEditor' ? shipSlidesWasm(id, dist, 'editor') : kind === 'slidesExport' ? shipSlidesWasm(id, dist, 'export') : kind === 'sheet' ? shipSheetWasm(id, dist) : kind === 'compare' ? shipCompareWasm(id, dist) : kind === 'ui' ? shipUiWasm(id, dist) : shipEngineWasm(id, dist, kind);
     if (shipped) withLicenses = true;
   }
   // 1d. Gate W5: the PDF worker (core/crates/uo-wasm/js/pdf-worker.mjs, one self-contained file) next to the chunk that holds
@@ -1017,9 +1020,6 @@ async function buildLibrary(id) {
   console.log(`build-pkg: ${src.name}@${src.version} → ${path.relative(ROOT, dist)}`);
 }
 
-async function build(id) {
-  const kind = PRODUCTS[id].kind;
-  if (kind === 'fonts') return buildFonts(id);
 /**
  * MPL-2.0 §3.2: a package that carries our code minified or compiled tells who receives it that the code is under the MPL and where
  * its source is. The licence comes from the manifest (the data packages have no code of ours, but for the spellcheck Worker); the
@@ -1038,6 +1038,14 @@ export function assertSourceNotice(id, dist) {
   return true;
 }
 
+async function build(id) {
+  await buildKind(id);
+  assertSourceNotice(id, p(PRODUCTS[id].dir, 'publish'));
+}
+
+async function buildKind(id) {
+  const kind = PRODUCTS[id].kind;
+  if (kind === 'fonts') return buildFonts(id);
   if (kind === 'fonts-cjk') return buildFontsCjk(id);
   if (kind === 'data') return buildData(id);
   if (kind === 'library') return buildLibrary(id);

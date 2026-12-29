@@ -7,6 +7,7 @@
 // (8 pt → 12 pt). Vazia quando a seleção tem valores diferentes (get() = null).
 import { symbol } from './icons.js';
 import { esc, ripple } from './items.js';
+import { closeMenusAround } from './menu.js';
 import type { BarContext, BarItem, Lbl } from './types.js';
 import { uiLocale, type UiLang } from '../i18n.js';
 
@@ -160,7 +161,7 @@ export function spinField(cfg: SpinFieldConfig): BarItem {
       };
       input.addEventListener('focus', () => input.select());
       input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); commit(); input.blur(); ctx.after(); }
+        if (e.key === 'Enter') { e.preventDefault(); commit(); input.blur(); closeMenusAround(input); ctx.after(); }
         else if (e.key === 'Escape') { e.preventDefault(); input.value = shown; input.blur(); ctx.after(); }
         else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
           e.preventDefault();
@@ -190,6 +191,25 @@ export function spinField(cfg: SpinFieldConfig): BarItem {
       };
     },
   };
+}
+
+/**
+ * Liga um campo da barra ao que ele muda. `apply` roda quando a pessoa sai do campo com outro valor e no Enter, que também devolve o
+ * teclado ao documento, como no Word: o foco sai do campo antes, e o ctx.after() com que `apply` termina o leva para lá. Num menu do motor
+ * (a barra de menus) o Enter fecha o menu, como a escolha de qualquer item: com ele aberto o after() não daria o foco a ninguém.
+ */
+export function applyField(input: HTMLInputElement, apply: () => void): void {
+  let entered = false; // sair do campo pelo Enter dispara o change, que aplicaria duas vezes
+  input.addEventListener('change', () => { if (!entered) apply(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    entered = true;
+    input.blur();
+    entered = false;
+    closeMenusAround(input);
+    apply();
+  });
 }
 
 /** Título de coluna num grupo da ribbon (ex.: "Recuar", "Espaçamento"). */

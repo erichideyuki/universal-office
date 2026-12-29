@@ -35,6 +35,7 @@ await page.waitForFunction(() => document.title.includes('Catalogo'), null, { ti
 // o documento do oráculo, fora do Modo Protegido
 await page.evaluate(async (name) => {
   const wn = document.querySelector('universal-write');
+  wn.setAttribute('ribbon-engine', 'dom'); // the scenarios press what is DOM
   const r = await fetch(`/tools/image-lab/.out/${name}.docx`);
   await wn.loadDocx(new Uint8Array(await r.arrayBuffer()), { protected: false });
 }, doc);

@@ -162,7 +162,7 @@ const helpers = () => {
     async make(engine, o = {}) {
       const el = document.createElement(window.__wtag(engine));
       el.setAttribute('fonts', '/fonts');
-      if (o.topbar) { el.setAttribute('topbar', ''); el.setAttribute('toolbar', 'ribbon'); el.setAttribute('lang', 'en'); }
+      if (o.topbar) { el.setAttribute('topbar', ''); el.setAttribute('toolbar', 'ribbon'); el.setAttribute('ribbon-engine', 'dom'); el.setAttribute('lang', 'en'); }
       el.style.cssText = `display:block;width:1000px;height:${o.topbar ? 950 : 800}px`;
       const ready = new Promise((r) => el.addEventListener('uw-ready', r, { once: true }));
       window.__lastReg = null;

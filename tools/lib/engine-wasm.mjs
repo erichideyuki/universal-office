@@ -14,12 +14,13 @@
 // Usage (in a demo's build.mjs):
 //   const built = await esbuild.build({ ..., metafile: true, absWorkingDir });
 //   shipEngineModules(built.metafile, absWorkingDir, { label: 'editor demo' });
-import { copyFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PDF_WORKER_FILE, PDF_WORKER_HOLDER, buildPdfWorkerSync } from './pdf-worker.mjs';
+import { MODULE as UI_MODULE, VENDOR as UI_VENDOR, readBuild as readUiBuild } from '../uui/update.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -32,6 +33,8 @@ export const ENGINE_WASM = {
   'slides/packages/viewer/src/rust-engine.ts': ['uo-slides.wasm', 'uo-slides-ppt.wasm'],
   'slides/packages/slides/src/rust-editor.ts': ['uo-slides-editor.wasm', 'uo-slides-ppt.wasm'],
   'slides/packages/slides/src/rust-export.ts': ['uo-slides-export.wasm'],
+  // the ribbon of universal-ui, versioned (tools/uui/update.mjs) and not a build of core
+  [`${UI_VENDOR}/index.js`]: [UI_MODULE],
 };
 
 /**
@@ -57,6 +60,7 @@ const TEST_EXPORT = /(^|_)(test|selftest|memtest|bench|fixture)_|_fixture$/;
 
 /** Where module `name` comes from: its environment variable, else core/target/pkg-wasm/<name>. */
 export function moduleSource(name) {
+  if (name === UI_MODULE) return path.join(ROOT, UI_VENDOR, name);
   const m = MODULES[name];
   if (!m) throw new Error(`engine-wasm: unknown module ${name}`);
   const from = process.env[m.env] ?? path.join('core', 'target', 'pkg-wasm', name);
@@ -69,6 +73,7 @@ export function moduleSource(name) {
  * sorted export names. The ribbon of universal-ui has checks of its own: the sums of its vendor.json, its licences, its ABI.
  */
 export function checkModule(name, file) {
+  if (name === UI_MODULE) return readUiBuild(path.dirname(file)).exports;
   const m = MODULES[name];
   let module;
   try { module = new WebAssembly.Module(readFileSync(file)); } catch (e) { throw new Error(`${file} does not compile as WebAssembly (${e.message})`); }
@@ -88,6 +93,27 @@ export function checkModule(name, file) {
 
 /** A short fingerprint of a module's ABI as the JS side sees it: the sha256 of its sorted export names. */
 export const exportsDigest = (exports) => createHash('sha256').update(exports.join('\n')).digest('hex').slice(0, 16);
+
+/** What only prepareRibbon (shared/ui) reaches, with a dynamic import. */
+const UI_ENTRY = 'shared/ui/src/toolbar/engine/index.ts';
+
+/**
+ * Takes out of a build the chunk of the painted ribbon when nothing in it loads it: esbuild makes a chunk of every dynamic import it
+ * reads, also of one whose code was dropped (a viewer imports the interface package and has no ribbon). The file goes, and so does
+ * its output in the metafile, so the module is not shipped for it. Returns the outputs that went.
+ */
+export function dropUnusedRibbon(metafile, absWorkingDir) {
+  const used = new Set(Object.values(metafile.outputs).flatMap((o) => o.imports.map((i) => i.path)));
+  const gone = Object.entries(metafile.outputs).filter(([output, o]) => o.entryPoint && !used.has(output)
+    && path.relative(ROOT, path.resolve(absWorkingDir, o.entryPoint)).replace(/\\/g, '/') === UI_ENTRY).map(([output]) => output);
+  for (const output of gone) {
+    for (const f of [output, `${output}.map`]) {
+      rmSync(path.resolve(absWorkingDir, f), { force: true });
+      delete metafile.outputs[f];
+    }
+  }
+  return gone;
+}
 
 /**
  * The engine modules a bundle needs, by its esbuild metafile: `[{ output, dir, modules }]` with `output` relative to
@@ -114,6 +140,7 @@ export function engineHolders(metafile, absWorkingDir) {
  * `[{ name, to, bytes, exports }]` for the copied modules and logs one line.
  */
 export function shipEngineModules(metafile, absWorkingDir, { label = 'bundle', required = process.env.UO_REQUIRE_ENGINE_WASM === '1' } = {}) {
+  dropUnusedRibbon(metafile, absWorkingDir);
   const shipped = [];
   const missing = new Set();
   for (const { dir, modules } of engineHolders(metafile, absWorkingDir)) {

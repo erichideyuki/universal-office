@@ -16,6 +16,8 @@ const OUTLINE_VAR = c('outline-variant', 'bar-divider', '#c4c6d0');
 const PRIMARY = c('primary', 'accent', '#005bc0');
 const ON_PRIMARY = 'var(--u-color-on-primary, #ffffff)';
 const ACTIVE = `color-mix(in srgb, ${PRIMARY} 14%, transparent)`;
+/* a tinta do toque é só do Material (LookReader.give) */
+const NO_INK = 'display: var(--uo-ink, block)';
 const SHADOW = 'light-dark(rgba(0,0,0,.16), rgba(0,0,0,.5))';
 
 export const BAR_CSS = /* css */ `
@@ -129,13 +131,13 @@ export const BAR_CSS = /* css */ `
 .uo-split-arrow { min-width: 14px !important; width: 16px; padding: 0 !important; border-radius: 0 8px 8px 0 !important; }
 .uo-split-arrow .uo-ic { width: 18px; height: 18px; }
 .uo-pill {
-  height: 38px; padding: 0 18px; border-radius: 19px; border: 1px solid ${OUTLINE_VAR};
-  background: transparent; color: ${PRIMARY}; font: inherit; font-size: 14px; font-weight: 500;
+  height: 38px; padding: 0 18px; border-radius: var(--uo-pill-r, 19px); border: var(--uo-pill-edge, 1px solid ${OUTLINE_VAR}); box-shadow: var(--uo-pill-raised, none);
+  background: var(--uo-pill-bg, transparent); color: var(--uo-pill-ink, ${PRIMARY}); font: inherit; font-size: 14px; font-weight: 500;
   cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
 }
-.uo-pill:hover { background: color-mix(in srgb, ${PRIMARY} 8%, transparent); }
-.uo-pill-primary { background: ${PRIMARY}; color: ${ON_PRIMARY}; border-color: ${PRIMARY}; }
-.uo-pill-primary:hover { background: color-mix(in srgb, ${PRIMARY} 88%, ${ON_PRIMARY}); }
+.uo-pill:hover { background: var(--uo-pill-bg, color-mix(in srgb, ${PRIMARY} 8%, transparent)); }
+.uo-pill-primary { background: var(--uo-pill-bg, ${PRIMARY}); color: var(--uo-pill-ink, ${ON_PRIMARY}); border: var(--uo-pill-edge, 1px solid ${PRIMARY}); }
+.uo-pill-primary:hover { background: var(--uo-pill-bg, color-mix(in srgb, ${PRIMARY} 88%, ${ON_PRIMARY})); }
 .uo-pill .uo-ic { width: 18px; height: 18px; }
 .uo-pill:disabled { opacity: .38; cursor: default; pointer-events: none; }
 /* variantes dos botões do hospedeiro (createBarButton) */
@@ -187,7 +189,7 @@ export const BAR_CSS = /* css */ `
 .uo-spin-arrows { display: flex; flex-direction: column; border-left: 1px solid ${OUTLINE_VAR}; }
 .uo-spin-arrow {
   flex: 1 1 0; width: 18px; display: flex; align-items: center; justify-content: center; padding: 0;
-  border: 0; background: transparent; color: ${ON_VAR}; cursor: pointer; overflow: hidden;
+  position: relative; border: 0; background: transparent; color: ${ON_VAR}; cursor: pointer; overflow: hidden; /* relative: o ripple é o da seta, não cobre a caixa */
 }
 .uo-spin-arrow .uo-ic { width: 18px; height: 18px; margin: -4px 0; }
 .uo-spin-arrow:hover { background: ${HIGHEST}; color: ${ON}; }
@@ -197,7 +199,7 @@ export const BAR_CSS = /* css */ `
 .uo-rrow > .uo-spin { flex: 1 1 auto; padding: 0 4px; }
 .uo-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: ${ON_VAR}; }
 .uo-field input, .uo-field textarea, .uo-field select, .uo-dialog input[type=text], .uo-dialog input[type=number], .uo-dialog select {
-  height: 38px; border: 1px solid ${OUTLINE}; border-radius: 8px; padding: 0 12px;
+  height: 38px; border: var(--uo-ctl-edge, 1px solid ${OUTLINE}); border-radius: var(--uo-ctl-r, 8px); padding: 0 12px; box-shadow: var(--uo-ctl-inside, none);
   background: ${LOWEST}; color: ${ON}; font: inherit; font-size: 14px;
 }
 .uo-field textarea { height: 90px; padding: 8px 12px; resize: vertical; }
@@ -205,6 +207,19 @@ export const BAR_CSS = /* css */ `
 .uo-dialog input:focus, .uo-dialog select:focus { outline: 2px solid ${PRIMARY}; outline-offset: -1px; border-color: ${PRIMARY}; }
 .uo-check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: ${ON}; cursor: pointer; }
 .uo-check input { width: 18px; height: 18px; accent-color: ${PRIMARY}; margin: 0; }
+
+/* a caixa de marcar é como as que o motor pinta, onde ele dá a aparência (LookReader.give); nos outros lugares, a do navegador */
+:is(.uo-eng-slot, [data-uo-look] :is(.uo-dialog, .uo-pane, .uo-menu, .uo-pop)) input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
+  width: var(--uo-check-size); height: var(--uo-check-size); border-radius: var(--uo-check-r);
+  border: var(--uo-check-edge); background: var(--uo-check-face); box-shadow: var(--uo-check-inside, none);
+}
+:is(.uo-eng-slot, [data-uo-look] :is(.uo-dialog, .uo-pane, .uo-menu, .uo-pop)) input[type=checkbox]:checked { border: var(--uo-check-on-edge); background: var(--uo-check-on); }
+:is(.uo-eng-slot, [data-uo-look] :is(.uo-dialog, .uo-pane, .uo-menu, .uo-pop)) input[type=checkbox]:checked::before {
+  content: ""; position: absolute; inset: 0; background: var(--uo-check-ink); clip-path: var(--uo-check-mark);
+}
+:is(.uo-eng-slot, [data-uo-look] :is(.uo-dialog, .uo-pane, .uo-menu, .uo-pop)) input[type=checkbox]:disabled { opacity: .38; cursor: default; }
+:is(.uo-eng-slot, [data-uo-look] :is(.uo-dialog, .uo-pane, .uo-menu, .uo-pop)) input[type=checkbox]:focus-visible { outline: 2px solid ${PRIMARY}; outline-offset: 1px; }
 
 /* ── barra compacta (Google Docs) ── */
 .uo-toolrow { padding: 2px 12px 8px; }
@@ -291,28 +306,92 @@ export const BAR_CSS = /* css */ `
 .uo-split-lg > .uo-split-arrow { width: auto; height: 18px; border-radius: 0 0 8px 8px !important; }
 .uo-rtrig { align-self: stretch; margin: 2px 2px; }
 
+/* ── ribbon desenhada por um motor (BarContext.ribbonEngine) ──
+   .uo-bar.uo-ribbon.uo-eng    a barra: linha de título e aviso em DOM e, abaixo, a faixa
+     .uo-eng-strip             a faixa: a tela (canvas) do motor e os elementos dele por cima
+   .uo-eng-layer               dentro de ctx.layer: menus, painéis e barras soltas do motor
+   .uo-eng-slot                em volta de cada controle em DOM (galeria, caixa de fonte, campo…);
+                               .uo-tall quando ocupa a altura do grupo. Fica ora na faixa, ora na
+                               camada, por isso traz a própria fonte, cor e box-sizing.
+   --uo-ctl-h                  altura dos controles de uma linha num slot (sem ela, a de cada um)
+   --uo-ctl-r                  canto deles, nos temas que não são o Material
+   --uo-ctl-fs, --uo-ctl-fw    letra deles, a dos rótulos desenhados
+   --uo-ctl-edge, -inside      moldura dos campos
+   --uo-menu-*                 medidas e desenho dos menus: os nossos abrem ao lado dos do motor */
+.uo-eng-strip { position: relative; width: 100%; }
+/* altura presa durante um aperto no documento (engine/bar.ts): uma linha nova passa por cima dele */
+.uo-eng-strip.uo-eng-held { z-index: 1; }
+/* sem posição nem z-index: as superfícies se empilham com .uo-pop (990) e .uo-menu (1000) */
+.uo-eng-layer { display: contents; }
+.uo-eng-strip canvas, .uo-eng-layer canvas {
+  display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.uo-eng-slot {
+  display: flex; align-items: center; width: 100%; height: 100%; min-width: 0; pointer-events: auto; box-sizing: border-box;
+  font-family: var(--uo-font, "Segoe UI", system-ui, -apple-system, sans-serif); font-size: var(--uo-ctl-fs, 14px); font-weight: var(--uo-ctl-fw, inherit); color: ${ON};
+}
+.uo-eng-slot u-ripple, .uo-menu u-ripple, .uo-gal-pop u-ripple { ${NO_INK}; }
+.uo-eng-slot :is(.uo-btn, .uo-drop-text, .uo-num, .uo-spin, .uo-spin-in, .uo-caption) { font-size: var(--uo-ctl-fs, 13px); font-weight: var(--uo-ctl-fw, 400); }
+.uo-eng-slot *, .uo-eng-slot *::before, .uo-eng-slot *::after { box-sizing: border-box; }
+.uo-eng-slot[hidden], .uo-eng-slot [hidden] { display: none !important; }
+.uo-eng-slot > .uo-spin { flex: 1 1 auto; padding: 0 4px; }
+/* começa onde começam as pintadas acima e abaixo, com a mesma distância até o texto (6px é o gap de .uo-spin) */
+.uo-eng-slot > .uo-spin:has(> input[type=checkbox]:first-child) { padding-inline-start: 2px; }
+.uo-eng-slot > .uo-spin > input[type=checkbox] { margin-inline-end: calc(var(--uo-check-gap, 6px) - 6px); }
+.uo-eng-slot:not(.uo-tall) .uo-btn:not(.uo-gal-nav-btn), .uo-eng-slot .uo-gal-trigger { height: var(--uo-ctl-h, 32px); }
+/* as duas setas dividem a altura da caixa, seja ela qual for */
+.uo-eng-slot .uo-spin-arrow { min-height: 0; }
+.uo-eng-slot .uo-spin-arrow .uo-ic { width: 16px; height: 16px; margin: -8px 0; }
+/* e as que um campo do app tem ao lado ficam na moldura dele, como na caixa de spin.ts */
+.uo-eng-slot .uo-num-arrows {
+  height: var(--uo-ctl-h, 28px); border: var(--uo-ctl-edge, 1px solid ${OUTLINE_VAR}); border-left: 0; box-shadow: var(--uo-ctl-inside, none);
+  border-radius: 0 var(--uo-ctl-r, 6px) var(--uo-ctl-r, 6px) 0; background: ${LOWEST}; overflow: hidden; margin-left: calc(-1 * var(--uo-num-gap, 0px)); padding: 1px;
+}
+.uo-eng-slot :has(> .uo-num-arrows) { gap: 4px !important; --uo-num-gap: 4px; }
+.uo-eng-slot.uo-eng-slot .uo-num:has(+ .uo-num-arrows) { border-right: 0; border-radius: var(--uo-ctl-r, 6px) 0 0 var(--uo-ctl-r, 6px); }
+.uo-eng-slot.uo-eng-slot .uo-num-arrows > .uo-btn { width: 16px !important; height: auto !important; flex: 1 1 0; min-height: 0; border-radius: 0; overflow: hidden; }
+.uo-eng-slot .uo-num-arrows .uo-ic { width: 14px; height: 14px; margin: -8px 0; }
+.uo-eng-slot .uo-num, .uo-eng-slot .uo-spin { height: var(--uo-ctl-h, 28px); }
+.uo-eng-slot .uo-spin-box { height: var(--uo-ctl-h, 24px); }
+.uo-eng-slot.uo-tall .uo-btn-lg { min-height: 0; height: 100%; }
+.uo-eng-slot .uo-gal { margin: 0; }
+.uo-eng-slot .uo-num, .uo-eng-slot .uo-spin-box { border-radius: var(--uo-ctl-r, 6px); }
+.uo-eng-slot.uo-eng-slot :where(.uo-gal:not(.uo-gal-small), .uo-btn:not(.uo-gal-nav-btn), .uo-gal-tile) { border-radius: var(--uo-ctl-r, 8px); }
+/* um seletor é um campo, como a caixa de número ao lado dele: entre os botões pintados, só o texto não diz isso */
+.uo-eng-slot.uo-eng-slot :is(.uo-combo, .uo-num, .uo-spin-box) { border: var(--uo-ctl-edge, 1px solid ${OUTLINE_VAR}); box-shadow: var(--uo-ctl-inside, none); }
+.uo-eng-slot.uo-eng-slot .uo-combo { border-radius: var(--uo-ctl-r, 6px); padding: 0 1px 0 7px; }
+/* e o fundo de um campo não muda com o ponteiro: é onde está o texto */
+.uo-eng-slot.uo-eng-slot .uo-combo.uo-combo, .uo-eng-slot.uo-eng-slot .uo-combo.uo-combo:hover { background: ${LOWEST}; }
+.uo-eng-slot .uo-num:disabled { opacity: .38; }
+
 /* ── menus ── */
 .uo-menu {
   position: fixed; z-index: 1000; min-width: 210px; max-width: min(420px, calc(100vw - 16px));
-  max-height: min(72vh, 560px); overflow: auto; padding: 5px;
-  background: ${HIGH}; border: 1px solid ${OUTLINE_VAR}; border-radius: 12px;
-  box-shadow: 0 12px 32px ${SHADOW};
+  max-height: min(72vh, 560px); overflow: auto; padding: var(--uo-menu-pad, 5px);
+  background: ${HIGH}; border: var(--uo-menu-edge, 1px solid ${OUTLINE_VAR}); border-radius: var(--uo-menu-r, 12px);
+  box-shadow: var(--uo-menu-shadow, 0 12px 32px ${SHADOW});
 }
 .uo-menu-item {
-  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 34px;
-  padding: 0 12px 0 10px; border: 0; border-radius: 8px; background: transparent;
-  color: ${ON}; cursor: pointer; font: inherit; font-size: 13.5px; text-align: left;
+  display: flex; align-items: center; gap: var(--uo-menu-gap, 12px); width: 100%; min-height: var(--uo-menu-row, 34px);
+  padding-block: 0; padding-inline: 10px 12px; border: 0; border-radius: var(--uo-menu-item-r, 8px); background: transparent;
+  color: ${ON}; cursor: pointer; font: inherit; font-size: var(--uo-menu-fs, 13.5px); font-weight: var(--uo-menu-fw, inherit); text-align: start;
 }
-.uo-menu-item:hover, .uo-menu-item:focus { background: ${HIGHEST}; outline: none; }
+.uo-menu-item:hover, .uo-menu-item:focus { background: var(--uo-menu-lit, ${HIGHEST}); color: var(--uo-menu-ink, ${ON}); box-shadow: var(--uo-menu-ring, none); outline: none; }
 .uo-menu-item[disabled] { opacity: .38; pointer-events: none; }
-.uo-menu-item.checked { background: ${ACTIVE}; }
-.uo-menu-item.checked .lead { color: ${PRIMARY}; }
-.uo-menu-item .lead { width: 22px; flex: none; color: ${ON_VAR}; display: inline-flex; align-items: center; justify-content: center; }
+.uo-menu-item.checked:not(:hover, :focus) { background: var(--uo-menu-chosen, ${ACTIVE}); }
+.uo-menu-item .lead { width: calc(var(--uo-menu-lead, 34px) - var(--uo-menu-gap, 12px)); flex: none; color: var(--uo-menu-ic, ${ON_VAR}); display: inline-flex; align-items: center; justify-content: center; }
+.uo-menu-item .lead .uo-ic { width: var(--uo-menu-icon, 20px); height: var(--uo-menu-icon, 20px); }
 .uo-menu-item .lead .sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid ${OUTLINE_VAR}; }
 .uo-menu-item .lb { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.uo-menu-item .sc { margin-left: 20px; font-size: 11.5px; color: ${ON_VAR}; opacity: .85; display: inline-flex; }
-.uo-menu-item .sc .uo-ic { width: 18px; height: 18px; }
-.uo-menu-sep { height: 1px; background: ${OUTLINE_VAR}; margin: 5px 8px; }
+.uo-menu-item .sc { margin-inline-start: 20px; font-size: var(--uo-menu-sc, 11.5px); color: ${ON_VAR}; opacity: var(--uo-menu-sc-o, .85); display: inline-flex; }
+.uo-menu-item .sc .uo-ic { width: 18px; height: 18px; color: var(--uo-menu-ic, currentColor); }
+.uo-menu-item:dir(rtl) .sc .uo-ic { transform: scaleX(-1); }
+.uo-menu-item.checked .lead { color: ${PRIMARY}; }
+/* por último: sobre o realce tudo tem a cor do texto dele, também a marca do escolhido, que teria a do próprio realce */
+.uo-menu-item:is(:hover, :focus) .sc { color: var(--uo-menu-ink, ${ON_VAR}); }
+.uo-menu-item:is(:hover, :focus) :is(.lead, .sc .uo-ic) { color: var(--uo-menu-ink, var(--uo-menu-ic, ${ON_VAR})); }
+.uo-menu-content .uo-btn:not(.uo-on) { color: var(--uo-menu-ic, ${ON_VAR}); }
+.uo-menu-sep { height: 1px; background: ${OUTLINE_VAR}; margin: calc((var(--uo-menu-line, 11px) - 1px) / 2) 8px; }
 .uo-menu-content { padding: 6px 8px; }
 /* submenu no lugar do pai (tela estreita): a linha de voltar */
 .uo-menu-back { font-weight: 500; }
@@ -336,8 +415,8 @@ export const BAR_CSS = /* css */ `
 /* ── popover dos grupos recolhidos ── */
 .uo-pop {
   position: fixed; z-index: 990; padding: 6px 8px 8px; max-width: calc(100vw - 16px);
-  background: ${HIGH}; border: 1px solid ${OUTLINE_VAR}; border-radius: 14px;
-  box-shadow: 0 12px 32px ${SHADOW};
+  background: ${HIGH}; border: var(--uo-menu-edge, 1px solid ${OUTLINE_VAR}); border-radius: var(--uo-menu-r, 14px);
+  box-shadow: var(--uo-menu-shadow, 0 12px 32px ${SHADOW});
 }
 .uo-pop-lbl {
   font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -350,16 +429,18 @@ export const BAR_CSS = /* css */ `
 
 /* ── diálogo ── */
 .uo-dialog {
-  border: 0; border-radius: 24px; padding: 20px 24px 18px; min-width: 300px; max-width: calc(100vw - 32px);
-  background: ${HIGH}; color: ${ON}; box-shadow: 0 16px 48px ${SHADOW};
+  border: var(--uo-dialog-edge, 0); border-radius: var(--uo-dialog-r, 24px); padding: 20px 24px 18px; min-width: 300px; max-width: calc(100vw - 32px);
+  background: ${HIGH}; color: ${ON}; box-shadow: var(--uo-dialog-raised, 0 0 transparent), 0 16px 48px ${SHADOW};
 }
 .uo-dialog::backdrop { background: rgba(0,0,0,.32); }
 .uo-dialog:not([open]) { display: none; }
+/* sem ser modal (Localizar) não está na camada do navegador: fica acima das barras soltas (970) e abaixo do que elas abrem */
+.uo-dialog:not(:modal) { z-index: 978; }
 .uo-dialog-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .uo-dialog-icon { color: ${PRIMARY}; }
 .uo-dialog-icon .uo-ic { width: 24px; height: 24px; }
 .uo-dialog-title { font-size: 18px; font-weight: 500; flex: 1 1 auto; }
-.uo-dialog-x { margin: -6px -10px -6px 0; border-radius: 50%; }
+.uo-dialog-x { margin: -6px -10px -6px 0; border-radius: var(--uo-pill-r, 50%); }
 .uo-dialog-body { display: flex; flex-direction: column; gap: 12px; line-height: 1.45; }
 .uo-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
 .uo-dialog-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; }
@@ -396,6 +477,9 @@ export const BAR_CSS = /* css */ `
 .uo-gal-pop .uo-gal-grid { margin: 0 0 6px; }
 .uo-gal-foot { border-top: 1px solid ${OUTLINE_VAR}; padding-top: 4px; }
 .uo-gal-trigger { min-width: 120px; }
+/* a galeria da ribbon reduzida ao botão (setSmall): a moldura é a do botão */
+.uo-gal.uo-gal-small { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.uo-gal-small > .uo-gal-trigger { flex: 1 1 auto; }
 .uo-tiles { display: flex; flex-direction: column; gap: 4px; padding: 4px 8px 8px; max-height: min(70vh, 560px); overflow: auto; }
 .uo-menu:has(> .uo-tiles), .uo-menu:has(> * > .uo-tiles) { max-width: calc(100vw - 16px); }
 .uo-tiles-h { font-size: 12px; font-weight: 600; opacity: .8; padding: 4px 2px 0; }

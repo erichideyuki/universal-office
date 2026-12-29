@@ -226,7 +226,7 @@ export class UniversalSheetElement extends HTMLElement {
    * Independent of `formula-locale` (the language of formulas and the region of numbers).
    */
   static get observedAttributes(): string[] {
-    return ['formula-locale', 'lang', 'topbar', 'bottombar', 'toolbar', 'hidden-commands', 'theme'];
+    return ['formula-locale', 'lang', 'topbar', 'bottombar', 'toolbar', 'ribbon-look', 'ribbon-engine', 'hidden-commands', 'theme'];
   }
 
   attributeChangedCallback(name: string, _old: string | null, value: string | null): void {
@@ -234,7 +234,9 @@ export class UniversalSheetElement extends HTMLElement {
     else if (name === 'lang') { this.showError(); this.paint(); if (this.isConnected) void this.updateChrome(); }
     // theme="light|dark" forces the color-scheme; auto/absent inherits the context's
     else if (name === 'theme') this.applyColorScheme();
-    // topbar/bottombar turn the bars on; toolbar="compact|ribbon" picks the top one
+    // ribbon-look="material|winui|macos…": the painted ribbon takes another look without being built again
+    else if (name === 'ribbon-look') this.chromeRelayout?.();
+    // topbar/bottombar turn the bars on; toolbar="compact|ribbon" picks the top one; ribbon-engine="dom" asks for the DOM ribbon
     else if (this.isConnected) void this.updateChrome();
   }
 
@@ -252,6 +254,7 @@ export class UniversalSheetElement extends HTMLElement {
   host: import('./chrome-host.js').UniversalSheetHost | null = null;
 
   private chromeSync: (() => void) | null = null;
+  private chromeRelayout: (() => void) | null = null;
   private chromeNotice: ((notice: { el: HTMLElement; tone: BarNoticeTone } | null) => void) | null = null;
   private chromeReq = 0;
   private noticeState: { el: HTMLElement; tone: BarNoticeTone } | null = null;
@@ -267,17 +270,22 @@ export class UniversalSheetElement extends HTMLElement {
     if (!topbar && !bottombar) {
       if (this.chromeSync) {
         this.chromeSync = null;
+        this.chromeRelayout = null;
         this.chromeNotice = null;
         const { teardownChrome } = await import('./chrome.js');
         if (req === this.chromeReq) teardownChrome(this);
       }
       return;
     }
-    const { setupChrome, barKit } = await import('./chrome.js');
+    const { setupChrome, prepareSheetRibbon, barKit } = await import('./chrome.js');
     if (req !== this.chromeReq || !this.isConnected) return; // superseded by another change
+    // what paints the ribbon (null: the DOM ribbon) comes before the bars, so that they are built once
+    const ribbonEngine = await prepareSheetRibbon(this);
+    if (req !== this.chromeReq || !this.isConnected) return;
     const lang = uiLang(this);
-    const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, contributions: this.toolbarContributions(lang, barKit) });
+    const handle = setupChrome(this, this.topbarEl, this.bottombarEl, { topbar, bottombar, lang, ribbonEngine, contributions: this.toolbarContributions(lang, barKit) });
     this.chromeSync = handle.sync;
+    this.chromeRelayout = handle.relayout;
     this.chromeNotice = handle.setNotice;
     handle.setNotice(this.noticeState);
   }

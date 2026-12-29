@@ -41,7 +41,7 @@ paths:
 |---|---|
 | `index.js` | The editor (registers `<universal-write>` on import) |
 | `viewer.js` | Only the read-only viewer (registers `<universal-document-viewer>`; see [The viewer entry](#the-viewer-entry)) |
-| `chunks/` | Parts loaded on demand (toolbar, hyphenation patterns, rare converters) and the code shared by the two entries |
+| `chunks/` | Parts loaded on demand (toolbar, the painted ribbon in `uui-web.wasm`, hyphenation patterns, rare converters) and the code shared by the two entries |
 | `@universal-office/fonts` | Open fonts — **Liberation Sans is required** (see [Fonts](#fonts)). Point the `fonts` attribute at this package's folder. |
 
 ```js
@@ -115,6 +115,8 @@ Without a `fonts` attribute the viewer looks for the fonts in the sibling
 | `src` | URL | Document opened at initialization (in Protected View, like Word). |
 | `topbar` | boolean | Built-in top bar with menus, find/replace, comments beside the page, open/save, autosave, Protected View and drag and drop (see [Built-in bars](#built-in-bars)). |
 | `toolbar` | `compact` · `ribbon` | Style of the top bar: `compact` (default — the document title above the menu bar + one toolbar row that collapses by priority, like Google Docs) or `ribbon` (tabs and groups, like Word). |
+| `ribbon-look` | `material` (default) · `material-dense` · `winui` · `w10` · `7-like` · `xp-like` · `w9x` · `w311` · `macos` · `ios` | How the ribbon is drawn (see [The painted ribbon](#the-painted-ribbon)). It wins over the look chosen in View › Toolbar, and a choice made there changes it. |
+| `ribbon-engine` | `dom` | The ribbon in HTML elements, as up to 0.12, in place of the painted one. |
 | `bottombar` | boolean | Built-in status bar: page/word count, view buttons, zoom. |
 | `theme` | `auto` (default) · `light` · `dark` · `black` | Light or dark UI. `auto` — or no attribute — follows the CSS `color-scheme` the element inherits from the page (see [Light and dark](#light-and-dark)); `light`/`dark` force it; `black` is dark with a dark page. Any value set here also selects the element's own Material palette. |
 | `accent` | `blue` · `teal` · `green` · `amber` · `red` · `purple` · `neutral` | Accent color of the element's own palette (setting it uses that palette even when the page has `--u-color-*` tokens). |
@@ -261,6 +263,35 @@ happens live, without reloading:
 that paints something of its own. The element reads it from a probe in its
 shadow root (`color: light-dark(…)`, a 1 ms transition and `matchMedia`; no
 polling, no class observers) and drops all listeners on disconnect.
+
+### The painted ribbon
+
+`toolbar="ribbon"` is painted by [universal-ui](https://github.com/erichideyuki/universal-ui), from
+`chunks/uui-web.wasm` (1.4 MB, 0.5 MB with gzip), which is loaded only for a ribbon. The title row, the
+notices, the galleries, the font and number fields and the menus with a grid of colors are still HTML; they take
+the colors, the sizes and the font of the look, and so do the dialogs and the other bars of the component. In a page from right to left it is
+turned over with the rest.
+
+- **Two forms**: the ribbon, and toolbars as in the old Office — each group is a toolbar and the tabs are a menu bar.
+  Ctrl+F1, the button at the end of the tabs or View › Toolbar changes it. The toolbars move by
+  their handles, stay in rows below the menus or loose over the document, and can be locked (right-click on one). Until
+  one is moved, those that do not fit in a row go on in the next.
+- **What is chosen brings toolbars** (a table, a picture): they come after the others and the text stays where it is on the screen.
+- **Looks**: Material takes the colors of the page (`--u-color-*`) and the font of the element (`--uw-font`). The others
+  look like a system — Windows (`winui`, `w10`, `7-like`, `xp-like`, `w9x`, `w311`), `macos`, `ios` — and have colors and a font of
+  their own. Material, `winui`, `macos` and `ios` are light and dark; the other Windows ones are light only, and stay light in a dark page. `ribbon-look` or View › Toolbar › Ribbon look
+  chooses.
+- **What it remembers**: the form, the places of the toolbars, the lock and the look, with `storage-key` (or `id`) in
+  `localStorage`; without a key, while the element exists.
+- **The HTML ribbon** is still there, with one look and one form: `ribbon-engine="dom"` asks for it, and it comes by itself
+  with forced colors (high contrast), without WebAssembly, when a policy refuses it (`script-src` needs `'wasm-unsafe-eval'`)
+  or when the module does not load or stops. `hidden-commands`, plugins, notices and the interface language work the same in both.
+- **Styling**: in Material, `--uo-accent`, `--uo-bar-bg`, `--uo-bar-container`, `--uo-bar-color`, `--uo-bar-color-2`, `--uo-bar-divider`,
+  `--uo-menu-bg`, `--uo-hover-bg` and `--uo-contextual` reach what is painted. In `winui`, `macos` and `ios` only the accent does, and in
+  the others none. CSS cannot reach inside it: `::part(ribbon)` is the box of the painted area, `::part(tabs)` is only in the HTML ribbon,
+  and `::part(menu)` and `::part(popover)` only style what is HTML. `toolbar`, `titlebar` and `notice` are as before. A page
+  that styles or automates the buttons themselves needs `ribbon-engine="dom"`.
+- Tested in Chrome. Touch was tested only as Chrome emulates it; Safari, Firefox, pens and screen readers were not.
 
 ### One background color
 

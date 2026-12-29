@@ -68,6 +68,7 @@ const helpers = () => {
       if (!window.__nolang) el.setAttribute('lang', 'pt');
       el.setAttribute('topbar', '');
       el.setAttribute('toolbar', 'ribbon');
+      el.setAttribute('ribbon-engine', 'dom'); // the ribbon is read and pressed as DOM (the painted one: shared/ui/tools/ribbon-lab)
       el.style.cssText = 'display:block;width:1100px;height:850px';
       const ready = new Promise((r) => el.addEventListener('uw-ready', r, { once: true }));
       document.body.appendChild(el);

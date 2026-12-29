@@ -56,7 +56,7 @@ const clickText = async (texts) => {
   return ok;
 };
 
-await run(`ed.enableEditing(); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)}); ed.newDocument?.();`);
+await run(`ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)}); ed.newDocument?.();`);
 await page.waitForTimeout(800);
 // texto no corpo para a caixa ficar ao lado
 await run(`ed.focusEditor(); ed.pasteText(${JSON.stringify('Lorem ipsum dolor sit amet, consectetur adipiscing elit. '.repeat(30))});`);

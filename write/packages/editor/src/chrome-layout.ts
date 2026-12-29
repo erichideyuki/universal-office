@@ -3,6 +3,7 @@
 // diálogo e guias contextuais). Só referenciam comandos e controles; o que
 // cada um faz está em chrome-commands.ts / chrome-widgets.ts.
 import type { BarContext, BarItem, CompactConfig, MenuEntry, MenuItem, RibbonConfig } from '@universal-office/ui';
+import { RIBBON_FORM_ID, RIBBON_LOOK_IDS } from '@universal-office/ui';
 import type { WidgetEnv } from './chrome-widgets.js';
 import {
   accentMenu, caseMenu, charSpacingMenu, fieldsMenu, fontWidget, highlightMenu, lineSpacingMenu,
@@ -22,6 +23,10 @@ import { listMenu, multilevelMenu } from './chrome-lists.js';
 import { pasteMenu } from './chrome-clipboard.js';
 import { textEffectsMenu } from './chrome-effects.js';
 import { findMenu, selectMenu } from './chrome-find.js';
+
+/** Barra compacta ou ribbon e, na desenhada, a forma e o tema dela (na de DOM esses comandos somem). */
+const toolbarModes = (): MenuEntry[] => ['toolbar:compact', 'toolbar:ribbon', '-', RIBBON_FORM_ID,
+  { id: 'ribbonLook', label: { en: 'Ribbon look', pt: 'Aparência da faixa', es: 'Apariencia de la cinta' }, icon: 'palette', submenu: () => [...RIBBON_LOOK_IDS] }];
 
 /** Submenus compartilhados pelas duas barras. */
 function menus(env: WidgetEnv, ctx: BarContext) {
@@ -47,7 +52,7 @@ function menus(env: WidgetEnv, ctx: BarContext) {
     zoom: sub({ en: 'Zoom', pt: 'Zoom', es: 'Zoom' }, 'zoom_in', () => [...zoom(), '-', 'zoomin', 'zoomout'], 'zoom'),
     theme: sub({ en: 'Theme', pt: 'Tema', es: 'Tema' }, 'contrast', () => themeMenu(env, ctx), 'theme'),
     accent: sub({ en: 'Accent color', pt: 'Cor de destaque', es: 'Color de énfasis' }, 'palette', () => accentMenu(env, ctx), 'accent'),
-    toolbar: sub({ en: 'Toolbar', pt: 'Barra de ferramentas', es: 'Barra de herramientas' }, 'toolbar', () => ['toolbar:compact', 'toolbar:ribbon', '-', 'statusbar'], 'toolbar'),
+    toolbar: sub({ en: 'Toolbar', pt: 'Barra de ferramentas', es: 'Barra de herramientas' }, 'toolbar', () => [...toolbarModes(), '-', 'statusbar'], 'toolbar'),
     fields: sub({ en: 'Field', pt: 'Campo', es: 'Campo' }, 'data_object', fieldsMenu, 'fields'),
     // Sumário: a galeria, Adicionar Texto (com Marcar Entrada) e Atualizar
     toc: sub({ en: 'Table of contents', pt: 'Sumário', es: 'Tabla de contenido' }, 'toc', () => [...tocGalleryMenu(env, ctx), '-',
@@ -211,6 +216,7 @@ export function compactLayout(env: WidgetEnv, ctx: BarContext): CompactConfig {
 }
 
 const L = (en: string, pt: string, es: string): { en: string; pt: string; es: string } => ({ en, pt, es });
+const COLORS = L('Colors', 'Cores', 'Colores');
 const large = (cmd: string): BarItem => ({ cmd, size: 'large' });
 
 export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
@@ -224,23 +230,24 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
       {
         id: 'home', label: L('Home', 'Página Inicial', 'Inicio'), groups: [
           { id: 'clipboard', label: L('Clipboard', 'Área de Transferência', 'Portapapeles'), icon: 'content_paste', prio: 3, launcher: 'clipboard:pane', cells: [
-            { split: 'paste', size: 'large', menu: () => pasteMenu(env, ctx) },
+            { split: 'paste', size: 'large', menu: () => pasteMenu(env, ctx), menuLabel: L('Paste Options', 'Opções de Colagem', 'Opciones de pegado') },
             { rows: [['cut'], ['copy'], ['painter']] },
           ] },
           { id: 'font', label: L('Font', 'Fonte', 'Fuente'), icon: 'text_format', prio: 8, launcher: 'dlg:font', cells: [
             { rows: [
               [fontWidget(env, 140), sizeWidget(env, 'dropdown'), 'grow', 'shrink', { menu: caseMenu, id: 'case', label: L('Change case', 'Maiúsculas e minúsculas', 'Cambiar mayúsculas y minúsculas'), icon: 'match_case' }, 'clear'],
-              ['bold', 'italic', { split: 'underline', menu: () => underlineMenu(env, ctx) }, 'strike', 'sub', 'sup', { menu: () => textEffectsMenu(env, ctx), id: 'fx:menu', label: L('Text Effects and Typography', 'Efeitos de Texto e Tipografia', 'Efectos de texto y tipografía'), icon: 'format_color_text' }, { split: 'highlight', menu: () => highlightMenu(env, ctx) }, { split: 'color', menu: () => fontColorMenu(env, ctx) }],
+              ['bold', 'italic', { split: 'underline', menu: () => underlineMenu(env, ctx) }, 'strike', 'sub', 'sup', { menu: () => textEffectsMenu(env, ctx), id: 'fx:menu', label: L('Text Effects and Typography', 'Efeitos de Texto e Tipografia', 'Efectos de texto y tipografía'), icon: 'format_color_text' }, { split: 'highlight', menu: () => highlightMenu(env, ctx), menuLabel: COLORS }, { split: 'color', menu: () => fontColorMenu(env, ctx), menuLabel: COLORS }],
             ] },
           ] },
           { id: 'paragraph', label: L('Paragraph', 'Parágrafo', 'Párrafo'), icon: 'format_align_left', prio: 7, launcher: 'dlg:paragraph', cells: [
             { rows: [
-              [{ split: 'list:bullet', menu: () => listMenu(env, ctx, 'bullet') }, { split: 'list:decimal', menu: () => listMenu(env, ctx, 'number') },
+              [{ split: 'list:bullet', menu: () => listMenu(env, ctx, 'bullet'), menuLabel: L('Bullet Library', 'Biblioteca de Marcadores', 'Biblioteca de viñetas') },
+                { split: 'list:decimal', menu: () => listMenu(env, ctx, 'number'), menuLabel: L('Numbering Library', 'Biblioteca de Numeração', 'Biblioteca de numeración') },
                 { menu: () => multilevelMenu(env, ctx), id: 'list:multi', label: L('Multilevel List', 'Lista de Vários Níveis', 'Lista multinivel'), icon: 'list_alt' },
                 'outdent', 'indent', 'sort', 'marks'],
               ['align:left', 'align:center', 'align:right', 'align:both',
                 { menu: () => lineSpacingMenu(env, ctx), id: 'spacing', label: L('Line & paragraph spacing', 'Espaçamento entre linhas e parágrafos', 'Espaciado entre líneas y párrafos'), icon: 'format_line_spacing' },
-                { split: 'shading', menu: () => shadingMenu(env, ctx) }, { split: 'home:borders', menu: homeBordersMenu }],
+                { split: 'shading', menu: () => shadingMenu(env, ctx), menuLabel: COLORS }, { split: 'home:borders', menu: homeBordersMenu }],
             ] },
           ] },
           // galeria com miniaturas (widget de galeria do framework; elástica) + ↘ Painel de Estilos
@@ -354,7 +361,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
             { rows: [
               [{ menu: markupModes, id: 'markupMode', label: L('Display for Review', 'Exibir para Revisão', 'Mostrar para revisión'), icon: 'visibility', text: () => MODE_LABELS[env.ed.getMarkupMode()]![ctx.lang], supports: () => typeof env.ed.setMarkupMode === 'function' }],
               [{ menu: () => showMarkup(env, ctx), id: 'showMarkup', label: L('Show Markup', 'Mostrar Marcação', 'Mostrar marcas'), icon: 'notes', showLabel: true, supports: () => typeof env.ed.setMarkupOptions === 'function' }],
-              [{ cmd: 'reviewPane', label: true }, { menu: () => ['reviewPane:vertical', 'reviewPane:horizontal'], id: 'reviewPaneDir', label: { en: 'Reviewing Pane', pt: 'Painel de Revisão', es: 'Panel de revisiones' }, icon: 'arrow_drop_down', supports: () => typeof env.ed.getRevisions === 'function' }],
+              [{ split: 'reviewPane', label: true, menu: () => ['reviewPane:vertical', 'reviewPane:horizontal'] }],
             ] },
           ] },
           { id: 'changes', label: L('Changes', 'Alterações', 'Cambios'), icon: 'check_circle', prio: 4, cells: [
@@ -385,7 +392,7 @@ export function ribbonLayout(env: WidgetEnv, ctx: BarContext): RibbonConfig {
           { id: 'appearance', label: L('Appearance', 'Aparência', 'Apariencia'), icon: 'palette', prio: 2, cells: [
             { menu: () => themeMenu(env, ctx), id: 'theme', label: L('Theme', 'Tema', 'Tema'), icon: 'contrast', size: 'large' },
             { menu: () => accentMenu(env, ctx), id: 'accent', label: L('Accent', 'Destaque', 'Énfasis'), icon: 'palette', size: 'large' },
-            { menu: () => ['toolbar:compact', 'toolbar:ribbon'], id: 'toolbarMode', label: L('Toolbar', 'Barra', 'Barra'), icon: 'toolbar', size: 'large' },
+            { menu: toolbarModes, id: 'toolbarMode', label: L('Toolbar', 'Barra', 'Barra'), icon: 'toolbar', size: 'large' },
           ] },
         ],
       },

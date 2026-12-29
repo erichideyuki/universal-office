@@ -1,5 +1,38 @@
-import { describe, expect, it } from 'vitest';
-import { formatMeasure, parseMeasure } from './spin.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { installFakeDom } from '../../../../write/test-support/fake-dom.js';
+import { applyField, formatMeasure, parseMeasure } from './spin.js';
+
+describe('applyField: um campo que se aplica', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  /** Um campo com o foco; como no navegador, sair dele com outro valor dispara o change. */
+  function field(dirty: boolean): { input: HTMLInputElement; applied: (Element | null)[]; key: (key: string) => Event } {
+    installFakeDom();
+    const input = document.body.appendChild(document.createElement('input'));
+    const applied: (Element | null)[] = [];
+    applyField(input, () => { applied.push(document.activeElement); });
+    const blur = input.blur.bind(input);
+    input.blur = () => { blur(); if (dirty) input.dispatchEvent(new Event('change')); };
+    input.focus();
+    return { input, applied, key: (key) => { const e = Object.assign(new Event('keydown', { cancelable: true }), { key }); input.dispatchEvent(e); return e; } };
+  }
+
+  it('o Enter aplica uma vez, com o foco já fora do campo: o after() do app o leva ao documento', () => {
+    for (const dirty of [true, false]) {
+      const { applied, key } = field(dirty);
+      expect(key('Enter').defaultPrevented).toBe(true);
+      expect(applied).toEqual([document.body]);
+    }
+  });
+
+  it('sair do campo com outro valor aplica; as outras teclas, não', () => {
+    const { input, applied, key } = field(true);
+    expect(key('3').defaultPrevented).toBe(false);
+    expect(applied).toEqual([]);
+    input.blur();
+    expect(applied).toHaveLength(1);
+  });
+});
 
 describe('caixa numérica: medidas', () => {
   it('interpreta número sem unidade na unidade da caixa, com vírgula ou ponto', () => {

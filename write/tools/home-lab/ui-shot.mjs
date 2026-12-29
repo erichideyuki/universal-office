@@ -58,7 +58,7 @@ const clickText = async (texts) => {
   return ok;
 };
 
-await run(`ed.enableEditing(); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)}); ed.newDocument?.();`);
+await run(`ed.enableEditing(); ed.setAttribute("ribbon-engine", "dom"); ed.setAttribute("lang", ${JSON.stringify(lang)}); ed.setAttribute("toolbar", ${JSON.stringify(toolbar)}); ed.newDocument?.();`);
 await page.waitForTimeout(800);
 
 if (script === 'font') {

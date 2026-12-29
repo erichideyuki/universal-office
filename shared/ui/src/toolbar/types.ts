@@ -74,7 +74,13 @@ export type BarItem =
       supports?: () => boolean; isEnabled?: () => boolean; isChecked?: () => boolean;
     }
   /** botão dividido: a parte principal roda o comando, a seta abre o menu */
-  | { split: string; menu: MenuSource; size?: 'small' | 'large'; label?: boolean }
+  | {
+      split: string; menu: MenuSource; size?: 'small' | 'large'; label?: boolean;
+      /** na barra de menus, o nome do item, quando o do comando só diz o que o botão faz ("Bordas" e não "Borda inferior") */
+      entryLabel?: Lbl;
+      /** e o do que a seta abre, quando é um menu à parte dentro dele ("Cores"); sem ele, "Mais" */
+      menuLabel?: Lbl;
+    }
   /** `id` permite ocultar o controle (hidden-commands) */
   | { widget: (ctx: BarContext) => BarWidget; id?: string }
   /** galeria de miniaturas (ribbon: faixa elástica com ▲ ▼ ⌄; compacta: botão que abre a grade) */
@@ -108,7 +114,33 @@ export interface BarContext {
   /** barra compacta estreita (celular): a linha de ferramentas desce para este
    *  elemento (a barra de baixo, como no Google Docs); sem ele, fica no topo */
   dock?: HTMLElement;
+  /** quem desenha a ribbon no lugar do DOM; ausente, ou se falhar, vale a de DOM */
+  ribbonEngine?: RibbonFactory | null;
+  /** o que a barra lembra de uma sessão para a outra (forma, lugares, tema) */
+  prefs?: BarPrefs;
+  /** a área do editor na janela (px CSS): a largura da barra e até onde vai o que ela abre e solta */
+  area?(): DOMRect;
+  /** as outras barras do app (fórmulas, guias, status): recebem as cores e as letras da aparência que o motor desenha */
+  beside?(): HTMLElement[];
+  /** a barra ficou `by` px mais alta (ou mais baixa) por causa do que está escolhido no documento: quem rola desfaz isso na rolagem,
+   *  e o que está na tela não sai do lugar */
+  grew?(by: number): void;
+  /** quanto a barra ainda pode crescer pelo que for escolhido no documento (px): quem ajusta o documento ao que sobra pode guardar esse lugar */
+  mayGrow?(px: number): void;
 }
+
+/** Preferências guardadas pelo app; sem valor, null. */
+export interface BarPrefs {
+  get(key: string): string | null;
+  set(key: string, value: string): void;
+}
+
+/**
+ * Cria a ribbon de um motor de desenho dentro de `container` (que devolve no
+ * handle, já pintada e medida). Lança se não puder; `lost` avisa que o motor
+ * parou depois — a ribbon de DOM entra no lugar e este handle recebe `destroy()`.
+ */
+export type RibbonFactory = (container: HTMLElement, cfg: RibbonConfig, ctx: BarContext, lost: (why?: unknown) => void) => BarHandle;
 
 export interface CompactMenu { id: string; label: Lbl; items: MenuSource }
 

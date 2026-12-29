@@ -10,8 +10,8 @@
 // interface opcional `element.host` (chrome-host.ts), com o caminho web como recuo.
 import {
   CommandRegistry, createCompactBar, createRibbon, ensureBarStyles, isMenuOpen, closeMenus, closePopover, closeDialogs, openMenu,
-  pickLabels, showToast, extendCompact, extendRibbon, hideInCompact, hideInRibbon,
-  type BarContext, type BarContribution, type BarHandle, type BarNoticeTone, type MenuEntry, type UiLang,
+  pickLabels, showToast, extendCompact, extendRibbon, hideInCompact, hideInRibbon, prepareRibbon, ribbonLookCommands, ribbonPrefs, RIBBON_FORM_ID,
+  type BarContext, type BarContribution, type BarHandle, type BarNoticeTone, type MenuEntry, type RibbonFactory, type UiLang,
 } from '@universal-office/ui';
 import type { SheetTabResult, UniversalSheetElement } from './universal-sheet.js';
 import { appFor, looksLikeWorkbook, type SheetApp } from './chrome-app.js';
@@ -39,10 +39,14 @@ export interface ChromeOptions {
   lang: UiLang;
   /** contribuições dos plugins (`plugin.toolbar`), já colhidas pelo elemento */
   contributions?: readonly BarContribution[];
+  /** quem pinta a ribbon (prepareSheetRibbon); sem ele, a de DOM */
+  ribbonEngine?: RibbonFactory | null;
 }
 
 export interface ChromeHandle {
   sync: () => void;
+  /** a aparência da ribbon mudou (atributo `ribbon-look`) */
+  relayout: () => void;
   /** faixa de aviso do hospedeiro (UniversalSheetElement.setNotice) */
   setNotice: (notice: { el: HTMLElement; tone: BarNoticeTone } | null) => void;
 }
@@ -78,7 +82,7 @@ export const CHROME_CSS = /* css */ `
 }
 .us-formula[hidden] { display: none; }
 .us-namebox, .us-fx {
-  height: 28px; border: 1px solid var(--u-color-outline-variant, light-dark(#c4c6d0, #44474f)); border-radius: 8px;
+  height: 28px; border: var(--uo-ctl-edge, 1px solid var(--u-color-outline-variant, light-dark(#c4c6d0, #44474f))); border-radius: var(--uo-ctl-r, 8px); box-shadow: var(--uo-ctl-inside, none);
   background: var(--u-color-surface-container-lowest, light-dark(#fff, #121316)); color: inherit; font: inherit; font-size: 13px;
   padding: 0 8px; outline: none; min-width: 0;
 }
@@ -96,7 +100,7 @@ export const CHROME_CSS = /* css */ `
 .us-tabs::-webkit-scrollbar { display: none; }
 .us-tab {
   position: relative; border: 0; background: transparent; color: var(--u-color-on-surface-variant, light-dark(#44474f, #c4c6d0));
-  font: inherit; font-size: 13px; padding: 5px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; flex: none;
+  font: inherit; font-size: 13px; padding: 5px 14px; border-radius: var(--uo-tab-r, 8px); cursor: pointer; white-space: nowrap; flex: none;
 }
 .us-tab:hover { background: var(--u-color-surface-container-highest, light-dark(#e3e2e6, #343538)); }
 .us-tab.uo-on {
@@ -181,10 +185,22 @@ export const CHROME_CSS = /* css */ `
 
 type Mode = 'compact' | 'ribbon';
 
+/** A barra pedida: o atributo `toolbar` manda; sem ele, a escolhida no menu. */
+function modeOf(el: UniversalSheetElement): Mode {
+  const a = el.getAttribute('toolbar');
+  if (a === 'ribbon' || a === 'compact') return a;
+  return appFor(el).prefs.get('toolbar') === 'ribbon' ? 'ribbon' : 'compact';
+}
+
+/** O motor que pinta a ribbon (universal-ui), carregado só quando a ribbon vai aparecer; null = a de DOM. */
+export async function prepareSheetRibbon(el: UniversalSheetElement): Promise<RibbonFactory | null> {
+  return el.topbar && modeOf(el) === 'ribbon' ? prepareRibbon(el) : null;
+}
+
 /** Atalhos que a própria grade trata (área de transferência, desfazer, seleção…): a barra não rouba. */
 const GRID_KEYS = new Set(['Ctrl+Z', 'Ctrl+Y', 'Ctrl+A', 'Ctrl+C', 'Ctrl+X', 'Ctrl+V', 'Delete', 'Ctrl+PageUp', 'Ctrl+PageDown']);
 /** Atalhos de APLICATIVO (valem com o foco num campo e fora do elemento). */
-const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', 'goto']);
+const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', 'goto', RIBBON_FORM_ID]);
 /** Atalhos extras do Excel para o mesmo comando. */
 const ALIASES: Record<string, string> = { F5: 'goto', 'Ctrl++': 'cells:insert', 'Ctrl+Shift++': 'cells:insert', 'Ctrl+Shift+F': 'dlg:formatCells', 'Ctrl+Shift+P': 'dlg:formatCells' };
 
@@ -256,8 +272,19 @@ class SheetChrome {
 
     this.reg = new CommandRegistry(opts.lang);
     this.reg.afterRun = () => this.after();
-    this.ctx = { registry: this.reg, lang: opts.lang, layer: this.layer, after: () => this.after() };
+    const prefs = ribbonPrefs(el, app.prefs);
+    this.ctx = {
+      registry: this.reg, lang: opts.lang, layer: this.layer, after: () => this.after(), prefs, ribbonEngine: opts.ribbonEngine ?? null,
+      // as barras soltas e os menus vão até a barra de baixo
+      area: () => {
+        const { left, top, width } = topEl.getBoundingClientRect();
+        const bottom = bottomEl.childElementCount ? bottomEl.getBoundingClientRect().top : el.getBoundingClientRect().bottom;
+        return new DOMRect(left, top, width, Math.max(0, bottom - top));
+      },
+      beside: () => [this.formula?.el, bottomEl].filter((x) => x !== undefined),
+    };
     registerSheetCommands(this.reg, el, app, this.ctl());
+    this.reg.add(...ribbonLookCommands(prefs, () => this.bar));
     // extensões do hospedeiro: comandos dos plugins e ids ocultos (hidden-commands)
     const contributions = opts.contributions ?? [];
     for (const c of contributions) if (c.commands?.length) this.reg.add(...c.commands);
@@ -277,6 +304,8 @@ class SheetChrome {
         topEl.appendChild(this.formula.el);
       }
       this.bindDocumentFeatures();
+      // a barra de fórmulas nasce depois da ribbon, e recebe a aparência dela
+      if (opts.ribbonEngine) this.bar.relayout();
     }
     if (opts.bottombar) {
       if (!hidden.has('view:sheetTabs') && !hidden.has('sheetTabs')) {
@@ -315,9 +344,7 @@ class SheetChrome {
   }
 
   private mode(): Mode {
-    const a = this.el.getAttribute('toolbar');
-    if (a === 'ribbon' || a === 'compact') return a;
-    return this.app.prefs.get('toolbar') === 'ribbon' ? 'ribbon' : 'compact';
+    return modeOf(this.el);
   }
 
   private dialogEnv(): DialogEnv {
@@ -528,6 +555,8 @@ class SheetChrome {
     return r === 'ok';
   }
 
+  relayout(): void { this.bar?.relayout(); }
+
   flash(msg: string): void {
     if (this.status) this.status.flash(msg);
     else if (msg) showToast(this.layer, msg);
@@ -666,7 +695,7 @@ export function setupChrome(el: UniversalSheetElement, topbarEl: HTMLElement, bo
   chromes.get(el)?.destroy();
   const c = new SheetChrome(el, topbarEl, bottombarEl, opts);
   chromes.set(el, c);
-  return { sync: () => c.sync(), setNotice: (n) => c.setNotice(n) };
+  return { sync: () => c.sync(), relayout: () => c.relayout(), setNotice: (n) => c.setNotice(n) };
 }
 
 /** Desmonta as barras (topbar e bottombar saíram, ou o elemento saiu do documento). */

@@ -4,7 +4,7 @@
 // contexto da forma. Só DECLARA sobre a API pública do <universal-write>; comando cuja
 // API não existe fica oculto (supports).
 import type { UiLang } from '@universal-office/ui';
-import { symbol, colorGrid, themePaletteColors, STANDARD_COLORS, tileGrid, promptDialog, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type MenuEntry, type MenuItem } from '@universal-office/ui';
+import { applyField, symbol, colorGrid, themePaletteColors, STANDARD_COLORS, tileGrid, promptDialog, type BarContext, type BarGroup, type BarItem, type Command, type CommandRegistry, type GalleryItem, type MenuEntry, type MenuItem } from '@universal-office/ui';
 import type { DmlColor, PicWrapKind } from './write-types.js';
 import { kitOf } from './chrome-kit.js';
 import type { UniversalWriteElement, ShapeState } from './universal-write.js';
@@ -438,9 +438,8 @@ const measureWidget = (env: WidgetEnv, which: 'height' | 'width'): BarItem => ({
     const ptOf = (v: string): number | undefined => { const n = parseFloat(v.replace(',', '.').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? (n / 2.54) * 72 : undefined; };
     const cur = (): number => { const s = env.ed.selectedShape(); return s ? (which === 'height' ? s.heightPt : s.widthPt) : 0; };
     const set = (v: number): void => { env.ed.setShapeSize(which === 'height' ? { heightPt: Math.max(0.1, v) } : { widthPt: Math.max(0.1, v) }); ctx.after(); };
-    const apply = (): void => { const v = ptOf(input.value); if (v !== undefined) set(v); };
-    input.addEventListener('change', apply);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    const apply = (): void => { const v = ptOf(input.value); if (v !== undefined) set(v); else ctx.after(); };
+    applyField(input, apply);
     const up = document.createElement('button'), dn = document.createElement('button');
     for (const [b, d, sy] of [[up, 1, 'keyboard_arrow_up'], [dn, -1, 'keyboard_arrow_down']] as const) {
       b.type = 'button';
@@ -451,6 +450,7 @@ const measureWidget = (env: WidgetEnv, which: 'height' | 'width'): BarItem => ({
       b.addEventListener('click', () => set(cur() + d * (72 / 25.4)));
     }
     const arrows = document.createElement('span');
+    arrows.className = 'uo-num-arrows';
     arrows.style.cssText = 'display:inline-flex;flex-direction:column';
     arrows.append(up, dn);
     wrap.append(ic, input, arrows);

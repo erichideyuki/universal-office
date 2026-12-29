@@ -92,6 +92,7 @@ const helpers = () => {
       el.setAttribute('fonts', '/fonts');
       if (o.topbar) el.setAttribute('topbar', '');
       if (o.toolbar) el.setAttribute('toolbar', o.toolbar);
+      el.setAttribute('ribbon-engine', 'dom'); // the buttons of the ribbon are read and pressed as DOM (the painted one: shared/ui/tools/ribbon-lab)
       el.style.cssText = 'display:block;width:1000px;height:800px';
       const ready = new Promise((r) => el.addEventListener('uw-ready', r, { once: true }));
       document.body.appendChild(el);

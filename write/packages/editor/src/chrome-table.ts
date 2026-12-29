@@ -2,7 +2,7 @@
 // Inserir > Tabela, a guia contextual "Layout da Tabela", Formatar > Tabela e
 // o menu de contexto dentro de uma tabela. Só DECLARA sobre a API pública do
 // <universal-write>; comando cuja API não existe fica oculto (supports).
-import { pickLabels, symbol, colorGrid, themePaletteColors, parseThemePick, STANDARD_COLORS, type BarContext, type BarItem, type BarGroup, type Command, type CommandRegistry, type MenuEntry, type MenuItem, type RibbonCell } from '@universal-office/ui';
+import { applyField, pickLabels, symbol, colorGrid, themePaletteColors, parseThemePick, STANDARD_COLORS, type BarContext, type BarItem, type BarGroup, type Command, type CommandRegistry, type MenuEntry, type MenuItem, type RibbonCell } from '@universal-office/ui';
 import type { UniversalWriteElement } from './universal-write.js';
 import type { WriteApp } from './chrome-app.js';
 import type { ChromeCtl } from './chrome-commands.js';
@@ -95,7 +95,7 @@ export function registerTableCommands(reg: CommandRegistry, ed: UniversalWriteEl
       run: () => { if (!ed.updateFields()) ctl.flash(pickLabels(app.lang, L('No fields to update', 'Nenhum campo para atualizar', 'No hay campos para actualizar'))); } },
     // ── Design da Tabela: Opções de Estilo ──
     ...LOOK.map(([id, key, en, pt, es]) => t({
-      id: `table:look:${id}`, label: L(en, pt, es), icon: 'check_box_outline_blank', supports: has('setTableStyleOptions'),
+      id: `table:look:${id}`, label: L(en, pt, es), supports: has('setTableStyleOptions'),
       run: () => ed.setTableStyleOptions({ [key]: !lookOn(tbl()?.look, key) }),
       isChecked: () => lookOn(tbl()?.look, key),
     })),
@@ -301,7 +301,7 @@ export function tableDesignGroups(env: WidgetEnv, ctx: BarContext): BarGroup[] {
     ] },
     { id: 'td-styles', label: L('Table Styles', 'Estilos de Tabela', 'Estilos de tabla'), icon: 'table_view', prio: 6, cells: [
       tableStyleGallery(env),
-      { split: 'table:shading', menu: () => tableShadingMenu(env, ctx), size: 'large' },
+      { split: 'table:shading', menu: () => tableShadingMenu(env, ctx), size: 'large', menuLabel: L('Colors', 'Cores', 'Colores') },
     ] },
     { id: 'td-borders', label: L('Borders', 'Bordas', 'Bordes'), icon: 'border_all', prio: 5, cells: [
       { rows: [
@@ -432,9 +432,8 @@ const measureWidget = (env: WidgetEnv, which: 'height' | 'width'): BarItem => ({
       else env.ed.setColumnWidth(Math.max(57, v));
       ctx.after();
     };
-    const apply = (): void => { const v = tw(input.value); if (v !== undefined) set(v); };
-    input.addEventListener('change', apply);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } });
+    const apply = (): void => { const v = tw(input.value); if (v !== undefined) set(v); else ctx.after(); };
+    applyField(input, apply);
     const step = (d: number): void => set(cur() + d * 57); // 0,1 cm
     const up = document.createElement('button'), dn = document.createElement('button');
     for (const [b, d, s] of [[up, 1, 'keyboard_arrow_up'], [dn, -1, 'keyboard_arrow_down']] as const) {
@@ -446,6 +445,7 @@ const measureWidget = (env: WidgetEnv, which: 'height' | 'width'): BarItem => ({
       b.addEventListener('click', () => step(d));
     }
     const arrows = document.createElement('span');
+    arrows.className = 'uo-num-arrows';
     arrows.style.cssText = 'display:inline-flex;flex-direction:column';
     arrows.append(up, dn);
     wrap.append(ic, input, arrows);

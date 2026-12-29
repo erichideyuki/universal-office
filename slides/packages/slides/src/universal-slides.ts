@@ -28,7 +28,7 @@ const PROMPTS = {
 };
 
 /** Atributos das barras (o resto é do viewer). */
-const CHROME_ATTRS = new Set(['topbar', 'bottombar', 'toolbar', 'hidden-commands']);
+const CHROME_ATTRS = new Set(['topbar', 'bottombar', 'toolbar', 'hidden-commands', 'ribbon-engine']);
 
 /** Formatação do texto da forma selecionada (estado dos botões da barra). */
 export interface TextFormatState {
@@ -96,12 +96,14 @@ export interface SlideAnimationInfo {
  * Interface embutida OPCIONAL, como a do <universal-write>: `topbar`
  * (barra compacta estilo Google Slides ou `toolbar="ribbon"` estilo
  * PowerPoint, painel de miniaturas, anotações), `bottombar` (barra de status),
- * `lang`, `theme`, `hidden-commands` e as contribuições dos plugins. Sem esses
+ * `lang`, `theme`, `hidden-commands`, `ribbon-look`/`ribbon-engine` (a ribbon desenhada pelo universal-ui: aparência e `dom` para a de DOM) e as contribuições dos plugins. Sem esses
  * atributos o elemento é só a área do slide, como antes.
  */
 export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   /** Editor inline da shape de texto (criado em `beginEditShape`). */
   private editor: HTMLDivElement | null = null;
+  /** põe a caixa de edição de texto sobre a forma, na escala de agora */
+  private placeEditor: (() => void) | null = null;
   private editingShape: { slide: number; shapeIdx: number } | null = null;
 
   /** Opção "incorporar fontes no arquivo" desta apresentação (lida do
@@ -462,11 +464,12 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   // ───────────────────────── atributos e ciclo de vida ─────────────────────────
 
   static override get observedAttributes(): string[] {
-    return [...super.observedAttributes, ...CHROME_ATTRS, 'theme'];
+    return [...super.observedAttributes, ...CHROME_ATTRS, 'ribbon-look', 'theme'];
   }
 
   override attributeChangedCallback(name: string, oldV: string | null, newV: string | null): void {
     if (name === 'theme') { this.applyColorScheme(); return; }
+    if (name === 'ribbon-look') { if (oldV !== newV) this.chromeRelayout?.(); return; }
     if (CHROME_ATTRS.has(name)) { if (this.isConnected) void this.updateChrome(); return; }
     super.attributeChangedCallback(name, oldV, newV);
     if (name === 'lang' && this.isConnected && this.chromeActive()) void this.updateChrome();
@@ -511,6 +514,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
   private chromeReq = 0;
   private chromeLoaded = false;
   private chromeSync: (() => void) | null = null;
+  private chromeRelayout: (() => void) | null = null;
 
   /** (Re)monta as barras conforme os atributos (carregadas sob demanda). */
   private async updateChrome(): Promise<void> {
@@ -523,13 +527,16 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     }
     const m = await import('./chrome.js');
     if (req !== this.chromeReq || !this.isConnected) return;
+    const ribbonEngine = await m.prepareSlidesRibbon(this);
+    if (req !== this.chromeReq || !this.isConnected) return;
     this.chromeLoaded = true;
     const lang = uiLang(this);
     const handle = m.setupChrome(this, {
       topbar: this.topbar, bottombar: this.bottombar, lang,
-      contributions: this.toolbarContributions(lang, m.barKit),
+      contributions: this.toolbarContributions(lang, m.barKit), ribbonEngine,
     });
     this.chromeSync = handle.sync;
+    this.chromeRelayout = handle.relayoutBar;
     this.chromeNotice = handle.setNotice;
     if (this.noticeState) handle.setNotice(this.noticeState.el, this.noticeState.tone);
   }
@@ -558,6 +565,7 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
       this.deskCss = '#3c3c3c';
       this.selected = null;
       this.chromeSync = null;
+      this.chromeRelayout = null;
       this.chromeNotice = null;
       this.zoomLevel = null;
     }
@@ -1470,6 +1478,8 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
 
   protected override paint(): void {
     super.paint();
+    // o slide pode ter sido ajustado a outra área (janela, uma linha de barras a mais): a caixa vai junto
+    if (this.editor) this.placeEditor?.();
     if (!this.interactive || this.auto || this.show) return;
     const slide = this.slideAt(this.index);
     const fit = this.fit();
@@ -1702,14 +1712,11 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
       .map((p) => p.runs.map((r) => r.text).join(''))
       .join('\n');
 
-    const left = fit.ox + sh.xfrm.x * fit.scale;
-    const top = fit.oy + sh.xfrm.y * fit.scale;
-    const w = sh.xfrm.cx * fit.scale;
-    const h = sh.xfrm.cy * fit.scale;
+    const box = sh.xfrm;
     // estimativa de tamanho de fonte = sz do primeiro run (default 18pt)
     const firstRun = paragraphs.find((p) => p.runs.length)?.runs[0];
     const pt = firstRun?.sz ?? paragraphs[0]?.endSz ?? (sh.phType === 'title' || sh.phType === 'ctrTitle' ? 40 : 18);
-    const px = pt * 12700 * fit.scale; // pt -> px (12700 EMU/pt, escala EMU->px)
+    const fontPx = (scale: number): number => pt * 12700 * scale; // pt -> px (12700 EMU/pt, escala EMU->px)
     const color = firstRun?.color ?? '#000000';
     const font = firstRun?.font ?? 'Calibri';
     const align = paragraphs[0]?.align;
@@ -1722,11 +1729,20 @@ export class UniversalSlidesElement extends UniversalSlidesViewerElement {
     else if (paragraphs.some((p) => p.rtl)) div.dir = 'auto';
     div.textContent = initialText;
     div.style.cssText =
-      `position:absolute;left:${left}px;top:${top}px;width:${w}px;min-height:${h}px;` +
-      `padding:4px;border:2px dashed #ff7043;outline:none;background:rgba(255,255,255,.92);` +
-      `color:${color};font:${firstRun?.italic ? 'italic ' : ''}${firstRun?.bold ? '700 ' : ''}${px}px ${this.fontStackFor(font, !!firstRun?.bold, !!firstRun?.italic)};` +
+      `position:absolute;padding:4px;border:2px dashed #ff7043;outline:none;background:rgba(255,255,255,.92);` +
+      `color:${color};font:${firstRun?.italic ? 'italic ' : ''}${firstRun?.bold ? '700 ' : ''}${fontPx(fit.scale)}px ${this.fontStackFor(font, !!firstRun?.bold, !!firstRun?.italic)};` +
       `text-align:${align === 'ctr' ? 'center' : align === 'r' ? 'right' : 'left'};` +
       `white-space:pre-wrap;z-index:5;box-sizing:border-box;`;
+    this.placeEditor = () => {
+      const now = this.fit();
+      if (!now) return;
+      div.style.left = `${now.ox + box.x * now.scale}px`;
+      div.style.top = `${now.oy + box.y * now.scale}px`;
+      div.style.width = `${box.cx * now.scale}px`;
+      div.style.minHeight = `${box.cy * now.scale}px`;
+      div.style.fontSize = `${fontPx(now.scale)}px`;
+    };
+    this.placeEditor();
     this.wrap.appendChild(div);
     this.editor = div;
     div.focus();

@@ -10,6 +10,8 @@ import { ICONS } from './chrome-icons.js';
 
 /** Ícone: o comum (shared/ui) pelo nome, ou o SVG cru dos que só o Slides usa. */
 export const ic = (name: string): string => ICONS[name] ?? name;
+/** Dois slides, um atrás do outro (desenho nosso): o do conjunto é igual ao de "Novo slide", e nas barras de ferramentas não há texto ao lado. */
+const DUPLICATE = '<path d="M240-200V-600H840V-200ZM320-280H760V-520H320ZM120-360V-760H720V-680H200V-360Z"/>';
 
 export type ViewMode = 'normal' | 'sorter' | 'reading';
 
@@ -124,7 +126,7 @@ export function registerSlidesCommands(reg: CommandRegistry, el: UniversalSlides
 
     // ── Slides ──
     { id: 'slide:new', label: L('New slide', 'Novo slide', 'Nueva diapositiva'), icon: ic('add_to_photos'), shortcut: 'Ctrl+M', supports: has('addSlide'), isEnabled: notPlaying, run: () => el.addSlide() },
-    { id: 'slide:duplicate', label: L('Duplicate slide', 'Duplicar slide', 'Duplicar diapositiva'), icon: ic('library_add'), supports: has('duplicateSlide'), isEnabled: () => deck() && notPlaying(), run: () => el.duplicateSlide() },
+    { id: 'slide:duplicate', label: L('Duplicate slide', 'Duplicar slide', 'Duplicar diapositiva'), icon: DUPLICATE, supports: has('duplicateSlide'), isEnabled: () => deck() && notPlaying(), run: () => el.duplicateSlide() },
     { id: 'slide:delete', label: L('Delete slide', 'Excluir slide', 'Eliminar diapositiva'), icon: 'delete', supports: has('deleteSlide'), isEnabled: () => deck() && notPlaying(), run: () => el.deleteSlide() },
     { id: 'slide:hide', label: L('Hide slide', 'Ocultar slide', 'Ocultar diapositiva'), icon: 'visibility_off', supports: has('setSlideHidden'), isEnabled: deck, isChecked: () => el.isSlideHidden(), run: () => el.setSlideHidden(!el.isSlideHidden()) },
     { id: 'slide:up', label: L('Move slide up', 'Mover slide para cima', 'Subir diapositiva'), icon: ic('arrow_upward'), supports: has('moveSlide'), isEnabled: () => el.getSlideIndex() > 0, run: () => el.moveSlide(el.getSlideIndex(), el.getSlideIndex() - 1) },
@@ -167,7 +169,8 @@ export function registerSlidesCommands(reg: CommandRegistry, el: UniversalSlides
     // ── Transições ──
     { id: 'transition:preview', label: L('Preview transition', 'Visualizar transição', 'Vista previa de la transición'), icon: ic('preview'), supports: has('previewSlide'), isEnabled: () => deck() && notPlaying(), run: () => el.previewSlide('transition') },
     { id: 'transition:applyAll', label: L('Apply to all slides', 'Aplicar a todos os slides', 'Aplicar a todas las diapositivas'), icon: 'done_all', supports: has('setSlideTransition'), isEnabled: deck, run: () => el.setSlideTransition(tr(), 'all') },
-    { id: 'transition:onClick', label: L('On mouse click', 'Ao clicar com o mouse', 'Al hacer clic con el mouse'), icon: 'check', supports: has('setSlideTransition'), isEnabled: deck, isChecked: () => tr()?.advanceOnClick !== false, run: () => setTr({ advanceOnClick: tr()?.advanceOnClick === false }) },
+    // sem ícone: marcado ou não, é o texto que diz o que é
+    { id: 'transition:onClick', label: L('On mouse click', 'Ao clicar com o mouse', 'Al hacer clic con el mouse'), supports: has('setSlideTransition'), isEnabled: deck, isChecked: () => tr()?.advanceOnClick !== false, run: () => setTr({ advanceOnClick: tr()?.advanceOnClick === false }) },
     { id: 'transition:after', label: L('After…', 'Após…', 'Después de…'), icon: ic('timer'), supports: has('setSlideTransition'), isEnabled: deck, isChecked: () => tr()?.advanceAfterMs !== undefined, run: () => ctl.advanceDialog() },
     ...TRANSITION_TYPES.map((t): Command => ({
       id: `transition:${t}`, label: TRANSITION_LABELS[t]!, icon: t === 'none' ? ic('block') : ic('transition_fade'),
