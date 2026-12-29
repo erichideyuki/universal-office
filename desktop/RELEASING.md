@@ -312,7 +312,8 @@ need it, electron-builder fetches `build.electronVersion` itself.)
   with `--ozone-platform=headless`.
 - **Licenses**: `build/gen-licenses.mjs` (predist) collects the notices of
   everything the app bundles into `resources/licenses/` with an index,
-  `THIRD-PARTY-NOTICES.txt` (opened by "Third-party licenses" in the welcome
+  `THIRD-PARTY-NOTICES.txt` (it starts with the app's own license, MPL-2.0, and where its
+  source code is, as the MPL asks of a binary; opened by "Third-party licenses" in the welcome
   windows; also in the About panel credits): Hunspell and the emscripten
   runtime, the pt-BR/en-US/es dictionaries, the hyphenation patterns,
   Liberation/Carlito/Caladea, Poppins, Amatic SC and Material Symbols (these
@@ -322,6 +323,6 @@ need it, electron-builder fetches `build.electronVersion` itself.)
   notice fails the build.
 - **Headless Linux testing**: under `--ozone-platform=headless` a window WITH a
   native frame crashes Chromium; all the app's windows are frameless, so the
-  smoke tests run headless. The NSIS license page is the root `LICENSE` (MIT), copied to
-  `build/mit-license.txt` — not `license.txt`, which the AppImage/dmg targets
+  smoke tests run headless. The NSIS license page is the root `LICENSE` (MPL-2.0), copied to
+  `build/app-license.txt` — not `license.txt`, which the AppImage/dmg targets
   would show as an EULA.

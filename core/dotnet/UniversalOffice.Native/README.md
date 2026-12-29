@@ -28,4 +28,8 @@ licences and FONTLOGs in `licenses/rust/texts/symbol-fonts/`.
 that runs as WebAssembly in the npm web components and converter and in the desktop app (Electron): with the same
 fonts, a document gives the same pages and the same exports on the server as in the editors.
 
-License: MIT, and SIL OFL 1.1 for the five fonts (`MIT AND OFL-1.1`).
+## License
+
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/), and SIL OFL 1.1 for the five fonts (`MPL-2.0 AND OFL-1.1`).
+The library is built from the source at <https://github.com/erichideyuki/universal-office> (`core/`), tag `v` + the
+package's version.

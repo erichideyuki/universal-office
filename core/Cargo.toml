@@ -10,7 +10,7 @@ exclude = ["vendor/regress"]
 version = "0.10.0-dev"
 edition = "2024"
 rust-version = "1.97"
-license = "MIT"
+license = "MPL-2.0"
 repository = "https://github.com/erichideyuki/universal-office"
 publish = false
 

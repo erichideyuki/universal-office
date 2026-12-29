@@ -141,5 +141,10 @@ The .NET port is the `UniversalOffice.Converter` NuGet package.
 
 ## License
 
-MIT. The engine modules carry the notices of the Rust crates compiled into them in
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/) (`LICENSE`). The minified code and the WebAssembly modules are built from the source at
+[github.com/erichideyuki/universal-office](https://github.com/erichideyuki/universal-office),
+tag `v` + the package's version. Using the package does not change the license of
+your application; changed files of Universal Office stay under the MPL-2.0.
+
+The engine modules carry the notices of the Rust crates compiled into them in
 `licenses/uo-converter-wasm/`.

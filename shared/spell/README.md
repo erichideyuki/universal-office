@@ -175,7 +175,7 @@ modules generated from `src/`:
 
 | package | folder (package.json + README) | published module (`index.js`) | license |
 |---|---|---|---|
-| `@universal-office/spellcheck` | `packages/spellcheck` | `src/hunspell/wasm.ts` → `{ glue, wasmBase64 }` | MPL-1.1 AND MIT |
+| `@universal-office/spellcheck` | `packages/spellcheck` | `src/hunspell/wasm.ts` → `{ glue, wasmBase64 }` | MPL-1.1 AND MIT AND MPL-2.0 (the Worker is ours) |
 | `@universal-office/dictionary-pt-br` | `packages/dictionary-pt-br` | `src/dicts/pt-BR.ts` → `{ aff, dic }` | MPL-1.1 |
 | `@universal-office/dictionary-en-us` | `packages/dictionary-en-us` | `src/dicts/en-US.ts` → `{ aff, dic }` | SCOWL (`licenses/README_en_US.txt`) |
 | `@universal-office/dictionary-es` | `packages/dictionary-es` | `src/dicts/es.ts` → `{ aff, dic }` | GPL-3.0-or-later OR LGPL-3.0-or-later OR MPL-1.1+ |

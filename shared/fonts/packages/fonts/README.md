@@ -126,8 +126,8 @@ and use `fonts="/vendor/universal-office/fonts"`. The
 
 ## License
 
-The fonts are not MIT-licensed: Liberation, Carlito, the symbol fonts and the
-Noto families are under the **SIL Open Font License 1.1** and Caladea under the
+The fonts are not under the MPL-2.0 of Universal Office: Liberation, Carlito, the
+symbol fonts and the Noto families are under the **SIL Open Font License 1.1** and Caladea under the
 **Apache License 2.0**, as
 stated in the `LICENSE-*.txt` files next to them (keep those files with any
 copy of the fonts).

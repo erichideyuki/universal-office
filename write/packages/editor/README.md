@@ -1477,7 +1477,16 @@ double-click the top or bottom margin to edit the header or footer.
 
 ## License
 
-MIT. The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/) (`LICENSE`). The minified code and the WebAssembly modules are built from the source at
+[github.com/erichideyuki/universal-office](https://github.com/erichideyuki/universal-office),
+tag `v` + the package's version. Using the package does not change the license of
+your application; changed files of Universal Office stay under the MPL-2.0.
+
+The painted ribbon (`chunks/uui-web.wasm` and its JavaScript) is [universal-ui](https://github.com/erichideyuki/universal-ui), also
+MPL-2.0: `licenses/universal-ui/` has its license, the notices of the third-party code in it and, in `vendor.json`, the commit it was
+built from.
+
+The fonts (`@universal-office/fonts`) are under the SIL OFL 1.1
 and the Apache License 2.0; the spell checking packages carry their own
 licenses (MPL 1.1 for Hunspell and the pt-BR dictionary, the SCOWL license for
 en-US, GPL 3+ / LGPL 3+ / MPL 1.1+ at your choice for Spanish).

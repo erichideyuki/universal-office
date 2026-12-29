@@ -2,7 +2,7 @@
 # core/tools/hyphen/gen_word_patterns.mjs (patgen.mjs) from the break points Microsoft Word 365 (16.0) uses, measured
 # by write/tools/hyphen-lab (proofing tools MSHY7ES) on 178120 words of public word lists: es RLA-ES forms (shared/spell/src/dicts/es.ts).
 # The patterns reproduce Word's points of every one of those words. Input: core/tools/hyphen/word-points/es.txt.gz
-# (sha256 of the uncompressed text 6c9bad97da4f0d3e04986912dbc34834774aaee046cd4512b3bf1299fde8beb3). Licence: MIT (measured break points; the word lists are credited in the notices).
+# (sha256 of the uncompressed text 6c9bad97da4f0d3e04986912dbc34834774aaee046cd4512b3bf1299fde8beb3). Licence: MPL-2.0 (measured break points; the word lists are credited in the notices).
 # Notices: data/hyphen/THIRD-PARTY-NOTICES.md.
 id es-word
 left 2

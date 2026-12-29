@@ -10,7 +10,8 @@
     "../../src/hunspell/COPYING.MPL",
     "../../src/hunspell/COPYING",
     "../../src/hunspell/COPYING.LESSER",
-    "../../src/hunspell/LICENSE-emscripten.txt"
+    "../../src/hunspell/LICENSE-emscripten.txt",
+    "../../../../LICENSE"
   ],
   "publish": {
     "description": "Universal Office — the spell checking engine (Hunspell 1.7.2 compiled to WebAssembly) for <universal-write>. Optional: install it with the dictionaries you need.",
@@ -21,6 +22,6 @@
       "wasm",
       "universal-office"
     ],
-    "license": "MPL-1.1 AND MIT"
+    "license": "MPL-1.1 AND MIT AND MPL-2.0"
   }
 }

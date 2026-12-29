@@ -4,7 +4,8 @@ description = "JavaScript numerics of the UniversalOffice Rust core: Math.* as V
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license = "MIT AND BSD-3-Clause"
+# ours, ARM optimized-routines under its MIT option (LICENSE-optimized-routines), V8 and fdlibm (LICENSE-V8)
+license = "MPL-2.0 AND MIT AND BSD-3-Clause"
 repository.workspace = true
 publish.workspace = true
 

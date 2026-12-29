@@ -468,9 +468,9 @@ export function aboutDialog(env: DialogEnv): void {
   b.textContent = 'Universal Sheet';
   const p = document.createElement('p');
   p.textContent = tx(env, {
-    en: 'An .xlsx editor with a canvas grid faithful to Microsoft Excel. Part of Universal Office — MIT License.',
-    pt: 'Editor de .xlsx com a grade em canvas fiel ao Microsoft Excel. Parte do Universal Office — Licença MIT.',
-    es: 'Editor de .xlsx con una cuadrícula en canvas fiel a Microsoft Excel. Parte de Universal Office — Licencia MIT.',
+    en: 'An .xlsx editor with a canvas grid faithful to Microsoft Excel. Part of Universal Office — MPL-2.0 License.',
+    pt: 'Editor de .xlsx com a grade em canvas fiel ao Microsoft Excel. Parte do Universal Office — Licença MPL-2.0.',
+    es: 'Editor de .xlsx con una cuadrícula en canvas fiel a Microsoft Excel. Parte de Universal Office — Licencia MPL-2.0.',
   });
   box.append(b, p);
   openDialog({ title: { en: 'About', pt: 'Sobre', es: 'Acerca de' }, body: box, layer: env.layer, lang: env.lang, width: 400 });

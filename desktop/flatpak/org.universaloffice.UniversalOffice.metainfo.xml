@@ -7,7 +7,7 @@
 <component type="desktop-application">
   <id>org.universaloffice.UniversalOffice</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>MPL-2.0</project_license>
   <name>Universal Office (Beta)</name>
   <summary>Word, Excel and PowerPoint files with faithful rendering</summary>
   <summary xml:lang="pt-BR">Documentos do Word, planilhas do Excel e apresentações do PowerPoint com renderização fiel</summary>

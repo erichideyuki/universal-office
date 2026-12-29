@@ -34,9 +34,11 @@
  *     `write/packages/compare/src/engine.ts` (pacotes compare e write); `shipCompareWasm`, UO_COMPARE_WASM;
  *   - index.d.ts (e um .d.ts por entrada extra): tipos num arquivo só (os dos
  *     pacotes internos embutidos);
+ *   - chunks/uui-web.wasm: a ribbon do universal-ui (MPL-2.0), versionada em shared/ui/src/vendor (tools/uui/update.mjs), com a
+ *     licença e os avisos dela em licenses/universal-ui/ (shipUiWasm);
  *   - licenses/<pacote>/: os textos de licença de terceiros que os pacotes
  *     internos EMBUTIDOS no bundle declaram em `licenseFiles` no package.json;
- *   - package.json publicável + README.md + LICENSE (MIT). As únicas
+ *   - package.json publicável + README.md + LICENSE (MPL-2.0). As únicas
  *     `dependencies` são os pacotes de DADOS deste repositório listados em
  *     `dependencies` abaixo (as fontes), sempre com a versão EXATA (sem ^).
  *
@@ -689,6 +691,28 @@ export function shipCompareWasm(id, dist) {
 
 async function buildProduct(id) {
   const { project, entries = {} } = PRODUCTS[id];
+/**
+ * The ribbon of universal-ui (MPL-2.0, tools/uui/update.mjs): `chunks/uui-web.wasm`, next to the chunk of its `index.js`, with its
+ * licence, the notices of what is in it and where its source is (`licenses/universal-ui/`). It is versioned, so it is never missing;
+ * one built with changes that no commit has cannot be released (UO_REQUIRE_ENGINE_WASM=1): nobody could find its source.
+ */
+export function shipUiWasm(id, dist, from = p(UI_VENDOR)) {
+  let build;
+  try { build = readUiBuild(from); } catch (e) { throw new Error(`build-pkg: ${id}/chunks/${UI_MODULE}: ${e.message}`); }
+  if (build.vendor.dirty) {
+    const msg = `${UI_MODULE} was built with changes that no commit of universal-ui has (${path.relative(ROOT, from)}/vendor.json)`;
+    if (process.env.UO_REQUIRE_ENGINE_WASM === '1') throw new Error(`build-pkg: ${msg}; ${id} cannot go out with it`);
+    console.warn(`build-pkg: WARNING: ${msg}`);
+  }
+  mkdirSync(path.join(dist, 'chunks'), { recursive: true });
+  writeFileSync(path.join(dist, 'chunks', UI_MODULE), build.files.get(UI_MODULE));
+  const to = path.join(dist, 'licenses', 'universal-ui');
+  mkdirSync(to, { recursive: true });
+  for (const f of UI_NOTICES) writeFileSync(path.join(to, f), build.files.get(f));
+  console.log(`build-pkg: ${id}/chunks/${UI_MODULE} (${(build.files.get(UI_MODULE).length / 1024).toFixed(0)} KB)`);
+  return true;
+}
+
   const { pkgDir, src, publish, dist } = prepare(id);
   const esbuild = toolsRequire(project)('esbuild');
 
@@ -772,7 +796,7 @@ async function buildProduct(id) {
     dependencies: dependenciesOf(id),
     ...optionalPeersOf(id),
   });
-  // a licença do projeto (MIT) vai junto: o texto precisa acompanhar as cópias
+  // a licença do projeto (MPL-2.0) vai junto: o texto precisa acompanhar as cópias
   copyFileSync(p('LICENSE'), path.join(dist, 'LICENSE'));
   console.log(`build-pkg: ${src.name}@${src.version} → ${path.relative(ROOT, dist)}`);
 }
@@ -996,6 +1020,24 @@ async function buildLibrary(id) {
 async function build(id) {
   const kind = PRODUCTS[id].kind;
   if (kind === 'fonts') return buildFonts(id);
+/**
+ * MPL-2.0 §3.2: a package that carries our code minified or compiled tells who receives it that the code is under the MPL and where
+ * its source is. The licence comes from the manifest (the data packages have no code of ours, but for the spellcheck Worker); the
+ * README must name it, the repository and the tag of the version, and the text goes along (LICENSE, or licenses/LICENSE among third-party ones).
+ */
+export function assertSourceNotice(id, dist) {
+  const manifest = readJson(path.join(dist, 'package.json'));
+  if (!/\bMPL-2\.0\b/.test(manifest.license ?? '')) return false;
+  const readme = existsSync(path.join(dist, 'README.md')) ? readFileSync(path.join(dist, 'README.md'), 'utf8') : '';
+  const section = /^## License\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(readme)?.[1] ?? '';
+  const missing = ['MPL-2.0', PROJECT.repository, 'tag `v`'].filter((s) => !section.replace(/\s+/g, ' ').includes(s));
+  if (missing.length) throw new Error(`build-pkg: ${id}: the License section of README.md does not name ${missing.join(' nor ')} (MPL-2.0 §3.2: where the source is)`);
+  if (!manifest.repository?.url?.includes(PROJECT.repository)) throw new Error(`build-pkg: ${id}: package.json without the repository`);
+  const text = ['LICENSE', 'licenses/LICENSE'].map((f) => path.join(dist, f)).find((f) => existsSync(f));
+  if (!text || !readFileSync(text, 'utf8').startsWith('Mozilla Public License Version 2.0')) throw new Error(`build-pkg: ${id} without the text of the MPL-2.0 (LICENSE)`);
+  return true;
+}
+
   if (kind === 'fonts-cjk') return buildFontsCjk(id);
   if (kind === 'data') return buildData(id);
   if (kind === 'library') return buildLibrary(id);

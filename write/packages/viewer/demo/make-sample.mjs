@@ -1,6 +1,10 @@
 // Gera demo/amostra-indice-comentarios.docx — documento sintético (sem fontes
 // embutidas) com títulos em 2 níveis e comentários, para a demo do viewer.
 // Uso: node demo/make-sample.mjs
+//
+// The .docx is a frozen input of the parity captures (core/crates/uo-opc/tests/parity/opc.cap pins its digest, those of
+// uo-docx the parts; they were taken from the removed TS and C# engines), so it is not regenerated for a change of text. Its comment of
+// 2026-10-16 says "licença MIT", true on that date; the project is MPL-2.0 since 2026-12-29.
 import { zipSync, strToU8 } from 'fflate';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

@@ -84,7 +84,7 @@ any.
 
 ## License
 
-The fonts are not MIT-licensed: they are under the **SIL Open Font License
+The fonts are not under the MPL-2.0 of Universal Office: they are under the **SIL Open Font License
 1.1**, as stated in the `LICENSE-<file>.txt` file of each family (keep those
 files with any copy of the fonts). The slices keep the fonts' names and their
 licence records.

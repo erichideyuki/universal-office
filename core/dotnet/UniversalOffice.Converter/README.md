@@ -41,4 +41,6 @@ XLSX → PDF takes `XlsxPdfOptions`. Outputs change where the old copies differe
 
 ## License
 
-MIT. PdfPig is Apache-2.0 (a NuGet dependency).
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/). The assembly is built from the source at
+<https://github.com/erichideyuki/universal-office>, tag `v` + the package's version.
+PdfPig is Apache-2.0 (a NuGet dependency).

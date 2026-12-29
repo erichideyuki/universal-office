@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Document, spreadsheet and presentation editors that open, render and save
   .docx, .xlsx and .pptx the way Microsoft Office does</strong> — as web components,
-  as a desktop app and as a .NET library. MIT licensed.
+  as a desktop app and as a .NET library. MPL-2.0 licensed.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
   <a href="https://github.com/erichideyuki/universal-office/releases"><img src="https://img.shields.io/github/v/release/erichideyuki/universal-office?include_prereleases&amp;label=desktop%20app" alt="Desktop app release" /></a>
   <a href="https://www.npmjs.com/package/@universal-office/write"><img src="https://img.shields.io/npm/v/@universal-office/write?label=npm" alt="npm" /></a>
   <a href="https://www.nuget.org/packages/UniversalOffice.Docx"><img src="https://img.shields.io/nuget/v/UniversalOffice.Docx?label=NuGet" alt="NuGet" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-blue" alt="License: MPL-2.0" /></a>
   <a href="https://universaloffice.org/"><img src="https://img.shields.io/badge/docs-universaloffice.org-0a7cff" alt="Documentation" /></a>
   <a href="https://github.com/sponsors/erichideyuki"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?logo=githubsponsors&amp;logoColor=white" alt="Sponsor" /></a>
 </p>
@@ -247,13 +247,27 @@ NuGet: [docs/publishing.md](docs/publishing.md). What changed in each version:
 
 ## Support the project
 
-Universal Office is free and MIT licensed. If it saves you time or powers your
+Universal Office is free and open source (MPL-2.0). If it saves you time or powers your
 product, please consider
 [sponsoring its development on GitHub Sponsors](https://github.com/sponsors/erichideyuki) ❤
 
 ## License
 
-[MIT](LICENSE) © Eric Kono. Third-party data keeps its own license, shipped
+[MPL-2.0](LICENSE) © Eric Kono. You can use Universal Office in any product,
+closed source included; the files of Universal Office that you change and
+distribute stay under the MPL-2.0. The npm and NuGet packages and the desktop app
+are built from this repository: the source of a version is its tag, `v<version>`.
+Versions up to 0.12.0 were published under the MIT License, and what was obtained
+under it stays under it.
+
+> This Source Code Form is subject to the terms of the Mozilla Public License,
+> v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain
+> one at https://mozilla.org/MPL/2.0/.
+
+This notice is for every file of the repository that has none of its own, except
+third-party code and data, which keep their licenses and notices.
+
+Third-party data keeps its own license, shipped
 inside each package: the fonts (SIL OFL 1.1 and Apache 2.0), Hunspell (MPL
 1.1) and the dictionaries (MPL 1.1, the SCOWL license and, for Spanish, GPL 3+ /
 LGPL 3+ / MPL 1.1+ at your choice).

@@ -1238,8 +1238,8 @@ app.setAboutPanelOptions({
   applicationName: SUITE_NAME,
   applicationVersion: DISPLAY_VERSION,
   version: '',
-  copyright: 'Copyright © 2026 Eric Kono — MIT License',
-  credits: 'Third-party notices: resources/licenses/THIRD-PARTY-NOTICES.txt',
+  copyright: 'Copyright © 2026 Eric Kono — Mozilla Public License 2.0',
+  credits: `Source code: https://github.com/erichideyuki/universal-office (v${PKG.version})\nThird-party notices: resources/licenses/THIRD-PARTY-NOTICES.txt`,
   website: PKG.homepage,
 });
 

@@ -111,4 +111,9 @@ texts are next to it). The binary comes unmodified from the npm package
 the Hunspell source code is at https://github.com/hunspell/hunspell (tag
 `v1.7.2`) and the WebAssembly build in the hunspell-wasm repository. The
 emscripten runtime inside the glue is MIT (or UIUC/NCSA), used under the MIT
-license (`licenses/LICENSE-emscripten.txt`). Hence `"license": "MPL-1.1 AND MIT"`.
+license (`licenses/LICENSE-emscripten.txt`).
+
+The Worker (`worker.js`) is Universal Office's own code, under the
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/) (`licenses/LICENSE`), built from the
+source at [github.com/erichideyuki/universal-office](https://github.com/erichideyuki/universal-office),
+tag `v` + the package's version. Hence `"license": "MPL-1.1 AND MIT AND MPL-2.0"`.

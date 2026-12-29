@@ -11,7 +11,7 @@
     <Version>0.12.0</Version>
     <Authors>Eric Kono</Authors>
     <Copyright>Copyright (c) 2026 Eric Kono</Copyright>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageProjectUrl>https://universaloffice.org/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/erichideyuki/universal-office</RepositoryUrl>

@@ -1,5 +1,5 @@
 # Thai words, for the places where a line of Thai may break (src/thai.rs). Everyday vocabulary written for this repository
-# (MIT, like the rest of it): no list of another dictionary, neither Microsoft's nor ICU's, was copied. Compounds that are read as one
+# (MPL-2.0, like the rest of it): no list of another dictionary, neither Microsoft's nor ICU's, was copied. Compounds that are read as one
 # word are words here (ภาษาไทย, โรงเรียน, ช่องว่าง, ห้องสมุด), and two words side by side are not (ประเทศไทย, วันศุกร์, ส่วนบุคคล), as in PowerPoint. After a change: node js/gen-thai.mjs
 กฎ กฎระเบียบ กฎหมาย กด กติกา กบ กรกฎาคม กรณี กรม กรรมการ กรอก กรอง กรอบ กระจก กระจาย กระดาษ กระทรวง กระทำ กระบวนการ กระเป๋า กราฟ กรุง กรุงเทพ
 กรุงเทพมหานคร กรุงเทพฯ กรุณา กรุ๊ป กลม กลับ กลัว กลาง กลางคืน กลางวัน กลิ่น กลุ่ม กล่อง กล่าว กล้วย กล้อง กล้า กวาง กว่า กว้าง กษัตริย์ กัน

@@ -4,6 +4,23 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## Unreleased
+
+### License: MPL-2.0
+
+- Universal Office's own code goes from the MIT License to the **Mozilla Public License 2.0** (`LICENSE`), without the
+  "Incompatible With Secondary Licenses" notice: the web components, the converter, the Rust core, the .NET packages and the
+  desktop app. The packages can still be used in any product, closed source included; whoever distributes changed files of
+  Universal Office keeps those files under the MPL-2.0 and makes their source available.
+- What was published up to 0.12.0 (npm, NuGet, desktop app) stays under the MIT License for whoever has it.
+- Third-party code and data keep their licenses and notices: the fonts, Hunspell, the dictionaries, the hyph-utf8 patterns, the
+  Rust crates and the ports of fflate, V8 and optimized-routines. The compound expressions change in our part only:
+  `UniversalOffice.Native` is `MPL-2.0 AND OFL-1.1` and `@universal-office/spellcheck` is `MPL-1.1 AND MIT AND MPL-2.0` (its Worker
+  is ours; the MIT is the emscripten runtime's).
+- The NuGet packages carry the text of the MPL-2.0 (`licenses/LICENSE`), as the npm packages and the desktop app do.
+- Each package and the desktop app say where the source of their minified code and binaries is: this repository, at the tag of
+  the version.
+
 ## 0.12.0 — 2026-12-28
 
 All npm and NuGet packages ship as 0.12.0: documents laid out, drawn and calculated closer to Office. No public API was removed

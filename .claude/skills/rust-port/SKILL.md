@@ -33,7 +33,7 @@ maintainer to decide.
   listed in `CHANGELOG.md`. Parity is about results (layout, PDF, saved files), not about
   API shape.
 - **Dependencies**: crate vs own port is decided **case by case** in each module plan
-  (license MIT-compatible, maintenance, size in wasm, `no_std`/wasm support, and above all the
+  (license compatible with our MPL-2.0, maintenance, size in wasm, `no_std`/wasm support, and above all the
   effect on parity).
 - **Memory leaks are a measured gate**, not an opinion: see "Memory gate".
 - **Browser baseline: Safari 15 / iOS 15** (and current Chrome, Edge, Firefox). The wasm uses
@@ -234,4 +234,4 @@ there verbatim.
   the rounds between the port and the verifiers, and every piece of rework (what, why, who
   fixed it).
 - Repository rules still apply (`CLAUDE.md`): English in `.md`, no proprietary fonts in
-  fixtures, MIT license, `CHANGELOG.md`.
+  fixtures, MPL-2.0 license, `CHANGELOG.md`.

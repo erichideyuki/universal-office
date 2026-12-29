@@ -52,4 +52,5 @@ and `PptxHtml` are `PptxExport.ToMarkdown`/`ToHtml`. The full mapping is in the
 
 ## License
 
-MIT.
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/). The assembly is built from the source at
+<https://github.com/erichideyuki/universal-office>, tag `v` + the package's version.

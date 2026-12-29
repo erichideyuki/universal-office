@@ -4,7 +4,8 @@ description = "JavaScript text semantics over UTF-16 for the UniversalOffice Rus
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# ours, and the tables generated from the Unicode Character Database (core/licenses/texts/unicode)
+license = "MPL-2.0 AND Unicode-3.0"
 repository.workspace = true
 publish.workspace = true
 

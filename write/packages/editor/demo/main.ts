@@ -103,6 +103,15 @@ wn.addEventListener('uw-ready', async () => {
     await new Promise((r) => setTimeout(r, 150));
     if (fromOs) return;
   }
+  // data-sample: a página escolheu o documento, que abre editável
+  const own = wn.dataset['sample'];
+  if (own) {
+    const resp = await fetch(own).catch(() => null);
+    if (resp?.ok) {
+      await openDocument(wn, new Uint8Array(await resp.arrayBuffer()), own.split('/').pop()!, { motw: false });
+      return;
+    }
+  }
   // abre o catálogo de recursos por padrão; veio da REDE: equivale a ter
   // Mark-of-the-Web (abre no Modo Protegido, como no Word)
   try {

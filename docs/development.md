@@ -14,7 +14,7 @@ old name — do not use it in new code, packages or docs.
 Office suite with format compatibility and rendering faithful to
 Office: word processor (Write, .docx), spreadsheet (Sheet, .xlsx) and presentation
 (Slides, .pptx). Each editor exists as a **web component**, as a **desktop
-app** and, for servers, as a **.NET library**. MIT license (`LICENSE`).
+app** and, for servers, as a **.NET library**. MPL-2.0 license (`LICENSE`).
 
 Repository rules (proprietary fonts, "one place only" for each engine,
 packages, publishing): `CLAUDE.md`. History: `CHANGELOG.md`. npm and

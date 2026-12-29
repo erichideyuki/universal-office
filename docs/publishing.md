@@ -1,7 +1,10 @@
 # Publishing — npm and NuGet
 
-How a version of the UniversalOffice packages is released. Everything is MIT (see `LICENSE`);
-third-party data (fonts, Hunspell, dictionaries, hyphenation patterns)
+How a version of the UniversalOffice packages is released. Universal Office's own code is
+MPL-2.0 (see `LICENSE`; MIT up to 0.12.0). The packages carry minified code and binaries, so each one says where its source is
+(MPL-2.0 §3.2): the License section of its README names the repository and the tag `v<version>`, besides `repository` in the
+manifest (`RepositoryUrl` in the NuGet), and carries the text (`licenses/LICENSE` in the NuGet); `build:pkg` fails for an npm package that does not. The tag of a version must stay in the
+public repository. Third-party data (fonts, Hunspell, dictionaries, hyphenation patterns)
 carries its own license texts inside the package. What changed in each
 version goes in `CHANGELOG.md`.
 
@@ -125,7 +128,7 @@ publish a placeholder by hand and configure its Trusted Publisher (below); the w
 
 ```bash
 mkdir placeholder && cd placeholder
-echo '{ "name": "@universal-office/<new>", "version": "0.0.0", "description": "Placeholder: the real package is published from the Release workflow.", "license": "MIT" }' > package.json
+echo '{ "name": "@universal-office/<new>", "version": "0.0.0", "description": "Placeholder: the real package is published from the Release workflow.", "license": "MPL-2.0" }' > package.json
 npm publish --access public          # your login, 2FA
 # after the release: npm deprecate @universal-office/<new>@0.0.0 "placeholder"
 ```
@@ -246,7 +249,7 @@ the native library `uo-ffi` (`core/crates/uo-ffi`), one per runtime, carried by
 `UniversalOffice.Native` in `runtimes/<rid>/native/` (gate N1: a package of native files only,
 with the Rust notices in `licenses/rust/`; `.Docx`, `.Xlsx` and `.Pptx` depend on it). The library
 also has the open symbol-font stand-ins compiled in (Shearwater 1-3, Skein, Countersign from
-`shared/fonts/files`, uo-fonts feature `symbol-fonts`), so the Native package is `MIT AND OFL-1.1`
+`shared/fonts/files`, uo-fonts feature `symbol-fonts`), so the Native package is `MPL-2.0 AND OFL-1.1`
 (its csproj) and their licences and FONTLOGs travel in `licenses/rust/texts/symbol-fonts/`
 (generated with the Rust notices):
 
@@ -269,7 +272,7 @@ and a nuget.org account that owns (or is a member with publish permission of) th
 organization that owns the packages.
 
 1. Set `<Version>` in `core/dotnet/Directory.Build.props` (common metadata: author,
-   copyright, `PackageLicenseExpression` MIT — `MIT AND OFL-1.1` in the Native csproj, for the
+   copyright, `PackageLicenseExpression` MPL-2.0 — `MPL-2.0 AND OFL-1.1` in the Native csproj, for the
    fonts —, `PackageProjectUrl`, `RepositoryUrl`,
    `.snupkg` symbols, deterministic build; the README of each package comes from
    `core/dotnet/Directory.Build.targets`).
@@ -327,7 +330,7 @@ organization that owns the packages.
 
      (`dotnet nuget push` sends the `.snupkg` from the same folder automatically).
 5. nuget.org validation and indexing take a few minutes; check each package page
-   (README, MIT license, the dependencies, `runtimes/` in the Native package).
+   (README, MPL-2.0 license, the dependencies, `runtimes/` in the Native package).
 6. Prefix: ask nuget.org to reserve the `UniversalOffice.` prefix for the owning
    organization — packages with the prefix get the verified badge and nobody else can
    publish with it.

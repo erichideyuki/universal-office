@@ -61,4 +61,5 @@ full mapping is in the [changelog](https://github.com/erichideyuki/universal-off
 
 ## License
 
-MIT.
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/). The assembly is built from the source at
+<https://github.com/erichideyuki/universal-office>, tag `v` + the package's version.

@@ -66,7 +66,7 @@ export function moduleSource(name) {
 /**
  * Checks module `name` at `file` (throws): it compiles, has `needs` and not `never`, no test exports, and (instantiated with
  * imports that throw) reports the plain allocator (`uo_memory_live_bytes() === -1`, not the `count` feature). Returns its
- * sorted export names.
+ * sorted export names. The ribbon of universal-ui has checks of its own: the sums of its vendor.json, its licences, its ABI.
  */
 export function checkModule(name, file) {
   const m = MODULES[name];

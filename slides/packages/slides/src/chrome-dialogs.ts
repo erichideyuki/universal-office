@@ -323,8 +323,8 @@ export function aboutDialog(env: DialogEnv): void {
   const body = document.createElement('div');
   body.className = 'us-about';
   const p1 = document.createElement('p');
-  p1.textContent = tx(env.lang, L('Universal Slides — the <universal-slides> web component: a .pptx editor faithful to PowerPoint, part of Universal Office (MIT).',
-    'Universal Slides — o web component <universal-slides>: um editor de .pptx fiel ao PowerPoint, parte do Universal Office (MIT).', 'Universal Slides — el componente web <universal-slides>: un editor de .pptx fiel a PowerPoint, parte de Universal Office (MIT).'));
+  p1.textContent = tx(env.lang, L('Universal Slides — the <universal-slides> web component: a .pptx editor faithful to PowerPoint, part of Universal Office (MPL-2.0).',
+    'Universal Slides — o web component <universal-slides>: um editor de .pptx fiel ao PowerPoint, parte do Universal Office (MPL-2.0).', 'Universal Slides — el componente web <universal-slides>: un editor de .pptx fiel a PowerPoint, parte de Universal Office (MPL-2.0).'));
   const p2 = document.createElement('p');
   p2.textContent = tx(env.lang, L('Text is edited per shape; formatting applies to the whole text of the shape. Animations play as recorded in the file.',
     'O texto é editado por forma; a formatação vale para o texto inteiro da forma. As animações tocam como estão gravadas no arquivo.', 'El texto se edita por forma; el formato se aplica a todo el texto de la forma. Las animaciones se reproducen tal como están grabadas en el archivo.'));

@@ -2,7 +2,7 @@
 # core/tools/hyphen/gen_word_patterns.mjs (patgen.mjs) from the break points Microsoft Word 365 (16.0) uses, measured
 # by write/tools/hyphen-lab (proofing tools MSHY7GE) on 300000 words of public word lists: de_DE_frami forms (igerman98/frami, GPL-2.0 or GPL-3.0).
 # The patterns reproduce Word's points of every one of those words. Input: core/tools/hyphen/word-points/de.txt.gz
-# (sha256 of the uncompressed text 3acd5366dd1d26cc7b5d696fe7c5c27291e1c00a622a686008751891de0a432f). Licence: MIT (measured break points; the word lists are credited in the notices).
+# (sha256 of the uncompressed text 3acd5366dd1d26cc7b5d696fe7c5c27291e1c00a622a686008751891de0a432f). Licence: MPL-2.0 (measured break points; the word lists are credited in the notices).
 # Notices: data/hyphen/THIRD-PARTY-NOTICES.md.
 id de-word
 left 1

@@ -72,6 +72,8 @@ for (const [name, { digest, bundle }] of wanted) {
   if (have !== digest) { engineErrors.push(`${name}: its exports changed since ${bundle} was built (${have} ≠ ${digest}): rebuild the bundle (site/assets/README.md)`); continue; }
   copies.push([from, path.join(OUT, 'assets', name)]);
 }
+  // the ribbon of universal-ui goes with its licence and the notices of what is in it
+  if (name === UI_MODULE) for (const f of UI_NOTICES) copies.push([path.join(path.dirname(from), f), path.join(OUT, 'assets', 'universal-ui-licenses', f)]);
 if (engineErrors.length) throw new Error(`build-dist: engine modules:\n  ${engineErrors.join('\n  ')}`);
 
 // the PDF worker (gate W5) is loaded next to the bundle (`new URL('uo-pdf-worker.js', import.meta.url)`): a bundle that names

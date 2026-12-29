@@ -16,7 +16,7 @@ files.
    existing `core/` crate already does.
 2. **Third-party crates**: candidates for the module's needs (e.g. inflate, XML, image
    decoders, font parsing, shaping, PDF writing, hashing). For each, report:
-   - license (must be compatible with MIT; no copyleft in the shipped binary);
+   - license (must be compatible with MPL-2.0, the license of our own code; no third-party copyleft in the shipped binary);
    - maintenance (last release, open issues, maintainers), security advisories (RustSec);
    - wasm32 support and the size it adds to the wasm module;
    - **behaviour differences that would break parity** with the TS engine (this decides most

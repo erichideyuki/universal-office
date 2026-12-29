@@ -137,5 +137,7 @@ provider types are gone, and `UniversalOffice.Core` has no successor. The full l
 
 ## License
 
-MIT. The native library carries third-party Rust code and the hyph-utf8 hyphenation patterns; their notices are in
+[MPL-2.0](https://www.mozilla.org/MPL/2.0/). The assembly is built from the source at
+<https://github.com/erichideyuki/universal-office>, tag `v` + the package's version.
+The native library carries third-party Rust code and the hyph-utf8 hyphenation patterns; their notices are in
 `licenses/rust/` inside the `UniversalOffice.Native` package.

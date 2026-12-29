@@ -17,6 +17,9 @@ deny = [
 # alternative covered, an AND expression all its terms). tools/licenses/gen-notices.mjs reads the same list to build
 # core/licenses (the third-party notices that ship with the npm packages and the NuGet).
 [licenses]
+# MPL-2.0, the licence of our own crates (since 2026-12-29), is NOT here: each crate of ours has a named exception below, so a
+# third-party one under it (a dev or build dependency too) fails until somebody decides on it. `private.ignore` would not do:
+# it also skips core/vendor/regress, third-party code that is `publish = false`.
 allow = ["MIT", "Apache-2.0", "BSD-3-Clause"]
 confidence-threshold = 0.8
 # Named exceptions, one per crate (gate 1 of uo-fonts-shape, "Exceção só por crate"): the global list above stays as it
@@ -31,6 +34,30 @@ exceptions = [
     { crate = "zerofrom-derive", allow = ["Unicode-3.0"] },
     { crate = "unicode-ident", allow = ["Unicode-3.0"] },
     { crate = "foldhash", allow = ["Zlib"] },
+    # ours: every crate of the workspace (a new one goes here), with the third-party licence of what it always compiles
+    { crate = "uo-alloc", allow = ["MPL-2.0"] },
+    { crate = "uo-calc", allow = ["MPL-2.0"] },
+    { crate = "uo-charts", allow = ["MPL-2.0"] },
+    { crate = "uo-codec", allow = ["MPL-2.0"] },
+    { crate = "uo-conformance", allow = ["MPL-2.0"] },
+    { crate = "uo-dml-render", allow = ["MPL-2.0"] },
+    { crate = "uo-docx", allow = ["MPL-2.0"] },
+    { crate = "uo-docx-layout", allow = ["MPL-2.0"] },
+    { crate = "uo-drawingml", allow = ["MPL-2.0"] },
+    { crate = "uo-ffi", allow = ["MPL-2.0"] },
+    { crate = "uo-fonts", allow = ["MPL-2.0", "BSD-2-Clause"] },
+    { crate = "uo-image", allow = ["MPL-2.0"] },
+    { crate = "uo-jsnum", allow = ["MPL-2.0"] },
+    { crate = "uo-numfmt", allow = ["MPL-2.0"] },
+    { crate = "uo-opc", allow = ["MPL-2.0"] },
+    { crate = "uo-pdf", allow = ["MPL-2.0"] },
+    { crate = "uo-pptx", allow = ["MPL-2.0"] },
+    { crate = "uo-render", allow = ["MPL-2.0"] },
+    { crate = "uo-schema", allow = ["MPL-2.0"] },
+    { crate = "uo-testkit", allow = ["MPL-2.0"] },
+    { crate = "uo-text", allow = ["MPL-2.0", "Unicode-3.0"] },
+    { crate = "uo-wasm", allow = ["MPL-2.0"] },
+    { crate = "uo-xlsx", allow = ["MPL-2.0"] },
 ]
 
 [licenses.private]

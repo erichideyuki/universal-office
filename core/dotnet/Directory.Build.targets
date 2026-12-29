@@ -1,11 +1,12 @@
 <Project>
   <!-- every package (the projects that set IsPackable, read here after the project body): its README, shown on nuget.org
-       (a README.md next to the project file) -->
+       (a README.md next to the project file), and the text of the MPL-2.0 when the package has code of ours -->
   <PropertyGroup Condition="'$(IsPackable)' == 'true'">
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup Condition="'$(IsPackable)' == 'true'">
     <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Condition="$(PackageLicenseExpression.Contains('MPL-2.0'))" Include="$(MSBuildThisFileDirectory)../../LICENSE" Pack="true" PackagePath="licenses/" Visible="false" />
   </ItemGroup>
   <!-- the facades call internals of UniversalOffice.Docx (the native handles, the error mapping: InternalsVisibleTo) and
        the one native library of UniversalOffice.Native: a package depends on the EXACT version of the others ([x.y.z], not >= x.y.z) -->
