@@ -6,6 +6,10 @@
 use std::sync::Arc;
 
 use crate::d2a_support::Cx;
+use uo_docx::ids::HfPartId;
+use uo_docx::session::ops::bookmarks::BookmarkCmd;
+use uo_docx::session::ops::context::ContextCmd;
+use uo_docx::session::ops::header_footer::{HeaderFooterCmd, HfKind, HfSlot};
 use uo_docx::session::ops::notes::NoteCmd;
 use uo_docx::session::ops::pictures::PictureCmd;
 use uo_docx::session::ops::references::{FieldKind, ReferenceCmd};
@@ -250,4 +254,36 @@ fn a_file_saved_without_an_edit_keeps_the_media_nothing_uses() {
     let left = s.save_docx().unwrap();
     assert_eq!(media(&left).len(), 2);
     assert!(!rels(&left).contains("rIdUwImg1") && rels(&left).contains("rIdOld"));
+}
+
+/// A header or a footer made in the session has relationships of its own: its pictures and links are in the saved file.
+#[test]
+fn a_new_header_and_a_new_footer_keep_their_picture_and_link() {
+    let opened = blank().save_docx().unwrap();
+    for (kind, file) in [(HfKind::Header, "header1.xml"), (HfKind::Footer, "footer1.xml")] {
+        for mut s in [blank(), reopened(opened.clone())] {
+            let mut cx = Cx::new();
+            run(
+                &mut s,
+                &mut cx,
+                Command::HeaderFooter(HeaderFooterCmd::CreateHeaderFooterPart { kind, section: 0, slot: HfSlot::Default }),
+            );
+            run(&mut s, &mut cx, Command::Context(ContextCmd::EnterHeaderFooter { part: HfPartId(0), page: 0 }));
+            let link = BookmarkCmd::SetLink { url: Some("https://example.com/".into()), text: Some("site".into()) };
+            run(&mut s, &mut cx, Command::Bookmark(link));
+            picture(&mut s, &mut cx, A);
+            let saved = s.save_docx().unwrap();
+            assert_eq!(media(&saved).len(), 1, "{file}");
+            let part = open(&saved).part_text(&format!("word/{file}")).unwrap().unwrap().into_owned();
+            let own = open(&saved).part_text(&format!("word/_rels/{file}.rels")).unwrap().expect(file).into_owned();
+            for (id, target) in [("rIdUwImg1", "Target=\"media/uwimage1.jpg\""), ("rIdWnLink1", "Target=\"https://example.com/\"")] {
+                assert!(part.contains(&format!("\"{id}\"")), "{file}: {part}");
+                assert!(own.contains(&format!("Id=\"{id}\"")) && own.contains(target), "{file}: {own}");
+                assert!(!rels(&saved).contains(id), "{file}: not of the document");
+            }
+            // the same session saves the same again, and the file opens and is saved with the picture
+            assert_eq!(s.save_docx().unwrap(), saved, "{file}");
+            assert_eq!(media(&reopened(saved).save_docx().unwrap()).len(), 1, "{file}");
+        }
+    }
 }

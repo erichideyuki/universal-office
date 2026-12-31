@@ -921,12 +921,13 @@ impl<'a> Writer<'a> {
             for hf in hf_parts {
                 if hf.dirty || !self.pkg.contains(&hf.path) {
                     let story = store.and_then(|s| s.stories.get(hf.path.as_ref()));
+                    // the pictures and links of the part are its own relationships, also in a part made in this session
+                    let file = hf.path.rsplit('/').next().unwrap_or(&hf.path);
+                    if let Some(l) = self.lossless.as_mut() {
+                        l.rels_path = format!("word/_rels/{file}.rels");
+                    }
                     match (self.active(), story) {
                         (true, Some(story)) => {
-                            let file = hf.path.rsplit('/').next().unwrap_or(&hf.path);
-                            if let Some(l) = self.lossless.as_mut() {
-                                l.rels_path = format!("word/_rels/{file}.rels");
-                            }
                             let blocks: Vec<Block<'a>> = hf.story.blocks().collect();
                             let root = if hf.kind.as_ref() == "header" { "w:hdr" } else { "w:ftr" };
                             self.cx.rev.take_used_date_utc();
@@ -937,14 +938,14 @@ impl<'a> Writer<'a> {
                             let xml = Self::wrap_in_place(body_xml, &open, self.src_text(&story.close));
                             let xml = Self::drop_marks(xml, &gone_s);
                             set_text(self.pkg, &hf.path, xml)?;
-                            if let Some(l) = self.lossless.as_mut() {
-                                l.rels_path = DOC_RELS.to_owned();
-                            }
                         }
                         _ => {
                             let xml = self.serialize_hf_part(&hf.kind, hf.story)?;
                             self.pkg.set_part_text(hf.path.to_string(), xml);
                         }
+                    }
+                    if let Some(l) = self.lossless.as_mut() {
+                        l.rels_path = DOC_RELS.to_owned();
                     }
                 }
                 let rel_target = hf.path.strip_prefix("word/").unwrap_or(&hf.path);

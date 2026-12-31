@@ -6,6 +6,9 @@ Changes per version of the published UniversalOffice packages (npm
 
 ## Unreleased
 
+- **Write: a picture in a header or footer that was just made is in the saved file.** Its relationship was written among those of
+  the document, not of the header, and the save then lost it and took the picture out: the header opened without it. The same
+  for a link.
 - **Write engine: a protected document keeps its selected objects.** The edit that deletes every selected picture, shape and text
   box did not look at the protection of the document, nor at the read view. The web editor already refused it before the engine;
   a program that uses the engine directly did not get that refusal.
