@@ -193,6 +193,10 @@ impl Session {
                 Ok(Outcome::Done(self.finish_if_stepped()))
             }
             ShellEdit::DeleteSelectedObjects => {
+                // `delete_selected_float` does not look at the lock: its callers do
+                if self.locked() {
+                    return Ok(Outcome::Done(self.finish()));
+                }
                 let mut paths: Vec<Path> = Vec::new();
                 if let Some(p) = self.sel_path() {
                     paths.push(p);

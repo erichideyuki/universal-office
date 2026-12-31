@@ -4,6 +4,12 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## Unreleased
+
+- **Write engine: a protected document keeps its selected objects.** The edit that deletes every selected picture, shape and text
+  box did not look at the protection of the document, nor at the read view. The web editor already refused it before the engine;
+  a program that uses the engine directly did not get that refusal.
+
 ## 0.12.1 — 2026-12-29
 
 All npm and NuGet packages ship as 0.12.1: fixes in the pictures of Write. One of them changes what a host gets: **every save as

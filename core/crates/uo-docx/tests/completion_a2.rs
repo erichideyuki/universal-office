@@ -442,3 +442,36 @@ fn inline_selection_is_the_run_not_its_index() {
     exec(&mut s, &mut cx, Command::Text(TextCmd::SetSelection { anchor: p0, focus: DocPosition::new(0, 1) }));
     assert!(s.selected_drawings().is_empty(), "the body picture is not the cell's");
 }
+
+/// A protected document and the read view keep the selected objects: the session refuses the delete itself, whatever the
+/// shell checked before (as `DeleteSelectedShape`, `DeleteSelectedImage` and the move of several objects do).
+#[test]
+fn a_locked_document_keeps_the_selected_objects() {
+    use uo_docx::session::ops::drawing::DrawingCmd;
+    use uo_docx::session::ops::settings::SettingsCmd;
+    let bytes = crate::d2b_f7_support::doc_with_objects(0, 2, 8);
+    let mut cx = Cx::new();
+    for lock in [SettingsCmd::SetProtected { on: true }, SettingsCmd::SetReadView { on: true }] {
+        for count in [1, 2] {
+            let mut s = Session::open(bytes.clone(), OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
+            for key in s.pane_keys().into_iter().take(count) {
+                exec(&mut s, &mut cx, Command::Drawing(DrawingCmd::SelectPaneItem { key: key.into(), add: true }));
+            }
+            assert_eq!(s.selected_object_count(), count);
+            exec(&mut s, &mut cx, Command::Settings(lock.clone()));
+            let (before, depth) = (s.save_docx().unwrap(), s.history().undo_len());
+            s.exec_shell_edit(ShellEdit::DeleteSelectedObjects, &mut cx.cx()).unwrap();
+            assert_eq!(s.pane_keys().len(), 2, "{lock:?}, {count} selected: the objects stay");
+            assert_eq!(s.history().undo_len(), depth, "{lock:?}, {count} selected: no step");
+            assert_eq!(s.save_docx().unwrap(), before, "{lock:?}, {count} selected: the same file");
+            assert_eq!(s.selected_object_count(), count, "{lock:?}, {count} selected: still selected");
+        }
+    }
+    // without the lock the same edit deletes both, in one step
+    let mut s = Session::open(bytes, OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
+    for key in s.pane_keys() {
+        exec(&mut s, &mut cx, Command::Drawing(DrawingCmd::SelectPaneItem { key: key.into(), add: true }));
+    }
+    assert!(one_step(&mut s, &mut cx, ShellEdit::DeleteSelectedObjects));
+    assert!(s.pane_keys().is_empty());
+}
